@@ -1,0 +1,29 @@
+{
+  "description": "Example only. Confirm source prefixes in dataset metadata; increase byte caps only after storage and license review.",
+  "sources": [
+    {
+      "id": "finemath-4plus",
+      "prefix": "finemath-4plus/",
+      "max_bytes": 500000000,
+      "max_files": 2
+    },
+    {
+      "id": "algebraic-stack",
+      "prefix": "algebraic-stack/",
+      "max_bytes": 500000000,
+      "max_files": 2
+    },
+    {
+      "id": "fineweb-edu",
+      "prefix": "sample/10BT/",
+      "max_bytes": 500000000,
+      "max_files": 1
+    },
+    {
+      "id": "mathlib4"
+    },
+    {
+      "id": "deepmind-formal-papers"
+    }
+  ]
+}
