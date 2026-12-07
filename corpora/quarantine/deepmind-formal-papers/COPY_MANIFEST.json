@@ -1,0 +1,56 @@
+{
+  "status": "quarantined_partial_source_copy_not_training_approved",
+  "license": "Apache-2.0",
+  "source": "google-deepmind/formal-papers",
+  "revision": "c28811be418dce558b225fd513bc3756df808472",
+  "files": [
+    {
+      "source": "google-deepmind/formal-papers",
+      "revision": "c28811be418dce558b225fd513bc3756df808472",
+      "source_path": "LICENSE",
+      "path": "corpora/quarantine/deepmind-formal-papers/LICENSE",
+      "sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "characters": 11358
+    },
+    {
+      "source": "google-deepmind/formal-papers",
+      "revision": "c28811be418dce558b225fd513bc3756df808472",
+      "source_path": "lean-toolchain",
+      "path": "corpora/quarantine/deepmind-formal-papers/lean-toolchain",
+      "sha": "00f848359b1cdaf7c12cd6b7acc5b4364752e154",
+      "characters": 25
+    },
+    {
+      "source": "google-deepmind/formal-papers",
+      "revision": "c28811be418dce558b225fd513bc3756df808472",
+      "source_path": "formalization.yaml",
+      "path": "corpora/quarantine/deepmind-formal-papers/formalization.yaml",
+      "sha": "9a59adca4d1270634805a3594d829f5ff6af7b92",
+      "characters": 2725
+    },
+    {
+      "source": "google-deepmind/formal-papers",
+      "revision": "c28811be418dce558b225fd513bc3756df808472",
+      "source_path": "PaperLib/NumberTheory/Beatty/HofstadterG.lean",
+      "path": "corpora/quarantine/deepmind-formal-papers/PaperLib/NumberTheory/Beatty/HofstadterG.lean",
+      "sha": "087744cfb0d0b9dd202103c32040c729048afa59",
+      "characters": 15956
+    },
+    {
+      "source": "google-deepmind/formal-papers",
+      "revision": "c28811be418dce558b225fd513bc3756df808472",
+      "source_path": "PaperLib/NumberTheory/FibonacciPerfectPower/Basic.lean",
+      "path": "corpora/quarantine/deepmind-formal-papers/PaperLib/NumberTheory/FibonacciPerfectPower/Basic.lean",
+      "sha": "a77649c797b7d73e53ce888c17f871031e77127a",
+      "characters": 20547
+    },
+    {
+      "source": "google-deepmind/formal-papers",
+      "revision": "c28811be418dce558b225fd513bc3756df808472",
+      "source_path": "PaperLib/NumberTheory/FibonacciPerfectPower/BugeaudMignotteSiksek.lean",
+      "path": "corpora/quarantine/deepmind-formal-papers/PaperLib/NumberTheory/FibonacciPerfectPower/BugeaudMignotteSiksek.lean",
+      "sha": "f5e9aafe66f9963856ff1116e19476fd144de7d0",
+      "characters": 18719
+    }
+  ]
+}

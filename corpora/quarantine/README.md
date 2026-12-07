@@ -1,0 +1,3 @@
+# Quarantined source copies
+
+These are selected original Lean source files copied from pinned Mathlib4 and DeepMind Formal Papers revisions, with their upstream licenses and source paths preserved. They are not full mirrors or complete buildable projects. No files have been independently checked by Lean. DeepMind sources can contain megatheorems backed by custom axioms. Do not train on this material until licensing scope, theorem semantics, axiom dependencies and evaluation leakage have been reviewed. Each source directory includes a COPY_MANIFEST.json with expected upstream Git blob SHA values.

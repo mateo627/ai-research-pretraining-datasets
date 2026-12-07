@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+# formalization.yaml (v0.4): repo-root metadata for formalization projects.
+
+version: "v0.4"
+
+project:
+  name: "PaperLib"
+  description: >-
+    Large-scale Lean 4 library of reusable mathematical infrastructure,
+    theorems, and canonical theorem interfaces built on top of Mathlib,
+    TauCeti, cslib, and cslib-frontier.
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Mathematical research literature and textbook prerequisites"
+    type: "literature"
+    relationship: "adapts"
+    note: >-
+      PaperLib is an open-ended library of reusable mathematical
+      infrastructure rather than the formalization of a single fixed source.
+      Citations for external pillar theorems are recorded directly in the
+      docstrings and annotations/PaperLib/ literature-links sidecars of each
+      module.
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover/cslib"
+    relationship: "builds-on"
+  - id: "https://github.com/cslib-community/cslib-frontier"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  scope: >-
+    Reusable mathematical definitions, lemmas, theorems, and canonical theorem
+    interfaces across algebra, geometry, analysis, topology, number theory,
+    combinatorics, probability, logic, and category theory.
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: >-
+    Unmarked theorems use only standard Lean axioms; cited
+    external literature pillars not yet formalized in full are explicitly
+    isolated via the megatheorem command in PaperLib and
+    tagged with @[megatheorem_corollary] on dependent results,
+    and open conjectures are formulated strictly as Prop predicates in focused
+    PaperLib modules with literature citations.
+
+review:
+  status: "agent-reviewed"
