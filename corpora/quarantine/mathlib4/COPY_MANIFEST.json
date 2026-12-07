@@ -1,0 +1,56 @@
+{
+  "status": "quarantined_partial_source_copy_not_training_approved",
+  "license": "Apache-2.0",
+  "source": "leanprover-community/mathlib4",
+  "revision": "6ab08a033f29692d52a38863426c26b85ddbd89e",
+  "files": [
+    {
+      "source": "leanprover-community/mathlib4",
+      "revision": "6ab08a033f29692d52a38863426c26b85ddbd89e",
+      "source_path": "LICENSE",
+      "path": "corpora/quarantine/mathlib4/LICENSE",
+      "sha": "8dada3edaf50dbc082c9a125058f25def75e625a",
+      "characters": 11357
+    },
+    {
+      "source": "leanprover-community/mathlib4",
+      "revision": "6ab08a033f29692d52a38863426c26b85ddbd89e",
+      "source_path": "CITATION.md",
+      "path": "corpora/quarantine/mathlib4/CITATION.md",
+      "sha": "478995fb6cb0916f79cbfca94d213af29620e69a",
+      "characters": 677
+    },
+    {
+      "source": "leanprover-community/mathlib4",
+      "revision": "6ab08a033f29692d52a38863426c26b85ddbd89e",
+      "source_path": "lean-toolchain",
+      "path": "corpora/quarantine/mathlib4/lean-toolchain",
+      "sha": "59d793d54fbdeb8e69a34756319f6e8c5555398f",
+      "characters": 29
+    },
+    {
+      "source": "leanprover-community/mathlib4",
+      "revision": "6ab08a033f29692d52a38863426c26b85ddbd89e",
+      "source_path": "Archive/Kuratowski.lean",
+      "path": "corpora/quarantine/mathlib4/Archive/Kuratowski.lean",
+      "sha": "8fb2a8108e500b9d2d6e5afb6ffde3a31f09304c",
+      "characters": 4506
+    },
+    {
+      "source": "leanprover-community/mathlib4",
+      "revision": "6ab08a033f29692d52a38863426c26b85ddbd89e",
+      "source_path": "Archive/Hairer.lean",
+      "path": "corpora/quarantine/mathlib4/Archive/Hairer.lean",
+      "sha": "bfa28bfa674356b883de840ff874dec44003ddfa",
+      "characters": 5577
+    },
+    {
+      "source": "leanprover-community/mathlib4",
+      "revision": "6ab08a033f29692d52a38863426c26b85ddbd89e",
+      "source_path": "Archive/ZagierTwoSquares.lean",
+      "path": "corpora/quarantine/mathlib4/Archive/ZagierTwoSquares.lean",
+      "sha": "7d01da5cbce9ffbad57d19dff68f80235dce3143",
+      "characters": 5247
+    }
+  ]
+}
