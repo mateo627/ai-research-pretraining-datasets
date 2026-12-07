@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "warning": "Dataset-card licenses do not necessarily cover underlying works. No entry has been cleared for redistribution or training by this registry.",
+  "licenses": [
+    {
+      "id": "finemath-4plus",
+      "source_url": "https://huggingface.co/datasets/HuggingFaceTB/finemath",
+      "license_hint": "ODC-BY (dataset card)",
+      "review_status": "pending",
+      "review_evidence": null,
+      "approved_use": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "finemath-3plus",
+      "source_url": "https://huggingface.co/datasets/HuggingFaceTB/finemath",
+      "license_hint": "ODC-BY (dataset card)",
+      "review_status": "pending",
+      "review_evidence": null,
+      "approved_use": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "ultradata-math",
+      "source_url": "https://huggingface.co/datasets/openbmb/UltraData-Math",
+      "license_hint": "Apache-2.0 (dataset card)",
+      "review_status": "pending",
+      "review_evidence": null,
+      "approved_use": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "megamath",
+      "source_url": "https://huggingface.co/datasets/IFM/MegaMath",
+      "license_hint": "ODC-BY (dataset card)",
+      "review_status": "pending",
+      "review_evidence": null,
+      "approved_use": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "proof-pile-2",
+      "source_url": "https://huggingface.co/datasets/EleutherAI/proof-pile-2",
+      "license_hint": "Underlying licenses unchanged",
+      "review_status": "pending",
+      "review_evidence": null,
+      "approved_use": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "algebraic-stack",
+      "source_url": "https://huggingface.co/datasets/EleutherAI/proof-pile-2",
+      "license_hint": "Underlying licenses unchanged",
+      "review_status": "pending",
+      "review_evidence": null,
+      "approved_use": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "open-web-math",
+      "source_url": "https://huggingface.co/datasets/open-web-math/open-web-math",
+      "license_hint": "Review underlying terms",
+      "review_status": "pending",
+      "review_evidence": null,
+      "approved_use": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "infiwebmath-4plus",
+      "source_url": "https://huggingface.co/datasets/HuggingFaceTB/finemath",
+      "license_hint": "ODC-BY (dataset card)",
+      "review_status": "pending",
+      "review_evidence": null,
+      "approved_use": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "fineweb-edu",
+      "source_url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu",
+      "license_hint": "Review dataset card and source terms",
+      "review_status": "pending",
+      "review_evidence": null,
+      "approved_use": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "dolma-3",
+      "source_url": "https://github.com/allenai/dolma3",
+      "license_hint": "Review component licenses",
+      "review_status": "pending",
+      "review_evidence": null,
+      "approved_use": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "dolmino-3",
+      "source_url": "https://github.com/allenai/dolma3",
+      "license_hint": "Review component licenses",
+      "review_status": "pending",
+      "review_evidence": null,
+      "approved_use": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "dclm",
+      "source_url": "https://github.com/mlfoundations/dclm",
+      "license_hint": "Review source terms",
+      "review_status": "pending",
+      "review_evidence": null,
+      "approved_use": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "cosmopedia-v2",
+      "source_url": "https://huggingface.co/datasets/HuggingFaceTB/smollm-corpus",
+      "license_hint": "Review dataset card",
+      "review_status": "pending",
+      "review_evidence": null,
+      "approved_use": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "common-pile",
+      "source_url": "https://huggingface.co/common-pile",
+      "license_hint": "Review component licenses",
+      "review_status": "pending",
+      "review_evidence": null,
+      "approved_use": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "nemotron-cc-v2-1",
+      "source_url": "https://huggingface.co/datasets/nvidia/Nemotron-CC-v2.1",
+      "license_hint": "NVIDIA Data Access Agreement for Model Training",
+      "review_status": "pending",
+      "review_evidence": null,
+      "approved_use": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "finepdfs",
+      "source_url": "https://huggingface.co/datasets/HuggingFaceFW/finepdfs",
+      "license_hint": "Review dataset card and source terms",
+      "review_status": "pending",
+      "review_evidence": null,
+      "approved_use": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "mathlib4",
+      "source_url": "https://github.com/leanprover-community/mathlib4",
+      "license_hint": "Review repository license",
+      "review_status": "pending",
+      "review_evidence": null,
+      "approved_use": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "deepmind-formal-papers",
+      "source_url": "https://github.com/google-deepmind/formal-papers",
+      "license_hint": "Review repository and source-paper licenses",
+      "review_status": "pending",
+      "review_evidence": null,
+      "approved_use": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "leandojo",
+      "source_url": "https://github.com/lean-dojo/LeanDojo",
+      "license_hint": "Review repository and dataset licenses",
+      "review_status": "pending",
+      "review_evidence": null,
+      "approved_use": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "python-edu",
+      "source_url": "https://huggingface.co/datasets/HuggingFaceTB/smollm-corpus",
+      "license_hint": "Review component licenses",
+      "review_status": "pending",
+      "review_evidence": null,
+      "approved_use": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "stack-v2",
+      "source_url": "https://huggingface.co/datasets/bigcode/the-stack-v2",
+      "license_hint": "Review BigCode terms and file licenses",
+      "review_status": "pending",
+      "review_evidence": null,
+      "approved_use": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "nemotron-cc-code-v1",
+      "source_url": "https://huggingface.co/datasets/nvidia/Nemotron-CC-Code-v1",
+      "license_hint": "NVIDIA Data Access Agreement for Model Training",
+      "review_status": "pending",
+      "review_evidence": null,
+      "approved_use": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "nemotron-pretraining-code-v2",
+      "source_url": "https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Code-v2",
+      "license_hint": "NVIDIA Data Access Agreement for Model Training",
+      "review_status": "pending",
+      "review_evidence": null,
+      "approved_use": null,
+      "redistribution_approved": false
+    },
+    {
+      "id": "megamath-code",
+      "source_url": "https://huggingface.co/datasets/IFM/MegaMath",
+      "license_hint": "ODC-BY (dataset card)",
+      "review_status": "pending",
+      "review_evidence": null,
+      "approved_use": null,
+      "redistribution_approved": false
+    }
+  ]
+}
