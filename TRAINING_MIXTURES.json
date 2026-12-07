@@ -1,0 +1,35 @@
+{
+  "status": "experimental proposals; not empirically validated",
+  "unit": "token share",
+  "mixtures": [
+    {
+      "id": "math_specialized",
+      "weights": {
+        "kernel_verified_math": 0.3,
+        "finemath_4plus": 0.25,
+        "advanced_math_literature": 0.15,
+        "executable_math_code": 0.15,
+        "fineweb_edu": 0.1,
+        "verified_synthetic_reasoning": 0.05
+      }
+    },
+    {
+      "id": "general_retention_control",
+      "weights": {
+        "general_educational": 0.6,
+        "math": 0.2,
+        "code": 0.2
+      }
+    }
+  ],
+  "budgets_tokens": [
+    10000000,
+    100000000,
+    1000000000
+  ],
+  "notes": [
+    "Use an identical base model, optimizer and tokenizer for equal-token comparisons.",
+    "Sample from only cleared and decontaminated material.",
+    "Do not substitute duplicates for missing verified tokens."
+  ]
+}
