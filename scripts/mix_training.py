@@ -19,18 +19,27 @@ def allocations(weights,budget):
     for k in sorted(raw,key=lambda k:(-(raw[k]-result[k]),k))[:remainder]:
         result[k]+=1
     return result
-def verify(folder):
-    folder=Path(folder)
+def verify(folder, required=()):
+    folder=Path(folder).resolve()
     manifest=load(folder/"manifest.json")
-    if manifest.get("status")!="complete" or not manifest.get("files"):
+    files=manifest.get("files")
+    if manifest.get("status")!="complete" or not isinstance(files,dict) or not files:
         raise ValueError("Incomplete run")
-    for name,sha in manifest["files"].items():
-        if Path(name).name!=name or digest(folder/name)!=sha:
-            raise ValueError("Manifest hash mismatch: "+name)
+    if not set(required)<=set(files):
+        raise ValueError("Manifest does not cover all required files")
+    if not any(name in files for name in ("documents.jsonl","train.jsonl")):
+        raise ValueError("Manifest does not cover a corpus or training mixture")
+    for name,sha in files.items():
+        path=folder/name
+        if (Path(name).name!=name or name in (".","..") or "\\" in name
+            or not path.is_file() or path.is_symlink()
+            or not path.resolve().is_relative_to(folder)
+            or digest(path)!=sha):
+            raise ValueError("Manifest hash mismatch or invalid path: "+name)
     return manifest
 def build(corpus,output,weights,budget,seed):
     corpus,output=Path(corpus),Path(output)
-    m=verify(corpus)
+    m=verify(corpus,required=("documents.jsonl",))
     targets=allocations(weights,budget)
     output.mkdir(parents=True,exist_ok=False)
     db=sqlite3.connect(output/"selection.sqlite")

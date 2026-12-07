@@ -9,7 +9,9 @@ import re
 from batch_acquire import load, save, digest
 ALLOWED={"propext","Classical.choice","Quot.sound"}
 IDENT=re.compile(r"[A-Za-z_][A-Za-z_0-9']*(?:\.[A-Za-z_][A-Za-z_0-9']*)*")
-START=re.compile(r"^'([^']+)' (?:depends on axioms: \[(.*?)\]|does not depend on any axioms)\s*$",re.MULTILINE|re.DOTALL)
+# Deliberately accept only complete single-line reports. Wrapped, qualified,
+# or unrecognized output requires manual review rather than guessed clearance.
+START=re.compile(r"^'([^'\r\n]+)' (?:depends on axioms: \[([^\[\]\r\n]*)\]|does not depend on any axioms)[ \t]*$",re.MULTILINE)
 def generate(spec,output):
     imports=spec["imports"]
     declarations=spec["declarations"]
@@ -19,7 +21,15 @@ def generate(spec,output):
         f.write("\n".join("import "+x for x in imports)+"\n\n")
         f.write("\n".join("#print axioms "+x for x in declarations)+"\n")
 def analyze(spec,transcript,exit_code):
+    declarations=spec["declarations"]
+    if not declarations or len(set(declarations))!=len(declarations):
+        raise ValueError("Axiom audit requires unique nonempty declarations")
     found={}
+    transcript=transcript.replace("\r\n","\n")
+    # Any malformed report-like line invalidates the transcript, even if a
+    # later line for the same declaration looks valid.
+    malformed=any(("depends on axioms:" in line or "does not depend on any axioms" in line)
+                  and not START.fullmatch(line) for line in transcript.splitlines())
     for m in START.finditer(transcript):
         name=m.group(1)
         if name in found:
@@ -31,7 +41,7 @@ def analyze(spec,transcript,exit_code):
     for name in spec["declarations"]:
         axioms=found.get(name)
         rejected=[] if axioms is None else sorted(set(axioms)-ALLOWED)
-        ok=exit_code==0 and not errors and not unexpected and axioms is not None and not rejected
+        ok=exit_code==0 and not errors and not malformed and not unexpected and axioms is not None and not rejected
         result.append({"declaration":name,"axioms":axioms,"unapproved_axioms":rejected,"status":"axiom_screen_pass" if ok else "review_required"})
     return result
 def main():

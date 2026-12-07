@@ -96,11 +96,17 @@ def apply(plan, output):
     import re
     reg = registry()
     revs = reviews()
-    if not plan.get("sources"):
-        raise ValueError("Empty acquisition plan")
+    if plan.get("schema") != 1 or not isinstance(plan.get("sources"),list) or not plan["sources"]:
+        raise ValueError("Invalid or empty acquisition plan")
+    if type(plan.get("max_bytes")) is not int or type(plan.get("planned_bytes")) is not int or not 0 < plan["planned_bytes"] <= plan["max_bytes"]:
+        raise ValueError("Invalid acquisition budget")
     total = 0
     destinations = set()
+    source_ids = set()
     for d in plan["sources"]:
+        if d["id"] in source_ids or not isinstance(d.get("files"),list) or not d["files"]:
+            raise ValueError("Duplicate source or empty file selection")
+        source_ids.add(d["id"])
         original = reg[d["id"]]
         if original["kind"] != "hf" or d["source"] != original["source"] or not re.fullmatch(r"[0-9a-f]{40}",d["revision"]):
             raise ValueError("Unexpected source or unpinned revision")
@@ -137,6 +143,8 @@ def apply(plan, output):
     records = []
     for d in plan["sources"]:
         folder = output / d["id"] / d["revision"]
+        if not folder.resolve().is_relative_to(output):
+            raise ValueError("Dataset folder escapes output root")
         folder.mkdir(parents=True,exist_ok=True)
         for f in d["files"]:
             dest = folder / safe(f["path"])
