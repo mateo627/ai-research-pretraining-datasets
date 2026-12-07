@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "owner": "mateo627",
+  "note": "Public upstream candidates, not verified forks. Resolve canonical repository and license before cloning or forking.",
+  "repositories": [
+    {
+      "source": "LLM360/MegaMath",
+      "category": "math",
+      "url": "https://github.com/LLM360/MegaMath",
+      "revision": null,
+      "fork_status": "not_forked",
+      "validation": "resolve before acquisition"
+    },
+    {
+      "source": "UltraData-OpenBMB/UltraData-Math",
+      "category": "math",
+      "url": "https://github.com/UltraData-OpenBMB/UltraData-Math",
+      "revision": null,
+      "fork_status": "not_forked",
+      "validation": "resolve before acquisition"
+    },
+    {
+      "source": "EleutherAI/math-lm",
+      "category": "math",
+      "url": "https://github.com/EleutherAI/math-lm",
+      "revision": null,
+      "fork_status": "not_forked",
+      "validation": "resolve before acquisition"
+    },
+    {
+      "source": "leanprover-community/mathlib4",
+      "category": "formal",
+      "url": "https://github.com/leanprover-community/mathlib4",
+      "revision": null,
+      "fork_status": "not_forked",
+      "validation": "resolve before acquisition"
+    },
+    {
+      "source": "google-deepmind/formal-papers",
+      "category": "formal",
+      "url": "https://github.com/google-deepmind/formal-papers",
+      "revision": null,
+      "fork_status": "not_forked",
+      "validation": "resolve before acquisition"
+    },
+    {
+      "source": "lean-dojo/LeanDojo",
+      "category": "formal",
+      "url": "https://github.com/lean-dojo/LeanDojo",
+      "revision": null,
+      "fork_status": "not_forked",
+      "validation": "resolve before acquisition"
+    },
+    {
+      "source": "huggingface/datatrove",
+      "category": "curation",
+      "url": "https://github.com/huggingface/datatrove",
+      "revision": null,
+      "fork_status": "not_forked",
+      "validation": "resolve before acquisition"
+    },
+    {
+      "source": "allenai/dolma3",
+      "category": "general",
+      "url": "https://github.com/allenai/dolma3",
+      "revision": null,
+      "fork_status": "not_forked",
+      "validation": "resolve before acquisition"
+    },
+    {
+      "source": "mlfoundations/dclm",
+      "category": "general",
+      "url": "https://github.com/mlfoundations/dclm",
+      "revision": null,
+      "fork_status": "not_forked",
+      "validation": "resolve before acquisition"
+    },
+    {
+      "source": "huggingface/cosmopedia",
+      "category": "synthetic",
+      "url": "https://github.com/huggingface/cosmopedia",
+      "revision": null,
+      "fork_status": "not_forked",
+      "validation": "resolve before acquisition"
+    },
+    {
+      "source": "huggingface/smollm",
+      "category": "training",
+      "url": "https://github.com/huggingface/smollm",
+      "revision": null,
+      "fork_status": "not_forked",
+      "validation": "resolve before acquisition"
+    },
+    {
+      "source": "NVIDIA-NeMo/Nemotron",
+      "category": "general/code",
+      "url": "https://github.com/NVIDIA-NeMo/Nemotron",
+      "revision": null,
+      "fork_status": "not_forked",
+      "validation": "resolve before acquisition"
+    },
+    {
+      "source": "bigcode-project/the-stack-v2",
+      "category": "code",
+      "url": "https://github.com/bigcode-project/the-stack-v2",
+      "revision": null,
+      "fork_status": "not_forked",
+      "validation": "resolve before acquisition"
+    },
+    {
+      "source": "allenai/dolma",
+      "category": "curation",
+      "url": "https://github.com/allenai/dolma",
+      "revision": null,
+      "fork_status": "not_forked",
+      "validation": "resolve before acquisition"
+    },
+    {
+      "source": "bigcode-project/bigcode-dataset",
+      "category": "curation",
+      "url": "https://github.com/bigcode-project/bigcode-dataset",
+      "revision": null,
+      "fork_status": "not_forked",
+      "validation": "resolve before acquisition"
+    },
+    {
+      "source": "ba2621/awesome-verified-math-data",
+      "category": "catalogue",
+      "url": "https://github.com/ba2621/awesome-verified-math-data",
+      "revision": null,
+      "fork_status": "not_forked",
+      "validation": "resolve before acquisition"
+    },
+    {
+      "source": "OpenEuroLLM/training-data-catalogue",
+      "category": "catalogue",
+      "url": "https://github.com/OpenEuroLLM/training-data-catalogue",
+      "revision": null,
+      "fork_status": "not_forked",
+      "validation": "resolve before acquisition"
+    },
+    {
+      "source": "haolpku/Awesome-LLM-Data-Preparation",
+      "category": "catalogue",
+      "url": "https://github.com/haolpku/Awesome-LLM-Data-Preparation",
+      "revision": null,
+      "fork_status": "not_forked",
+      "validation": "resolve before acquisition"
+    },
+    {
+      "source": "RUCAIBox/awesome-llm-pretraining",
+      "category": "catalogue",
+      "url": "https://github.com/RUCAIBox/awesome-llm-pretraining",
+      "revision": null,
+      "fork_status": "not_forked",
+      "validation": "resolve before acquisition"
+    },
+    {
+      "source": "Shekswess/open-corpus-registry",
+      "category": "catalogue",
+      "url": "https://github.com/Shekswess/open-corpus-registry",
+      "revision": null,
+      "fork_status": "not_forked",
+      "validation": "resolve before acquisition"
+    },
+    {
+      "source": "evangelion-research/math-datasets",
+      "category": "catalogue",
+      "url": "https://github.com/evangelion-research/math-datasets",
+      "revision": null,
+      "fork_status": "not_forked",
+      "validation": "resolve before acquisition"
+    }
+  ]
+}
