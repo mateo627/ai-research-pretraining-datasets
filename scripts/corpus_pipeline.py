@@ -140,7 +140,7 @@ def formal_allowed(text,clearance):
     return (row.get("kernel_checked") is True and row.get("semantic_review")=="approved"
             and row.get("dependency_review")=="approved" and row.get("evaluation_review")=="approved"
             and isinstance(row.get("axioms"),list) and all(isinstance(x,str) for x in row["axioms"])
-            and set(row["axioms"])<=AXIOMS and bool(row.get("reviewer")) and bool(row.get("audit_log_sha256")))
+            and set(row["axioms"])<=AXIOMS and bool(row.get("reviewer")) and bool(re.fullmatch(r"[0-9a-f]{64}",str(row.get("audit_log_sha256","")))))
 def emit(handle,row):
     handle.write(json.dumps(row,ensure_ascii=False,sort_keys=True)+"\n")
 def prepare(config_path,output):
@@ -180,7 +180,6 @@ def prepare(config_path,output):
     db=Dedup(output/"dedup.sqlite")
     counters=Counter()
     by_lane=defaultdict(Counter)
-    groups={}
     with (output/"documents.jsonl").open("x",encoding="utf-8",newline="\n") as out,(output/"rejections.jsonl").open("x",encoding="utf-8",newline="\n") as rejects:
         for s,files,is_formal,clearance in prepared:
             for f,path in files:
@@ -213,7 +212,7 @@ def prepare(config_path,output):
                     if group is not None and not isinstance(group,(str,int)):
                         raise ValueError("Group must be scalar")
                     group_key=hash_text(str(group)) if group is not None else key
-                    split=groups.setdefault(group_key,split_for(group_key,seed,fraction))
+                    split=split_for(group_key,seed,fraction)
                     db.add(key,sig)
                     if counters["accepted"]%1000==0:
                         db.db.commit()

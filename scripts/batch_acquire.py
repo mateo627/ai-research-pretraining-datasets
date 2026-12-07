@@ -92,7 +92,7 @@ def build_plan(selection, max_bytes):
         remaining -= total
     return {"schema":1,"max_bytes":max_bytes,"planned_bytes":max_bytes-remaining,"sources":rows,"skipped":skipped,"selection_order":"lexicographic whole files; not random"}
 def apply(plan, output):
-    from huggingface_hub import hf_hub_download
+    from huggingface_hub import HfApi, hf_hub_download
     import re
     reg = registry()
     revs = reviews()
@@ -117,6 +117,22 @@ def apply(plan, output):
             total += f["bytes"]
     if total != plan["planned_bytes"] or total > plan["max_bytes"] or total <= 0:
         raise ValueError("Plan byte budget mismatch")
+    # Recheck actual remote metadata before any payload transfer: a modified
+    # plan must not bypass the declared byte cap with false file sizes.
+    api = HfApi()
+    for d in plan["sources"]:
+        remote = api.dataset_info(d["source"],revision=d["revision"],files_metadata=True)
+        if remote.sha != d["revision"]:
+            raise ValueError("Remote revision mismatch")
+        remote_files = {f.rfilename:f for f in remote.siblings or []}
+        for f in d["files"]:
+            actual = remote_files.get(f["path"])
+            if actual is None or actual.size != f["bytes"]:
+                raise ValueError("Remote file missing or size changed: "+f["path"])
+            lfs = getattr(actual,"lfs",None)
+            upstream = getattr(lfs,"sha256",None) if lfs else None
+            if upstream and upstream != f.get("upstream_sha256"):
+                raise ValueError("Remote digest mismatch: "+f["path"])
     output = Path(output).resolve()
     records = []
     for d in plan["sources"]:

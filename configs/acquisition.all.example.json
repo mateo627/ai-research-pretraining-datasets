@@ -1,0 +1,149 @@
+{
+  "description": "Inventory of every registered source. Only explicit reviewed path prefixes are eligible for a plan; null means unresolved/manual. Byte limits are pilot defaults, not full corpus budgets.",
+  "sources": [
+    {
+      "id": "finemath-4plus",
+      "prefix": "finemath-4plus/",
+      "max_bytes": 500000000,
+      "max_files": 2
+    },
+    {
+      "id": "finemath-3plus",
+      "prefix": "finemath-3plus/",
+      "max_bytes": 500000000,
+      "max_files": 2
+    },
+    {
+      "id": "ultradata-math",
+      "prefix": null,
+      "max_bytes": 500000000,
+      "max_files": 2
+    },
+    {
+      "id": "megamath",
+      "prefix": null,
+      "max_bytes": 500000000,
+      "max_files": 2
+    },
+    {
+      "id": "proof-pile-2",
+      "prefix": null,
+      "max_bytes": 500000000,
+      "max_files": 2
+    },
+    {
+      "id": "algebraic-stack",
+      "prefix": "algebraic-stack/",
+      "max_bytes": 500000000,
+      "max_files": 2
+    },
+    {
+      "id": "open-web-math",
+      "prefix": null,
+      "max_bytes": 500000000,
+      "max_files": 2
+    },
+    {
+      "id": "infiwebmath-4plus",
+      "prefix": "infiwebmath-4plus/",
+      "max_bytes": 500000000,
+      "max_files": 2
+    },
+    {
+      "id": "fineweb-edu",
+      "prefix": null,
+      "max_bytes": 500000000,
+      "max_files": 2
+    },
+    {
+      "id": "dolma-3",
+      "prefix": null,
+      "max_bytes": 500000000,
+      "max_files": 2
+    },
+    {
+      "id": "dolmino-3",
+      "prefix": null,
+      "max_bytes": 500000000,
+      "max_files": 2
+    },
+    {
+      "id": "dclm",
+      "prefix": null,
+      "max_bytes": 500000000,
+      "max_files": 2
+    },
+    {
+      "id": "cosmopedia-v2",
+      "prefix": "cosmopedia-v2/",
+      "max_bytes": 500000000,
+      "max_files": 2
+    },
+    {
+      "id": "common-pile",
+      "prefix": null,
+      "max_bytes": 500000000,
+      "max_files": 2
+    },
+    {
+      "id": "nemotron-cc-v2-1",
+      "prefix": null,
+      "max_bytes": 500000000,
+      "max_files": 2
+    },
+    {
+      "id": "finepdfs",
+      "prefix": null,
+      "max_bytes": 500000000,
+      "max_files": 2
+    },
+    {
+      "id": "mathlib4",
+      "prefix": null,
+      "max_bytes": 500000000,
+      "max_files": 2
+    },
+    {
+      "id": "deepmind-formal-papers",
+      "prefix": null,
+      "max_bytes": 500000000,
+      "max_files": 2
+    },
+    {
+      "id": "leandojo",
+      "prefix": null,
+      "max_bytes": 500000000,
+      "max_files": 2
+    },
+    {
+      "id": "python-edu",
+      "prefix": "python-edu/",
+      "max_bytes": 500000000,
+      "max_files": 2
+    },
+    {
+      "id": "stack-v2",
+      "prefix": null,
+      "max_bytes": 500000000,
+      "max_files": 2
+    },
+    {
+      "id": "nemotron-cc-code-v1",
+      "prefix": null,
+      "max_bytes": 500000000,
+      "max_files": 2
+    },
+    {
+      "id": "nemotron-pretraining-code-v2",
+      "prefix": null,
+      "max_bytes": 500000000,
+      "max_files": 2
+    },
+    {
+      "id": "megamath-code",
+      "prefix": null,
+      "max_bytes": 500000000,
+      "max_files": 2
+    }
+  ]
+}

@@ -37,7 +37,7 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(quality("x@example.org",min_chars=1),"email_candidate")
         t="example Lean source"
         key=hash_text(t)
-        record={"kernel_checked":True,"semantic_review":"approved","dependency_review":"approved","evaluation_review":"approved","axioms":["propext"],"reviewer":"reviewer","audit_log_sha256":"hash"}
+        record={"kernel_checked":True,"semantic_review":"approved","dependency_review":"approved","evaluation_review":"approved","axioms":["propext"],"reviewer":"reviewer","audit_log_sha256":"a"*64}
         self.assertTrue(formal_allowed(t,{key:record}))
         self.assertFalse(formal_allowed(t,{key:{**record,"axioms":["sorryAx"]}}))
         self.assertFalse(formal_allowed(t,{}))
