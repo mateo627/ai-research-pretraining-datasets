@@ -122,6 +122,6 @@ def main():
     p.add_argument("--batch-bytes",type=int,default=16_000_000)
     p.add_argument("--compression",choices=("zstd","snappy","none"),default="zstd")
     a=p.parse_args()
-    print(json.dumps(export(a.source,a.out,a.batch_rows,a.batch_bytes,None if a.compression=="none" else a.compression),indent=2))
+    print(json.dumps(export(a.source,a.out,a.batch_rows,a.batch_bytes,"NONE" if a.compression=="none" else a.compression),indent=2))
 if __name__=="__main__":
     main()
