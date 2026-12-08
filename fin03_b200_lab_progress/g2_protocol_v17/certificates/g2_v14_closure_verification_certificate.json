@@ -1,0 +1,31 @@
+{
+  "schema_version": "v9.5.2-g2-v14-closure-verification-1",
+  "created_utc": "2026-12-08T23:28:26.210641+00:00",
+  "pinned_artifacts": {
+    "g2_role3_evaluator_sha256": "418acc36a3942eb99a3409f8b4f561e94afb2ad4b9ac689fd1613ae05bd613aa",
+    "run_v3_batch10_public_unseen_sha256": "e8e05d002e09a88068fec79b8ae0e4fb726b210241892d09494459729bb7a69f",
+    "g2_stripped_lean_verifier_v3_sha256": "21d0cb7b696f13da7b792b3386c9095adbc640ca2d5b62b7094b6b9df24e1f05"
+  },
+  "unauthorized_and_external_prod_handoff_blocked": true,
+  "g2_03_containment_and_symlink_closure": {
+    "raw_token_rejected_before_realpath": true,
+    "lean_cache_rejected": true,
+    "shared_cache_rejected": true,
+    "symlinked_output_subdir_rejected": true,
+    "default_eval_panels_root_rejected": true
+  },
+  "g2_07_and_g2_11_v14_closures": {
+    "phase2_ledger_failure_rolls_back_all_90_specs": true,
+    "clean_retry_after_phase2_rollback_succeeds": true,
+    "single_read_spec_opens_count": 90,
+    "single_read_manifest_and_ledger_verified": true,
+    "batch10_wrong_git_commit_rejected": true,
+    "batch10_producer_resume_selftest": {
+      "batch10_resume_and_terminal_selftest": "PASS",
+      "negative_cases_rejected": 12
+    },
+    "upfront_verifier_sha_enforced_before_replay": true,
+    "guarded_cli_v14_panel_exit_0": true
+  },
+  "all_v14_closure_checks_pass": true
+}

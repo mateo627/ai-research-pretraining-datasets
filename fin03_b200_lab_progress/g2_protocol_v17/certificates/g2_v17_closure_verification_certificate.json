@@ -1,0 +1,16 @@
+{
+  "schema_version": "v9.5.2-g2-v17-closure-verification-1",
+  "created_utc": "2026-12-08T23:48:19.520459+00:00",
+  "pinned_artifacts": {
+    "g2_role3_evaluator_sha256": "ee79896d295e80f4de4cab1c31192b164b0f8fd22bbedfc5158e3b5eeb2bb80d",
+    "run_v3_batch10_public_unseen_sha256": "e8e05d002e09a88068fec79b8ae0e4fb726b210241892d09494459729bb7a69f",
+    "g2_stripped_lean_verifier_v3_sha256": "21d0cb7b696f13da7b792b3386c9095adbc640ca2d5b62b7094b6b9df24e1f05"
+  },
+  "g2_03_parent_traversal_closure": {
+    "dotdot_rejected_before_abspath_and_realpath": true,
+    "backslash_dotdot_rejected_before_realpath": true,
+    "cli_dotdot_out_panel_dir_rejected": true,
+    "clean_synthetic_path_accepted": true
+  },
+  "all_v17_closure_checks_pass": true
+}

@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "timestamp_utc": "2026-12-08T22:38:30Z",
+  "elan_home": "/mnt/rsi-lab/toolchains/elan",
+  "elan_version": "elan 4.5.0 (36ddaff58 2026-11-30)",
+  "toolchains_installed": {
+    "v4.36.0": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "v4.34.1": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)"
+  },
+  "v4_36_0_bundled_external_checkers": [
+    "leanexport",
+    "nanoda_bin",
+    "lean4lean",
+    "con-leche",
+    "con-ron",
+    "leanchecker-paranoid"
+  ],
+  "v4_36_0_lean_build_and_export_verified": true,
+  "export_format_header": {
+    "meta": {
+      "exporter": {
+        "name": "lean4export",
+        "version": "3.1.0"
+      },
+      "format": {
+        "version": "3.1.0"
+      },
+      "lean": {
+        "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+        "version": "4.36.0"
+      }
+    }
+  },
+  "comparator_v3_status": "BLOCKED_PENDING_MCP_RECOVERY_AND_BUBBLEWRAP"
+}

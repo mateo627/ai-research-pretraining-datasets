@@ -1,0 +1,17 @@
+fd31faafbb6c75efa4f27b9719dc2a0858b26e79fb48f21ec034bbfcecc66465  /mnt/rsi-lab/work/MASTER_RESEARCH_ORCHESTRATOR_V10_0.md
+4ab5665dfefde4e30fdb955b096f9c6c055a3f6d73ab6442caca07a5bc4ff140  /mnt/rsi-lab/work/lean-qual/qualify_lean_nanoda.py
+c8b1d20e8ef3a6e21abc011641bdf398fb0c78eea06f1ce9abb353a80721505a  /mnt/rsi-lab/work/runtime-env/pyproject.toml
+891fbc8935b5af9664f0c8bd809661737a308bffce33b1419b104cd76ae45ac0  /mnt/rsi-lab/work/runtime-env/qualify_b200.py
+6c58a004d3b9bfe4d72e2d35fc67daf8c70b74e204d96e125d3bd0a82182ad7a  /mnt/rsi-lab/work/runtime-env/qualify_precision_full.py
+d26b594ae302028a7bd304b6c6f318a89a88d6683113ff293e256c07621fe449  /mnt/rsi-lab/work/runtime-env/uv.lock
+555717e2b6516be2dc0614ed12e945fb161d2fc465e921a16f1902ee1fce2cd9  /mnt/rsi-lab/work/state/C01_PROVENANCE_CATALOGUE.jsonl
+da4272bbb1307d4edda8531b2407cdd7f84baf83dd7b6a4a50cbbba8532cb742  /mnt/rsi-lab/work/state/C01_UPSTREAM_REPO_INVENTORY.json
+6d69bd793d0e3b4facb0ef01890e7ca413037f14774bc9b3ee257d9adab2aa95  /mnt/rsi-lab/work/state/C02_CANDIDATE_MANIFEST.json
+89e7e79efe58acf510aed2a190a631916d2e484a5e99fc5f03f6726ffaa5a997  /mnt/rsi-lab/work/state/COMPUTE_COST_LEDGER.jsonl
+2468bd83c0c825dc1935f1dddd159742bb90d74b07cfd472dc612eb15eb1dabe  /mnt/rsi-lab/work/state/CUDA_QUALIFICATION.json
+0bf1bb8040504fb664554b99f2513198a0320e7c50fce4eccf08587787449977  /mnt/rsi-lab/work/state/HARDWARE_BENCHMARKS.json
+39bd2f1c00ae805d0071f97f8b273bf264f171b62ff2b91c55d41bebfd112bcd  /mnt/rsi-lab/work/state/LEAN_QUALIFICATION.json
+9d6eb9244083e215d6c2429b3a9e077162ef7824dd41daa48b0fcc4204817c21  /mnt/rsi-lab/work/state/MASTER_RESEARCH_STATE.json
+dc1d67904580a33daa3338338359e0983cb6fe900b57fa14887226717a20fff1  /mnt/rsi-lab/work/state/NANODA_QUALIFICATION.json
+5e0a84ae379779087589290223e392968e11b101812562e9ccda225aa4ceebf1  /mnt/rsi-lab/work/state/NEGATIVE_RESULTS.jsonl
+b2083b2bb065e7f44fa62621109160e215094e601634811996f9aff45a69c187  /mnt/rsi-lab/work/state/PRECISION_QUALIFICATION.json

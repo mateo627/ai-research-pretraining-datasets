@@ -1,0 +1,138 @@
+{
+  "mandate": "MASTER_RESEARCH_ORCHESTRATOR_V10_0.md",
+  "mandate_sha256": "fd31faafbb6c75efa4f27b9719dc2a0858b26e79fb48f21ec034bbfcecc66465",
+  "timestamp_utc": "2026-12-08T23:52:00Z",
+  "host": "loud-tree-closes-fin-03",
+  "environment_id": "a1d11b7a-621a-4345-b6bc-ba2050e9a7ae",
+  "orchestrator": {
+    "provider": "antigravity",
+    "model": "gemini-4-neon",
+    "thought_level": "high"
+  },
+  "formal_verifier": {
+    "provider": "codex",
+    "model": "gpt-6.2-astra",
+    "reasoningEffort": "xhigh",
+    "serviceTier": "default"
+  },
+  "claude_excluded": true,
+  "lanes": {
+    "storage_500gib_mount_and_isolation": {
+      "status": "PASS",
+      "device": "/dev/vdb",
+      "serial": "8b33-316315facce2",
+      "uuid": "2d2c3611-0c27-4a18-8556-44d9ac048758",
+      "mount": "/mnt/rsi-lab",
+      "rsi_eval_isolated": true
+    },
+    "cuda_cudnn_isolation": {
+      "status": "PASS",
+      "artifact": "/mnt/rsi-lab/work/state/CUDA_QUALIFICATION.json"
+    },
+    "precision_bf16_fp16_fp32_ckpt_cold_offline": {
+      "status": "PASS",
+      "artifact": "/mnt/rsi-lab/work/state/PRECISION_QUALIFICATION.json"
+    },
+    "fp8_compiled_qwen1_5b_gate": {
+      "status": "HOLD",
+      "reason": "0.747x slower than BF16 and 8.31%/8.33% grad error > 8% predeclared tolerance at 1.5B MLP shape; raw 4096^3 scaled_mm passed at 1.90x (2994.2 TFLOPS). Recorded in NEGATIVE_RESULTS.jsonl."
+    },
+    "lean_4_36_0_and_nanoda_0_4_17_soundness": {
+      "status": "PASS",
+      "note": "Hardened after Codex review: structural NDJSON 3.1.0 alpha-invariant type-AST comparator verified across all 8 controls (valid, harmless binder rename, unused axiom, transitive forbidden axiom, ill-typed proof, substituted conclusion, extra binder, changed premise) with expected diagnostic checks.",
+      "artifacts": [
+        "/mnt/rsi-lab/work/state/LEAN_QUALIFICATION.json",
+        "/mnt/rsi-lab/work/state/NANODA_QUALIFICATION.json"
+      ]
+    },
+    "lean_4_34_1_toolchain_installed": {
+      "status": "PASS",
+      "note": "Matches openai/math and TensorLean pins; oai_kernel_v4341 Mathlib prebuilt cache provisioned at /mnt/rsi-lab/cache/oai_kernel_v4341 with Mathlib/Data/Fin/Tuple/Basic.olean SHA-256 3401cd026447514de8b674e9fde2d1f5d88e50a78ea7a763f398ad923f4bfbb2 exact match."
+    },
+    "cpu_verification_scaling_benchmark": {
+      "status": "PASS",
+      "artifact": "/mnt/rsi-lab/work/state/HARDWARE_BENCHMARKS.json"
+    },
+    "c01_public_upstream_repo_inventory": {
+      "status": "PASS",
+      "artifact": "/mnt/rsi-lab/work/state/C01_UPSTREAM_REPO_INVENTORY.json"
+    },
+    "mcp_local_archive_recovery": {
+      "status": "VERIFIED_COMPLETE",
+      "bundle1_repo_verified": {
+        "archive": "/mnt/rsi-lab/work/mcp-migration/ai_research_lab_github.tar.gz",
+        "sha256": "15af2dab700056355f818a36eac8ef62da34baa2b480f00fed14a97a60289047",
+        "unpacked_dir": "/mnt/rsi-lab/work/ai-research-lab",
+        "files_verified": "2246/2246"
+      },
+      "base_model_qwen25_15b_verified": {
+        "dir": "/mnt/rsi-lab/models/Qwen2.5-1.5B",
+        "files_verified": "10/10"
+      },
+      "bundle2_g1_checkpoints_verified": {
+        "archive": "/mnt/rsi-lab/work/mcp-migration/g1_checkpoints_no_opt.tar",
+        "bytes": 2700916736,
+        "sha256": "efd19fdffb9421e0ef5c289633d1b746b4ae6c1dc6b6c278ccc6ecbb5319e8d1",
+        "unpacked_dir": "/mnt/rsi-lab/checkpoints/v952_g1_qwen25_15b",
+        "checkpoints_verified": "7/7",
+        "checkpoint_files_verified": "56/56",
+        "intentionally_excluded_optimizer_files": 7
+      },
+      "bundle3_train_a_and_pool_verified": {
+        "archive": "/mnt/rsi-lab/work/mcp-migration/g2_train_a_and_pool.tar.gz",
+        "sha256": "99b15f67461877314de9484b82331457e0c857cf47362ca457823922645a7d67",
+        "unpacked_dir": "/mnt/rsi-lab/datasets/v952_c04_c05_v4_pure",
+        "blind_mathlib_pool_sha256": "aa949368068dc0a7b44d31af461d58dfaf1ea35b81656f35b05b0383f99c01a7",
+        "blind_mathlib_pool_matches_guard_pin": true,
+        "cohort_v6_sha256": "6b7dd572cd16321aeed692aba629c39cd012e757542c4826089fc8adc2078e78",
+        "raw_extracts_v4_file_count": 96
+      },
+      "bundle4_dm_c04_v2_frozen_eval_isolated": {
+        "archive_uploaded_as_root": "/mnt/rsi-lab/frozen-eval/dm_c04_v2_frozen_eval.tar.gz",
+        "reported_sha256": "3f11c76ebbbb75eba210f74cc3be5a74853a5618396b1abbfec422a01972616f",
+        "rsi_permission_denied_verified": true
+      }
+    },
+    "g2_protocol_v17_and_audit24": {
+      "status": "CLEARANCE_12_OF_12_PASS",
+      "audit24_verdict": "CLEARANCE (12/12 PASS: G2-01..G2-12)",
+      "audit24_report": "/mnt/rsi-lab/work/ai-research-lab/reports/astra_claude_theorem_audits/astra_24_g2_protocol_v17_clearance.md",
+      "audit24_thread": "thread:delegated-task:command%3Amcp%3A5f133111-af4d-4d9b-b087-24bf0bec8cf9%3Adelegate-task%3Arsi-audit24-g2-protocol-v17-clearance-codex-astra-1",
+      "protocol_v17": "/mnt/rsi-lab/work/ai-research-lab/reports/G2_CONTROLLED_EXPERIMENT_PROTOCOL.v17.md",
+      "protocol_v17_sha256": "3797ca91730488ef4f681ea577320e77c9b9780e6916cf2930987907e39cb9a4",
+      "v17_closure_certificate": "/mnt/rsi-lab/work/ai-research-lab/state/g1_v952/g2_v17_closure_verification_certificate.json",
+      "v17_closure_certificate_sha256": "f0619c8cc6de6576ca7f39b805db7f83316ac3525ef26a0394e06e8c5060fcf1",
+      "pinned_artifacts_verified": "23/23",
+      "zero_real_g2_execution_confirmed": true,
+      "execution_prerequisites": [
+        "Root bind-mount of legacy /mnt/e, /mnt/f, /home/researcher, /opt/research_cache/oai_kernel_v4341 paths on loud-tree-closes-fin-03 (preserving 0750 root:rsi-eval on DM-C04 v2)",
+        "Explicit written Director sign-off passing --director-authorized (Mode B ready; Mode A additionally requires real terminal Batch 10 summary JSON)"
+      ]
+    },
+    "comparator_v3_and_bubblewrap_sandbox": {
+      "status": "BLOCKED",
+      "reason": "bubblewrap not installed (root-only) and authoritative Comparator V3 / G1-G2 frozen manifest reside on MCP."
+    },
+    "os_security_updates_and_ecc_determination": {
+      "status": "HOLD",
+      "reason": "Kernel 7.0.0-44-generic & NVIDIA 580.178.04 have pending root-only security updates (7.0.0-48, 580.196.07); B200 ECC reports Current/Pending Disabled pending Verda confirmation."
+    },
+    "g0_g1_g2_training_and_fsv_training": {
+      "status": "NOT_RUN",
+      "reason": "Held until MCP G0/G1 checkpoints, authoritative G2 protocol, Train-A/Train-B manifests, and evaluator-isolated holdouts are staged and verified."
+    },
+    "c01_provenance_and_c02_candidate_manifest": {
+      "status": "PASS",
+      "artifacts": [
+        "/mnt/rsi-lab/work/state/C01_UPSTREAM_REPO_INVENTORY.json",
+        "/mnt/rsi-lab/work/state/C01_PROVENANCE_CATALOGUE.jsonl",
+        "/mnt/rsi-lab/work/state/C02_CANDIDATE_MANIFEST.json"
+      ],
+      "openai_math_comparator_challenges": 686,
+      "openai_math_oai_lean_files": 191168,
+      "openai_math_parity_wl_hits": [],
+      "deepmind_formal_papers_paperlib_subdirs": 30,
+      "total_c02_family_candidates": 63
+    }
+  }
+}

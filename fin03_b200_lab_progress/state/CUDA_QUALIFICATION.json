@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "timestamp_utc": "2026-12-08T22:37:49Z",
+  "host": "loud-tree-closes-fin-03",
+  "kernel": "7.0.0-44-generic",
+  "nvidia_smi": "580.178.04, NVIDIA B200, GPU-ad586a7a-5b26-6e75-7175-89b26a90caba, 183359 MiB, Disabled, Disabled",
+  "torch": "2.14.1+cu130",
+  "torch_cuda": "13.0",
+  "cudnn_version": 92400,
+  "compute_capability": [
+    10,
+    0
+  ],
+  "venv_prefix": "/mnt/rsi-lab/envs/rsi-gpu",
+  "loaded_cuda_libs": {
+    "libcublas.so.13": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/cu13/lib/libcublas.so.13",
+    "libcublasLt.so.13": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/cu13/lib/libcublasLt.so.13",
+    "libcuda.so.580.178.04": "/usr/lib/x86_64-linux-gnu/libcuda.so.580.178.04",
+    "libcudart.so.13": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/cu13/lib/libcudart.so.13",
+    "libcudnn.so.9": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn.so.9",
+    "libcudnn_engines_precompiled.so.9": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn_engines_precompiled.so.9",
+    "libcudnn_engines_runtime_compiled.so.9": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn_engines_runtime_compiled.so.9",
+    "libcudnn_engines_tensor_ir.so.9": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn_engines_tensor_ir.so.9",
+    "libcudnn_graph.so.9": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn_graph.so.9",
+    "libcudnn_heuristic.so.9": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn_heuristic.so.9",
+    "libnccl.so.2": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/nccl/lib/libnccl.so.2",
+    "libnvJitLink.so.13": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/cu13/lib/libnvJitLink.so.13",
+    "libnvrtc-builtins.so.13.0": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/cu13/lib/libnvrtc-builtins.so.13.0",
+    "libnvrtc.so.13": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/cu13/lib/libnvrtc.so.13"
+  },
+  "system_cudnn_9_28_1_linked": false,
+  "system_cuda_13_4_linked": false
+}

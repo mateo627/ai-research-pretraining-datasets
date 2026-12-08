@@ -1,0 +1,40 @@
+{
+  "schema_version": "v9.5.2-g2-v12-closure-verification-1",
+  "created_utc": "2026-12-08T23:05:14.210131+00:00",
+  "pinned_artifacts": {
+    "g2_role3_evaluator_sha256": "0cb5a50f516b46fff4de9bf71863aa09f8a839d62a294899fa731339f0c50318",
+    "run_v3_batch10_public_unseen_sha256": "b7dd4faeb63c9ee59abfd8d625c4af15adb8ecb4106e99e3b020483f90452c8f",
+    "g2_stripped_lean_verifier_v3_sha256": "21d0cb7b696f13da7b792b3386c9095adbc640ca2d5b62b7094b6b9df24e1f05"
+  },
+  "unauthorized_cli_blocked": true,
+  "g2_07_verifier_outage_closure": {
+    "admit_rc_1_aborts_writer_zero_receipt": true,
+    "missing_bundle_aborts_writer_zero_receipt": true,
+    "forged_outage_ledger_rejected_by_reader": true
+  },
+  "g2_07_batch10_terminal_rows_closure": {
+    "ep_comp_ok_nanoda_timeout_accepted_10comps_15targets": true,
+    "ep_comp_ok_det_fail_accepted_10comps_15targets": true,
+    "negative_inconsistency_checks": {
+      "nonpass_all_gates_passed": true,
+      "nonpass_comp_ok_with_nonzero_rc": true,
+      "timeout_without_timeout_rc": true,
+      "failed_with_timeout_rc": true,
+      "nonpass_empty_reasons": true
+    }
+  },
+  "g2_07_batch10_resume_provenance_closure": {
+    "batch10_resume_and_terminal_selftest": "PASS",
+    "negative_cases_rejected": 6
+  },
+  "g2_11_production_cli_and_handoff_closure": {
+    "cli_run_ev3_panel_exit_0": true,
+    "receipt_and_handoff_chmod_readonly": true,
+    "second_run_refused_overwrite": true,
+    "ledger_and_independent_handoff_authenticated": true,
+    "tampered_handoff_rejected": true,
+    "tampered_checkpoint_weights_rejected_by_proposer": true,
+    "attempts_authenticated": 90
+  },
+  "all_v12_closure_checks_pass": true
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "v9.5.2-g2-v16-closure-verification-1",
+  "created_utc": "2026-12-08T23:43:46.761977+00:00",
+  "pinned_artifacts": {
+    "g2_role3_evaluator_sha256": "1326ff264ca92237d7e399bec4b4eedf73f17961d60b88e669d37f9ab5504d51",
+    "run_v3_batch10_public_unseen_sha256": "e8e05d002e09a88068fec79b8ae0e4fb726b210241892d09494459729bb7a69f",
+    "g2_stripped_lean_verifier_v3_sha256": "21d0cb7b696f13da7b792b3386c9095adbc640ca2d5b62b7094b6b9df24e1f05"
+  },
+  "g2_03_ancestor_symlink_before_realpath": true,
+  "g2_11_enospc_nested_mkdir_rollback_clean": true,
+  "g2_07_multi_seed_same_theorem_replay_closure": {
+    "verified_positive_solve_proofs": 2,
+    "distinct_theorem_proofs_replayed": 1,
+    "distinct_bundles_replayed": 2,
+    "distinct_bundle_digests_replayed": 2,
+    "retry_and_ledger_auth_after_enospc_ok": true
+  },
+  "all_v16_closure_checks_pass": true
+}

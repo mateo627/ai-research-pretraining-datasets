@@ -1,0 +1,770 @@
+{
+  "timestamp_utc": "2026-12-08T22:44:46Z",
+  "status": "PASS_STATIC_INVENTORY",
+  "summary": {
+    "openai_math": {
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "parsed_families": 376,
+      "parsed_manuscript_links": 736,
+      "top_lean_dirs": [
+        {
+          "namespace_dir": "lean/ComparatorChallenges",
+          "lean_files": 686,
+          "theorems": 1173,
+          "lemmas": 1190,
+          "sorry_tokens": 566
+        },
+        {
+          "namespace_dir": "lean/OAI",
+          "lean_files": 191168,
+          "theorems": 1783587,
+          "lemmas": 721894,
+          "sorry_tokens": 7
+        },
+        {
+          "namespace_dir": "lean/docs",
+          "lean_files": 0,
+          "theorems": 0,
+          "lemmas": 0,
+          "sorry_tokens": 0
+        },
+        {
+          "namespace_dir": "lean/patches",
+          "lean_files": 0,
+          "theorems": 0,
+          "lemmas": 0,
+          "sorry_tokens": 0
+        }
+      ],
+      "oai_subfamily_count": 33,
+      "parity_wl_present": false
+    },
+    "deepmind_formal_papers": {
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "paperlib_subdirs": 30,
+      "sample_subdirs": [
+        "PaperLib/Algebra",
+        "PaperLib/AlgebraicGeometry",
+        "PaperLib/AlgebraicTopology",
+        "PaperLib/Analysis",
+        "PaperLib/CategoryTheory",
+        "PaperLib/Combinatorics",
+        "PaperLib/Computability",
+        "PaperLib/Data",
+        "PaperLib/Dynamics",
+        "PaperLib/FieldTheory",
+        "PaperLib/Geometry",
+        "PaperLib/GroupTheory",
+        "PaperLib/InformationTheory",
+        "PaperLib/KnotTheory",
+        "PaperLib/LinearAlgebra"
+      ]
+    },
+    "tensorlean": {
+      "revision": "6d255d5dcb2ecf30fdbe3d6a91edb3d5ff33c6a2",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "proofs_submodule_gitlink": "948dc9e985b96bd908e6a716c627393b2a728504",
+      "fa2_references_in_parent": [
+        "specs/CUDA/flash_attention_2/src/csrc/flash_attn/src/flash_bwd_launch_template.lean"
+      ]
+    }
+  },
+  "total_c02_family_candidates": 63,
+  "candidates": [
+    {
+      "candidate_id": "C02-OAI-Algebra",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/Algebra",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 2117,
+      "theorem_and_lemma_decls": 15191,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-AlgebraicGeometry",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/AlgebraicGeometry",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 24364,
+      "theorem_and_lemma_decls": 81088,
+      "sorry_tokens": 6,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-AlgebraicTopology",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/AlgebraicTopology",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 732,
+      "theorem_and_lemma_decls": 6960,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-Algorithms",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/Algorithms",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 3977,
+      "theorem_and_lemma_decls": 33422,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-Analysis",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/Analysis",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 29386,
+      "theorem_and_lemma_decls": 620283,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-ArithmeticGeometry",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/ArithmeticGeometry",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 625,
+      "theorem_and_lemma_decls": 1887,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-CategoryTheory",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/CategoryTheory",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 318,
+      "theorem_and_lemma_decls": 7417,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-Combinatorics",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/Combinatorics",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 16645,
+      "theorem_and_lemma_decls": 723866,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-Computability",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/Computability",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 16254,
+      "theorem_and_lemma_decls": 127171,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-DifferentialTopology",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/DifferentialTopology",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 371,
+      "theorem_and_lemma_decls": 3892,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-Dynamics",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/Dynamics",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 664,
+      "theorem_and_lemma_decls": 9678,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-GameTheory",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/GameTheory",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 303,
+      "theorem_and_lemma_decls": 31470,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-GeometricTopology",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/GeometricTopology",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 125,
+      "theorem_and_lemma_decls": 1189,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-Geometry",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/Geometry",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 14602,
+      "theorem_and_lemma_decls": 109779,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-GroupTheory",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/GroupTheory",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 4193,
+      "theorem_and_lemma_decls": 22467,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-Hierarchy",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/Hierarchy",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 9819,
+      "theorem_and_lemma_decls": 34753,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-HyperbolicObstruction",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/HyperbolicObstruction",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 3,
+      "theorem_and_lemma_decls": 16,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-InformationTheory",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/InformationTheory",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 339,
+      "theorem_and_lemma_decls": 4551,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-Internal",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/Internal",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 1,
+      "theorem_and_lemma_decls": 0,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-LieTheory",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/LieTheory",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 6,
+      "theorem_and_lemma_decls": 20,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-LinearAlgebra",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/LinearAlgebra",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 2961,
+      "theorem_and_lemma_decls": 49131,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-MathematicalPhysics",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/MathematicalPhysics",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 6736,
+      "theorem_and_lemma_decls": 244981,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-MeasureTheory",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/MeasureTheory",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 2999,
+      "theorem_and_lemma_decls": 11549,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-ModelTheory",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/ModelTheory",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 42,
+      "theorem_and_lemma_decls": 1016,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-NumberTheory",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/NumberTheory",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 29314,
+      "theorem_and_lemma_decls": 127171,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-Optimization",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/Optimization",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 1528,
+      "theorem_and_lemma_decls": 6681,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-Probability",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/Probability",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 12971,
+      "theorem_and_lemma_decls": 109684,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-RepresentationTheory",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/RepresentationTheory",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 3322,
+      "theorem_and_lemma_decls": 67751,
+      "sorry_tokens": 1,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-RingTheory",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/RingTheory",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 536,
+      "theorem_and_lemma_decls": 5953,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-SetTheory",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/SetTheory",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 1018,
+      "theorem_and_lemma_decls": 10467,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-ThreeFlat",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/ThreeFlat",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 1683,
+      "theorem_and_lemma_decls": 8148,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-Topology",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/Topology",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 1288,
+      "theorem_and_lemma_decls": 7731,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-OAI-Yamabe",
+      "repository": "openai-math",
+      "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "path": "lean/OAI/Yamabe",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "lean_files": 1922,
+      "theorem_and_lemma_decls": 20118,
+      "sorry_tokens": 0,
+      "status": "HOLD_PENDING_LEAN_4_34_1_CHECKER_AND_MCP_DEDUP"
+    },
+    {
+      "candidate_id": "C02-DMFP-Algebra",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/Algebra",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 1645,
+      "theorem_and_lemma_decls": 81248,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-AlgebraicGeometry",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/AlgebraicGeometry",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 615,
+      "theorem_and_lemma_decls": 23762,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-AlgebraicTopology",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/AlgebraicTopology",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 389,
+      "theorem_and_lemma_decls": 17741,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-Analysis",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/Analysis",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 9694,
+      "theorem_and_lemma_decls": 394575,
+      "sorry_tokens": 2,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-CategoryTheory",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/CategoryTheory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 407,
+      "theorem_and_lemma_decls": 18437,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-Combinatorics",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/Combinatorics",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 5399,
+      "theorem_and_lemma_decls": 250871,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-Computability",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/Computability",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 624,
+      "theorem_and_lemma_decls": 30197,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-Data",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/Data",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 72,
+      "theorem_and_lemma_decls": 3821,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-Dynamics",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/Dynamics",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 1222,
+      "theorem_and_lemma_decls": 56502,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-FieldTheory",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/FieldTheory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 226,
+      "theorem_and_lemma_decls": 8740,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-Geometry",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/Geometry",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 2307,
+      "theorem_and_lemma_decls": 100777,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-GroupTheory",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/GroupTheory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 1236,
+      "theorem_and_lemma_decls": 55788,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-InformationTheory",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/InformationTheory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 980,
+      "theorem_and_lemma_decls": 44249,
+      "sorry_tokens": 4,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-KnotTheory",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/KnotTheory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 86,
+      "theorem_and_lemma_decls": 4518,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-LinearAlgebra",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/LinearAlgebra",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 1057,
+      "theorem_and_lemma_decls": 51474,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-Logic",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/Logic",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 308,
+      "theorem_and_lemma_decls": 18607,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-LowDimTopology",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/LowDimTopology",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 20,
+      "theorem_and_lemma_decls": 1204,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-MeasureTheory",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/MeasureTheory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 629,
+      "theorem_and_lemma_decls": 26215,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-Meta",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/Meta",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 13,
+      "theorem_and_lemma_decls": 0,
+      "sorry_tokens": 11,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-ModelTheory",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/ModelTheory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 291,
+      "theorem_and_lemma_decls": 12842,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-NumberTheory",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/NumberTheory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 2548,
+      "theorem_and_lemma_decls": 95406,
+      "sorry_tokens": 13,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-NumericalAnalysis",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/NumericalAnalysis",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 1316,
+      "theorem_and_lemma_decls": 67420,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-Optimization",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/Optimization",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 1848,
+      "theorem_and_lemma_decls": 85914,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-Order",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/Order",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 442,
+      "theorem_and_lemma_decls": 24092,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-Probability",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/Probability",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 3886,
+      "theorem_and_lemma_decls": 151478,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-RepresentationTheory",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/RepresentationTheory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 483,
+      "theorem_and_lemma_decls": 20949,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-RingTheory",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/RingTheory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 1098,
+      "theorem_and_lemma_decls": 49565,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-SetTheory",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/SetTheory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 365,
+      "theorem_and_lemma_decls": 16912,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-Statistics",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/Statistics",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 575,
+      "theorem_and_lemma_decls": 26457,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    },
+    {
+      "candidate_id": "C02-DMFP-Topology",
+      "repository": "deepmind-formal-papers",
+      "revision": "2ec1cade71acac44eb9225b9cf351815f18eb60f",
+      "path": "PaperLib/Topology",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "lean_files": 1167,
+      "theorem_and_lemma_decls": 56833,
+      "sorry_tokens": 0,
+      "status": "ELIGIBLE_FOR_V4_36_0_BUILD_AND_CHECK_PENDING_MATHLIB_CACHE"
+    }
+  ]
+}

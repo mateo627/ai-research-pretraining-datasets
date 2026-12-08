@@ -1,0 +1,23 @@
+{
+  "schema_version": "v9.5.2-g2-v15-closure-verification-1",
+  "created_utc": "2026-12-08T23:37:23.424843+00:00",
+  "pinned_artifacts": {
+    "g2_role3_evaluator_sha256": "e4a654b7241f0605bc343c0f622b5fd9363a03a3b163dcb5f59814825320ec24",
+    "run_v3_batch10_public_unseen_sha256": "e8e05d002e09a88068fec79b8ae0e4fb726b210241892d09494459729bb7a69f",
+    "g2_stripped_lean_verifier_v3_sha256": "21d0cb7b696f13da7b792b3386c9095adbc640ca2d5b62b7094b6b9df24e1f05"
+  },
+  "g2_03_symlink_cli_closure": {
+    "cli_symlink_out_dir_inside_allowed_root_rejected": true,
+    "intermediate_parent_symlink_rejected": true
+  },
+  "g2_07_and_g2_11_v15_closures": {
+    "nested_handoff_fsync_rollback_leaves_zero_files_or_dirs": true,
+    "retry_with_1_pos_and_89_neg_succeeds": true,
+    "writer_registry_single_open_verified": true,
+    "evaluator_ev3_results_single_open_verified": true,
+    "positive_bundle_single_open_and_0400_snapshot_replayed": true,
+    "replay_wrong_bundle_sha256_rejected": true,
+    "subprocess_adapters_exact_path_pin_enforced": true
+  },
+  "all_v15_closure_checks_pass": true
+}

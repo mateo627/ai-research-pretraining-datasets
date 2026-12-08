@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "timestamp_utc": "2026-12-08T22:38:30Z",
+  "host": "loud-tree-closes-fin-03",
+  "cpu_vcpus": 30,
+  "nanoda_cpu_scaling_benchmark": [
+    {
+      "workers": 1,
+      "jobs": 48,
+      "wall_s": 0.1831,
+      "checks_per_sec": 262.17,
+      "mean_job_s": 0.0036,
+      "max_job_s": 0.0041
+    },
+    {
+      "workers": 4,
+      "jobs": 48,
+      "wall_s": 0.0569,
+      "checks_per_sec": 843.36,
+      "mean_job_s": 0.004,
+      "max_job_s": 0.005
+    },
+    {
+      "workers": 8,
+      "jobs": 48,
+      "wall_s": 0.0543,
+      "checks_per_sec": 884.04,
+      "mean_job_s": 0.0054,
+      "max_job_s": 0.0089
+    },
+    {
+      "workers": 16,
+      "jobs": 48,
+      "wall_s": 0.0585,
+      "checks_per_sec": 820.95,
+      "mean_job_s": 0.0076,
+      "max_job_s": 0.0179
+    },
+    {
+      "workers": 24,
+      "jobs": 48,
+      "wall_s": 0.0591,
+      "checks_per_sec": 812.66,
+      "mean_job_s": 0.0073,
+      "max_job_s": 0.0225
+    }
+  ],
+  "lean_4_36_elaboration_cpu_scaling": [
+    {
+      "workers": 1,
+      "jobs": 48,
+      "wall_s": 7.9878,
+      "files_per_sec": 6.01,
+      "mean_job_s": 0.1663,
+      "max_job_s": 0.1879
+    },
+    {
+      "workers": 4,
+      "jobs": 48,
+      "wall_s": 2.1189,
+      "files_per_sec": 22.65,
+      "mean_job_s": 0.1726,
+      "max_job_s": 0.2333
+    },
+    {
+      "workers": 8,
+      "jobs": 48,
+      "wall_s": 1.3611,
+      "files_per_sec": 35.27,
+      "mean_job_s": 0.216,
+      "max_job_s": 0.2589
+    },
+    {
+      "workers": 16,
+      "jobs": 48,
+      "wall_s": 0.7598,
+      "files_per_sec": 63.17,
+      "mean_job_s": 0.2312,
+      "max_job_s": 0.2736
+    },
+    {
+      "workers": 24,
+      "jobs": 48,
+      "wall_s": 0.5838,
+      "files_per_sec": 82.23,
+      "mean_job_s": 0.2703,
+      "max_job_s": 0.3134
+    }
+  ]
+}

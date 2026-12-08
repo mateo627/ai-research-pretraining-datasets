@@ -1,0 +1,53 @@
+{
+  "schema_version": "v9.5.2-g2-v13-closure-verification-1",
+  "created_utc": "2026-12-08T23:18:54.060199+00:00",
+  "pinned_artifacts": {
+    "g2_role3_evaluator_sha256": "205831431a82860349888667567b0996eeed62af4850e8ee441aed138d30312c",
+    "run_v3_batch10_public_unseen_sha256": "37e9eead0e24822d55c7fe2c6221b138998ac73d74fed6f251fc8a6b503cc205",
+    "g2_stripped_lean_verifier_v3_sha256": "21d0cb7b696f13da7b792b3386c9095adbc640ca2d5b62b7094b6b9df24e1f05"
+  },
+  "unauthorized_and_external_prod_handoff_blocked": true,
+  "g2_03_synthetic_cli_isolation_closure": {
+    "default_eval_panels_root_rejected": true,
+    "protected_token_path_rejected_before_open": true,
+    "outside_synthetic_root_rejected_before_open": true,
+    "programmatic_guard_none_rejected": true,
+    "non_synthetic_registry_rejected_in_synthetic_mode": true
+  },
+  "g2_07a_verifier_outage_and_spec_closure": {
+    "mid_panel_outage_aborts_with_zero_published_artifacts": true,
+    "clean_retry_after_outage_succeeds": true,
+    "unproducible_proof_timeout_rejected": true,
+    "tampered_failed_attempt_spec_rejected_by_reader": true
+  },
+  "g2_07bc_batch10_closure": {
+    "ep_nanoda_timeout_accepted": true,
+    "ep_child_exit_124_failed_accepted_1to1": true,
+    "role3_negative_checks": {
+      "omitted_nonpass_reasons": true,
+      "wrong_nonpass_reasons": true,
+      "stripped_per_row_provenance": true,
+      "unplanned_challenge_added": true,
+      "timeout_flag_rc_mismatch": true
+    },
+    "producer_resume_selftest": {
+      "batch10_resume_and_terminal_selftest": "PASS",
+      "negative_cases_rejected": 10
+    }
+  },
+  "g2_11_checkpoint_writeonce_and_handoff_closure": {
+    "single_read_inmemory_ckpt_load_ok": true,
+    "inmemory_sha_mismatch_rejected": true,
+    "missing_trainable_tensor_rejected": true,
+    "unexpected_tensor_rejected": true,
+    "short_write_loops_to_completion": true,
+    "zero_write_raises_and_cleans_up": true,
+    "chmod_failure_raises_and_cleans_up": true,
+    "parent_fsync_failure_raises_and_cleans_up": true,
+    "guarded_cli_run_ev3_panel_exit_0": true,
+    "second_run_refused_overwrite": true,
+    "attempts_and_specs_authenticated": 90,
+    "rogue_verifier_sha_rejected_at_runtime": true
+  },
+  "all_v13_closure_checks_pass": true
+}
