@@ -1,0 +1,819 @@
+"""
+F02-REC Recurrent Qwen2 Wrapper (§2, §3, §5, §7 of f02_architecture_and_eval_spec_v01.md).
+
+Wraps an unmodified Qwen2ForCausalLM with:
+  - Arms:
+      * native:           unmodified parent (R=1 only)
+      * plain_block:      y_r = F(y_{r-1}) over core_layers [core_start, core_end), +0 params
+      * local_ungated:    apply each core layer L_i R times before advancing i, +0 params
+      * local_gated:      UpLoop-inspired per-layer channel tanh gates on r>0, +4*2H=12,288 params
+      * infiloop_scalar:  whole-block core + FP32 log-domain scalar-decay aggregator, +H+1=1,537 params
+      * infiloop_channel: whole-block core + FP32 log-domain channel-decay aggregator, +2H=3,072 params
+  - Optional RepeatLoRAAdapter (P3 tier 1): rank-8 on Q & O projections in core layers (+196,608 params).
+      * For recurrent arms: active ONLY on extra visits (r > 0), preserving exact R=1 F01 identity.
+      * For ordinary SFT control arm S (`adapter_on_first_visit=True`): active on r = 0.
+  - Exact R=1 Public Bypass: dispatches directly to unchanged parent forward/generate when R=1
+    (unless `force_generic_one_pass=True` for §5 wrapper-graph testing or `adapter_on_first_visit=True`).
+  - Depth-indexed KV cache (`DepthIndexedKVCache`) with zero physical layer mutation.
+  - Strict checkpoint save/load verifying parent SHA-256, config, tied embeddings, and shapes.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import os
+from dataclasses import asdict, dataclass
+from typing import Any, Callable, Dict, List, Optional, Tuple
+
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from transformers.cache_utils import Cache
+from transformers.masking_utils import create_causal_mask, create_sliding_window_causal_mask
+from transformers.modeling_outputs import CausalLMOutputWithPast
+from transformers.models.qwen2.modeling_qwen2 import Qwen2DecoderLayer, Qwen2ForCausalLM
+
+from .aggregator import AggregatorState, InfiLoopLogAggregator
+from .cache import DepthIndexedKVCache, DepthSchedule
+
+VALID_ARMS = {
+    "native",
+    "plain_block",
+    "local_ungated",
+    "local_gated",
+    "infiloop_scalar",
+    "infiloop_channel",
+}
+
+
+@dataclass
+class F02RecurrentConfig:
+    arm: str = "plain_block"
+    core_start: int = 12
+    core_end: int = 16  # exclusive -> layers 12, 13, 14, 15
+    enabled_depths: Tuple[int, ...] = (1, 2, 4)
+    default_R: int = 1
+    use_lora_adapters: bool = False
+    lora_rank: int = 8
+    adapter_on_first_visit: bool = False  # True ONLY for ordinary SFT control arm S
+    lora_init_seed: int = 17
+    schema_version: str = "f02-rec-arch-v0.1"
+
+    def validate(self, num_hidden_layers: int) -> None:
+        if self.arm not in VALID_ARMS:
+            raise ValueError(f"Unknown arm {self.arm!r}; must be in {sorted(VALID_ARMS)}")
+        if not (0 <= self.core_start < self.core_end <= num_hidden_layers):
+            raise ValueError(
+                f"Invalid core [{self.core_start}, {self.core_end}) for {num_hidden_layers} layers"
+            )
+        if not self.enabled_depths:
+            raise ValueError("enabled_depths must be non-empty")
+        for r in self.enabled_depths:
+            if not isinstance(r, int) or isinstance(r, bool) or r < 1:
+                raise ValueError(f"Invalid enabled depth {r!r}")
+        if self.arm == "native" and tuple(self.enabled_depths) != (1,):
+            raise ValueError("native arm only supports enabled_depths=(1,)")
+        if self.default_R not in self.enabled_depths:
+            raise ValueError(f"default_R={self.default_R} not in enabled_depths={self.enabled_depths}")
+        if self.adapter_on_first_visit and not self.use_lora_adapters:
+            raise ValueError("adapter_on_first_visit=True requires use_lora_adapters=True")
+
+
+class RepeatLoRAAdapter(nn.Module):
+    """
+    Rank-r low-rank update DeltaW = B @ A (scale alpha/r = 1) on Q & O projections
+    for a single physical core layer.
+    A ~ Uniform(-1/sqrt(H), +1/sqrt(H)), B = 0, no bias/dropout.
+    """
+
+    def __init__(self, hidden_size: int, rank: int = 8, seed: int = 17):
+        super().__init__()
+        self.hidden_size = int(hidden_size)
+        self.rank = int(rank)
+        gen = torch.Generator(device="cpu")
+        gen.manual_seed(int(seed))
+        bound = 1.0 / math.sqrt(float(self.hidden_size))
+        a_q = torch.empty((self.rank, self.hidden_size), dtype=torch.float32).uniform_(-bound, bound, generator=gen)
+        a_o = torch.empty((self.rank, self.hidden_size), dtype=torch.float32).uniform_(-bound, bound, generator=gen)
+        self.q_A = nn.Parameter(a_q)
+        self.q_B = nn.Parameter(torch.zeros((self.hidden_size, self.rank), dtype=torch.float32))
+        self.o_A = nn.Parameter(a_o)
+        self.o_B = nn.Parameter(torch.zeros((self.hidden_size, self.rank), dtype=torch.float32))
+
+    def delta_q(self, x: torch.Tensor) -> torch.Tensor:
+        orig_dtype = x.dtype
+        out = F.linear(F.linear(x, self.q_A.to(orig_dtype)), self.q_B.to(orig_dtype))
+        return out
+
+    def delta_o(self, x: torch.Tensor) -> torch.Tensor:
+        orig_dtype = x.dtype
+        out = F.linear(F.linear(x, self.o_A.to(orig_dtype)), self.o_B.to(orig_dtype))
+        return out
+
+
+class F02RecurrentQwen2ForCausalLM(nn.Module):
+    """
+    Wrapper around an unmodified Qwen2ForCausalLM implementing F02-REC §2, §3, §5, §7.
+    """
+
+    def __init__(self, base_model: Qwen2ForCausalLM, rec_config: F02RecurrentConfig):
+        super().__init__()
+        self.base_model = base_model
+        self.config = base_model.config
+        self.rec_config = rec_config
+        self.rec_config.validate(self.config.num_hidden_layers)
+
+        h = int(self.config.hidden_size)
+        core_len = self.rec_config.core_end - self.rec_config.core_start
+
+        # Arm-specific extra parameters (strictly matching §2 table)
+        self.local_attn_gates: Optional[nn.ParameterList] = None
+        self.local_mlp_gates: Optional[nn.ParameterList] = None
+        self.aggregator: Optional[InfiLoopLogAggregator] = None
+        self.core_adapters: Optional[nn.ModuleList] = None
+
+        if self.rec_config.arm == "local_gated":
+            # 4 * 2H = 12,288 params at H=1536, initialized to 0 (tanh(0)=0)
+            self.local_attn_gates = nn.ParameterList(
+                [nn.Parameter(torch.zeros(h, dtype=torch.float32)) for _ in range(core_len)]
+            )
+            self.local_mlp_gates = nn.ParameterList(
+                [nn.Parameter(torch.zeros(h, dtype=torch.float32)) for _ in range(core_len)]
+            )
+        elif self.rec_config.arm == "infiloop_scalar":
+            self.aggregator = InfiLoopLogAggregator(h, channel_decay=False, rms_eps=self.config.rms_norm_eps)
+        elif self.rec_config.arm == "infiloop_channel":
+            self.aggregator = InfiLoopLogAggregator(h, channel_decay=True, rms_eps=self.config.rms_norm_eps)
+
+        if self.rec_config.use_lora_adapters:
+            self.core_adapters = nn.ModuleList(
+                [
+                    RepeatLoRAAdapter(h, rank=self.rec_config.lora_rank, seed=self.rec_config.lora_init_seed + idx)
+                    for idx in range(core_len)
+                ]
+            )
+
+    def validate_R(self, R: Optional[int]) -> int:
+        val = self.rec_config.default_R if R is None else R
+        if not isinstance(val, int) or isinstance(val, bool) or val < 1:
+            raise ValueError(f"R must be a positive integer >= 1, got {val!r}")
+        if val not in self.rec_config.enabled_depths:
+            raise ValueError(f"Requested R={val} is not in enabled_depths={self.rec_config.enabled_depths}")
+        return val
+
+    def make_schedule(self, R: int) -> DepthSchedule:
+        return DepthSchedule(
+            arm=self.rec_config.arm,
+            num_hidden_layers=self.config.num_hidden_layers,
+            core_start=self.rec_config.core_start,
+            core_end=self.rec_config.core_end,
+            R=R,
+        )
+
+    def new_cache(self, R: int, metadata: Optional[Dict[str, Any]] = None) -> DepthIndexedKVCache:
+        R = self.validate_R(R)
+        return DepthIndexedKVCache(self.make_schedule(R), metadata=metadata)
+
+    def unique_parameter_counts(self) -> Dict[str, int]:
+        """Count unique Parameter storage by data_ptr (respecting weight tying!)."""
+        def count_unique(params) -> int:
+            seen = set()
+            total = 0
+            for p in params:
+                key = id(p)
+                if key not in seen:
+                    seen.add(key)
+                    total += p.numel()
+            return total
+
+        base_total = count_unique(self.base_model.parameters())
+        extra_params = [
+            p for n, p in self.named_parameters() if not n.startswith("base_model.")
+        ]
+        extra_total = count_unique(extra_params)
+        all_total = count_unique(self.parameters())
+        trainable_total = count_unique(p for p in self.parameters() if p.requires_grad)
+        return {
+            "base_unique_params": base_total,
+            "wrapper_extra_params": extra_total,
+            "total_unique_params": all_total,
+            "trainable_unique_params": trainable_total,
+            "embeddings_tied_by_ref": (
+                self.base_model.model.embed_tokens.weight.data_ptr() == self.base_model.lm_head.weight.data_ptr()
+                if not self.base_model.model.embed_tokens.weight.is_meta
+                else (self.base_model.model.embed_tokens.weight is self.base_model.lm_head.weight)
+            ),
+        }
+
+    def _run_decoder_layer_with_options(
+        self,
+        layer: Qwen2DecoderLayer,
+        hidden_states: torch.Tensor,
+        attention_mask: Optional[torch.Tensor],
+        position_ids: torch.LongTensor,
+        position_embeddings: Tuple[torch.Tensor, torch.Tensor],
+        cache_view: Any,
+        use_cache: bool,
+        attn_gate: Optional[torch.Tensor] = None,
+        mlp_gate: Optional[torch.Tensor] = None,
+        adapter: Optional[RepeatLoRAAdapter] = None,
+        **kwargs: Any,
+    ) -> torch.Tensor:
+        """
+        Execute one physical Qwen2DecoderLayer.
+        When attn_gate is None, mlp_gate is None, and adapter is None, calls native layer.forward directly!
+        """
+        if attn_gate is None and mlp_gate is None and adapter is None:
+            return layer(
+                hidden_states,
+                attention_mask=attention_mask,
+                position_embeddings=position_embeddings,
+                position_ids=position_ids,
+                cache=cache_view,
+                use_cache=use_cache,
+                **kwargs,
+            )
+
+        # Gated and/or Q/O-adapter path preserving exact pre-norm Qwen2Attention & MLP semantics
+        residual = hidden_states
+        normed = layer.input_layernorm(hidden_states)
+
+        if adapter is None:
+            attn_out, _ = layer.self_attn(
+                hidden_states=normed,
+                attention_mask=attention_mask,
+                position_ids=position_ids,
+                cache=cache_view,
+                use_cache=use_cache,
+                position_embeddings=position_embeddings,
+                **kwargs,
+            )
+        else:
+            # Inject delta_q and delta_o cleanly via forward hooks on q_proj / o_proj without mutating weights
+            def _q_hook(_mod, inp, out):
+                return out + adapter.delta_q(inp[0])
+
+            def _o_hook(_mod, inp, out):
+                return out + adapter.delta_o(inp[0])
+
+            h_q = layer.self_attn.q_proj.register_forward_hook(_q_hook)
+            h_o = layer.self_attn.o_proj.register_forward_hook(_o_hook)
+            try:
+                attn_out, _ = layer.self_attn(
+                    hidden_states=normed,
+                    attention_mask=attention_mask,
+                    position_ids=position_ids,
+                    cache=cache_view,
+                    use_cache=use_cache,
+                    position_embeddings=position_embeddings,
+                    **kwargs,
+                )
+            finally:
+                h_q.remove()
+                h_o.remove()
+
+        if attn_gate is not None:
+            g_a = torch.tanh(attn_gate).to(dtype=attn_out.dtype, device=attn_out.device)
+            hidden_states = residual + attn_out * g_a
+        else:
+            hidden_states = residual + attn_out
+
+        residual = hidden_states
+        mlp_out = layer.mlp(layer.post_attention_layernorm(hidden_states))
+        if mlp_gate is not None:
+            g_m = torch.tanh(mlp_gate).to(dtype=mlp_out.dtype, device=mlp_out.device)
+            hidden_states = residual + mlp_out * g_m
+        else:
+            hidden_states = residual + mlp_out
+
+        return hidden_states
+
+    def _prepare_masks_and_positions(
+        self,
+        inputs_embeds: torch.Tensor,
+        attention_mask: Optional[torch.Tensor],
+        position_ids: Optional[torch.LongTensor],
+        cache: Optional[Cache],
+    ) -> Tuple[torch.LongTensor, Dict[str, Optional[torch.Tensor]], Tuple[torch.Tensor, torch.Tensor]]:
+        base_m = self.base_model.model
+        if position_ids is None:
+            past_seen = cache.get_seq_length() if cache is not None else 0
+            position_ids = torch.arange(inputs_embeds.shape[1], device=inputs_embeds.device) + past_seen
+            position_ids = position_ids.unsqueeze(0)
+
+        if not isinstance(causal_mask_mapping := attention_mask, dict):
+            mask_kwargs = {
+                "config": self.config,
+                "inputs_embeds": inputs_embeds,
+                "attention_mask": attention_mask,
+                "cache": cache,
+                "position_ids": position_ids,
+            }
+            causal_mask_mapping = {
+                "full_attention": create_causal_mask(**mask_kwargs),
+            }
+            if base_m.has_sliding_layers:
+                causal_mask_mapping["sliding_attention"] = create_sliding_window_causal_mask(**mask_kwargs)
+
+        position_embeddings = base_m.rotary_emb(inputs_embeds, position_ids)
+        return position_ids, causal_mask_mapping, position_embeddings
+
+    def core_block_forward(
+        self,
+        hidden_states: torch.Tensor,
+        causal_mask_mapping: Dict[str, Optional[torch.Tensor]],
+        position_ids: torch.LongTensor,
+        position_embeddings: Tuple[torch.Tensor, torch.Tensor],
+        use_adapters: bool = False,
+        cache: Optional[DepthIndexedKVCache] = None,
+        loop_idx: int = 0,
+        use_cache: bool = False,
+        trace_hook: Optional[Callable[[int, int], None]] = None,
+        **kwargs: Any,
+    ) -> torch.Tensor:
+        """Execute one full pass of the physical core block [core_start, core_end)."""
+        layers = self.base_model.model.layers
+        layer_types = self.config.layer_types
+        h = hidden_states
+        for offset, i in enumerate(range(self.rec_config.core_start, self.rec_config.core_end)):
+            if trace_hook is not None:
+                trace_hook(i, loop_idx)
+            adapter = self.core_adapters[offset] if (use_adapters and self.core_adapters is not None) else None
+            cview = cache.slot_view(i, loop_idx) if cache is not None else None
+            h = self._run_decoder_layer_with_options(
+                layers[i],
+                h,
+                attention_mask=causal_mask_mapping[layer_types[i]],
+                position_ids=position_ids,
+                position_embeddings=position_embeddings,
+                cache_view=cview,
+                use_cache=use_cache,
+                adapter=adapter,
+                **kwargs,
+            )
+        return h
+
+    def forward(
+        self,
+        input_ids: Optional[torch.LongTensor] = None,
+        attention_mask: Optional[torch.Tensor] = None,
+        position_ids: Optional[torch.LongTensor] = None,
+        past_key_values: Optional[Any] = None,
+        cache: Optional[Any] = None,
+        inputs_embeds: Optional[torch.Tensor] = None,
+        labels: Optional[torch.LongTensor] = None,
+        use_cache: Optional[bool] = None,
+        R: Optional[int] = None,
+        force_generic_one_pass: bool = False,
+        trace_hook: Optional[Callable[[int, int], None]] = None,
+        return_diagnostics: bool = False,
+        **kwargs: Any,
+    ) -> CausalLMOutputWithPast:
+        if past_key_values is not None and cache is not None:
+            raise ValueError("Specify at most one of cache or past_key_values")
+        active_cache = cache if cache is not None else past_key_values
+
+        R_val = self.validate_R(R)
+        use_cache_flag = self.config.use_cache if use_cache is None else bool(use_cache)
+
+        # EXACT R=1 PUBLIC BYPASS (§2 Identity Theorem):
+        # Dispatch directly to unchanged parent forward with native cache interface.
+        can_public_bypass = (
+            R_val == 1
+            and not force_generic_one_pass
+            and not self.rec_config.adapter_on_first_visit
+            and trace_hook is None
+            and not isinstance(active_cache, DepthIndexedKVCache)
+        )
+        if can_public_bypass:
+            return self.base_model(
+                input_ids=input_ids,
+                attention_mask=attention_mask,
+                position_ids=position_ids,
+                cache=active_cache,
+                inputs_embeds=inputs_embeds,
+                labels=labels,
+                use_cache=use_cache_flag,
+                **kwargs,
+            )
+
+        if (input_ids is None) ^ (inputs_embeds is not None):
+            raise ValueError("You must specify exactly one of input_ids or inputs_embeds")
+
+        base_m = self.base_model.model
+        if inputs_embeds is None:
+            inputs_embeds = base_m.embed_tokens(input_ids)
+
+        schedule = self.make_schedule(R_val)
+        depth_cache: Optional[DepthIndexedKVCache] = None
+        if use_cache_flag:
+            if active_cache is None:
+                depth_cache = DepthIndexedKVCache(schedule)
+            elif isinstance(active_cache, DepthIndexedKVCache):
+                active_cache.assert_schedule_matches(schedule)
+                depth_cache = active_cache
+            else:
+                raise TypeError(
+                    f"Expected DepthIndexedKVCache for generic/recurrent path (R={R_val}), "
+                    f"got {type(active_cache).__name__}"
+                )
+        elif active_cache is not None:
+            if isinstance(active_cache, DepthIndexedKVCache):
+                active_cache.assert_schedule_matches(schedule)
+
+        q_len = int(inputs_embeds.shape[1])
+        if depth_cache is not None:
+            depth_cache.begin_transaction(q_len)
+
+        diagnostics: Dict[str, Any] = {"R": R_val, "arm": self.rec_config.arm}
+
+        try:
+            position_ids, causal_mask_mapping, position_embeddings = self._prepare_masks_and_positions(
+                inputs_embeds=inputs_embeds,
+                attention_mask=attention_mask,
+                position_ids=position_ids,
+                cache=depth_cache,
+            )
+
+            layers = base_m.layers
+            layer_types = self.config.layer_types
+            hidden_states = inputs_embeds
+
+            # 1. Prelude [0, core_start)
+            for i in range(0, self.rec_config.core_start):
+                if trace_hook is not None:
+                    trace_hook(i, 0)
+                cview = depth_cache.slot_view(i, 0) if depth_cache is not None else None
+                hidden_states = self._run_decoder_layer_with_options(
+                    layers[i],
+                    hidden_states,
+                    attention_mask=causal_mask_mapping[layer_types[i]],
+                    position_ids=position_ids,
+                    position_embeddings=position_embeddings,
+                    cache_view=cview,
+                    use_cache=use_cache_flag,
+                    **kwargs,
+                )
+
+            # 2. Recurrent core [core_start, core_end)
+            arm = self.rec_config.arm
+            core_inputs_extra: List[torch.Tensor] = []
+
+            if arm in ("local_ungated", "local_gated"):
+                for offset, i in enumerate(range(self.rec_config.core_start, self.rec_config.core_end)):
+                    for r in range(R_val):
+                        if trace_hook is not None:
+                            trace_hook(i, r)
+                        use_ad = self.rec_config.use_lora_adapters and (
+                            (r == 0 and self.rec_config.adapter_on_first_visit) or (r > 0)
+                        )
+                        adapter = self.core_adapters[offset] if (use_ad and self.core_adapters is not None) else None
+                        if arm == "local_gated" and r > 0:
+                            g_a = self.local_attn_gates[offset]
+                            g_m = self.local_mlp_gates[offset]
+                        else:
+                            g_a = None
+                            g_m = None
+                        cview = depth_cache.slot_view(i, r) if depth_cache is not None else None
+                        hidden_states = self._run_decoder_layer_with_options(
+                            layers[i],
+                            hidden_states,
+                            attention_mask=causal_mask_mapping[layer_types[i]],
+                            position_ids=position_ids,
+                            position_embeddings=position_embeddings,
+                            cache_view=cview,
+                            use_cache=use_cache_flag,
+                            attn_gate=g_a,
+                            mlp_gate=g_m,
+                            adapter=adapter,
+                            **kwargs,
+                        )
+            elif arm in ("infiloop_scalar", "infiloop_channel"):
+                assert self.aggregator is not None
+                orig_dtype = hidden_states.dtype
+                # r = 0: native core pass
+                z0 = self.core_block_forward(
+                    hidden_states,
+                    causal_mask_mapping,
+                    position_ids,
+                    position_embeddings,
+                    use_adapters=self.rec_config.adapter_on_first_visit,
+                    cache=depth_cache,
+                    loop_idx=0,
+                    use_cache=use_cache_flag,
+                    trace_hook=trace_hook,
+                    **kwargs,
+                )
+                if R_val == 1:
+                    # Exact one-pass identity: no scoring/blending/casting
+                    hidden_states = z0
+                else:
+                    agg_state: AggregatorState = self.aggregator.init_state(z0)
+                    for r in range(1, R_val):
+                        h_in = agg_state.h.to(dtype=orig_dtype)
+                        core_inputs_extra.append(h_in)
+                        z_r = self.core_block_forward(
+                            h_in,
+                            causal_mask_mapping,
+                            position_ids,
+                            position_embeddings,
+                            use_adapters=self.rec_config.use_lora_adapters,
+                            cache=depth_cache,
+                            loop_idx=r,
+                            use_cache=use_cache_flag,
+                            trace_hook=trace_hook,
+                            **kwargs,
+                        )
+                        agg_state = self.aggregator.update(agg_state, z_r)
+                    hidden_states = agg_state.h.to(dtype=orig_dtype)
+                    if return_diagnostics:
+                        diagnostics["agg_last_gamma_mean"] = float(agg_state.last_gamma.mean().item())
+                        diagnostics["agg_log_mass_max"] = float(self.aggregator.log_mass(agg_state).max().item())
+            else:
+                # native / plain_block
+                for r in range(R_val):
+                    if r > 0:
+                        core_inputs_extra.append(hidden_states)
+                    use_ad = self.rec_config.use_lora_adapters and (
+                        (r == 0 and self.rec_config.adapter_on_first_visit) or (r > 0)
+                    )
+                    hidden_states = self.core_block_forward(
+                        hidden_states,
+                        causal_mask_mapping,
+                        position_ids,
+                        position_embeddings,
+                        use_adapters=use_ad,
+                        cache=depth_cache,
+                        loop_idx=r,
+                        use_cache=use_cache_flag,
+                        trace_hook=trace_hook,
+                        **kwargs,
+                    )
+
+            # 3. Coda [core_end, num_hidden_layers)
+            for i in range(self.rec_config.core_end, self.config.num_hidden_layers):
+                if trace_hook is not None:
+                    trace_hook(i, 0)
+                cview = depth_cache.slot_view(i, 0) if depth_cache is not None else None
+                hidden_states = self._run_decoder_layer_with_options(
+                    layers[i],
+                    hidden_states,
+                    attention_mask=causal_mask_mapping[layer_types[i]],
+                    position_ids=position_ids,
+                    position_embeddings=position_embeddings,
+                    cache_view=cview,
+                    use_cache=use_cache_flag,
+                    **kwargs,
+                )
+
+            hidden_states = base_m.norm(hidden_states)
+            logits = self.base_model.lm_head(hidden_states)
+
+            loss = None
+            if labels is not None:
+                shift_logits = logits[..., :-1, :].contiguous()
+                shift_labels = labels[..., 1:].contiguous()
+                loss = F.cross_entropy(
+                    shift_logits.float().view(-1, shift_logits.size(-1)),
+                    shift_labels.view(-1),
+                    ignore_index=-100,
+                )
+
+            if depth_cache is not None:
+                depth_cache.commit_transaction()
+        except Exception:
+            if depth_cache is not None:
+                depth_cache.abort_transaction()
+            raise
+
+        out = CausalLMOutputWithPast(
+            loss=loss,
+            logits=logits,
+            cache=depth_cache if use_cache_flag else None,
+        )
+        if return_diagnostics:
+            diagnostics["core_inputs_extra"] = core_inputs_extra
+            out.f02_diagnostics = diagnostics  # type: ignore[attr-defined]
+        return out
+
+    @torch.no_grad()
+    def generate_f02(
+        self,
+        input_ids: torch.LongTensor,
+        attention_mask: Optional[torch.Tensor] = None,
+        R: Optional[int] = None,
+        max_new_tokens: int = 8,
+        do_sample: bool = False,
+        temperature: float = 0.7,
+        top_p: float = 0.95,
+        eos_token_id: Optional[int] = None,
+        pad_token_id: Optional[int] = None,
+        seed: Optional[int] = None,
+        use_cache: bool = True,
+        return_scores: bool = False,
+    ) -> Dict[str, Any]:
+        """
+        Deterministic, auditable autoregressive generation supporting R=1 exact bypass
+        and R>=1 depth-indexed KV caching with explicit per-call torch.Generator.
+        """
+        R_val = self.validate_R(R)
+        if max_new_tokens < 0:
+            raise ValueError("max_new_tokens must be >= 0")
+
+        B, S = input_ids.shape
+        device = input_ids.device
+        if attention_mask is None:
+            attention_mask = torch.ones((B, S), dtype=torch.long, device=device)
+
+        # Compute left-padding-aware position_ids matching HF parent convention
+        position_ids = attention_mask.long().cumsum(-1) - 1
+        position_ids.masked_fill_(attention_mask == 0, 1)
+
+        gen_rng: Optional[torch.Generator] = None
+        if do_sample:
+            gen_rng = torch.Generator(device=device)
+            if seed is not None:
+                gen_rng.manual_seed(int(seed))
+
+        seq = input_ids.clone()
+        cur_mask = attention_mask.clone()
+        finished = torch.zeros((B,), dtype=torch.bool, device=device)
+        scores: List[torch.Tensor] = []
+
+        active_cache: Optional[Any] = None
+        cur_input = seq
+        cur_pos = position_ids
+
+        for _step in range(max_new_tokens):
+            out = self.forward(
+                input_ids=cur_input,
+                attention_mask=cur_mask,
+                position_ids=cur_pos,
+                cache=active_cache if use_cache else None,
+                use_cache=use_cache,
+                R=R_val,
+            )
+            next_logits = out.logits[:, -1, :]  # [B, V]
+            if return_scores:
+                scores.append(next_logits.clone())
+
+            if do_sample:
+                scaled = next_logits.float() / float(temperature)
+                sorted_logits, sorted_idx = torch.sort(scaled, descending=True, dim=-1)
+                probs = torch.softmax(sorted_logits, dim=-1)
+                cum_probs = torch.cumsum(probs, dim=-1)
+                # Remove tokens with cumulative probability above top_p (always keep rank 0)
+                remove_mask = cum_probs > float(top_p)
+                remove_mask[..., 1:] = remove_mask[..., :-1].clone()
+                remove_mask[..., 0] = False
+                sorted_logits = sorted_logits.masked_fill(remove_mask, float("-inf"))
+                filt_probs = torch.softmax(sorted_logits, dim=-1)
+                sampled_pos = torch.multinomial(filt_probs, num_samples=1, generator=gen_rng)
+                next_tok = sorted_idx.gather(-1, sampled_pos).squeeze(-1)
+            else:
+                next_tok = torch.argmax(next_logits, dim=-1)
+
+            if pad_token_id is not None:
+                next_tok = torch.where(finished, torch.full_like(next_tok, pad_token_id), next_tok)
+
+            seq = torch.cat([seq, next_tok.unsqueeze(-1)], dim=-1)
+            cur_mask = torch.cat([cur_mask, (~finished).long().unsqueeze(-1)], dim=-1)
+
+            if eos_token_id is not None:
+                finished = finished | (next_tok == eos_token_id)
+
+            if use_cache:
+                active_cache = out.past_key_values
+                cur_input = next_tok.unsqueeze(-1)
+                # Advance logical position by +1 for active sequences
+                cur_pos = cur_pos[:, -1:] + 1
+            else:
+                cur_input = seq
+                cur_pos = cur_mask.long().cumsum(-1) - 1
+                cur_pos.masked_fill_(cur_mask == 0, 1)
+
+            if bool(finished.all()):
+                break
+
+        res: Dict[str, Any] = {"sequences": seq, "attention_mask": cur_mask}
+        if return_scores:
+            res["scores"] = scores
+        return res
+
+
+def _sha256_bytes(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def _parent_fingerprint(base_model: Qwen2ForCausalLM) -> str:
+    """Deterministic fingerprint over base model parameter names, shapes, dtypes, and sample checksums."""
+    h = hashlib.sha256()
+    cfg_dict = base_model.config.to_dict()
+    h.update(json.dumps({
+        "architectures": cfg_dict.get("architectures"),
+        "num_hidden_layers": cfg_dict.get("num_hidden_layers"),
+        "hidden_size": cfg_dict.get("hidden_size"),
+        "intermediate_size": cfg_dict.get("intermediate_size"),
+        "num_attention_heads": cfg_dict.get("num_attention_heads"),
+        "num_key_value_heads": cfg_dict.get("num_key_value_heads"),
+        "vocab_size": cfg_dict.get("vocab_size"),
+        "tie_word_embeddings": cfg_dict.get("tie_word_embeddings"),
+    }, sort_keys=True).encode("utf-8"))
+    for name, p in sorted(base_model.named_parameters()):
+        h.update(f"{name}:{tuple(p.shape)}:{p.dtype}\n".encode("utf-8"))
+        # Hash exact raw bytes of tensor on CPU (contiguous)
+        t_cpu = p.detach().cpu().contiguous()
+        h.update(t_cpu.view(torch.uint8).numpy().tobytes())
+    return h.hexdigest()
+
+
+def save_f02_checkpoint(
+    wrapper: F02RecurrentQwen2ForCausalLM,
+    out_dir: str,
+    parent_sha256: Optional[str] = None,
+) -> Dict[str, Any]:
+    """
+    Save F02 wrapper state (non-base parameters only) plus strict parent fingerprint & metadata.
+    Never mutates or duplicates frozen parent weights.
+    """
+    os.makedirs(out_dir, exist_ok=True)
+    parent_fp = parent_sha256 or _parent_fingerprint(wrapper.base_model)
+    wrapper_sd = {
+        k: v.detach().cpu().clone()
+        for k, v in wrapper.state_dict().items()
+        if not k.startswith("base_model.")
+    }
+    state_path = os.path.join(out_dir, "f02_wrapper_state.pt")
+    torch.save(wrapper_sd, state_path)
+    with open(state_path, "rb") as f:
+        state_sha = _sha256_bytes(f.read())
+
+    meta = {
+        "schema_version": "f02-wrapper-ckpt-v0.1",
+        "rec_config": asdict(wrapper.rec_config),
+        "parent_fingerprint_sha256": parent_fp,
+        "parent_dtype": str(next(wrapper.base_model.parameters()).dtype),
+        "parameter_counts": wrapper.unique_parameter_counts(),
+        "wrapper_state_keys": sorted(wrapper_sd.keys()),
+        "wrapper_state_sha256": state_sha,
+    }
+    meta_path = os.path.join(out_dir, "f02_wrapper_meta.json")
+    with open(meta_path, "w") as f:
+        json.dump(meta, f, indent=2)
+    return meta
+
+
+def load_f02_checkpoint(
+    base_model: Qwen2ForCausalLM,
+    ckpt_dir: str,
+    expected_parent_sha256: Optional[str] = None,
+) -> F02RecurrentQwen2ForCausalLM:
+    """Strict fail-closed loader verifying metadata, digest, keys, shapes, tied weights, and parent identity."""
+    meta_path = os.path.join(ckpt_dir, "f02_wrapper_meta.json")
+    state_path = os.path.join(ckpt_dir, "f02_wrapper_state.pt")
+    if not (os.path.exists(meta_path) and os.path.exists(state_path)):
+        raise FileNotFoundError(f"Missing F02 checkpoint files in {ckpt_dir}")
+
+    meta = json.load(open(meta_path))
+    if meta.get("schema_version") != "f02-wrapper-ckpt-v0.1":
+        raise ValueError(f"Unsupported checkpoint schema: {meta.get('schema_version')}")
+
+    with open(state_path, "rb") as f:
+        actual_state_sha = _sha256_bytes(f.read())
+    if actual_state_sha != meta["wrapper_state_sha256"]:
+        raise ValueError(
+            f"Corrupted F02 wrapper state: SHA mismatch {actual_state_sha} != {meta['wrapper_state_sha256']}"
+        )
+
+    actual_parent_fp = expected_parent_sha256 or _parent_fingerprint(base_model)
+    if actual_parent_fp != meta["parent_fingerprint_sha256"]:
+        raise ValueError(
+            f"Parent model mismatch: base_model fingerprint {actual_parent_fp} != "
+            f"checkpoint parent {meta['parent_fingerprint_sha256']}"
+        )
+
+    rc_dict = dict(meta["rec_config"])
+    rc_dict["enabled_depths"] = tuple(rc_dict["enabled_depths"])
+    rec_cfg = F02RecurrentConfig(**rc_dict)
+    wrapper = F02RecurrentQwen2ForCausalLM(base_model, rec_cfg)
+
+    wrapper_sd = torch.load(state_path, map_location="cpu", weights_only=True)
+    expected_keys = sorted(k for k in wrapper.state_dict().keys() if not k.startswith("base_model."))
+    if sorted(wrapper_sd.keys()) != expected_keys:
+        raise ValueError(f"Wrapper state key mismatch: got {sorted(wrapper_sd.keys())}, expected {expected_keys}")
+
+    # Load only wrapper keys strictly without touching base_model weights
+    own_state = wrapper.state_dict()
+    for k, v in wrapper_sd.items():
+        if own_state[k].shape != v.shape:
+            raise ValueError(f"Shape mismatch for {k}: {v.shape} != {own_state[k].shape}")
+        if not torch.isfinite(v).all():
+            raise FloatingPointError(f"Non-finite loaded tensor {k}")
+        own_state[k].copy_(v.to(device=own_state[k].device, dtype=own_state[k].dtype))
+
+    counts = wrapper.unique_parameter_counts()
+    if counts != meta["parameter_counts"]:
+        raise ValueError(f"Reloaded parameter count/tie mismatch: {counts} != {meta['parameter_counts']}")
+    return wrapper
