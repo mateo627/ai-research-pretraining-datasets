@@ -145,6 +145,8 @@ def main() -> None:
     ap.add_argument("--stars-coeff", type=float, default=1e-3)
     ap.add_argument("--stars-every", type=int, default=5)
     ap.add_argument("--seed", type=int, default=2026)
+    ap.add_argument("--parent-dir", type=str, default=str(PARENT_DIR), help="Parent checkpoint dir (default: pre-registered F01-SFT-5.5h)")
+    ap.add_argument("--allow-followup-parent", action="store_true", help="Required if --parent-dir differs from pre-registered F01-SFT-5.5h")
     args = ap.parse_args()
 
     t0 = time.time()
@@ -152,12 +154,18 @@ def main() -> None:
     torch.manual_seed(args.seed)
     torch.cuda.manual_seed_all(args.seed)
 
-    obs_sha = sha256_file(PARENT_DIR / "model.safetensors")
-    assert obs_sha == EXPECTED_PARENT_SAFETENSORS_SHA, f"Parent SHA mismatch: {obs_sha}"
+    parent_dir = Path(args.parent_dir)
+    obs_sha = sha256_file(parent_dir / "model.safetensors")
+    is_preregistered = (parent_dir.resolve() == PARENT_DIR.resolve())
+    if is_preregistered:
+        assert obs_sha == EXPECTED_PARENT_SAFETENSORS_SHA, f"Parent SHA mismatch: {obs_sha}"
+    else:
+        assert args.allow_followup_parent, "Refusing non-preregistered parent without --allow-followup-parent!"
+        print(f"  [FOLLOWUP ARM] Using explicitly labeled follow-up parent: {parent_dir} (SHA={obs_sha[:16]}...)", flush=True)
 
-    tok = AutoTokenizer.from_pretrained(str(PARENT_DIR), use_fast=True)
+    tok = AutoTokenizer.from_pretrained(str(parent_dir), use_fast=True)
     base = AutoModelForCausalLM.from_pretrained(
-        str(PARENT_DIR), dtype=torch.bfloat16, attn_implementation="sdpa"
+        str(parent_dir), dtype=torch.bfloat16, attn_implementation="sdpa"
     ).to(device)
     for p in base.parameters():
         p.requires_grad_(False)
