@@ -39,6 +39,7 @@ if str(WORKTREE_ROOT) not in sys.path:
 
 from f02_recurrent import (
     DepthIndexedKVCache,
+    DepthSchedule,
     F02RecurrentConfig,
     F02RecurrentQwen2ForCausalLM,
     InfiLoopLogAggregator,
@@ -906,18 +907,21 @@ def run_section5_level_a() -> Dict[str, Any]:
     c_tx.abort_transaction()
     assert tx_width_rejected, "Cache failed to reject append width != tx_q_len!"
 
-    # Value-tensor dtype mismatch (FP32 K + FP64 V) MUST be rejected!
-    c_tx2 = w_gen.new_cache(2)
-    c_tx2.begin_transaction(2)
-    v_dtype_rejected = False
-    try:
-        c_tx2.stage_update_slot(0, 0, torch.zeros(1, 2, 2, 16, dtype=torch.float32), torch.zeros(1, 2, 2, 16, dtype=torch.float64))
-    except ValueError:
-        v_dtype_rejected = True
-    c_tx2.abort_transaction()
-    assert v_dtype_rejected and c_tx2.get_seq_length() == 0, "Cache failed to reject FP64 value_states!"
+    # Value-tensor dtype mismatch (FP32 K + FP64 V) MUST be rejected BOTH on pinned-dtype AND default empty-dtype DepthSchedule!
+    for sched_case, c_test in [
+        ("pinned_dtype", w_gen.new_cache(2)),
+        ("default_empty_dtype", DepthIndexedKVCache(DepthSchedule(arm="infiloop_scalar", num_hidden_layers=4, core_start=1, core_end=3, R=2))),
+    ]:
+        c_test.begin_transaction(2)
+        v_dtype_rejected = False
+        try:
+            c_test.stage_update_slot(0, 0, torch.zeros(1, 2, 2, 16, dtype=torch.float32), torch.zeros(1, 2, 2, 16, dtype=torch.float64))
+        except ValueError:
+            v_dtype_rejected = True
+        c_test.abort_transaction()
+        assert v_dtype_rejected and c_test.get_seq_length() == 0, f"Cache failed to reject FP64 value_states on {sched_case}!"
 
-    # batch_repeat_interleave and crop MUST transform metadata in lockstep with KV slots!
+    # batch_repeat_interleave and crop MUST transform metadata in lockstep for BOTH list AND tensor sequence_ids!
     c_meta = w_gen.new_cache(2, metadata={
         "attention_mask": torch.ones((2, 4), dtype=torch.long),
         "position_ids": torch.arange(4).unsqueeze(0).repeat(2, 1),
@@ -934,6 +938,12 @@ def run_section5_level_a() -> Dict[str, Any]:
     assert c_meta.get_seq_length() == 3 and c_meta.get_slot(0, 0)[0].shape[-2] == 3
     assert c_meta.metadata["attention_mask"].shape == (4, 3)
     assert c_meta.metadata["position_ids"].shape == (4, 3)
+
+    c_meta_t = w_gen.new_cache(2, metadata={"sequence_ids": torch.tensor([101, 202], dtype=torch.long)})
+    with torch.no_grad():
+        _ = w_gen(input_ids=torch.cat([tok_8[:, :2], tok_8[:, :2]], dim=0), cache=c_meta_t, use_cache=True, R=2)
+    c_meta_t.batch_repeat_interleave(2)
+    assert torch.equal(c_meta_t.metadata["sequence_ids"], torch.tensor([101, 101, 202, 202], dtype=torch.long))
 
     # 7E. Checkpoint config-drift rejection: rms_norm_eps, rope_parameters, AND generation_config policy!
     with tempfile.TemporaryDirectory(prefix="f02_cfgdrift_") as tmpd2:

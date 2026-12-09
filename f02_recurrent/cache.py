@@ -197,10 +197,26 @@ class DepthIndexedKVCache(Cache):
                 f"Slot {slot} append width mismatch: K={key_states.shape[-2]}, V={value_states.shape[-2]} "
                 f"!= declared tx_q_len={self._tx_q_len}"
             )
-        if self.schedule.dtype and (str(key_states.dtype) != self.schedule.dtype or str(value_states.dtype) != self.schedule.dtype):
+        if key_states.dtype != value_states.dtype:
+            raise ValueError(
+                f"Slot {slot} K/V dtype mismatch: K={key_states.dtype} != V={value_states.dtype}"
+            )
+        if self.schedule.dtype and str(key_states.dtype) != self.schedule.dtype:
             raise ValueError(
                 f"Slot {slot} dtype mismatch: K={key_states.dtype}, V={value_states.dtype} != pinned schedule dtype {self.schedule.dtype}"
             )
+        if self._slots:
+            existing_k, _ = next(iter(self._slots.values()))
+            if key_states.dtype != existing_k.dtype:
+                raise ValueError(
+                    f"Slot {slot} dtype mismatch: {key_states.dtype} != existing cache dtype {existing_k.dtype}"
+                )
+        elif self._tx_staged:
+            staged_k, _ = next(iter(self._tx_staged.values()))
+            if key_states.dtype != staged_k.dtype:
+                raise ValueError(
+                    f"Slot {slot} dtype mismatch: {key_states.dtype} != staged transaction dtype {staged_k.dtype}"
+                )
         if slot in self._slots:
             old_k, old_v = self._slots[slot]
             if old_k.shape[-2] != self._tx_snapshot_len:
@@ -271,13 +287,17 @@ class DepthIndexedKVCache(Cache):
         for slot, (k, v) in list(self._slots.items()):
             idx = beam_idx.to(k.device)
             self._slots[slot] = (k.index_select(0, idx).contiguous(), v.index_select(0, idx).contiguous())
-        for k in ("attention_mask", "position_ids"):
-            if k in self.metadata and isinstance(self.metadata[k], torch.Tensor):
-                t = self.metadata[k]
-                self.metadata[k] = t.index_select(0, beam_idx.to(t.device)).contiguous()
-        if "sequence_ids" in self.metadata and isinstance(self.metadata["sequence_ids"], list):
-            idxs = [int(i) for i in beam_idx.tolist()]
-            self.metadata["sequence_ids"] = [self.metadata["sequence_ids"][i] for i in idxs]
+        for k in ("attention_mask", "position_ids", "sequence_ids"):
+            if k in self.metadata:
+                val = self.metadata[k]
+                if isinstance(val, torch.Tensor):
+                    self.metadata[k] = val.index_select(0, beam_idx.to(val.device)).contiguous()
+                elif isinstance(val, list):
+                    idxs = [int(i) for i in beam_idx.tolist()]
+                    self.metadata[k] = [val[i] for i in idxs]
+                elif isinstance(val, tuple):
+                    idxs = [int(i) for i in beam_idx.tolist()]
+                    self.metadata[k] = tuple(val[i] for i in idxs)
 
     def batch_select_indices(self, indices: torch.Tensor) -> None:
         self.reorder_cache(indices.long())
@@ -288,11 +308,15 @@ class DepthIndexedKVCache(Cache):
                 k.repeat_interleave(repeats, dim=0).contiguous(),
                 v.repeat_interleave(repeats, dim=0).contiguous(),
             )
-        for k in ("attention_mask", "position_ids"):
-            if k in self.metadata and isinstance(self.metadata[k], torch.Tensor):
-                self.metadata[k] = self.metadata[k].repeat_interleave(repeats, dim=0).contiguous()
-        if "sequence_ids" in self.metadata and isinstance(self.metadata["sequence_ids"], list):
-            self.metadata["sequence_ids"] = [s for s in self.metadata["sequence_ids"] for _ in range(repeats)]
+        for k in ("attention_mask", "position_ids", "sequence_ids"):
+            if k in self.metadata:
+                val = self.metadata[k]
+                if isinstance(val, torch.Tensor):
+                    self.metadata[k] = val.repeat_interleave(repeats, dim=0).contiguous()
+                elif isinstance(val, list):
+                    self.metadata[k] = [s for s in val for _ in range(repeats)]
+                elif isinstance(val, tuple):
+                    self.metadata[k] = tuple(s for s in val for _ in range(repeats))
 
     def crop(self, max_length: int) -> None:
         if max_length < 0:
