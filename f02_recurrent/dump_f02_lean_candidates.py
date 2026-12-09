@@ -111,7 +111,7 @@ def main() -> None:
 
     base = AutoModelForCausalLM.from_pretrained(args.parent_dir, dtype=torch.bfloat16, attn_implementation="sdpa").to(device)
     base.eval()
-    ckpt_meta = json.loads((pathlib.Path(args.f02_ckpt_dir) / "f02_checkpoint_meta.json").read_text())
+    ckpt_meta = json.loads((pathlib.Path(args.f02_ckpt_dir) / "f02_wrapper_meta.json").read_text())
     wrapper = load_f02_checkpoint(base, args.f02_ckpt_dir, expected_parent_sha256=ckpt_meta["parent_fingerprint_sha256"]).to(device)
     wrapper.eval()
 

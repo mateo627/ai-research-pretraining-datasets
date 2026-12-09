@@ -1,20 +1,28 @@
 #!/usr/bin/env python3
 """
-F02-REC Stage P3 — Controlled Frozen-Parent Recurrent-Adapter Training Pilot.
+F02-REC Stage P3 — Audit-Hardened Controlled Frozen-Parent Recurrent-Adapter Pilot Trainer (v2).
 
-Implements §5 (Stage P3) of F02_MASTER_DIRECTIVE.md:
-  - Authenticates exact F01-SFT-5.5h parent (SHA-256 8194c654...) and FREEZES all
-    1,543,714,304 base weights.
-  - Trains ONLY declared small adapters/aggregator (196,608 – 198,145 params) on the
-    exact authorized F01 train-only mixture (85% masked proof SFT / 10% FineMath /
-    5% FineWeb-Edu, zero validation/dev/confirmation overlap).
-  - Supports clean matched-token AND matched-compute comparison between:
-      * arm_s_ctrl:            ordinary SFT adapter control (R=1, adapter_on_first_visit=True)
-      * arm_rec_plain:         recurrent plain_block (R=2, adapter on r>0 only -> R=1 exact F01)
-      * arm_rec_infiloop:      recurrent infiloop_scalar (R=2, adapter on r>0 only)
-      * arm_rec_infiloop_stars: infiloop_scalar + STARS FP32-shadow Jacobian penalty
-  - Evaluates held-out val_sft_proof BPB at R=1, 2, 4 before & after training and saves
-    an audited checkpoint via `save_f02_checkpoint()`.
+Fixes ALL blockers identified in GPT-6.2 Astra xhigh pre-launch audit (astra_p1_levelc_and_p2_audit.md):
+  1. Checkpoint save & reload contract: calls `save_f02_checkpoint(wrapper, ...)` using the
+     runtime `_parent_fingerprint(base)` (keeping disk `model.safetensors` SHA-256 as ancestry
+     metadata), verifies `f02_wrapper_meta.json` reload roundtrip, and asserts frozen base
+     fingerprint is byte-identical before & after training.
+  2. Exact token-weighted CE objective: pre-draws all `grad_accum` microbatches per optimizer
+     step, computes exact total post-shift supervised target count `N_sup`, and accumulates
+     exact `sum_ce / N_sup` (zero microbatch reweighting distortion!). Checks finite grad norm
+     before `opt.step()`.
+  3. Causal real-state STARS probe: runs STARS FP32-shadow JVP on the ACTUAL detached prelude
+     hidden state from the current batch with an explicit causal additive mask (zero future-token
+     visibility, zero random Gaussian states!), failing closed on any non-finite penalty/grad.
+  4. Complete matched-control suite & balanced R∈{2,4} depth schedule:
+       * arm_s_ctrl:            ordinary SFT adapter control (R=1, adapter_on_first_visit=True)
+       * arm_rec_plain:         plain block recurrence (R∈{2,4} balanced, adapter r>0 only)
+       * arm_rec_infiloop:      I-only (InfiLoop scalar aggregator, R∈{2,4} balanced)
+       * arm_rec_plain_stars:   J-only (plain block + causal STARS, R∈{2,4} balanced)
+       * arm_rec_infiloop_stars: combined (only for explicit separately labeled runs)
+  5. Unique run-ID output directory (never overwrites prior runs), per-stream realized token &
+     supervised token counts, exact step/depth/JVP/compute accounting, and fixed-step termination
+     (deterministic matched-token prefix; no wall-clock mid-update skew!).
 """
 
 from __future__ import annotations
@@ -41,9 +49,11 @@ if str(WORKTREE_ROOT) not in sys.path:
 from f02_recurrent import (
     F02RecurrentConfig,
     F02RecurrentQwen2ForCausalLM,
+    load_f02_checkpoint,
     save_f02_checkpoint,
     stars_jacobian_penalty,
 )
+from f02_recurrent.architecture import _parent_fingerprint
 
 PARENT_DIR = Path("/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_5p5h_final")
 EXPECTED_PARENT_SAFETENSORS_SHA = "8194c6541ff1a161a661b1e776e0a152d07caeb23ae2f4a1c8dc476f70828930"
@@ -62,16 +72,22 @@ def sha256_file(p: Path) -> str:
 
 
 class SimpleMemmapStream:
-    def __init__(self, tok_path: Path, mask_path: Optional[Path], seq_len: int, seed: int):
+    def __init__(self, name: str, tok_path: Path, mask_path: Optional[Path], seq_len: int, seed: int):
+        self.name = name
         self.toks = np.memmap(tok_path, dtype=np.uint32, mode="r")
         self.mask = np.memmap(mask_path, dtype=np.uint8, mode="r") if mask_path is not None else None
+        if self.mask is not None:
+            assert len(self.toks) == len(self.mask), f"Length mismatch on {name}"
         self.seq_len = seq_len
         self.n_chunks = len(self.toks) // seq_len
         self.rng = np.random.default_rng(seed)
         self.order = self.rng.permutation(self.n_chunks)
         self.ptr = 0
+        self.windows_drawn = 0
+        self.input_tokens = 0
+        self.shifted_supervised_tokens = 0
 
-    def next_one(self) -> Tuple[np.ndarray, np.ndarray]:
+    def next_one(self) -> Tuple[np.ndarray, np.ndarray, int]:
         if self.ptr >= self.n_chunks:
             self.order = self.rng.permutation(self.n_chunks)
             self.ptr = 0
@@ -84,7 +100,18 @@ class SimpleMemmapStream:
             y = np.where(m > 0, x, -100)
         else:
             y = x.copy()
-        return x, y
+        sup_shifted = int((y[1:] != -100).sum())
+        self.windows_drawn += 1
+        self.input_tokens += self.seq_len
+        self.shifted_supervised_tokens += sup_shifted
+        return x, y, sup_shifted
+
+
+def make_causal_additive_mask(seq_len: int, device: torch.device, dtype: torch.dtype) -> torch.Tensor:
+    """[1, 1, S, S] additive causal mask (0 on/below diagonal, -inf above diagonal)."""
+    m = torch.full((seq_len, seq_len), float("-inf"), device=device, dtype=dtype)
+    m = torch.triu(m, diagonal=1)
+    return m.unsqueeze(0).unsqueeze(0)
 
 
 def eval_val_sft_bpb(
@@ -122,31 +149,52 @@ def eval_val_sft_bpb(
                     tot_bytes += len(tok.decode(ids, skip_special_tokens=False).encode("utf-8"))
             nll = tot_nll / max(tot_tok, 1)
             bpb = (tot_nll / math.log(2.0)) / max(tot_bytes, 1)
-            out[f"R{r}"] = {"nll_nats": round(nll, 5), "ppl": round(math.exp(min(nll, 20.0)), 4), "bpb": round(bpb, 5)}
+            out[f"R{r}"] = {"nll_nats": round(nll, 5), "ppl": round(math.exp(min(nll, 20.0)), 4), "bpb": round(bpb, 5), "masked_tokens": tot_tok}
     wrapper.train()
     return out
+
+
+def compute_prelude_hidden(
+    base: AutoModelForCausalLM,
+    input_ids: torch.Tensor,
+    core_start: int,
+) -> Tuple[torch.Tensor, Tuple[torch.Tensor, torch.Tensor]]:
+    """Run frozen prelude layers [0, core_start) under no_grad to obtain real core-entry hidden states."""
+    with torch.no_grad():
+        bsz, slen = input_ids.shape
+        pos_ids = torch.arange(slen, device=input_ids.device).unsqueeze(0).expand(bsz, -1)
+        h = base.model.embed_tokens(input_ids)
+        pos_emb = base.model.rotary_emb(h, pos_ids)
+        causal_mask = make_causal_additive_mask(slen, h.device, h.dtype)
+        for li in range(core_start):
+            layer_out = base.model.layers[li](
+                h, attention_mask=causal_mask, position_ids=pos_ids, position_embeddings=pos_emb
+            )
+            h = layer_out[0] if isinstance(layer_out, tuple) else layer_out
+    return h.detach(), pos_emb
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument(
         "--arm-preset",
-        choices=["arm_s_ctrl", "arm_rec_plain", "arm_rec_infiloop", "arm_rec_infiloop_stars"],
+        choices=["arm_s_ctrl", "arm_rec_plain", "arm_rec_infiloop", "arm_rec_plain_stars", "arm_rec_infiloop_stars"],
         required=True,
     )
     ap.add_argument("--out-dir", required=True)
-    ap.add_argument("--max-steps", type=int, default=250)
-    ap.add_argument("--max-minutes", type=float, default=25.0)
+    ap.add_argument("--run-id", default=None, help="Unique run ID subdirectory (default: preset_timestamp)")
+    ap.add_argument("--max-steps", type=int, default=120)
     ap.add_argument("--seq-len", type=int, default=2048)
     ap.add_argument("--micro-batch", type=int, default=4)
     ap.add_argument("--grad-accum", type=int, default=8)
-    ap.add_argument("--lr", type=float, default=2e-4)
-    ap.add_argument("--weight-decay", type=float, default=0.01)
-    ap.add_argument("--stars-coeff", type=float, default=1e-3)
-    ap.add_argument("--stars-every", type=int, default=5)
+    ap.add_argument("--lr", type=float, default=1e-4, help="Constant LR per spec §7 (default 1e-4)")
+    ap.add_argument("--weight-decay", type=float, default=0.0, help="Weight decay per spec §7 (default 0.0)")
+    ap.add_argument("--depth-schedule", choices=["fixed2", "balanced24"], default="balanced24")
+    ap.add_argument("--stars-coeff", type=float, default=0.01)
+    ap.add_argument("--stars-probe-tokens", type=int, default=32)
     ap.add_argument("--seed", type=int, default=2026)
-    ap.add_argument("--parent-dir", type=str, default=str(PARENT_DIR), help="Parent checkpoint dir (default: pre-registered F01-SFT-5.5h)")
-    ap.add_argument("--allow-followup-parent", action="store_true", help="Required if --parent-dir differs from pre-registered F01-SFT-5.5h")
+    ap.add_argument("--parent-dir", type=str, default=str(PARENT_DIR))
+    ap.add_argument("--allow-followup-parent", action="store_true")
     args = ap.parse_args()
 
     t0 = time.time()
@@ -155,13 +203,12 @@ def main() -> None:
     torch.cuda.manual_seed_all(args.seed)
 
     parent_dir = Path(args.parent_dir)
-    obs_sha = sha256_file(parent_dir / "model.safetensors")
-    is_preregistered = (parent_dir.resolve() == PARENT_DIR.resolve())
-    if is_preregistered:
-        assert obs_sha == EXPECTED_PARENT_SAFETENSORS_SHA, f"Parent SHA mismatch: {obs_sha}"
+    obs_disk_sha = sha256_file(parent_dir / "model.safetensors")
+    is_prereg = parent_dir.resolve() == PARENT_DIR.resolve()
+    if is_prereg:
+        assert obs_disk_sha == EXPECTED_PARENT_SAFETENSORS_SHA, f"Parent SHA mismatch: {obs_disk_sha}"
     else:
         assert args.allow_followup_parent, "Refusing non-preregistered parent without --allow-followup-parent!"
-        print(f"  [FOLLOWUP ARM] Using explicitly labeled follow-up parent: {parent_dir} (SHA={obs_sha[:16]}...)", flush=True)
 
     tok = AutoTokenizer.from_pretrained(str(parent_dir), use_fast=True)
     base = AutoModelForCausalLM.from_pretrained(
@@ -170,155 +217,254 @@ def main() -> None:
     for p in base.parameters():
         p.requires_grad_(False)
     base.eval()
+    base_fp_before = _parent_fingerprint(base)
 
     if args.arm_preset == "arm_s_ctrl":
         rec_cfg = F02RecurrentConfig(
             arm="plain_block", core_start=12, core_end=16, enabled_depths=(1,), default_R=1,
             use_lora_adapters=True, lora_rank=8, adapter_on_first_visit=True,
         )
-        train_R = 1
         eval_depths = (1,)
         use_stars = False
+        is_recurrent = False
     elif args.arm_preset == "arm_rec_plain":
         rec_cfg = F02RecurrentConfig(
             arm="plain_block", core_start=12, core_end=16, enabled_depths=(1, 2, 4), default_R=2,
             use_lora_adapters=True, lora_rank=8, adapter_on_first_visit=False,
         )
-        train_R = 2
         eval_depths = (1, 2, 4)
         use_stars = False
+        is_recurrent = True
     elif args.arm_preset == "arm_rec_infiloop":
         rec_cfg = F02RecurrentConfig(
             arm="infiloop_scalar", core_start=12, core_end=16, enabled_depths=(1, 2, 4), default_R=2,
             use_lora_adapters=True, lora_rank=8, adapter_on_first_visit=False,
         )
-        train_R = 2
         eval_depths = (1, 2, 4)
         use_stars = False
+        is_recurrent = True
+    elif args.arm_preset == "arm_rec_plain_stars":
+        rec_cfg = F02RecurrentConfig(
+            arm="plain_block", core_start=12, core_end=16, enabled_depths=(1, 2, 4), default_R=2,
+            use_lora_adapters=True, lora_rank=8, adapter_on_first_visit=False,
+        )
+        eval_depths = (1, 2, 4)
+        use_stars = True
+        is_recurrent = True
     else:
         rec_cfg = F02RecurrentConfig(
             arm="infiloop_scalar", core_start=12, core_end=16, enabled_depths=(1, 2, 4), default_R=2,
             use_lora_adapters=True, lora_rank=8, adapter_on_first_visit=False,
         )
-        train_R = 2
         eval_depths = (1, 2, 4)
         use_stars = True
+        is_recurrent = True
 
     wrapper = F02RecurrentQwen2ForCausalLM(base, rec_cfg).to(device)
     trainable = [p for p in wrapper.parameters() if p.requires_grad]
+    trainable_names = [n for n, p in wrapper.named_parameters() if p.requires_grad]
     n_trainable = sum(p.numel() for p in trainable)
+    assert all(not n.startswith("base_model.") for n in trainable_names), "Base model parameter leaked into trainables!"
+
     print(
-        f"=== F02-REC P3 PILOT [{args.arm_preset}] | train_R={train_R} | trainable={n_trainable:,} | stars={use_stars} ===",
+        f"=== F02-REC P3 v2 [{args.arm_preset}] | steps={args.max_steps} | depth={args.depth_schedule if is_recurrent else 'R=1'} "
+        f"| trainable={n_trainable:,} | stars={use_stars} | lr={args.lr} wd={args.weight_decay} ===",
         flush=True,
     )
 
     val_before = eval_val_sft_bpb(wrapper, tok, eval_depths, device=device)
     print(f"  [Before] val_sft_proof={val_before}", flush=True)
 
-    # Streams: 85% masked proof SFT / 10% FineMath / 5% FineWeb-Edu
-    s_sft = SimpleMemmapStream(DATA_DIR / "sft_train_tokens.bin", DATA_DIR / "sft_train_mask.bin", args.seq_len, args.seed + 1)
-    s_math = SimpleMemmapStream(DATA_DIR / "hf_finemath4_train.bin", None, args.seq_len, args.seed + 2)
-    s_web = SimpleMemmapStream(DATA_DIR / "hf_finewebedu_train.bin", None, args.seq_len, args.seed + 3)
+    # Exact 85/10/5 F01 train-only streams
+    s_sft = SimpleMemmapStream("lean4_proof_sft", DATA_DIR / "sft_train_tokens.bin", DATA_DIR / "sft_train_mask.bin", args.seq_len, args.seed + 1)
+    s_math = SimpleMemmapStream("finemath4_replay", DATA_DIR / "hf_finemath4_train.bin", None, args.seq_len, args.seed + 2)
+    s_web = SimpleMemmapStream("finewebedu_replay", DATA_DIR / "hf_finewebedu_train.bin", None, args.seq_len, args.seed + 3)
     mix_rng = np.random.default_rng(args.seed + 10)
+    depth_rng = np.random.default_rng(args.seed + 99)
     streams = [s_sft, s_math, s_web]
     probs = np.array([0.85, 0.10, 0.05], dtype=np.float64)
+
+    # Pre-build balanced paired R∈{2,4} depth schedule across all steps (per spec §7)
+    step_depths: List[int] = []
+    if not is_recurrent:
+        step_depths = [1] * args.max_steps
+    elif args.depth_schedule == "fixed2":
+        step_depths = [2] * args.max_steps
+    else:
+        for _ in range((args.max_steps + 1) // 2):
+            pair = [2, 4]
+            if depth_rng.random() < 0.5:
+                pair.reverse()
+            step_depths.extend(pair)
+        step_depths = step_depths[: args.max_steps]
 
     opt = torch.optim.AdamW(trainable, lr=args.lr, weight_decay=args.weight_decay, betas=(0.9, 0.95))
     wrapper.train()
     base.eval()
 
     total_tokens = 0
-    supervised_tokens = 0
+    total_sup_tokens = 0
+    total_layer_tok_units = 0
+    jvp_probes_run = 0
     history = []
-    step = 0
+    t_train0 = time.time()
 
     for step in range(1, args.max_steps + 1):
-        if (time.time() - t0) / 60.0 >= args.max_minutes:
-            print(f"  [TIME CAP] Stopping cleanly at step {step - 1} ({(time.time()-t0)/60.0:.2f} min)", flush=True)
-            step -= 1
-            break
-
-        # Cosine LR with 10-step linear warmup
-        if step <= 10:
-            cur_lr = args.lr * (step / 10.0)
-        else:
-            prog = (step - 10) / max(args.max_steps - 10, 1)
-            cur_lr = args.lr * (0.1 + 0.9 * 0.5 * (1.0 + math.cos(math.pi * min(prog, 1.0))))
-        for pg in opt.param_groups:
-            pg["lr"] = cur_lr
-
+        step_R = step_depths[step - 1]
         opt.zero_grad(set_to_none=True)
-        step_loss = 0.0
-        step_sup = 0
 
+        # Pre-draw ALL grad_accum microbatches to compute exact update-level supervised denominator N_sup!
+        mb_list: List[Tuple[np.ndarray, np.ndarray]] = []
+        step_sup_total = 0
         for _ in range(args.grad_accum):
             xs, ys = [], []
             choices = mix_rng.choice(3, size=args.micro_batch, p=probs)
             for c in choices:
-                x, y = streams[int(c)].next_one()
-                if np.all(y == -100):
-                    x, y = streams[0].next_one()
+                x, y, sup_n = streams[int(c)].next_one()
+                if sup_n == 0:
+                    for _retry in range(8):
+                        x, y, sup_n = streams[0].next_one()
+                        if sup_n > 0:
+                            break
                 xs.append(x)
                 ys.append(y)
-            xt = torch.from_numpy(np.stack(xs)).to(device, non_blocking=True)
-            yt = torch.from_numpy(np.stack(ys)).to(device, non_blocking=True)
-            sup_n = int((yt[:, 1:] != -100).sum().item())
-            total_tokens += int(xt.numel())
-            supervised_tokens += sup_n
-            step_sup += sup_n
+                step_sup_total += sup_n
+            mb_list.append((np.stack(xs), np.stack(ys)))
 
-            out = wrapper(input_ids=xt, labels=yt, use_cache=False, R=train_R)
-            loss = out.loss / float(args.grad_accum)
-            assert torch.isfinite(loss), f"Non-finite loss at step {step}!"
-            loss.backward()
-            step_loss += float(loss.item())
+        assert step_sup_total > 0, f"Zero post-shift supervised tokens at step {step}!"
+        step_ce_sum = 0.0
+
+        for x_np, y_np in mb_list:
+            xt = torch.from_numpy(x_np).to(device, non_blocking=True)
+            yt = torch.from_numpy(y_np).to(device, non_blocking=True)
+            total_tokens += int(xt.numel())
+            total_layer_tok_units += int(xt.numel()) * (24 + 4 * step_R)
+
+            logits = wrapper(input_ids=xt, use_cache=False, R=step_R).logits
+            shift_logits = logits[:, :-1, :].float()
+            shift_labels = yt[:, 1:]
+            ce_sum = F.cross_entropy(
+                shift_logits.reshape(-1, shift_logits.size(-1)),
+                shift_labels.reshape(-1),
+                ignore_index=-100,
+                reduction="sum",
+            )
+            mb_loss = ce_sum / float(step_sup_total)
+            assert torch.isfinite(mb_loss), f"Non-finite CE loss at step {step}!"
+            mb_loss.backward()
+            step_ce_sum += float(ce_sum.item())
+
+        total_sup_tokens += step_sup_total
+        step_ce_mean = step_ce_sum / float(step_sup_total)
 
         stars_val = None
-        if use_stars and (step % args.stars_every == 0):
-            # Lightweight FP32-shadow STARS contraction probe on real hidden probe
-            h_p = torch.randn(1, 16, int(base.config.hidden_size), device=device, dtype=torch.float32) * 0.5
-            pos_p = torch.arange(16, device=device).unsqueeze(0)
-            pe_p = base.model.rotary_emb(h_p.to(torch.bfloat16), pos_p)
+        if use_stars:
+            # Causal FP32-shadow STARS probe on REAL detached prelude hidden states from microbatch 0!
+            x_probe = torch.from_numpy(mb_list[0][0][:1, : args.stars_probe_tokens]).to(device)
+            h_real, _ = compute_prelude_hidden(base, x_probe, rec_cfg.core_start)
+            h_f32 = h_real.to(torch.float32)
+            slen_p = h_f32.shape[1]
+            pos_p = torch.arange(slen_p, device=device).unsqueeze(0)
+            # Pure FP32 rotary embeddings & explicit causal mask (zero future-token visibility!)
+            pe_raw = base.model.rotary_emb(h_real, pos_p)
+            pe_f32 = (pe_raw[0].to(torch.float32), pe_raw[1].to(torch.float32))
+            causal_f32 = make_causal_additive_mask(slen_p, device, torch.float32)
+
             pen, raw_sq = stars_jacobian_penalty(
-                lambda h: wrapper.core_block_fp32_shadow_forward(h, None, pe_p, use_adapters=True),
-                h_p,
+                lambda h: wrapper.core_block_fp32_shadow_forward(h, causal_f32, pe_f32, use_adapters=True),
+                h_f32,
                 seed=args.seed + step,
                 coeff=args.stars_coeff,
             )
-            if torch.isfinite(pen):
-                pen.backward()
-                stars_val = float(raw_sq.item())
+            assert torch.isfinite(pen) and torch.isfinite(raw_sq), f"Non-finite STARS penalty at step {step}!"
+            pen.backward()
+            stars_val = float(raw_sq.item())
+            jvp_probes_run += 1
 
+        # Fail closed on any non-finite gradient before clipping/stepping!
+        for p in trainable:
+            if p.grad is not None and not torch.isfinite(p.grad).all():
+                raise FloatingPointError(f"Non-finite gradient detected at step {step}!")
         grad_norm = float(torch.nn.utils.clip_grad_norm_(trainable, 1.0).item())
+        assert math.isfinite(grad_norm), f"Non-finite grad_norm={grad_norm} at step {step}!"
         opt.step()
 
-        if step == 1 or step % 25 == 0 or step == args.max_steps:
-            elapsed_m = (time.time() - t0) / 60.0
+        if step == 1 or step % 20 == 0 or step == args.max_steps:
+            elapsed_m = (time.time() - t_train0) / 60.0
             print(
-                f"  step={step:4d}/{args.max_steps} | loss={step_loss:.4f} | lr={cur_lr:.2e} | "
-                f"gnorm={grad_norm:.3f} | stars={stars_val} | tok={total_tokens:,} | {elapsed_m:.2f}m",
+                f"  step={step:4d}/{args.max_steps} R={step_R} | ce={step_ce_mean:.4f} | gnorm={grad_norm:.3f} "
+                f"| stars={stars_val} | sup_tok={total_sup_tokens:,} | {elapsed_m:.2f}m",
                 flush=True,
             )
-            history.append({"step": step, "loss": round(step_loss, 5), "lr": cur_lr, "grad_norm": round(grad_norm, 4), "stars_raw": stars_val})
+            history.append(
+                {
+                    "step": step,
+                    "R": step_R,
+                    "ce_exact": round(step_ce_mean, 5),
+                    "grad_norm": round(grad_norm, 4),
+                    "stars_raw": round(stars_val, 5) if stars_val is not None else None,
+                    "step_sup_tokens": step_sup_total,
+                }
+            )
+
+    train_sec = time.time() - t_train0
+    # Assert frozen base fingerprint bit-identical after training!
+    base_fp_after = _parent_fingerprint(base)
+    assert base_fp_after == base_fp_before, "CRITICAL: Frozen base weights mutated during P3 training!"
 
     val_after = eval_val_sft_bpb(wrapper, tok, eval_depths, device=device)
     print(f"  [After]  val_sft_proof={val_after}", flush=True)
 
-    out_dir = Path(args.out_dir) / args.arm_preset
+    run_id = args.run_id or f"{args.arm_preset}_{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}"
+    out_dir = Path(args.out_dir) / run_id
     out_dir.mkdir(parents=True, exist_ok=True)
-    ckpt_meta = save_f02_checkpoint(wrapper, str(out_dir / "checkpoint"), parent_sha256=obs_sha)
+    ckpt_dir = out_dir / "checkpoint"
+    # Save via audited saver using runtime parent fingerprint (NOT safetensors disk SHA!)
+    ckpt_meta = save_f02_checkpoint(wrapper, str(ckpt_dir))
+
+    # Immediate reload smoke verification through load_f02_checkpoint!
+    w_reload = load_f02_checkpoint(base, str(ckpt_dir), expected_parent_sha256=ckpt_meta["parent_fingerprint_sha256"]).to(device)
+    w_reload.eval()
+    wrapper.eval()
+    x_chk = torch.tensor([[10, 20, 30, 40]], device=device, dtype=torch.long)
+    chk_R = 1 if not is_recurrent else 2
+    with torch.no_grad():
+        assert torch.equal(
+            wrapper(input_ids=x_chk, use_cache=False, R=chk_R).logits,
+            w_reload(input_ids=x_chk, use_cache=False, R=chk_R).logits,
+        ), "Save/reload roundtrip mismatch!"
+    del w_reload
 
     summary = {
-        "schema_version": "f02-rec-p3-pilot-v1",
+        "schema_version": "f02-rec-p3-pilot-v2-audit-hardened",
         "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "run_id": run_id,
         "arm_preset": args.arm_preset,
-        "train_R": train_R,
-        "steps_completed": step,
-        "elapsed_sec": round(time.time() - t0, 2),
+        "depth_schedule": args.depth_schedule if is_recurrent else "R=1",
+        "step_depths_counts": {str(r): step_depths.count(r) for r in sorted(set(step_depths))},
+        "steps_completed": args.max_steps,
+        "train_sec": round(train_sec, 2),
+        "total_elapsed_sec": round(time.time() - t0, 2),
         "total_tokens": total_tokens,
-        "supervised_tokens": supervised_tokens,
+        "total_shifted_supervised_tokens": total_sup_tokens,
+        "total_layer_token_units": total_layer_tok_units,
+        "jvp_probes_run": jvp_probes_run,
         "trainable_params": n_trainable,
-        "parent_model_safetensors_sha256": obs_sha,
+        "trainable_param_names": trainable_names,
+        "is_preregistered_parent": is_prereg,
+        "parent_dir": str(parent_dir),
+        "parent_model_safetensors_sha256": obs_disk_sha,
+        "parent_runtime_fingerprint_sha256": base_fp_before,
+        "base_frozen_bit_identical_after_training": True,
+        "reload_roundtrip_byte_identical": True,
+        "realized_streams": {
+            s.name: {
+                "windows": s.windows_drawn,
+                "input_tokens": s.input_tokens,
+                "shifted_supervised_tokens": s.shifted_supervised_tokens,
+            }
+            for s in streams
+        },
         "val_before": val_before,
         "val_after": val_after,
         "checkpoint_meta": ckpt_meta,
@@ -326,7 +472,7 @@ def main() -> None:
     }
     with open(out_dir / "p3_training_summary.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
-    print(f"=== F02-REC P3 [{args.arm_preset}] COMPLETE -> {out_dir} ===", flush=True)
+    print(f"=== F02-REC P3 v2 [{run_id}] COMPLETE (reload verified!) -> {out_dir} ===", flush=True)
 
 
 if __name__ == "__main__":
