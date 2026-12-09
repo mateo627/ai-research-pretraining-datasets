@@ -57,8 +57,8 @@ def _preflight_chunk(args: Tuple[List[dict], str]) -> List[Dict[str, Any]]:
         "#eval show CommandElabM Unit from do",
     ]
     for idx, t in enumerate(chunk):
-        ty_json = json.dumps(t["target_type_str"])
-        tid_json = json.dumps(t["target_id"])
+        ty_json = json.dumps(t["target_type_str"], ensure_ascii=False)
+        tid_json = json.dumps(t["target_id"], ensure_ascii=False)
         lines.append(f"  do")
         lines.append(f"    let src := \"def _pf_{idx} : Prop := (\" ++ {ty_json} ++ \")\"")
         lines.append(f"    let env ← getEnv")

@@ -813,21 +813,121 @@ def run_section5_level_a() -> Dict[str, Any]:
             corrupt_rejected = True
         assert corrupt_rejected, "Loader failed to reject corrupted wrapper state!"
 
-    # 7. Deterministic seeded generation (greedy & sampled T=0.7, p=0.95)
+    # 7. Deterministic native R=1 generation (greedy & sampled T=0.7, p=0.95) + R=2 generation + Astra audit regressions
     base_gen = make_tiny_qwen2(seed=17, dtype=torch.float32)
-    w_gen = F02RecurrentQwen2ForCausalLM(base_gen, F02RecurrentConfig(arm="infiloop_scalar", core_start=1, core_end=3, enabled_depths=(1, 2, 4)))
+    w_gen = F02RecurrentQwen2ForCausalLM(base_gen, F02RecurrentConfig(arm="infiloop_scalar", core_start=1, core_end=3, enabled_depths=(1, 2, 4), use_lora_adapters=True))
+    with torch.no_grad():
+        w_gen.aggregator.query.fill_(0.25)
+        w_gen.core_adapters[0].q_B.fill_(0.05)
+
+    # 7A. Native parent vs wrapper.generate(R=1) MUST be byte-identical for BOTH greedy AND sampled at seeds 17 & 2026!
+    for gseed in (17, 2026):
+        for do_s in (False, True):
+            gen_kw = dict(max_new_tokens=8, do_sample=do_s, return_dict_in_generate=True, output_scores=True, pad_token_id=0, eos_token_id=1)
+            if do_s:
+                gen_kw.update(temperature=0.7, top_p=0.95, top_k=0)
+            torch.manual_seed(gseed)
+            out_parent = base_gen.generate(tok_8, **gen_kw)
+            torch.manual_seed(gseed)
+            out_wrap = w_gen.generate(tok_8, R=1, **gen_kw)
+            assert torch.equal(out_parent.sequences, out_wrap.sequences), f"R=1 generate mismatch seed={gseed} sample={do_s}"
+            for sp, sw in zip(out_parent.scores, out_wrap.scores):
+                assert torch.equal(sp, sw), f"R=1 generate scores mismatch seed={gseed} sample={do_s}"
+
+    # 7B. Generic forward preserves logits_to_keep=1 and return_dict=False
+    with torch.no_grad():
+        p_keep = base_gen(input_ids=tok_8, logits_to_keep=1, use_cache=False).logits
+        w_keep = w_gen(input_ids=tok_8, logits_to_keep=1, use_cache=False, R=1, force_generic_one_pass=True).logits
+        assert p_keep.shape == w_keep.shape == (1, 1, 257)
+        p_tup = base_gen(input_ids=tok_8, return_dict=False, use_cache=False)
+        w_tup = w_gen(input_ids=tok_8, return_dict=False, use_cache=False, R=1, force_generic_one_pass=True)
+        assert isinstance(p_tup, tuple) and isinstance(w_tup, tuple) and p_tup[0].shape == w_tup[0].shape
+
+    # 7C. Concurrent/interleaved R=2 adapter call MUST NOT leak into simultaneous R=1 call on shared parent!
+    with torch.no_grad():
+        ref_r1_clean = base_gen(input_ids=tok_8, use_cache=False).logits
+        interleaved_err = [None]
+        def _interleave_hook(layer_i, loop_r):
+            if layer_i == 1 and loop_r == 1:
+                o_conc = w_gen(input_ids=tok_8, use_cache=False, R=1).logits
+                interleaved_err[0] = float((o_conc - ref_r1_clean).abs().max().item())
+        _ = w_gen(input_ids=tok_8, use_cache=False, R=2, trace_hook=_interleave_hook)
+        assert interleaved_err[0] == 0.0, f"Concurrent adapter leak into R=1: {interleaved_err[0]}"
+
+    # 7D. Cache identity (second parent rejection) & tx append-width enforcement
+    base_other = make_tiny_qwen2(seed=99, dtype=torch.float32)
+    w_other = F02RecurrentQwen2ForCausalLM(base_other, F02RecurrentConfig(arm="infiloop_scalar", core_start=1, core_end=3, enabled_depths=(1, 2, 4)))
+    c_m1 = w_gen.new_cache(2)
+    with torch.no_grad():
+        _ = w_gen(input_ids=tok_8[:, :3], cache=c_m1, use_cache=True, R=2)
+    cross_model_rejected = False
+    try:
+        w_other(input_ids=tok_8[:, 3:4], cache=c_m1, use_cache=True, R=2)
+    except ValueError:
+        cross_model_rejected = True
+    assert cross_model_rejected, "Cache failed to reject different parent model!"
+
+    c_tx = w_gen.new_cache(2)
+    c_tx.begin_transaction(2)
+    tx_width_rejected = False
+    try:
+        c_tx.stage_update_slot(0, 0, torch.zeros(1, 2, 1, 16), torch.zeros(1, 2, 1, 16))
+    except ValueError:
+        tx_width_rejected = True
+    c_tx.abort_transaction()
+    assert tx_width_rejected, "Cache failed to reject append width != tx_q_len!"
+
+    # 7E. Checkpoint config-drift rejection (rms_norm_eps 1e-6 -> 1e-2)
+    with tempfile.TemporaryDirectory(prefix="f02_cfgdrift_") as tmpd2:
+        save_f02_checkpoint(w_gen, tmpd2)
+        base_drift = copy.deepcopy(base_gen)
+        base_drift.config.rms_norm_eps = 1e-2
+        cfg_drift_rejected = False
+        try:
+            load_f02_checkpoint(base_drift, tmpd2)
+        except ValueError:
+            cfg_drift_rejected = True
+        assert cfg_drift_rejected, "Checkpoint loader failed to reject rms_norm_eps drift!"
+
+    # 7F. InfiLoop RMS overflow guard ([1e20, 1e20] must raise FloatingPointError) & STARS 1e-13 small-gain accuracy
+    agg_ov = InfiLoopLogAggregator(hidden_size=2)
+    with torch.no_grad():
+        agg_ov.query.fill_(1.0)
+    ov_rejected = False
+    try:
+        agg_ov.score_proposal(torch.tensor([[1e20, 1e20]], dtype=torch.float32))
+    except FloatingPointError:
+        ov_rejected = True
+    assert ov_rejected, "InfiLoop failed to reject overflowing z^2!"
+
+    _, p_small = stars_jacobian_penalty(lambda x: x * 1e-13, torch.zeros(1, 1, 4), seed=17, coeff=1.0)
+    assert abs(float(p_small.item()) - 1e-26) <= 1e-28, f"STARS small-gain distorted: {p_small.item()}"
+
+    # 7G. BF16 STARS FP32-shadow probe reaches all trainable adapters cleanly!
+    base_bf_st = make_tiny_qwen2(seed=17, dtype=torch.bfloat16)
+    for p in base_bf_st.parameters():
+        p.requires_grad_(False)
+    w_bf_st = F02RecurrentQwen2ForCausalLM(base_bf_st, F02RecurrentConfig(arm="plain_block", core_start=1, core_end=3, enabled_depths=(1, 2, 4), use_lora_adapters=True))
+    with torch.no_grad():
+        for ad in w_bf_st.core_adapters:
+            ad.q_B.fill_(0.05)
+            ad.o_B.fill_(0.05)
+    pos_s = torch.arange(4).unsqueeze(0)
+    h_in_s = torch.randn(1, 4, 64, dtype=torch.float32)
+    pe_s = base_bf_st.model.rotary_emb(h_in_s.to(torch.bfloat16), pos_s)
+    pen_bf, _ = stars_jacobian_penalty(
+        lambda h: w_bf_st.core_block_fp32_shadow_forward(h, None, pe_s, use_adapters=True),
+        h_in_s, seed=17, coeff=0.01,
+    )
+    pen_bf.backward()
+    assert all(p.grad is not None and torch.isfinite(p.grad).all() and float(p.grad.abs().max()) > 0 for p in w_bf_st.core_adapters.parameters())
+
     for do_s in (False, True):
         g1 = w_gen.generate_f02(tok_8, R=2, max_new_tokens=8, do_sample=do_s, temperature=0.7, top_p=0.95, seed=2026, use_cache=True, return_scores=True)
         g2 = w_gen.generate_f02(tok_8, R=2, max_new_tokens=8, do_sample=do_s, temperature=0.7, top_p=0.95, seed=2026, use_cache=True, return_scores=True)
         assert torch.equal(g1["sequences"], g2["sequences"]), f"Non-deterministic generation do_sample={do_s}"
         for s1, s2 in zip(g1["scores"], g2["scores"]):
             assert torch.equal(s1, s2)
-    # R=1 greedy generation matches native parent bypass
-    g_nat = F02RecurrentQwen2ForCausalLM(base_gen, F02RecurrentConfig(arm="native", core_start=1, core_end=3, enabled_depths=(1,))).generate_f02(
-        tok_8, R=1, max_new_tokens=8, do_sample=False, use_cache=True, return_scores=True
-    )
-    g_wrap1 = w_gen.generate_f02(tok_8, R=1, max_new_tokens=8, do_sample=False, use_cache=True, return_scores=True)
-    assert torch.equal(g_nat["sequences"], g_wrap1["sequences"])
 
     print(f"  [§5 Level A PASS] All 10 dtype×arm cells + BF16/FP32 + grad_err={max_grad_err:.2e} + save/reload + generation", flush=True)
     return {
@@ -905,9 +1005,18 @@ def run_section5_level_b() -> Dict[str, Any]:
             F02RecurrentConfig(arm=arm, core_start=12, core_end=16, enabled_depths=(1, 2, 4), use_lora_adapters=True, lora_rank=8),
         )
         with torch.no_grad():
-            # R=1 byte-identical bypass
+            # R=1 byte-identical bypass (forward + native sampled generation at seeds 17 & 2026!)
             assert torch.equal(w(input_ids=x1, use_cache=False, R=1).logits, ref_x1)
             assert torch.equal(w(input_ids=x4, attention_mask=mask4, position_ids=pos4, use_cache=False, R=1).logits, ref_x4)
+            for gseed in (17, 2026):
+                gkw = dict(max_new_tokens=3, do_sample=True, temperature=0.7, top_p=0.95, top_k=0, pad_token_id=0, eos_token_id=1, return_dict_in_generate=True, output_scores=True)
+                torch.manual_seed(gseed)
+                gp = real_base.generate(x4, **gkw)
+                torch.manual_seed(gseed)
+                gw = w.generate(x4, R=1, **gkw)
+                assert torch.equal(gp.sequences, gw.sequences), f"28-layer BF16 R=1 sampled gen mismatch {arm} seed={gseed}"
+                for sp, sw in zip(gp.scores, gw.scores):
+                    assert torch.equal(sp, sw)
 
             # R=2 full vs cached 2+2 chunked parity
             full_r2 = w(input_ids=x4, attention_mask=mask4, position_ids=pos4, use_cache=False, R=2).logits

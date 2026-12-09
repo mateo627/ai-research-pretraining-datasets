@@ -137,11 +137,18 @@ class AppendOnlyAttemptLedger:
                 for raw in f:
                     if not raw.strip():
                         continue
+                    if not raw.endswith(b"\n"):
+                        raise RuntimeError("Truncated/unterminated JSONL line in ledger!")
                     rec = json.loads(raw.decode("utf-8"))
                     if rec["identity"]["prev_event_hash"] != self._last_hash:
                         raise RuntimeError("Ledger hash chain broken on reload!")
-                    self._last_hash = hashlib.sha256(raw.rstrip(b"\n")).hexdigest()
-                    self._seen_keys.add(self._record_key(rec))
+                    validate_attempt_record(rec)
+                    key = self._record_key(rec)
+                    if key in self._seen_keys:
+                        raise RuntimeError(f"Duplicate ledger key on reload: {key}")
+                    # Hash exact line bytes INCLUDING trailing LF per Appendix A!
+                    self._last_hash = hashlib.sha256(raw).hexdigest()
+                    self._seen_keys.add(key)
 
     @staticmethod
     def _record_key(rec: Dict[str, Any]) -> tuple:
@@ -165,10 +172,10 @@ class AppendOnlyAttemptLedger:
         key = self._record_key(rec)
         if key in self._seen_keys:
             raise ValueError(f"Duplicate attempt ledger key: {key}")
-        line_bytes = json.dumps(rec, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        line_bytes = json.dumps(rec, sort_keys=True, separators=(",", ":")).encode("utf-8") + b"\n"
         ev_hash = hashlib.sha256(line_bytes).hexdigest()
         with open(self.path, "ab") as f:
-            f.write(line_bytes + b"\n")
+            f.write(line_bytes)
             f.flush()
             os.fsync(f.fileno())
         self._last_hash = ev_hash

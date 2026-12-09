@@ -26,6 +26,8 @@ class DepthSchedule:
     core_start: int
     core_end: int  # exclusive
     R: int
+    model_fingerprint: str = ""
+    dtype: str = ""
 
     def __post_init__(self):
         if not isinstance(self.R, int) or isinstance(self.R, bool) or self.R < 1:
@@ -118,7 +120,7 @@ class DepthIndexedKVCache(Cache):
     def __init__(self, schedule: DepthSchedule, metadata: Optional[Dict[str, Any]] = None):
         # Do not call super().__init__ with layers list since we manage explicit (i, r) slots
         self.schedule = schedule
-        self.metadata: Dict[str, Any] = dict(metadata or {})
+        self.metadata: Dict[str, Any] = self._deepcopy_metadata(metadata or {})
         self.ordered_keys: List[Tuple[int, int]] = schedule.execution_trace()
         self._slots: Dict[Tuple[int, int], Tuple[torch.Tensor, torch.Tensor]] = {}
         self._seq_len: int = 0
@@ -129,6 +131,14 @@ class DepthIndexedKVCache(Cache):
         self._tx_staged: Dict[Tuple[int, int], Tuple[torch.Tensor, torch.Tensor]] = {}
         # Compatibility attributes expected by transformers helpers
         self.layers = []
+
+    @staticmethod
+    def _deepcopy_metadata(meta: Dict[str, Any]) -> Dict[str, Any]:
+        import copy
+        out: Dict[str, Any] = {}
+        for k, v in meta.items():
+            out[k] = v.clone() if isinstance(v, torch.Tensor) else copy.deepcopy(v)
+        return out
 
     def assert_schedule_matches(self, schedule: DepthSchedule) -> None:
         if schedule != self.schedule:
@@ -178,8 +188,17 @@ class DepthIndexedKVCache(Cache):
         if not self._in_tx:
             raise RuntimeError("stage_update_slot called outside active forward transaction")
         slot = (layer_idx, loop_idx)
+        if slot not in self.ordered_keys:
+            raise KeyError(f"Slot {slot} is not part of schedule {self.schedule}")
         if slot in self._tx_staged:
             raise RuntimeError(f"Duplicate write to slot {slot} within single forward pass")
+        if key_states.shape[-2] != self._tx_q_len or value_states.shape[-2] != self._tx_q_len:
+            raise ValueError(
+                f"Slot {slot} append width mismatch: K={key_states.shape[-2]}, V={value_states.shape[-2]} "
+                f"!= declared tx_q_len={self._tx_q_len}"
+            )
+        if self.schedule.dtype and str(key_states.dtype) != self.schedule.dtype:
+            raise ValueError(f"Slot {slot} dtype {key_states.dtype} != pinned schedule dtype {self.schedule.dtype}")
         if slot in self._slots:
             old_k, old_v = self._slots[slot]
             if old_k.shape[-2] != self._tx_snapshot_len:
@@ -243,11 +262,20 @@ class DepthIndexedKVCache(Cache):
         self._seq_len = 0
         self._tx_staged = {}
         self._in_tx = False
+        for k in ("attention_mask", "position_ids", "sequence_ids"):
+            self.metadata.pop(k, None)
 
     def reorder_cache(self, beam_idx: torch.LongTensor) -> None:
         for slot, (k, v) in list(self._slots.items()):
             idx = beam_idx.to(k.device)
             self._slots[slot] = (k.index_select(0, idx).contiguous(), v.index_select(0, idx).contiguous())
+        for k in ("attention_mask", "position_ids"):
+            if k in self.metadata and isinstance(self.metadata[k], torch.Tensor):
+                t = self.metadata[k]
+                self.metadata[k] = t.index_select(0, beam_idx.to(t.device)).contiguous()
+        if "sequence_ids" in self.metadata and isinstance(self.metadata["sequence_ids"], list):
+            idxs = [int(i) for i in beam_idx.tolist()]
+            self.metadata["sequence_ids"] = [self.metadata["sequence_ids"][i] for i in idxs]
 
     def batch_select_indices(self, indices: torch.Tensor) -> None:
         self.reorder_cache(indices.long())

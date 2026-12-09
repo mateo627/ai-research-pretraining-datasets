@@ -73,8 +73,15 @@ class InfiLoopLogAggregator(nn.Module):
             q = self.query.float()
             if not torch.isfinite(q).all():
                 raise FloatingPointError("Non-finite query parameter in InfiLoopLogAggregator")
-            rms = torch.sqrt(zf.pow(2).mean(dim=-1, keepdim=True) + self.rms_eps)
+            z_sq = zf.pow(2)
+            if not torch.isfinite(z_sq).all():
+                raise FloatingPointError("Overflow in intermediate z^2 during RMSNorm in InfiLoopLogAggregator")
+            rms = torch.sqrt(z_sq.mean(dim=-1, keepdim=True) + self.rms_eps)
+            if not torch.isfinite(rms).all():
+                raise FloatingPointError("Non-finite RMS denominator in InfiLoopLogAggregator")
             z_norm = zf / rms
+            if not torch.isfinite(z_norm).all():
+                raise FloatingPointError("Non-finite normalized proposal in InfiLoopLogAggregator")
             s = torch.matmul(z_norm, q).unsqueeze(-1)  # [..., 1]
             if not torch.isfinite(s).all():
                 raise FloatingPointError("Non-finite score s_t in InfiLoopLogAggregator")

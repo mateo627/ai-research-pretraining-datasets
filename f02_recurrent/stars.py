@@ -75,10 +75,11 @@ def sample_rademacher_unit_probe(
         while m.ndim < v.ndim:
             m = m.unsqueeze(-1)
         v = v * m
-    # Normalize per batch element (dim 0 is batch)
+    # Normalize per batch element (dim 0 is batch) without distorting tiny nonzero norms
     reduce_dims = tuple(range(1, v.ndim))
     norms = torch.linalg.vector_norm(v, ord=2, dim=reduce_dims, keepdim=True)
-    v = torch.where(norms > 0.0, v / norms.clamp_min(1e-12), torch.zeros_like(v))
+    safe_norms = torch.where(norms > 0.0, norms, torch.ones_like(norms))
+    v = torch.where(norms > 0.0, v / safe_norms, torch.zeros_like(v))
     return v
 
 
@@ -128,8 +129,8 @@ def stars_jacobian_penalty(
             w = w * mask_f
         reduce_dims = tuple(range(1, w.ndim))
         w_norm = torch.linalg.vector_norm(w, ord=2, dim=reduce_dims, keepdim=True)
-        nonzero = (w_norm > 0.0).squeeze()
-        v1 = torch.where(w_norm > 0.0, w / w_norm.clamp_min(1e-12), torch.zeros_like(w)).detach()
+        safe_w_norm = torch.where(w_norm > 0.0, w_norm, torch.ones_like(w_norm))
+        v1 = torch.where(w_norm > 0.0, w / safe_w_norm, torch.zeros_like(w)).detach()
 
         # Step 2: u = J v_1 (MUST retain graph to trainable theta!)
         u = _jvp_double_backward(masked_map, h_f, v1, create_graph=True)
