@@ -1,0 +1,156 @@
+{
+  "experiment_id": "A-B200-03",
+  "lane": "F03 / A-Series Blackwell SM100 GQA SDPA Attention Scaling (S=512..16384)",
+  "timestamp_utc": "2026-12-09T00:49:02.536126+00:00",
+  "gpu": "NVIDIA B200",
+  "torch_version": "2.14.1+cu130",
+  "results": [
+    {
+      "B": 4,
+      "S": 512,
+      "NH": 12,
+      "NKV": 2,
+      "HD": 128,
+      "backends": {
+        "flash_attention": {
+          "status": "PASS",
+          "fwd_bwd_ms": 0.318,
+          "effective_tflops": 35.48,
+          "peak_vram_mib": 108.2,
+          "out_rel_l2_vs_fp32": 0.001969,
+          "dq_rel_l2_vs_fp32": 0.002488
+        },
+        "cudnn_attention": {
+          "status": "PASS",
+          "fwd_bwd_ms": 0.25,
+          "effective_tflops": 45.18,
+          "peak_vram_mib": 96.2,
+          "out_rel_l2_vs_fp32": 0.002001,
+          "dq_rel_l2_vs_fp32": 0.00249
+        },
+        "efficient_attention": {
+          "status": "PASS",
+          "fwd_bwd_ms": 0.314,
+          "effective_tflops": 35.95,
+          "peak_vram_mib": 102.2,
+          "out_rel_l2_vs_fp32": 0.00198,
+          "dq_rel_l2_vs_fp32": 0.002982
+        }
+      }
+    },
+    {
+      "B": 4,
+      "S": 2048,
+      "NH": 12,
+      "NKV": 2,
+      "HD": 128,
+      "backends": {
+        "flash_attention": {
+          "status": "PASS",
+          "fwd_bwd_ms": 0.878,
+          "effective_tflops": 205.52,
+          "peak_vram_mib": 432.8,
+          "out_rel_l2_vs_fp32": 0.00202,
+          "dq_rel_l2_vs_fp32": 0.002468
+        },
+        "cudnn_attention": {
+          "status": "PASS",
+          "fwd_bwd_ms": 0.236,
+          "effective_tflops": 763.21,
+          "peak_vram_mib": 384.8,
+          "out_rel_l2_vs_fp32": 0.002067,
+          "dq_rel_l2_vs_fp32": 0.002458
+        },
+        "efficient_attention": {
+          "status": "PASS",
+          "fwd_bwd_ms": 1.754,
+          "effective_tflops": 102.81,
+          "peak_vram_mib": 408.8,
+          "out_rel_l2_vs_fp32": 0.002029,
+          "dq_rel_l2_vs_fp32": 0.002991
+        }
+      }
+    },
+    {
+      "B": 4,
+      "S": 4096,
+      "NH": 12,
+      "NKV": 2,
+      "HD": 128,
+      "backends": {
+        "flash_attention": {
+          "status": "PASS",
+          "fwd_bwd_ms": 2.731,
+          "effective_tflops": 264.22,
+          "peak_vram_mib": 689.5
+        },
+        "cudnn_attention": {
+          "status": "PASS",
+          "fwd_bwd_ms": 0.677,
+          "effective_tflops": 1066.13,
+          "peak_vram_mib": 593.5
+        },
+        "efficient_attention": {
+          "status": "PASS",
+          "fwd_bwd_ms": 5.87,
+          "effective_tflops": 122.91,
+          "peak_vram_mib": 641.5
+        }
+      }
+    },
+    {
+      "B": 4,
+      "S": 8192,
+      "NH": 12,
+      "NKV": 2,
+      "HD": 128,
+      "backends": {
+        "flash_attention": {
+          "status": "PASS",
+          "fwd_bwd_ms": 9.409,
+          "effective_tflops": 306.74,
+          "peak_vram_mib": 1204.0
+        },
+        "cudnn_attention": {
+          "status": "PASS",
+          "fwd_bwd_ms": 2.319,
+          "effective_tflops": 1244.73,
+          "peak_vram_mib": 1011.5
+        },
+        "efficient_attention": {
+          "status": "PASS",
+          "fwd_bwd_ms": 21.321,
+          "effective_tflops": 135.37,
+          "peak_vram_mib": 1108.0
+        }
+      }
+    },
+    {
+      "B": 4,
+      "S": 16384,
+      "NH": 12,
+      "NKV": 2,
+      "HD": 128,
+      "backends": {
+        "flash_attention": {
+          "status": "PASS",
+          "fwd_bwd_ms": 34.817,
+          "effective_tflops": 331.59,
+          "peak_vram_mib": 2232.0
+        },
+        "cudnn_attention": {
+          "status": "PASS",
+          "fwd_bwd_ms": 8.935,
+          "effective_tflops": 1292.14,
+          "peak_vram_mib": 1848.0
+        },
+        "efficient_attention": {
+          "status": "PASS",
+          "fwd_bwd_ms": 81.693,
+          "effective_tflops": 141.32,
+          "peak_vram_mib": 2040.1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "experiment_id": "FSV-LKV-01",
+  "lane": "Formal Software Verification \u2014 Blackwell GPU Kernel Verification (Meta lean_kernel_verify)",
+  "timestamp_utc": "2026-12-09T00:51:04.081977+00:00",
+  "status": "PASS",
+  "certificate_tier": "V1_VERIFIER_AND_HARDWARE_PARITY_QUALIFIED",
+  "repository": "/mnt/rsi-lab/work/repos/lean_kernel_verify",
+  "git_commit": "5cbcd8c2cb50b40285cc526fb6b87c36cff5a656",
+  "repo_clean": false,
+  "lean_toolchain": "/mnt/rsi-lab/toolchains/elan/toolchains/leanprover--lean4---v4.34.1",
+  "build_dir": "/mnt/rsi-lab/cache/lkv_lean_build_v4341",
+  "libKV_so_sha256": "374404fbb30b8f615fd6c77f07553613f2373303517b5bf276a5384b91b5c4ca",
+  "results": {
+    "lean_modules_compiled": 18,
+    "kir_negative": "121/121 PASS (116 invalid rejected, 5 valid accepted)",
+    "lean_run_all": "OK: 177 fixtures, 1508 (input, spec) verdicts matched, theorems match, 482 self-checked inputs, 197 pair searches (TmemReuse.pairs, StoreReuse.pairs)",
+    "lean_build_and_test_wall_s": 191.0,
+    "ptx_cpu_unittests": "18/18 modules PASS (496/496 test cases)",
+    "blackwell_b200_gpu_tmap_parity": "PASS (2/2, 4800 live libcuda.so.1 cuTensorMapEncodeTiled descriptors across all dtypes/ranks/swizzles/128B atoms)",
+    "blackwell_b200_gpu_tma_subbyte": "PASS (2/2, live SM100 sub-byte TMA execution)"
+  },
+  "note": "Upstream verifier toolchain + Blackwell B200 driver/hardware correspondence qualified (V1). V2/V3 certificates for custom target kernels require target-specific axiom inspection and GPT-6.2 Astra Extra High review."
+}

@@ -1,0 +1,261 @@
+{
+  "schema_version": "g2-path2-v3-singleton-pilot-summary",
+  "created_utc": "2026-12-09T08:28:30.093272+00:00",
+  "roster_targets": 427,
+  "roster_components": 24,
+  "exclusive_ownership_verified": true,
+  "import_valid_pool_size": 55851,
+  "baseline_solved_excluded": 49,
+  "baseline_infra_errors": 2,
+  "eligible_non_baseline_targets": 376,
+  "eligible_non_baseline_components": 24,
+  "rank_wall_s": {
+    "G1-FP8-s42": 47.7,
+    "G0-FROZEN": 41.11,
+    "BM25-SYM": 14.58
+  },
+  "arms": {
+    "G1-FP8-s42": {
+      "evaluated_non_baseline_targets": 376,
+      "raw_local_attributed_solves": 9,
+      "certified_5check_positives": 7,
+      "distinct_canonical_theorems_uncapped": 7,
+      "distinct_canonical_theorems_capped3_per_comp": 7,
+      "distinct_components_covered": 6,
+      "meets_astra_gate_30thm_12comp_0infra": false,
+      "tactic_families_certified": {
+        "grind": 4,
+        "simp": 2,
+        "apply_close": 1
+      },
+      "certification_rejections": {
+        "ABLATION_STILL_SOLVED_WITHOUT_SUPPORT": 2
+      },
+      "infra_errors": 21,
+      "counts_by_component": {
+        "0d21335ff0aa10a4166e4a019df9ea5c860fd06ef86ed7f39e9c1d8139f1c725": 1,
+        "251a46ccf81e4d1b64613e5e8100502a0dea3a4d45cb8da4a40dae68ff6147dd": 1,
+        "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef": 2,
+        "33c250cc8fbaa1df59261df9bba73bca309960164a372dcb8e418d1a3387a757": 1,
+        "37c8e4f5059ac55707552a69894fda639003a157bca56da65baf82c5942905af": 1,
+        "4ff9f571eb0f60e5b48062ab81ce5551abcf66ab0298fb943e8cdd2efbf53747": 1
+      },
+      "certified_bundles": [
+        {
+          "target_id": "p2v3::SKFullSupport::tanh_sq_gap_pos::5e187320",
+          "component_id": "0d21335ff0aa10a4166e4a019df9ea5c860fd06ef86ed7f39e9c1d8139f1c725",
+          "tactic_family": "grind",
+          "support_premises": [
+            "Real.tanh_sq_lt_one"
+          ],
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "bundle_sha256": "bff1d8b2cd0c67538486fdbfb144959bd2a62e3a12dc3a0f90e36f99d5ef4505"
+        },
+        {
+          "target_id": "p2v3::TorsionFreeZeroDivisors::ratio_le_exp::879ff94a",
+          "component_id": "251a46ccf81e4d1b64613e5e8100502a0dea3a4d45cb8da4a40dae68ff6147dd",
+          "tactic_family": "grind",
+          "support_premises": [
+            "Real.add_one_le_exp"
+          ],
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "bundle_sha256": "d74353d823a07ee5f7b538c578d85ec946d21e705b896d81dedf1d71bbf3e23e"
+        },
+        {
+          "target_id": "p2v3::AtomicGaussian::phase_norm::8785c782",
+          "component_id": "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef",
+          "tactic_family": "simp",
+          "support_premises": [
+            "Complex.norm_exp"
+          ],
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "bundle_sha256": "cdd2d528d8567a6740ce8ed366c8f6107ffbba414b2f16f89df1a9e4730b2084"
+        },
+        {
+          "target_id": "p2v3::AtomicGaussian::atom_phase_norm::6043fff3",
+          "component_id": "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef",
+          "tactic_family": "simp",
+          "support_premises": [
+            "Complex.norm_exp"
+          ],
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "bundle_sha256": "2f24dd4488705bbf01315a3f8b99eb7c9bbf09a0ee8aff23fb4b0e866f2d5d01"
+        },
+        {
+          "target_id": "p2v3::BernoulliNonflatInSeven::eq_zero_of_abs_lt::aa30fdd2",
+          "component_id": "33c250cc8fbaa1df59261df9bba73bca309960164a372dcb8e418d1a3387a757",
+          "tactic_family": "apply_close",
+          "support_premises": [
+            "eq_of_abs_sub_lt_all"
+          ],
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "bundle_sha256": "4965af9b40dd269c50ef032a03b6a970b22c97b287dc651b6358f721280ceae7"
+        },
+        {
+          "target_id": "p2v3::SwitchChain::eigenvalue_le_two::704d2416",
+          "component_id": "37c8e4f5059ac55707552a69894fda639003a157bca56da65baf82c5942905af",
+          "tactic_family": "grind",
+          "support_premises": [
+            "mul_le_iff_le_one_left"
+          ],
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "bundle_sha256": "acac445a243336eb24e930e9e521bb2dc48f5abc10eb997a06963642e144c546"
+        },
+        {
+          "target_id": "p2v3::FalconerAllDimensions::sqrt_dimension_le::48011095",
+          "component_id": "4ff9f571eb0f60e5b48062ab81ce5551abcf66ab0298fb943e8cdd2efbf53747",
+          "tactic_family": "grind",
+          "support_premises": [
+            "Real.sqrt_le_left"
+          ],
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "bundle_sha256": "4b493ffefb3f03350ffd1911d6919170a3be412c185adc5c297be055ee338c1d"
+        }
+      ]
+    },
+    "G0-FROZEN": {
+      "evaluated_non_baseline_targets": 376,
+      "raw_local_attributed_solves": 1,
+      "certified_5check_positives": 1,
+      "distinct_canonical_theorems_uncapped": 1,
+      "distinct_canonical_theorems_capped3_per_comp": 1,
+      "distinct_components_covered": 1,
+      "meets_astra_gate_30thm_12comp_0infra": false,
+      "tactic_families_certified": {
+        "grind": 1
+      },
+      "certification_rejections": {},
+      "infra_errors": 7,
+      "counts_by_component": {
+        "0d21335ff0aa10a4166e4a019df9ea5c860fd06ef86ed7f39e9c1d8139f1c725": 1
+      },
+      "certified_bundles": [
+        {
+          "target_id": "p2v3::SKFullSupport::tanh_sq_gap_pos::5e187320",
+          "component_id": "0d21335ff0aa10a4166e4a019df9ea5c860fd06ef86ed7f39e9c1d8139f1c725",
+          "tactic_family": "grind",
+          "support_premises": [
+            "Real.tanh_sq_lt_one"
+          ],
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "bundle_sha256": "a77904e83eb21160c995a6b131f7d558bbc6f692688c791ce63013d30eaaf3f2"
+        }
+      ]
+    },
+    "BM25-SYM": {
+      "evaluated_non_baseline_targets": 376,
+      "raw_local_attributed_solves": 8,
+      "certified_5check_positives": 4,
+      "distinct_canonical_theorems_uncapped": 4,
+      "distinct_canonical_theorems_capped3_per_comp": 4,
+      "distinct_components_covered": 3,
+      "meets_astra_gate_30thm_12comp_0infra": false,
+      "tactic_families_certified": {
+        "apply_close": 1,
+        "grind": 2,
+        "rw_close": 1
+      },
+      "certification_rejections": {
+        "SUPPORT_ADMIT1_FAIL:TIMEOUT": 3,
+        "SUPPORT_ADMIT2_FAIL:TIMEOUT": 1
+      },
+      "infra_errors": 15,
+      "counts_by_component": {
+        "33c250cc8fbaa1df59261df9bba73bca309960164a372dcb8e418d1a3387a757": 1,
+        "39eb86ef9ef45ff96e9d33cb1c6a1cf3f84295c0326ecc86a7819ed5bf496d32": 2,
+        "51e7171c966e65d65800c3f1c11477ac927d140d0e497389649c930ab292ab3d": 1
+      },
+      "certified_bundles": [
+        {
+          "target_id": "p2v3::BernoulliNonflatInSeven::eq_zero_of_abs_lt::aa30fdd2",
+          "component_id": "33c250cc8fbaa1df59261df9bba73bca309960164a372dcb8e418d1a3387a757",
+          "tactic_family": "apply_close",
+          "support_premises": [
+            "eq_of_abs_sub_lt_all"
+          ],
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "bundle_sha256": "da5306debd6b8b496b0cc2576e910465ada22b8697ad0127fc21d95a3c5e2a65"
+        },
+        {
+          "target_id": "p2v3::HeilbronnTriangle::sample_half_le_nat_floor::d2baab49",
+          "component_id": "39eb86ef9ef45ff96e9d33cb1c6a1cf3f84295c0326ecc86a7819ed5bf496d32",
+          "tactic_family": "grind",
+          "support_premises": [
+            "Nat.floor_eq_iff"
+          ],
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "bundle_sha256": "4af49a0445497e899ef1e16bb6652b2aa55b5bf44d9fa9c0d7a8fcda0adc34b8"
+        },
+        {
+          "target_id": "p2v3::HeilbronnTriangle::abs_sum_three_le::fdd70f77",
+          "component_id": "39eb86ef9ef45ff96e9d33cb1c6a1cf3f84295c0326ecc86a7819ed5bf496d32",
+          "tactic_family": "grind",
+          "support_premises": [
+            "Fin.sum_univ_three"
+          ],
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "bundle_sha256": "b552bc1d6afb6865254345ce8ae804770f3ecf8f88e559c64099f77a2f228c49"
+        },
+        {
+          "target_id": "p2v3::PowerFreeValues::finsupp_tsub_le_iff::e41e9fd8",
+          "component_id": "51e7171c966e65d65800c3f1c11477ac927d140d0e497389649c930ab292ab3d",
+          "tactic_family": "rw_close",
+          "support_premises": [
+            "tsub_le_iff_tsub_le"
+          ],
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "bundle_sha256": "af2afa5c707559939607ed4945c93bd07b674addf8842315ce5b1891a89889e4"
+        }
+      ]
+    }
+  },
+  "total_wall_s": 6669.31
+}

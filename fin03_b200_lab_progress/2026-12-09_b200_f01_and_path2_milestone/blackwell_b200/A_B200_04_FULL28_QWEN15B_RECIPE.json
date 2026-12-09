@@ -1,0 +1,86 @@
+{
+  "experiment_id": "A-B200-04",
+  "lane": "F03 / A-Series Full 28-Layer Qwen2.5-1.5B Blackwell SM100 Training Recipe",
+  "timestamp_utc": "2026-12-09T03:36:14.427838+00:00",
+  "gpu": "NVIDIA B200",
+  "torch_version": "2.14.1+cu130",
+  "trainable_params_28_layers": 1310340608,
+  "results": [
+    {
+      "workload": {
+        "name": "full28_b8_s2048_16ktok",
+        "B": 8,
+        "S": 2048
+      },
+      "tokens_per_step": 16384,
+      "trainable_params": 1310340608,
+      "configs": {
+        "eager_flash_std_adamw": {
+          "status": "PASS",
+          "step_ms": 219.7,
+          "tokens_per_s": 74575.1,
+          "effective_tflops": 632.3,
+          "peak_vram_gib": 52.26,
+          "speedup_vs_eager_flash_std": 1.0
+        },
+        "eager_cudnn_fused_adamw": {
+          "status": "PASS",
+          "step_ms": 183.46,
+          "tokens_per_s": 89307.8,
+          "effective_tflops": 757.2,
+          "peak_vram_gib": 52.26,
+          "speedup_vs_eager_flash_std": 1.198
+        },
+        "compiled_cudnn_fused_adamw": {
+          "status": "PASS",
+          "step_ms": 132.33,
+          "tokens_per_s": 123810.1,
+          "effective_tflops": 1049.7,
+          "peak_vram_gib": 39.13,
+          "speedup_vs_eager_flash_std": 1.66
+        },
+        "compiled_cudnn_ckpt_fused": {
+          "status": "PASS",
+          "step_ms": 162.66,
+          "tokens_per_s": 100726.5,
+          "effective_tflops": 854.0,
+          "peak_vram_gib": 11.98,
+          "speedup_vs_eager_flash_std": 1.351
+        }
+      }
+    },
+    {
+      "workload": {
+        "name": "full28_b16_s4096_65ktok",
+        "B": 16,
+        "S": 4096
+      },
+      "tokens_per_step": 65536,
+      "trainable_params": 1310340608,
+      "configs": {
+        "eager_flash_std_adamw": {
+          "status": "ERROR",
+          "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 1.09 GiB. GPU 0 has a total capacity of 178.35 GiB of which 891.69 MiB is free. Including non-PyTorch memory, this process has 177.47 GiB memory in use. Of the al"
+        },
+        "eager_cudnn_fused_adamw": {
+          "status": "ERROR",
+          "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 1.09 GiB. GPU 0 has a total capacity of 178.35 GiB of which 519.69 MiB is free. Including non-PyTorch memory, this process has 177.83 GiB memory in use. Of the al"
+        },
+        "compiled_cudnn_fused_adamw": {
+          "status": "PASS",
+          "step_ms": 534.28,
+          "tokens_per_s": 122662.7,
+          "effective_tflops": 1115.6,
+          "peak_vram_gib": 134.31
+        },
+        "compiled_cudnn_ckpt_fused": {
+          "status": "PASS",
+          "step_ms": 658.64,
+          "tokens_per_s": 99502.5,
+          "effective_tflops": 905.0,
+          "peak_vram_gib": 21.63
+        }
+      }
+    }
+  ]
+}

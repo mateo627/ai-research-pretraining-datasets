@@ -1,0 +1,639 @@
+{
+  "schema_version": "g2-path2-unseen-train-split-v1",
+  "created_utc": "2026-12-09T03:42:59.417694+00:00",
+  "source_owner_plan": "/mnt/f/AI_RESEARCH_WORKSPACE/state/full_corpus_v952/owner_plan.v6.json",
+  "openai_math_commit": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+  "strict_disjointness": {
+    "disjoint_from_train_a_37_components": true,
+    "disjoint_from_train_b_27_components": true,
+    "disjoint_from_development_public_sealed_ev3_dmc04": true,
+    "dev_disjoint_from_confirm": true
+  },
+  "dev_pilot_components_count": 26,
+  "confirm_heldout_components_count": 27,
+  "dev_pilot_challenges": [
+    {
+      "challenge_id": "DuttaDomain",
+      "component_id": "024e578205c8a0477a30c7936713c2f88613031edb4a27899fc6e5e67ae0d492",
+      "family_ids": [
+        "194"
+      ],
+      "solution_module": "OAI.RingTheory.Multiplicity.Main",
+      "solution_dir": "OAI/RingTheory/Multiplicity"
+    },
+    {
+      "challenge_id": "SmoothPoincare",
+      "component_id": "038064704a5b182bcbf5e6ea9469b83060bbfdda9c626c58b18e21018e8a0339",
+      "family_ids": [
+        "381"
+      ],
+      "solution_module": "OAI.Geometry.SmoothPoincare",
+      "solution_dir": "OAI/Geometry"
+    },
+    {
+      "challenge_id": "SKFullSupport",
+      "component_id": "0d21335ff0aa10a4166e4a019df9ea5c860fd06ef86ed7f39e9c1d8139f1c725",
+      "family_ids": [
+        "281"
+      ],
+      "solution_module": "OAI.Probability.SKSupport.Main",
+      "solution_dir": "OAI/Probability/SKSupport"
+    },
+    {
+      "challenge_id": "SKValue",
+      "component_id": "0d21335ff0aa10a4166e4a019df9ea5c860fd06ef86ed7f39e9c1d8139f1c725",
+      "family_ids": [
+        "281"
+      ],
+      "solution_module": "OAI.Probability.SKValue.Main",
+      "solution_dir": "OAI/Probability/SKValue"
+    },
+    {
+      "challenge_id": "GrothendieckElementaryExpansion",
+      "component_id": "1b4fa74669090af15909416e8c45ac7f95f5bc1693ab90baaf8c948553b6a949",
+      "family_ids": [
+        "312"
+      ],
+      "solution_module": "OAI.CategoryTheory.Globular.Main",
+      "solution_dir": "OAI/CategoryTheory/Globular"
+    },
+    {
+      "challenge_id": "DimensionTenChannel",
+      "component_id": "23840c1bbda95bdf0219b8bf6ead53b0486a7649cd1421f6bdde5e4ab0118f8d",
+      "family_ids": [
+        "272"
+      ],
+      "solution_module": "OAI.Analysis.Quantum.DimensionTen.Channel",
+      "solution_dir": "OAI/Analysis/Quantum/DimensionTen"
+    },
+    {
+      "challenge_id": "DimensionTenPair",
+      "component_id": "23840c1bbda95bdf0219b8bf6ead53b0486a7649cd1421f6bdde5e4ab0118f8d",
+      "family_ids": [
+        "272"
+      ],
+      "solution_module": "OAI.Analysis.Quantum.DimensionTen.Main",
+      "solution_dir": "OAI/Analysis/Quantum/DimensionTen"
+    },
+    {
+      "challenge_id": "TorsionFreeZeroDivisors",
+      "component_id": "251a46ccf81e4d1b64613e5e8100502a0dea3a4d45cb8da4a40dae68ff6147dd",
+      "family_ids": [
+        "196"
+      ],
+      "solution_module": "OAI.Algebra.GroupRing.Main",
+      "solution_dir": "OAI/Algebra/GroupRing"
+    },
+    {
+      "challenge_id": "SeparableQuotientNegative",
+      "component_id": "262650562392c4a7ff75cd084980a29814d57134f1d731be70f3f1e28f4e06ea",
+      "family_ids": [
+        "323"
+      ],
+      "solution_module": "OAI.Analysis.SeparableQuotients.Main",
+      "solution_dir": "OAI/Analysis/SeparableQuotients"
+    },
+    {
+      "challenge_id": "AtomicGaussian",
+      "component_id": "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef",
+      "family_ids": [
+        "090"
+      ],
+      "solution_module": "OAI.Analysis.Triangular.Main",
+      "solution_dir": "OAI/Analysis/Triangular"
+    },
+    {
+      "challenge_id": "PlanarPacking",
+      "component_id": "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef",
+      "family_ids": [
+        "090"
+      ],
+      "solution_module": "OAI.Analysis.PlanarPacking.Main",
+      "solution_dir": "OAI/Analysis/PlanarPacking"
+    },
+    {
+      "challenge_id": "TriangularEnergy",
+      "component_id": "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef",
+      "family_ids": [
+        "090"
+      ],
+      "solution_module": "OAI.Analysis.Triangular.Energy.Universal",
+      "solution_dir": "OAI/Analysis/Triangular/Energy"
+    },
+    {
+      "challenge_id": "TriangularGaussian",
+      "component_id": "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef",
+      "family_ids": [
+        "090"
+      ],
+      "solution_module": "OAI.Analysis.Triangular.GaussianMinorants",
+      "solution_dir": "OAI/Analysis/Triangular"
+    },
+    {
+      "challenge_id": "QuinticLienard",
+      "component_id": "314caee3650d614f6e16516792b6ae0979d23d630da4a9b794b05902fc5a07c8",
+      "family_ids": [
+        "143"
+      ],
+      "solution_module": "OAI.Analysis.LienardCycles.Main",
+      "solution_dir": "OAI/Analysis/LienardCycles"
+    },
+    {
+      "challenge_id": "Brenier",
+      "component_id": "32744b46c9f36f3a20afbfecb93304b7013182c81a06bf75934fb1aec02be97e",
+      "family_ids": [
+        "374"
+      ],
+      "solution_module": "OAI.Analysis.Brenier.Stability",
+      "solution_dir": "OAI/Analysis/Brenier"
+    },
+    {
+      "challenge_id": "BernoulliNonflatInSeven",
+      "component_id": "33c250cc8fbaa1df59261df9bba73bca309960164a372dcb8e418d1a3387a757",
+      "family_ids": [
+        "367"
+      ],
+      "solution_module": "OAI.Analysis.BernoulliCone.Main",
+      "solution_dir": "OAI/Analysis/BernoulliCone"
+    },
+    {
+      "challenge_id": "SwitchChain",
+      "component_id": "37c8e4f5059ac55707552a69894fda639003a157bca56da65baf82c5942905af",
+      "family_ids": [
+        "131"
+      ],
+      "solution_module": "OAI.Probability.SwitchChain.Main",
+      "solution_dir": "OAI/Probability/SwitchChain"
+    },
+    {
+      "challenge_id": "HeilbronnTriangle",
+      "component_id": "39eb86ef9ef45ff96e9d33cb1c6a1cf3f84295c0326ecc86a7819ed5bf496d32",
+      "family_ids": [
+        "191"
+      ],
+      "solution_module": "OAI.Geometry.HeilbronnTriangle.Main",
+      "solution_dir": "OAI/Geometry/HeilbronnTriangle"
+    },
+    {
+      "challenge_id": "PeriodicGroup",
+      "component_id": "3ddea7707e0833c2c449ec8fc4f3caa60565f3f78065bc5331c8189cad9e8696",
+      "family_ids": [
+        "247"
+      ],
+      "solution_module": "OAI.GroupTheory.PeriodicGroups.Main",
+      "solution_dir": "OAI/GroupTheory/PeriodicGroups"
+    },
+    {
+      "challenge_id": "BorsukNine",
+      "component_id": "3e370947fc163a49551cc19a461505ba61da3e4be5643a53a62a336c35233246",
+      "family_ids": [
+        "156"
+      ],
+      "solution_module": "OAI.Geometry.Borsuk.Main",
+      "solution_dir": "OAI/Geometry/Borsuk"
+    },
+    {
+      "challenge_id": "MassAction",
+      "component_id": "3ed24b49326f418df66dd6a2ad3c6e1e5c0c91c0b7dc03bdac428a3e78334fed",
+      "family_ids": [
+        "149"
+      ],
+      "solution_module": "OAI.Analysis.MassAction.Main",
+      "solution_dir": "OAI/Analysis/MassAction"
+    },
+    {
+      "challenge_id": "EilenbergGanea",
+      "component_id": "40a144ec30480aa95d4c019e0a09aa04948e01ff0c070e87c034f2089fa3799c",
+      "family_ids": [
+        "249"
+      ],
+      "solution_module": "OAI.Topology.EilenbergGanea.Main",
+      "solution_dir": "OAI/Topology/EilenbergGanea"
+    },
+    {
+      "challenge_id": "BalancedRyser",
+      "component_id": "487fbfd7ceacd777d1d4cdd54b4a1f7aca51470d29c0a4c8f732d3d7bb7a4afb",
+      "family_ids": [
+        "162"
+      ],
+      "solution_module": "OAI.Combinatorics.BalancedRyser.Main",
+      "solution_dir": "OAI/Combinatorics/BalancedRyser"
+    },
+    {
+      "challenge_id": "RyserCovering",
+      "component_id": "487fbfd7ceacd777d1d4cdd54b4a1f7aca51470d29c0a4c8f732d3d7bb7a4afb",
+      "family_ids": [
+        "162"
+      ],
+      "solution_module": "OAI.Combinatorics.Ryser.Construction.Main",
+      "solution_dir": "OAI/Combinatorics/Ryser/Construction"
+    },
+    {
+      "challenge_id": "RyserOddExtensions",
+      "component_id": "487fbfd7ceacd777d1d4cdd54b4a1f7aca51470d29c0a4c8f732d3d7bb7a4afb",
+      "family_ids": [
+        "162"
+      ],
+      "solution_module": "OAI.Combinatorics.Ryser.OddExtensions",
+      "solution_dir": "OAI/Combinatorics/Ryser"
+    },
+    {
+      "challenge_id": "ThomasonModelStructures",
+      "component_id": "4bb0389e0a2576cec0b3caf87dfe71a7a3832cb0953f7e3801986492c110d12d",
+      "family_ids": [
+        "317"
+      ],
+      "solution_module": "OAI.CategoryTheory.Thomason.RankedFaithfulness",
+      "solution_dir": "OAI/CategoryTheory/Thomason"
+    },
+    {
+      "challenge_id": "TriangleRemoval",
+      "component_id": "4ca3529b1896196d89e3b09e78fe04c502a19c1b0ef4442f3632ce4ec75217b7",
+      "family_ids": [
+        "188"
+      ],
+      "solution_module": "OAI.Combinatorics.TriangleRemoval.Main",
+      "solution_dir": "OAI/Combinatorics/TriangleRemoval"
+    },
+    {
+      "challenge_id": "CubicTorus",
+      "component_id": "4cda1aae8b155c4435f3e3de6395745790a2db05360bde0f969a35c6b122d295",
+      "family_ids": [
+        "354"
+      ],
+      "solution_module": "OAI.Geometry.CubicTorus.Main",
+      "solution_dir": "OAI/Geometry/CubicTorus"
+    },
+    {
+      "challenge_id": "FalconerAllDimensions",
+      "component_id": "4ff9f571eb0f60e5b48062ab81ce5551abcf66ab0298fb943e8cdd2efbf53747",
+      "family_ids": [
+        "073"
+      ],
+      "solution_module": "OAI.MeasureTheory.Falconer.Campaign123PlanarFurstenbergProof",
+      "solution_dir": "OAI/MeasureTheory/Falconer"
+    },
+    {
+      "challenge_id": "PlanarFalconer",
+      "component_id": "4ff9f571eb0f60e5b48062ab81ce5551abcf66ab0298fb943e8cdd2efbf53747",
+      "family_ids": [
+        "073"
+      ],
+      "solution_module": "OAI.MeasureTheory.Falconer.Main",
+      "solution_dir": "OAI/MeasureTheory/Falconer"
+    },
+    {
+      "challenge_id": "FourierLLogL",
+      "component_id": "511931c71aef650e27b90516b4b2a0852c07fd24d6f3393d4f7ae647f5ff3491",
+      "family_ids": [
+        "075"
+      ],
+      "solution_module": "OAI.Analysis.FourierLLogL.PaperMain",
+      "solution_dir": "OAI/Analysis/FourierLLogL"
+    },
+    {
+      "challenge_id": "PowerFreeValues",
+      "component_id": "51e7171c966e65d65800c3f1c11477ac927d140d0e497389649c930ab292ab3d",
+      "family_ids": [
+        "020"
+      ],
+      "solution_module": "OAI.NumberTheory.PowerFree.Main",
+      "solution_dir": "OAI/NumberTheory/PowerFree"
+    },
+    {
+      "challenge_id": "Conductivity",
+      "component_id": "5722fa278e094763889a48d6a65417f519ae82b9f730b3b9f638a465a3d90339",
+      "family_ids": [
+        "365"
+      ],
+      "solution_module": "OAI.Analysis.Conductivity.Main",
+      "solution_dir": "OAI/Analysis/Conductivity"
+    },
+    {
+      "challenge_id": "SLELowerPositivity",
+      "component_id": "5ac47da5402fedad4b274b0817d9aa7221f07ca804b3d7497a8f01ef92dc25e5",
+      "family_ids": [
+        "230"
+      ],
+      "solution_module": "OAI.Probability.SLE.LowerPositivity",
+      "solution_dir": "OAI/Probability/SLE"
+    }
+  ],
+  "confirm_heldout_challenges": [
+    {
+      "challenge_id": "WeakHessian",
+      "component_id": "5efd1fea9f8fa78f083b2d81b305babd61bf4e4fb6b1b2516b0a44cc46b6521e",
+      "family_ids": [
+        "356"
+      ],
+      "solution_module": "OAI.Geometry.WeakHessian.Main",
+      "solution_dir": "OAI/Geometry/WeakHessian"
+    },
+    {
+      "challenge_id": "PinchedKahler",
+      "component_id": "5f3fa8ff22b6a6cb63681263f892fc20322feada1dc9eb25e05aa3b815b3fade",
+      "family_ids": [
+        "359"
+      ],
+      "solution_module": "OAI.Geometry.Kahler.Main",
+      "solution_dir": "OAI/Geometry/Kahler"
+    },
+    {
+      "challenge_id": "IndependentSets",
+      "component_id": "5f688f415f620931e0ac9f5277ca03237532a56ac3518f797d3cee649cce765b",
+      "family_ids": [
+        "106"
+      ],
+      "solution_module": "OAI.Combinatorics.IndependentSets.Main",
+      "solution_dir": "OAI/Combinatorics/IndependentSets"
+    },
+    {
+      "challenge_id": "DegreeRigidity",
+      "component_id": "606ab001936dbf4740ebf8b854659b44d442b643fd3525ffa5fe8954e75df0a6",
+      "family_ids": [
+        "241"
+      ],
+      "solution_module": "OAI.Computability.DegreeRigidity.Main",
+      "solution_dir": "OAI/Computability/DegreeRigidity"
+    },
+    {
+      "challenge_id": "ErdosReciprocal",
+      "component_id": "641b37f3caf5449d570a951c8dcac9600815dafd25ba747362c203895881ec76",
+      "family_ids": [
+        "159"
+      ],
+      "solution_module": "OAI.Combinatorics.Progressions.Main",
+      "solution_dir": "OAI/Combinatorics/Progressions"
+    },
+    {
+      "challenge_id": "BallPacking",
+      "component_id": "666013f8aa5be41530742b9caaa04e9cd8f028f3224f6e1b6cfd1e99d96f42c3",
+      "family_ids": [
+        "343"
+      ],
+      "solution_module": "OAI.Geometry.BallPacking.Main",
+      "solution_dir": "OAI/Geometry/BallPacking"
+    },
+    {
+      "challenge_id": "BallPackingNecessity",
+      "component_id": "666013f8aa5be41530742b9caaa04e9cd8f028f3224f6e1b6cfd1e99d96f42c3",
+      "family_ids": [
+        "343"
+      ],
+      "solution_module": "OAI.Geometry.BallPacking.Necessity.Main",
+      "solution_dir": "OAI/Geometry/BallPacking/Necessity"
+    },
+    {
+      "challenge_id": "GroupRingDeterminant",
+      "component_id": "67434200d1fe7e44be33c0478602dbe6814deb218ed074fdb6f023d36f13b6d3",
+      "family_ids": [
+        "197"
+      ],
+      "solution_module": "OAI.Analysis.GroupDeterminants.Main",
+      "solution_dir": "OAI/Analysis/GroupDeterminants"
+    },
+    {
+      "challenge_id": "KaplanskyDirectFiniteness",
+      "component_id": "67434200d1fe7e44be33c0478602dbe6814deb218ed074fdb6f023d36f13b6d3",
+      "family_ids": [
+        "197"
+      ],
+      "solution_module": "OAI.RingTheory.DirectFiniteness.Main",
+      "solution_dir": "OAI/RingTheory/DirectFiniteness"
+    },
+    {
+      "challenge_id": "KaplanskyFinitelyPresented",
+      "component_id": "67434200d1fe7e44be33c0478602dbe6814deb218ed074fdb6f023d36f13b6d3",
+      "family_ids": [
+        "197"
+      ],
+      "solution_module": "OAI.RingTheory.DirectFiniteness.FinitelyPresented",
+      "solution_dir": "OAI/RingTheory/DirectFiniteness"
+    },
+    {
+      "challenge_id": "OddKaplansky",
+      "component_id": "67434200d1fe7e44be33c0478602dbe6814deb218ed074fdb6f023d36f13b6d3",
+      "family_ids": [
+        "197"
+      ],
+      "solution_module": "OAI.Algebra.OddKaplansky.Main",
+      "solution_dir": "OAI/Algebra/OddKaplansky"
+    },
+    {
+      "challenge_id": "DukePrimeDegree",
+      "component_id": "680bf738a995d4256391703675b94888b45ad20d5e905e7a8b3d5f2dcda6beb1",
+      "family_ids": [
+        "015"
+      ],
+      "solution_module": "OAI.NumberTheory.DukePrimeDegree.MainUnconditional",
+      "solution_dir": "OAI/NumberTheory/DukePrimeDegree"
+    },
+    {
+      "challenge_id": "FoulkesHowe",
+      "component_id": "6bab51537255b0fa2721dfa72d8d6e04b6b1923068a67721c788a328175d3970",
+      "family_ids": [
+        "210"
+      ],
+      "solution_module": "OAI.RepresentationTheory.FoulkesHowe.Stabilization",
+      "solution_dir": "OAI/RepresentationTheory/FoulkesHowe"
+    },
+    {
+      "challenge_id": "SharpThreshold",
+      "component_id": "6cbce65079b952b08b91f70b38d6eb67c7d1df7df5503ffb1362ae0c633f8281",
+      "family_ids": [
+        "186"
+      ],
+      "solution_module": "OAI.Combinatorics.SharpThreshold.Main",
+      "solution_dir": "OAI/Combinatorics/SharpThreshold"
+    },
+    {
+      "challenge_id": "Catalan",
+      "component_id": "6f61b069366b579d92f6ed75c47a853f86e325fd820e6e41d7a9f4812d416f8a",
+      "family_ids": [
+        "005"
+      ],
+      "solution_module": "OAI.NumberTheory.Catalan.Main",
+      "solution_dir": "OAI/NumberTheory/Catalan"
+    },
+    {
+      "challenge_id": "TriangularHilbert",
+      "component_id": "6fec74ebca0ba7e4965a9b8830f43e8e682bf709e8ce4774055713b5e71a15bb",
+      "family_ids": [
+        "082"
+      ],
+      "solution_module": "OAI.Analysis.TriangularHilbert.Main",
+      "solution_dir": "OAI/Analysis/TriangularHilbert"
+    },
+    {
+      "challenge_id": "BoltzmannNonuniqueness",
+      "component_id": "718c637bf0f8ec8fc06770a163a15cfcb219a7783b07c5d7e5e0b1a86bc3360b",
+      "family_ids": [
+        "363"
+      ],
+      "solution_module": "OAI.MathematicalPhysics.Boltzmann.Main",
+      "solution_dir": "OAI/MathematicalPhysics/Boltzmann"
+    },
+    {
+      "challenge_id": "CKSBondiPenrose",
+      "component_id": "7496b5ff5a573a495ca884a6514f503af521a3dccf63105aa2c9de217a66a03d",
+      "family_ids": [
+        "260"
+      ],
+      "solution_module": "OAI.Geometry.Relativity.CKS.ComparatorMain",
+      "solution_dir": "OAI/Geometry/Relativity/CKS"
+    },
+    {
+      "challenge_id": "CycleCliqueRamsey",
+      "component_id": "78e0e586453cdd2ec7633a22e313f0659014a01f9ee625739832edf95b07e2d0",
+      "family_ids": [
+        "189"
+      ],
+      "solution_module": "OAI.Combinatorics.Ramsey.CycleClique.Main",
+      "solution_dir": "OAI/Combinatorics/Ramsey/CycleClique"
+    },
+    {
+      "challenge_id": "UniformSparsestCut",
+      "component_id": "81933096771953c6cf094e465f86e91738157acf5f9d32e9a078c92c5281ca5e",
+      "family_ids": [
+        "117"
+      ],
+      "solution_module": "OAI.Combinatorics.SparsestCut.Main",
+      "solution_dir": "OAI/Combinatorics/SparsestCut"
+    },
+    {
+      "challenge_id": "LocalSmoothing",
+      "component_id": "8397bf97c906a7ba921234d3cb3e9fc83648b73475f2e644809e28160317dfbc",
+      "family_ids": [
+        "079"
+      ],
+      "solution_module": "OAI.Analysis.Fourier.LocalSmoothing.Comparator",
+      "solution_dir": "OAI/Analysis/Fourier/LocalSmoothing"
+    },
+    {
+      "challenge_id": "LiebThirring",
+      "component_id": "8a8de71659da3b717b397cd4b19affba418ec87476d5c4107211a6501961f981",
+      "family_ids": [
+        "262"
+      ],
+      "solution_module": "OAI.Analysis.LiebThirring.Main",
+      "solution_dir": "OAI/Analysis/LiebThirring"
+    },
+    {
+      "challenge_id": "FiniteEntropySeparation",
+      "component_id": "8d1f356c88571004bb0b0367c3dfe872d09afc069780ee54888f988e20a01a1a",
+      "family_ids": [
+        "298"
+      ],
+      "solution_module": "OAI.Analysis.FreeEntropy.Main",
+      "solution_dir": "OAI/Analysis/FreeEntropy"
+    },
+    {
+      "challenge_id": "TamingCompatibility",
+      "component_id": "ac1a561417fc0a3e760dda6ebe6b1be884d133abb488083ae317f1382ce74352",
+      "family_ids": [
+        "342"
+      ],
+      "solution_module": "OAI.Geometry.TamingCompatibility.Main",
+      "solution_dir": "OAI/Geometry/TamingCompatibility"
+    },
+    {
+      "challenge_id": "TingleySphereIsometry",
+      "component_id": "b4416df77d6c1bf93608aa7370dfdef87607e3d20cd73aaf5ad694877260eba5",
+      "family_ids": [
+        "322"
+      ],
+      "solution_module": "OAI.Analysis.SphereIsometry.Main",
+      "solution_dir": "OAI/Analysis/SphereIsometry"
+    },
+    {
+      "challenge_id": "MatrixRemoval",
+      "component_id": "c13c1fa9f1e4d89ea5aa93d4c879a5baa8dcaa58190f5b253ac8b4e4a384b006",
+      "family_ids": [
+        "190"
+      ],
+      "solution_module": "OAI.Combinatorics.MatrixRemoval.Main",
+      "solution_dir": "OAI/Combinatorics/MatrixRemoval"
+    },
+    {
+      "challenge_id": "MaximalSeshadriConstants",
+      "component_id": "d2f681c6a767e63ebb2efea93c654596f6b0cf439ed6151feedc37bfe9c3b9f8",
+      "family_ids": [
+        "039"
+      ],
+      "solution_module": "OAI.AlgebraicGeometry.Seshadri.Main",
+      "solution_dir": "OAI/AlgebraicGeometry/Seshadri"
+    },
+    {
+      "challenge_id": "Nagata",
+      "component_id": "d2f681c6a767e63ebb2efea93c654596f6b0cf439ed6151feedc37bfe9c3b9f8",
+      "family_ids": [
+        "039"
+      ],
+      "solution_module": "OAI.AlgebraicGeometry.PlaneCurves.Nagata",
+      "solution_dir": "OAI/AlgebraicGeometry/PlaneCurves"
+    },
+    {
+      "challenge_id": "QuantitativeVanDerWaerden",
+      "component_id": "d67ecba2ed279abea02eaa7a7f68ca48cb1aeeccade86cedcf5d3250fdc3fbcd",
+      "family_ids": [
+        "160"
+      ],
+      "solution_module": "OAI.Combinatorics.ProgressionColoring.Main",
+      "solution_dir": "OAI/Combinatorics/ProgressionColoring"
+    },
+    {
+      "challenge_id": "DirectionalBallisticity",
+      "component_id": "dd27b88370acc72a1007aba91c1b7515c3a5e9de8d1de2cc739c2ef6284b7251",
+      "family_ids": [
+        "220"
+      ],
+      "solution_module": "OAI.Probability.Ballisticity.Main",
+      "solution_dir": "OAI/Probability/Ballisticity"
+    },
+    {
+      "challenge_id": "DirectionalWalk",
+      "component_id": "dd27b88370acc72a1007aba91c1b7515c3a5e9de8d1de2cc739c2ef6284b7251",
+      "family_ids": [
+        "220"
+      ],
+      "solution_module": "OAI.Probability.DirectionalWalk.Main",
+      "solution_dir": "OAI/Probability/DirectionalWalk"
+    },
+    {
+      "challenge_id": "VelocityHemisphere",
+      "component_id": "dd27b88370acc72a1007aba91c1b7515c3a5e9de8d1de2cc739c2ef6284b7251",
+      "family_ids": [
+        "220"
+      ],
+      "solution_module": "OAI.Probability.Ballisticity.VelocityHemisphere",
+      "solution_dir": "OAI/Probability/Ballisticity"
+    },
+    {
+      "challenge_id": "GammaPassage",
+      "component_id": "eea091968f88755fac5d65f5da58cf713170ee81dd7032d04f39d436787ceacd",
+      "family_ids": [
+        "212"
+      ],
+      "solution_module": "OAI.Probability.GammaPassage.Differentiability",
+      "solution_dir": "OAI/Probability/GammaPassage"
+    },
+    {
+      "challenge_id": "PlanarFirstPassage",
+      "component_id": "eea091968f88755fac5d65f5da58cf713170ee81dd7032d04f39d436787ceacd",
+      "family_ids": [
+        "212"
+      ],
+      "solution_module": "OAI.Probability.FirstPassage.BoundaryCurve",
+      "solution_dir": "OAI/Probability/FirstPassage"
+    },
+    {
+      "challenge_id": "ReflexiveFixedPoints",
+      "component_id": "f6718a4eb4092b136b2faf140537efb525ac60ab7ce71418fee086410f62c93c",
+      "family_ids": [
+        "328"
+      ],
+      "solution_module": "OAI.Analysis.Nonexpansive.Main",
+      "solution_dir": "OAI/Analysis/Nonexpansive"
+    }
+  ]
+}

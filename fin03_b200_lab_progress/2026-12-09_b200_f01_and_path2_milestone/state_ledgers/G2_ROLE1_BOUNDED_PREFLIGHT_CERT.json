@@ -1,0 +1,547 @@
+{
+  "schema_version": "g2-role1-bounded-preflight-cert-v1",
+  "timestamp_utc": "2026-12-09T01:22:19.980035+00:00",
+  "status": "PASS",
+  "protocol_v17_sha256": "3797ca91730488ef4f681ea577320e77c9b9780e6916cf2930987907e39cb9a4",
+  "pinned_artifacts_verified": 23,
+  "openai_math_commit": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+  "mount_openai_math": "/dev/vdb[/work/repos/openai-math] rw,noatime\n/dev/vdb[/cache/openai-math-g2-crlf] ro,noatime",
+  "mount_harvest_outputs": "/dev/vdb[/runs/v952_wave24_g2_harvest_outputs] rw,noatime\n/dev/vdb[/work/runs/v952_wave24_g2_harvest_outputs_run2] rw,noatime",
+  "lean_version": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "mathlib_olean_sha256": "3401cd026447514de8b674e9fde2d1f5d88e50a78ea7a763f398ad923f4bfbb2",
+  "train_b_type_checks_passed": 27,
+  "positive_control_paritylifts": {
+    "status": "REPLAY_EXACT_MATCH",
+    "bundle_sha256": "5234163fff98365c5e4d5074a611254a1a3460f517c94bf1c425a31c04ea2702",
+    "retrieved_premises_used_in_proof": [
+      "Fin.insertNth_apply_above",
+      "Fin.insertNth_apply_below",
+      "Fin.insertNth_apply_same",
+      "Function.update_of_ne"
+    ]
+  },
+  "negative_control_wrong_digest_rejected": true,
+  "sequential_admissions_total": 36,
+  "sequential_admissions_verified_replayed": 0,
+  "sequential_admissions_proof_search_failed": 36,
+  "sequential_admissions_infra_or_timeout_errors": 0,
+  "max_admission_wall_s": 58.93,
+  "total_wall_s": 1605.67,
+  "type_checks": [
+    {
+      "target_id": "train_b::AmplitudeDamping::OAI.GAD.main",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 59.3
+    },
+    {
+      "target_id": "train_b::BoundedTreewidthL1::OAI.BoundedTreewidthL1.main_theorem",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 23.74
+    },
+    {
+      "target_id": "train_b::Brennan::OAI.Brennan.main_theorem",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 54.62
+    },
+    {
+      "target_id": "train_b::C0Absorption::OAI.C0Absorption.main_result",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 20.43
+    },
+    {
+      "target_id": "train_b::CoboundaryExpanders::OAI.CoboundaryExpanders.main",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 12.99
+    },
+    {
+      "target_id": "train_b::CoveringDensity::OAI.CoveringOrder.optimal_order",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 43.18
+    },
+    {
+      "target_id": "train_b::CriticalZ3::OAI.CriticalZ3.critical_no_infinite",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 43.9
+    },
+    {
+      "target_id": "train_b::CycleDecomposition::OAI.ErdosGallai.erdos_gallai",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 10.26
+    },
+    {
+      "target_id": "train_b::DiscreteLipschitzFree::OAI.DiscreteFree.source_endpoints",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 32.61
+    },
+    {
+      "target_id": "train_b::ElasticityUniqueness::OAI.Elasticity.global_uniqueness",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 64.47
+    },
+    {
+      "target_id": "train_b::EvenBarker::OAI.CirculantHadamard.Barker.even_length_eq_two_or_four",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 8.24
+    },
+    {
+      "target_id": "train_b::HalvingLines::OAI.PlanarHalving.power_bounds",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 23.46
+    },
+    {
+      "target_id": "train_b::HyperbolicCones::OAI.Paper256.main_result",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 25.01
+    },
+    {
+      "target_id": "train_b::Kervaire::OAI.Kervaire.coefficient_injective",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 7.98
+    },
+    {
+      "target_id": "train_b::ListHadwiger::OAI.LinearListHadwiger.main_theorem",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 8.56
+    },
+    {
+      "target_id": "train_b::LogspaceEquality::OAI.ExactDerandomization.exact_logarithmic_space_derandomization",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 9.48
+    },
+    {
+      "target_id": "train_b::MetricEntropyDuality::OAI.MetricEntropyDuality.exists_entropy_duality_counterexample_with_covers",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 6.91
+    },
+    {
+      "target_id": "train_b::PlanarUnitDistances::OAI.PlanarUnitDistances.main",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 25.66
+    },
+    {
+      "target_id": "train_b::RealL1Renorming::OAI.DiscreteFree.real_l1_quantitative_renorming",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 9.2
+    },
+    {
+      "target_id": "train_b::Saxl::OAI.Saxl.saxl_conjecture",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 16.44
+    },
+    {
+      "target_id": "train_b::SecondKahnKalai::OAI.LeanBlast.SecondKahnKalai.secondKahnKalaiBounds",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 7.75
+    },
+    {
+      "target_id": "train_b::SidorenkoCounterexample::OAI.SidorenkoCounterexample.main",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 14.08
+    },
+    {
+      "target_id": "train_b::SmoothObstruction::OAI.SmoothObstruction.main",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 48.35
+    },
+    {
+      "target_id": "train_b::Superstring::OAI.Superstring.main",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 5.04
+    },
+    {
+      "target_id": "train_b::SymmetricPolar::OAI.SymmetricPolar.symmetric_polar_main",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 28.4
+    },
+    {
+      "target_id": "train_b::ThreeMachine::OAI.ThreeMachine.main_theorem",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 8.09
+    },
+    {
+      "target_id": "train_b::ThreeTorus::OAI.ThreeTorus.simple_lebesgue_spectrum",
+      "ok": true,
+      "rc": 0,
+      "status": "PINNED_TYPE_CLEAN",
+      "wall_s": 49.62
+    }
+  ],
+  "admissions": [
+    {
+      "index": 1,
+      "cell": "noprem",
+      "target_id": "train_b::AmplitudeDamping::OAI.GAD.main",
+      "spec": "noprem_2a53270a5b86.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 57.39
+    },
+    {
+      "index": 2,
+      "cell": "noprem",
+      "target_id": "train_b::BoundedTreewidthL1::OAI.BoundedTreewidthL1.main_theorem",
+      "spec": "noprem_05265bafb878.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 23.82
+    },
+    {
+      "index": 3,
+      "cell": "noprem",
+      "target_id": "train_b::Brennan::OAI.Brennan.main_theorem",
+      "spec": "noprem_8a54a81db377.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 52.49
+    },
+    {
+      "index": 4,
+      "cell": "noprem",
+      "target_id": "train_b::C0Absorption::OAI.C0Absorption.main_result",
+      "spec": "noprem_66685c387f1a.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 20.49
+    },
+    {
+      "index": 5,
+      "cell": "noprem",
+      "target_id": "train_b::CoboundaryExpanders::OAI.CoboundaryExpanders.main",
+      "spec": "noprem_c4ba3476744c.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 14.41
+    },
+    {
+      "index": 6,
+      "cell": "noprem",
+      "target_id": "train_b::CoveringDensity::OAI.CoveringOrder.optimal_order",
+      "spec": "noprem_590fa90287cf.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 47.57
+    },
+    {
+      "index": 7,
+      "cell": "noprem",
+      "target_id": "train_b::CriticalZ3::OAI.CriticalZ3.critical_no_infinite",
+      "spec": "noprem_c3cddca6b233.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 45.07
+    },
+    {
+      "index": 8,
+      "cell": "noprem",
+      "target_id": "train_b::CycleDecomposition::OAI.ErdosGallai.erdos_gallai",
+      "spec": "noprem_932759c4ab36.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 10.67
+    },
+    {
+      "index": 9,
+      "cell": "noprem",
+      "target_id": "train_b::DiscreteLipschitzFree::OAI.DiscreteFree.source_endpoints",
+      "spec": "noprem_ca8ba6d63f4e.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 32.12
+    },
+    {
+      "index": 10,
+      "cell": "noprem",
+      "target_id": "train_b::ElasticityUniqueness::OAI.Elasticity.global_uniqueness",
+      "spec": "noprem_0bb677a0c243.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 54.98
+    },
+    {
+      "index": 11,
+      "cell": "noprem",
+      "target_id": "train_b::EvenBarker::OAI.CirculantHadamard.Barker.even_length_eq_two_or_four",
+      "spec": "noprem_47ab6ceb76f8.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 7.11
+    },
+    {
+      "index": 12,
+      "cell": "noprem",
+      "target_id": "train_b::HalvingLines::OAI.PlanarHalving.power_bounds",
+      "spec": "noprem_6343ca9aab13.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 23.24
+    },
+    {
+      "index": 13,
+      "cell": "noprem",
+      "target_id": "train_b::HyperbolicCones::OAI.Paper256.main_result",
+      "spec": "noprem_57c4bcd7f321.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 26.89
+    },
+    {
+      "index": 14,
+      "cell": "noprem",
+      "target_id": "train_b::Kervaire::OAI.Kervaire.coefficient_injective",
+      "spec": "noprem_d81cff96b7ab.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 7.78
+    },
+    {
+      "index": 15,
+      "cell": "noprem",
+      "target_id": "train_b::ListHadwiger::OAI.LinearListHadwiger.main_theorem",
+      "spec": "noprem_041a5a5c47d6.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 7.5
+    },
+    {
+      "index": 16,
+      "cell": "noprem",
+      "target_id": "train_b::LogspaceEquality::OAI.ExactDerandomization.exact_logarithmic_space_derandomization",
+      "spec": "noprem_9bf0cca6e845.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 10.96
+    },
+    {
+      "index": 17,
+      "cell": "noprem",
+      "target_id": "train_b::MetricEntropyDuality::OAI.MetricEntropyDuality.exists_entropy_duality_counterexample_with_covers",
+      "spec": "noprem_14d76467a41f.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 7.81
+    },
+    {
+      "index": 18,
+      "cell": "noprem",
+      "target_id": "train_b::PlanarUnitDistances::OAI.PlanarUnitDistances.main",
+      "spec": "noprem_14d3f7b9ee74.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 26.51
+    },
+    {
+      "index": 19,
+      "cell": "noprem",
+      "target_id": "train_b::RealL1Renorming::OAI.DiscreteFree.real_l1_quantitative_renorming",
+      "spec": "noprem_196cb8892dd6.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 8.78
+    },
+    {
+      "index": 20,
+      "cell": "noprem",
+      "target_id": "train_b::Saxl::OAI.Saxl.saxl_conjecture",
+      "spec": "noprem_9cfa96301315.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 20.86
+    },
+    {
+      "index": 21,
+      "cell": "noprem",
+      "target_id": "train_b::SecondKahnKalai::OAI.LeanBlast.SecondKahnKalai.secondKahnKalaiBounds",
+      "spec": "noprem_dd145b50dad4.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 8.05
+    },
+    {
+      "index": 22,
+      "cell": "noprem",
+      "target_id": "train_b::SidorenkoCounterexample::OAI.SidorenkoCounterexample.main",
+      "spec": "noprem_8e69d5c4e85e.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 14.71
+    },
+    {
+      "index": 23,
+      "cell": "noprem",
+      "target_id": "train_b::SmoothObstruction::OAI.SmoothObstruction.main",
+      "spec": "noprem_59749767cb00.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 37.65
+    },
+    {
+      "index": 24,
+      "cell": "noprem",
+      "target_id": "train_b::Superstring::OAI.Superstring.main",
+      "spec": "noprem_2b1ebb747b53.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 5.03
+    },
+    {
+      "index": 25,
+      "cell": "noprem",
+      "target_id": "train_b::SymmetricPolar::OAI.SymmetricPolar.symmetric_polar_main",
+      "spec": "noprem_ad6cb738f134.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 28.01
+    },
+    {
+      "index": 26,
+      "cell": "noprem",
+      "target_id": "train_b::ThreeMachine::OAI.ThreeMachine.main_theorem",
+      "spec": "noprem_efde4eaef760.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 8.39
+    },
+    {
+      "index": 27,
+      "cell": "noprem",
+      "target_id": "train_b::ThreeTorus::OAI.ThreeTorus.simple_lebesgue_spectrum",
+      "spec": "noprem_dbe001d2a7df.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 58.58
+    },
+    {
+      "index": 28,
+      "cell": "G2-G1-VER::s42",
+      "target_id": "train_b::AmplitudeDamping::OAI.GAD.main",
+      "spec": "G2-G1-VER_s42_c7c8378a1b32.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 58.93
+    },
+    {
+      "index": 29,
+      "cell": "G2-G1-VER::s43",
+      "target_id": "train_b::C0Absorption::OAI.C0Absorption.main_result",
+      "spec": "G2-G1-VER_s43_cc133366b6b4.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 21.05
+    },
+    {
+      "index": 30,
+      "cell": "G2-G1-VER::s44",
+      "target_id": "train_b::CriticalZ3::OAI.CriticalZ3.critical_no_infinite",
+      "spec": "G2-G1-VER_s44_66514f11b579.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 53.34
+    },
+    {
+      "index": 31,
+      "cell": "G2-SYM-VER::s42",
+      "target_id": "train_b::ElasticityUniqueness::OAI.Elasticity.global_uniqueness",
+      "spec": "G2-SYM-VER_s42_e6e86251b8cf.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 40.64
+    },
+    {
+      "index": 32,
+      "cell": "G2-SYM-VER::s43",
+      "target_id": "train_b::HyperbolicCones::OAI.Paper256.main_result",
+      "spec": "G2-SYM-VER_s43_a6fd03c30243.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 25.19
+    },
+    {
+      "index": 33,
+      "cell": "G2-SYM-VER::s44",
+      "target_id": "train_b::LogspaceEquality::OAI.ExactDerandomization.exact_logarithmic_space_derandomization",
+      "spec": "G2-SYM-VER_s44_c1f47c025e6d.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 10.33
+    },
+    {
+      "index": 34,
+      "cell": "G2-G0-VER::s42",
+      "target_id": "train_b::RealL1Renorming::OAI.DiscreteFree.real_l1_quantitative_renorming",
+      "spec": "G2-G0-VER_s42_bd85a92b82c4.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 9.9
+    },
+    {
+      "index": 35,
+      "cell": "G2-G0-VER::s43",
+      "target_id": "train_b::SidorenkoCounterexample::OAI.SidorenkoCounterexample.main",
+      "spec": "G2-G0-VER_s43_647c0d8f73b9.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 15.38
+    },
+    {
+      "index": 36,
+      "cell": "G2-G0-VER::s44",
+      "target_id": "train_b::SymmetricPolar::OAI.SymmetricPolar.symmetric_polar_main",
+      "spec": "G2-G0-VER_s44_8eb5a4f9cef5.json",
+      "outcome": "PROOF_SEARCH_FAILED",
+      "status": "PROOF_SEARCH_FAILED",
+      "wall_s": 28.68
+    }
+  ]
+}
