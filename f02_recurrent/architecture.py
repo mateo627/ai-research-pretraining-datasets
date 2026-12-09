@@ -171,18 +171,23 @@ class F02RecurrentQwen2ForCausalLM(nn.Module):
 
     def make_schedule(self, R: int) -> DepthSchedule:
         p0 = next(self.base_model.parameters())
-        # Bind fast immutable model identity (data_ptr + shape + config hash) and dtype
-        cfg_fp = _config_behavior_fingerprint(self.config)
-        ptr_sig = hashlib.sha256(
-            f"{cfg_fp}|{p0.dtype}|{id(self.base_model)}|{p0.data_ptr() if not p0.is_meta else 'meta'}".encode("utf-8")
-        ).hexdigest()[:16]
+        cfg_fp = _config_behavior_fingerprint(self.config, getattr(self.base_model, "generation_config", None))
+        h = hashlib.sha256()
+        h.update(f"{cfg_fp}|{p0.dtype}|{id(self.base_model)}|{id(self)}|{p0.data_ptr() if not p0.is_meta else 'meta'}".encode("utf-8"))
+        # Bind wrapper's own learned adapter/gate/aggregator weights so two wrappers sharing one parent cannot alias caches!
+        for name, wp in sorted(self.named_parameters()):
+            if name.startswith("base_model."):
+                continue
+            h.update(f"|{name}:{tuple(wp.shape)}:{wp.dtype}:".encode("utf-8"))
+            if not wp.is_meta:
+                h.update(wp.detach().cpu().contiguous().view(torch.uint8).numpy().tobytes())
         return DepthSchedule(
             arm=self.rec_config.arm,
             num_hidden_layers=self.config.num_hidden_layers,
             core_start=self.rec_config.core_start,
             core_end=self.rec_config.core_end,
             R=R,
-            model_fingerprint=ptr_sig,
+            model_fingerprint=h.hexdigest()[:24],
             dtype=str(p0.dtype),
         )
 
@@ -233,13 +238,16 @@ class F02RecurrentQwen2ForCausalLM(nn.Module):
         attn_gate: Optional[torch.Tensor] = None,
         mlp_gate: Optional[torch.Tensor] = None,
         adapter: Optional[RepeatLoRAAdapter] = None,
+        return_attn_weights: bool = False,
         **kwargs: Any,
-    ) -> torch.Tensor:
+    ):
         """
         Execute one physical Qwen2DecoderLayer.
-        When attn_gate is None, mlp_gate is None, and adapter is None, calls native layer.forward directly!
+        When attn_gate is None, mlp_gate is None, adapter is None, and return_attn_weights is False,
+        calls native layer.forward directly!
+        When return_attn_weights is True, returns (hidden_states, attn_weights).
         """
-        if attn_gate is None and mlp_gate is None and adapter is None:
+        if attn_gate is None and mlp_gate is None and adapter is None and not return_attn_weights:
             return layer(
                 hidden_states,
                 attention_mask=attention_mask,
@@ -254,15 +262,17 @@ class F02RecurrentQwen2ForCausalLM(nn.Module):
         # ZERO shared module forward hooks -> 100% thread-safe & concurrent-request isolated!
         residual = hidden_states
         normed = layer.input_layernorm(hidden_states)
+        attn_weights: Optional[torch.Tensor] = None
 
         if adapter is None:
-            attn_out, _ = layer.self_attn(
+            attn_out, attn_weights = layer.self_attn(
                 hidden_states=normed,
                 attention_mask=attention_mask,
                 position_ids=position_ids,
                 cache=cache_view,
                 use_cache=use_cache,
                 position_embeddings=position_embeddings,
+                output_attentions=return_attn_weights,
                 **kwargs,
             )
         else:
@@ -284,7 +294,7 @@ class F02RecurrentQwen2ForCausalLM(nn.Module):
             attention_interface = ALL_ATTENTION_FUNCTIONS.get_interface(
                 attn.config._attn_implementation, eager_attention_forward
             )
-            attn_raw, _ = attention_interface(
+            attn_raw, attn_weights = attention_interface(
                 attn,
                 query_states,
                 key_states,
@@ -293,6 +303,7 @@ class F02RecurrentQwen2ForCausalLM(nn.Module):
                 dropout=0.0 if not attn.training else attn.attention_dropout,
                 scaling=attn.scaling,
                 sliding_window=attn.sliding_window,
+                output_attentions=return_attn_weights,
                 **kwargs,
             )
             attn_flat = attn_raw.reshape(*input_shape, -1).contiguous()
@@ -312,6 +323,8 @@ class F02RecurrentQwen2ForCausalLM(nn.Module):
         else:
             hidden_states = residual + mlp_out
 
+        if return_attn_weights:
+            return hidden_states, attn_weights
         return hidden_states
 
     def _prepare_masks_and_positions(
@@ -355,6 +368,8 @@ class F02RecurrentQwen2ForCausalLM(nn.Module):
         loop_idx: int = 0,
         use_cache: bool = False,
         trace_hook: Optional[Callable[[int, int], None]] = None,
+        collected_hidden: Optional[List[torch.Tensor]] = None,
+        collected_attns: Optional[List[torch.Tensor]] = None,
         **kwargs: Any,
     ) -> torch.Tensor:
         """Execute one full pass of the physical core block [core_start, core_end)."""
@@ -366,7 +381,7 @@ class F02RecurrentQwen2ForCausalLM(nn.Module):
                 trace_hook(i, loop_idx)
             adapter = self.core_adapters[offset] if (use_adapters and self.core_adapters is not None) else None
             cview = cache.slot_view(i, loop_idx) if cache is not None else None
-            h = self._run_decoder_layer_with_options(
+            res = self._run_decoder_layer_with_options(
                 layers[i],
                 h,
                 attention_mask=causal_mask_mapping[layer_types[i]],
@@ -375,8 +390,17 @@ class F02RecurrentQwen2ForCausalLM(nn.Module):
                 cache_view=cview,
                 use_cache=use_cache,
                 adapter=adapter,
+                return_attn_weights=(collected_attns is not None),
                 **kwargs,
             )
+            if collected_attns is not None:
+                h, w_attn = res
+                if w_attn is not None:
+                    collected_attns.append(w_attn)
+            else:
+                h = res
+            if collected_hidden is not None:
+                collected_hidden.append(h)
         return h
 
     def core_block_fp32_shadow_forward(
@@ -457,6 +481,8 @@ class F02RecurrentQwen2ForCausalLM(nn.Module):
         labels: Optional[torch.LongTensor] = None,
         use_cache: Optional[bool] = None,
         logits_to_keep: int | torch.Tensor = 0,
+        output_attentions: Optional[bool] = None,
+        output_hidden_states: Optional[bool] = None,
         return_dict: Optional[bool] = None,
         R: Optional[int] = None,
         force_generic_one_pass: bool = False,
@@ -470,6 +496,8 @@ class F02RecurrentQwen2ForCausalLM(nn.Module):
 
         R_val = self.validate_R(R)
         use_cache_flag = self.config.use_cache if use_cache is None else bool(use_cache)
+        out_attn_flag = self.config.output_attentions if output_attentions is None else bool(output_attentions)
+        out_hid_flag = self.config.output_hidden_states if output_hidden_states is None else bool(output_hidden_states)
 
         # EXACT R=1 PUBLIC BYPASS (§2 Identity Theorem):
         # Dispatch directly to unchanged parent forward with native cache interface.
@@ -490,6 +518,8 @@ class F02RecurrentQwen2ForCausalLM(nn.Module):
                 labels=labels,
                 use_cache=use_cache_flag,
                 logits_to_keep=logits_to_keep,
+                output_attentions=output_attentions,
+                output_hidden_states=output_hidden_states,
                 return_dict=return_dict,
                 **kwargs,
             )
@@ -535,13 +565,15 @@ class F02RecurrentQwen2ForCausalLM(nn.Module):
             layers = base_m.layers
             layer_types = self.config.layer_types
             hidden_states = inputs_embeds
+            collected_hidden: Optional[List[torch.Tensor]] = [hidden_states] if out_hid_flag else None
+            collected_attns: Optional[List[torch.Tensor]] = [] if out_attn_flag else None
 
             # 1. Prelude [0, core_start)
             for i in range(0, self.rec_config.core_start):
                 if trace_hook is not None:
                     trace_hook(i, 0)
                 cview = depth_cache.slot_view(i, 0) if depth_cache is not None else None
-                hidden_states = self._run_decoder_layer_with_options(
+                res = self._run_decoder_layer_with_options(
                     layers[i],
                     hidden_states,
                     attention_mask=causal_mask_mapping[layer_types[i]],
@@ -549,8 +581,17 @@ class F02RecurrentQwen2ForCausalLM(nn.Module):
                     position_embeddings=position_embeddings,
                     cache_view=cview,
                     use_cache=use_cache_flag,
+                    return_attn_weights=out_attn_flag,
                     **kwargs,
                 )
+                if out_attn_flag:
+                    hidden_states, w_attn = res
+                    if w_attn is not None:
+                        collected_attns.append(w_attn)
+                else:
+                    hidden_states = res
+                if collected_hidden is not None:
+                    collected_hidden.append(hidden_states)
 
             # 2. Recurrent core [core_start, core_end)
             arm = self.rec_config.arm
@@ -572,7 +613,7 @@ class F02RecurrentQwen2ForCausalLM(nn.Module):
                             g_a = None
                             g_m = None
                         cview = depth_cache.slot_view(i, r) if depth_cache is not None else None
-                        hidden_states = self._run_decoder_layer_with_options(
+                        res = self._run_decoder_layer_with_options(
                             layers[i],
                             hidden_states,
                             attention_mask=causal_mask_mapping[layer_types[i]],
@@ -583,8 +624,17 @@ class F02RecurrentQwen2ForCausalLM(nn.Module):
                             attn_gate=g_a,
                             mlp_gate=g_m,
                             adapter=adapter,
+                            return_attn_weights=out_attn_flag,
                             **kwargs,
                         )
+                        if out_attn_flag:
+                            hidden_states, w_attn = res
+                            if w_attn is not None:
+                                collected_attns.append(w_attn)
+                        else:
+                            hidden_states = res
+                        if collected_hidden is not None:
+                            collected_hidden.append(hidden_states)
             elif arm in ("infiloop_scalar", "infiloop_channel"):
                 assert self.aggregator is not None
                 orig_dtype = hidden_states.dtype
@@ -599,6 +649,8 @@ class F02RecurrentQwen2ForCausalLM(nn.Module):
                     loop_idx=0,
                     use_cache=use_cache_flag,
                     trace_hook=trace_hook,
+                    collected_hidden=collected_hidden,
+                    collected_attns=collected_attns,
                     **kwargs,
                 )
                 if R_val == 1:
@@ -620,6 +672,8 @@ class F02RecurrentQwen2ForCausalLM(nn.Module):
                             loop_idx=r,
                             use_cache=use_cache_flag,
                             trace_hook=trace_hook,
+                            collected_hidden=collected_hidden,
+                            collected_attns=collected_attns,
                             **kwargs,
                         )
                         agg_state = self.aggregator.update(agg_state, z_r)
@@ -645,6 +699,8 @@ class F02RecurrentQwen2ForCausalLM(nn.Module):
                         loop_idx=r,
                         use_cache=use_cache_flag,
                         trace_hook=trace_hook,
+                        collected_hidden=collected_hidden,
+                        collected_attns=collected_attns,
                         **kwargs,
                     )
 
@@ -653,7 +709,7 @@ class F02RecurrentQwen2ForCausalLM(nn.Module):
                 if trace_hook is not None:
                     trace_hook(i, 0)
                 cview = depth_cache.slot_view(i, 0) if depth_cache is not None else None
-                hidden_states = self._run_decoder_layer_with_options(
+                res = self._run_decoder_layer_with_options(
                     layers[i],
                     hidden_states,
                     attention_mask=causal_mask_mapping[layer_types[i]],
@@ -661,10 +717,21 @@ class F02RecurrentQwen2ForCausalLM(nn.Module):
                     position_embeddings=position_embeddings,
                     cache_view=cview,
                     use_cache=use_cache_flag,
+                    return_attn_weights=out_attn_flag,
                     **kwargs,
                 )
+                if out_attn_flag:
+                    hidden_states, w_attn = res
+                    if w_attn is not None:
+                        collected_attns.append(w_attn)
+                else:
+                    hidden_states = res
+                if collected_hidden is not None and i < self.config.num_hidden_layers - 1:
+                    collected_hidden.append(hidden_states)
 
             hidden_states = base_m.norm(hidden_states)
+            if collected_hidden is not None:
+                collected_hidden.append(hidden_states)
             slice_indices = slice(-logits_to_keep, None) if isinstance(logits_to_keep, int) else logits_to_keep
             logits = self.base_model.lm_head(hidden_states[:, slice_indices, :])
 
@@ -681,16 +748,16 @@ class F02RecurrentQwen2ForCausalLM(nn.Module):
                 depth_cache.abort_transaction()
             raise
 
-        use_return_dict = self.config.use_return_dict if return_dict is None else bool(return_dict)
-        if not use_return_dict:
-            output = (logits, depth_cache if use_cache_flag else None)
-            return ((loss,) + output) if loss is not None else output
-
         out = CausalLMOutputWithPast(
             loss=loss,
             logits=logits,
             cache=depth_cache if use_cache_flag else None,
+            hidden_states=tuple(collected_hidden) if collected_hidden is not None else None,
+            attentions=tuple(collected_attns) if collected_attns is not None else None,
         )
+        use_return_dict = self.config.use_return_dict if return_dict is None else bool(return_dict)
+        if not use_return_dict:
+            return out.to_tuple()
         if return_diagnostics:
             diagnostics["core_inputs_extra"] = core_inputs_extra
             out.f02_diagnostics = diagnostics  # type: ignore[attr-defined]
@@ -737,6 +804,48 @@ class F02RecurrentQwen2ForCausalLM(nn.Module):
         R_val = self.validate_R(R)
         if max_new_tokens < 0:
             raise ValueError("max_new_tokens must be >= 0")
+
+        # Exact R=1 identity guarantee even if a caller invokes generate_f02 directly!
+        if R_val == 1 and not self.rec_config.adapter_on_first_visit:
+            if seed is not None:
+                torch.manual_seed(int(seed))
+            gkw: Dict[str, Any] = dict(
+                attention_mask=attention_mask,
+                max_new_tokens=max_new_tokens,
+                do_sample=do_sample,
+                num_beams=1,
+                use_cache=use_cache,
+                return_dict_in_generate=True,
+                output_scores=return_scores,
+            )
+            if do_sample:
+                gkw.update(temperature=temperature, top_p=top_p, top_k=0)
+            if eos_token_id is not None:
+                gkw["eos_token_id"] = eos_token_id
+            if pad_token_id is not None:
+                gkw["pad_token_id"] = pad_token_id
+            nat = self.base_model.generate(input_ids, **gkw)
+            # Build updated attention_mask aligned with nat.sequences
+            B_nat, S_in = input_ids.shape
+            S_out = nat.sequences.shape[1]
+            in_mask = (
+                torch.ones((B_nat, S_in), dtype=torch.long, device=input_ids.device)
+                if attention_mask is None
+                else attention_mask.long()
+            )
+            if S_out > S_in:
+                gen_part = nat.sequences[:, S_in:]
+                if pad_token_id is not None and eos_token_id is not None and pad_token_id != eos_token_id:
+                    gen_mask = (gen_part != pad_token_id).long()
+                else:
+                    gen_mask = torch.ones_like(gen_part, dtype=torch.long)
+                out_mask = torch.cat([in_mask, gen_mask], dim=-1)
+            else:
+                out_mask = in_mask
+            res_nat: Dict[str, Any] = {"sequences": nat.sequences, "attention_mask": out_mask}
+            if return_scores:
+                res_nat["scores"] = list(nat.scores)
+            return res_nat
 
         B, S = input_ids.shape
         device = input_ids.device
@@ -823,7 +932,7 @@ def _sha256_bytes(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
 
-def _config_behavior_fingerprint(cfg) -> str:
+def _config_behavior_fingerprint(cfg, gen_cfg=None) -> str:
     cfg_dict = cfg.to_dict()
     behav = {
         k: cfg_dict.get(k)
@@ -839,6 +948,7 @@ def _config_behavior_fingerprint(cfg) -> str:
             "rms_norm_eps",
             "rope_theta",
             "rope_scaling",
+            "rope_parameters",
             "hidden_act",
             "attention_dropout",
             "use_sliding_window",
@@ -847,19 +957,26 @@ def _config_behavior_fingerprint(cfg) -> str:
             "max_position_embeddings",
             "bos_token_id",
             "eos_token_id",
+            "layer_types",
         )
     }
+    if gen_cfg is not None:
+        behav["generation_config"] = gen_cfg.to_dict()
     return hashlib.sha256(json.dumps(behav, sort_keys=True, default=str).encode("utf-8")).hexdigest()
 
 
 def _parent_fingerprint(base_model: Qwen2ForCausalLM) -> str:
-    """Deterministic fingerprint over ALL behavior-relevant config fields + exact base parameter bytes & dtypes."""
+    """Deterministic fingerprint over ALL behavior-relevant config + generation_config + base parameter AND buffer bytes/dtypes."""
     h = hashlib.sha256()
-    h.update(_config_behavior_fingerprint(base_model.config).encode("utf-8"))
+    h.update(_config_behavior_fingerprint(base_model.config, getattr(base_model, "generation_config", None)).encode("utf-8"))
     for name, p in sorted(base_model.named_parameters()):
-        h.update(f"{name}:{tuple(p.shape)}:{p.dtype}\n".encode("utf-8"))
+        h.update(f"P:{name}:{tuple(p.shape)}:{p.dtype}\n".encode("utf-8"))
         t_cpu = p.detach().cpu().contiguous()
         h.update(t_cpu.view(torch.uint8).numpy().tobytes())
+    for name, b in sorted(base_model.named_buffers()):
+        h.update(f"B:{name}:{tuple(b.shape)}:{b.dtype}\n".encode("utf-8"))
+        b_cpu = b.detach().cpu().contiguous()
+        h.update(b_cpu.view(torch.uint8).numpy().tobytes())
     return h.hexdigest()
 
 
@@ -892,7 +1009,7 @@ def save_f02_checkpoint(
         "schema_version": "f02-wrapper-ckpt-v0.1",
         "rec_config": asdict(wrapper.rec_config),
         "parent_fingerprint_sha256": actual_parent_fp,
-        "parent_config_behavior_sha256": _config_behavior_fingerprint(wrapper.config),
+        "parent_config_behavior_sha256": _config_behavior_fingerprint(wrapper.config, getattr(wrapper.base_model, "generation_config", None)),
         "parent_dtype": str(next(wrapper.base_model.parameters()).dtype),
         "tokenizer_sha256": tokenizer_sha256,
         "generation_config_sha256": generation_config_sha256,
@@ -911,8 +1028,10 @@ def load_f02_checkpoint(
     base_model: Qwen2ForCausalLM,
     ckpt_dir: str,
     expected_parent_sha256: Optional[str] = None,
+    expected_tokenizer_sha256: Optional[str] = None,
+    expected_generation_config_sha256: Optional[str] = None,
 ) -> F02RecurrentQwen2ForCausalLM:
-    """Strict fail-closed loader verifying actual parent weights+config, exact dtypes, keys, shapes, and tie."""
+    """Strict fail-closed loader verifying actual parent weights+buffers+config+generation_config, exact dtypes, keys, shapes, and tie."""
     meta_path = os.path.join(ckpt_dir, "f02_wrapper_meta.json")
     state_path = os.path.join(ckpt_dir, "f02_wrapper_state.pt")
     if not (os.path.exists(meta_path) and os.path.exists(state_path)):
@@ -929,7 +1048,7 @@ def load_f02_checkpoint(
             f"Corrupted F02 wrapper state: SHA mismatch {actual_state_sha} != {meta['wrapper_state_sha256']}"
         )
 
-    # ALWAYS verify actual base_model fingerprint + behavior config + dtype (never bypassed by expected_parent_sha256!)
+    # ALWAYS verify actual base_model fingerprint + behavior config + generation_config + dtype (never bypassed!)
     actual_parent_fp = _parent_fingerprint(base_model)
     if actual_parent_fp != meta["parent_fingerprint_sha256"]:
         raise ValueError(
@@ -940,9 +1059,17 @@ def load_f02_checkpoint(
         raise ValueError(
             f"Expected parent SHA {expected_parent_sha256} != actual base_model fingerprint {actual_parent_fp}"
         )
-    actual_cfg_fp = _config_behavior_fingerprint(base_model.config)
+    actual_cfg_fp = _config_behavior_fingerprint(base_model.config, getattr(base_model, "generation_config", None))
     if meta.get("parent_config_behavior_sha256") and actual_cfg_fp != meta["parent_config_behavior_sha256"]:
         raise ValueError(f"Parent config behavior drift: {actual_cfg_fp} != {meta['parent_config_behavior_sha256']}")
+    if expected_tokenizer_sha256 is not None and meta.get("tokenizer_sha256") != expected_tokenizer_sha256:
+        raise ValueError(
+            f"Tokenizer SHA mismatch: expected {expected_tokenizer_sha256} != checkpoint {meta.get('tokenizer_sha256')}"
+        )
+    if expected_generation_config_sha256 is not None and meta.get("generation_config_sha256") != expected_generation_config_sha256:
+        raise ValueError(
+            f"Generation config SHA mismatch: expected {expected_generation_config_sha256} != checkpoint {meta.get('generation_config_sha256')}"
+        )
     actual_parent_dtype = str(next(base_model.parameters()).dtype)
     if actual_parent_dtype != meta.get("parent_dtype"):
         raise ValueError(f"Parent dtype mismatch: {actual_parent_dtype} != {meta.get('parent_dtype')}")

@@ -197,8 +197,10 @@ class DepthIndexedKVCache(Cache):
                 f"Slot {slot} append width mismatch: K={key_states.shape[-2]}, V={value_states.shape[-2]} "
                 f"!= declared tx_q_len={self._tx_q_len}"
             )
-        if self.schedule.dtype and str(key_states.dtype) != self.schedule.dtype:
-            raise ValueError(f"Slot {slot} dtype {key_states.dtype} != pinned schedule dtype {self.schedule.dtype}")
+        if self.schedule.dtype and (str(key_states.dtype) != self.schedule.dtype or str(value_states.dtype) != self.schedule.dtype):
+            raise ValueError(
+                f"Slot {slot} dtype mismatch: K={key_states.dtype}, V={value_states.dtype} != pinned schedule dtype {self.schedule.dtype}"
+            )
         if slot in self._slots:
             old_k, old_v = self._slots[slot]
             if old_k.shape[-2] != self._tx_snapshot_len:
@@ -286,6 +288,11 @@ class DepthIndexedKVCache(Cache):
                 k.repeat_interleave(repeats, dim=0).contiguous(),
                 v.repeat_interleave(repeats, dim=0).contiguous(),
             )
+        for k in ("attention_mask", "position_ids"):
+            if k in self.metadata and isinstance(self.metadata[k], torch.Tensor):
+                self.metadata[k] = self.metadata[k].repeat_interleave(repeats, dim=0).contiguous()
+        if "sequence_ids" in self.metadata and isinstance(self.metadata["sequence_ids"], list):
+            self.metadata["sequence_ids"] = [s for s in self.metadata["sequence_ids"] for _ in range(repeats)]
 
     def crop(self, max_length: int) -> None:
         if max_length < 0:
@@ -294,6 +301,9 @@ class DepthIndexedKVCache(Cache):
             return
         for slot, (k, v) in list(self._slots.items()):
             self._slots[slot] = (k[..., :max_length, :].contiguous(), v[..., :max_length, :].contiguous())
+        for k in ("attention_mask", "position_ids"):
+            if k in self.metadata and isinstance(self.metadata[k], torch.Tensor) and self.metadata[k].shape[-1] > max_length:
+                self.metadata[k] = self.metadata[k][..., :max_length].contiguous()
         self._seq_len = max_length
 
     def payload_bytes(self) -> int:

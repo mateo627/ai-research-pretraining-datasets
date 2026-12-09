@@ -820,7 +820,7 @@ def run_section5_level_a() -> Dict[str, Any]:
         w_gen.aggregator.query.fill_(0.25)
         w_gen.core_adapters[0].q_B.fill_(0.05)
 
-    # 7A. Native parent vs wrapper.generate(R=1) MUST be byte-identical for BOTH greedy AND sampled at seeds 17 & 2026!
+    # 7A. Native parent vs wrapper.generate(R=1) AND direct generate_f02(R=1) MUST be byte-identical for BOTH greedy AND sampled!
     for gseed in (17, 2026):
         for do_s in (False, True):
             gen_kw = dict(max_new_tokens=8, do_sample=do_s, return_dict_in_generate=True, output_scores=True, pad_token_id=0, eos_token_id=1)
@@ -833,15 +833,39 @@ def run_section5_level_a() -> Dict[str, Any]:
             assert torch.equal(out_parent.sequences, out_wrap.sequences), f"R=1 generate mismatch seed={gseed} sample={do_s}"
             for sp, sw in zip(out_parent.scores, out_wrap.scores):
                 assert torch.equal(sp, sw), f"R=1 generate scores mismatch seed={gseed} sample={do_s}"
+            out_helper = w_gen.generate_f02(
+                tok_8, R=1, max_new_tokens=8, do_sample=do_s, temperature=0.7, top_p=0.95,
+                pad_token_id=0, eos_token_id=1, seed=gseed, use_cache=True, return_scores=True,
+            )
+            assert torch.equal(out_parent.sequences, out_helper["sequences"]), f"R=1 generate_f02 mismatch seed={gseed} sample={do_s}"
+            assert len(out_helper["scores"]) == len(out_parent.scores)
+            for sp, sh in zip(out_parent.scores, out_helper["scores"]):
+                assert torch.equal(sp, sh), f"R=1 generate_f02 scores mismatch seed={gseed} sample={do_s}"
 
-    # 7B. Generic forward preserves logits_to_keep=1 and return_dict=False
+    # 7B. Generic forward preserves logits_to_keep=1, exact tuple lengths for return_dict=False, AND output_hidden_states / output_attentions
     with torch.no_grad():
         p_keep = base_gen(input_ids=tok_8, logits_to_keep=1, use_cache=False).logits
         w_keep = w_gen(input_ids=tok_8, logits_to_keep=1, use_cache=False, R=1, force_generic_one_pass=True).logits
-        assert p_keep.shape == w_keep.shape == (1, 1, 257)
+        assert p_keep.shape == w_keep.shape == (1, 1, 257) and torch.equal(p_keep, w_keep)
+
         p_tup = base_gen(input_ids=tok_8, return_dict=False, use_cache=False)
         w_tup = w_gen(input_ids=tok_8, return_dict=False, use_cache=False, R=1, force_generic_one_pass=True)
-        assert isinstance(p_tup, tuple) and isinstance(w_tup, tuple) and p_tup[0].shape == w_tup[0].shape
+        assert isinstance(p_tup, tuple) and isinstance(w_tup, tuple) and len(p_tup) == len(w_tup) == 1
+        assert torch.equal(p_tup[0], w_tup[0])
+
+        p_tup_lbl = base_gen(input_ids=tok_8, labels=labels_8, return_dict=False, use_cache=False)
+        w_tup_lbl = w_gen(input_ids=tok_8, labels=labels_8, return_dict=False, use_cache=False, R=1, force_generic_one_pass=True)
+        assert len(p_tup_lbl) == len(w_tup_lbl) == 2
+        assert torch.equal(p_tup_lbl[0], w_tup_lbl[0]) and torch.equal(p_tup_lbl[1], w_tup_lbl[1])
+
+        p_ha = base_gen(input_ids=tok_8, use_cache=False, output_hidden_states=True, output_attentions=True)
+        w_ha = w_gen(input_ids=tok_8, use_cache=False, output_hidden_states=True, output_attentions=True, R=1, force_generic_one_pass=True)
+        assert len(p_ha.hidden_states) == len(w_ha.hidden_states) == 5
+        assert len(p_ha.attentions) == len(w_ha.attentions) == 4
+        for hp, hw in zip(p_ha.hidden_states, w_ha.hidden_states):
+            assert torch.equal(hp, hw), "Hidden state mismatch in forced generic R=1!"
+        for ap, aw in zip(p_ha.attentions, w_ha.attentions):
+            assert torch.equal(ap, aw), "Attention weight mismatch in forced generic R=1!"
 
     # 7C. Concurrent/interleaved R=2 adapter call MUST NOT leak into simultaneous R=1 call on shared parent!
     with torch.no_grad():
@@ -854,18 +878,23 @@ def run_section5_level_a() -> Dict[str, Any]:
         _ = w_gen(input_ids=tok_8, use_cache=False, R=2, trace_hook=_interleave_hook)
         assert interleaved_err[0] == 0.0, f"Concurrent adapter leak into R=1: {interleaved_err[0]}"
 
-    # 7D. Cache identity (second parent rejection) & tx append-width enforcement
+    # 7D. Cache identity (second parent AND sibling wrapper sharing same parent with different learned weights), V-dtype & batch transforms
     base_other = make_tiny_qwen2(seed=99, dtype=torch.float32)
     w_other = F02RecurrentQwen2ForCausalLM(base_other, F02RecurrentConfig(arm="infiloop_scalar", core_start=1, core_end=3, enabled_depths=(1, 2, 4)))
+    w_sibling = F02RecurrentQwen2ForCausalLM(base_gen, F02RecurrentConfig(arm="infiloop_scalar", core_start=1, core_end=3, enabled_depths=(1, 2, 4), use_lora_adapters=True))
+    with torch.no_grad():
+        w_sibling.aggregator.query.fill_(-0.35)
+        w_sibling.core_adapters[0].q_B.fill_(-0.08)
     c_m1 = w_gen.new_cache(2)
     with torch.no_grad():
         _ = w_gen(input_ids=tok_8[:, :3], cache=c_m1, use_cache=True, R=2)
-    cross_model_rejected = False
-    try:
-        w_other(input_ids=tok_8[:, 3:4], cache=c_m1, use_cache=True, R=2)
-    except ValueError:
-        cross_model_rejected = True
-    assert cross_model_rejected, "Cache failed to reject different parent model!"
+    for bad_w, msg in ((w_other, "different parent"), (w_sibling, "different learned wrapper on same parent")):
+        rej = False
+        try:
+            bad_w(input_ids=tok_8[:, 3:4], cache=c_m1, use_cache=True, R=2)
+        except ValueError:
+            rej = True
+        assert rej, f"Cache failed to reject {msg}!"
 
     c_tx = w_gen.new_cache(2)
     c_tx.begin_transaction(2)
@@ -877,17 +906,72 @@ def run_section5_level_a() -> Dict[str, Any]:
     c_tx.abort_transaction()
     assert tx_width_rejected, "Cache failed to reject append width != tx_q_len!"
 
-    # 7E. Checkpoint config-drift rejection (rms_norm_eps 1e-6 -> 1e-2)
+    # Value-tensor dtype mismatch (FP32 K + FP64 V) MUST be rejected!
+    c_tx2 = w_gen.new_cache(2)
+    c_tx2.begin_transaction(2)
+    v_dtype_rejected = False
+    try:
+        c_tx2.stage_update_slot(0, 0, torch.zeros(1, 2, 2, 16, dtype=torch.float32), torch.zeros(1, 2, 2, 16, dtype=torch.float64))
+    except ValueError:
+        v_dtype_rejected = True
+    c_tx2.abort_transaction()
+    assert v_dtype_rejected and c_tx2.get_seq_length() == 0, "Cache failed to reject FP64 value_states!"
+
+    # batch_repeat_interleave and crop MUST transform metadata in lockstep with KV slots!
+    c_meta = w_gen.new_cache(2, metadata={
+        "attention_mask": torch.ones((2, 4), dtype=torch.long),
+        "position_ids": torch.arange(4).unsqueeze(0).repeat(2, 1),
+        "sequence_ids": ["seqA", "seqB"],
+    })
+    with torch.no_grad():
+        _ = w_gen(input_ids=torch.cat([tok_8[:, :4], tok_8[:, :4]], dim=0), cache=c_meta, use_cache=True, R=2)
+    c_meta.batch_repeat_interleave(2)
+    assert c_meta.get_slot(0, 0)[0].shape[0] == 4
+    assert c_meta.metadata["attention_mask"].shape == (4, 4)
+    assert c_meta.metadata["position_ids"].shape == (4, 4)
+    assert c_meta.metadata["sequence_ids"] == ["seqA", "seqA", "seqB", "seqB"]
+    c_meta.crop(3)
+    assert c_meta.get_seq_length() == 3 and c_meta.get_slot(0, 0)[0].shape[-2] == 3
+    assert c_meta.metadata["attention_mask"].shape == (4, 3)
+    assert c_meta.metadata["position_ids"].shape == (4, 3)
+
+    # 7E. Checkpoint config-drift rejection: rms_norm_eps, rope_parameters, AND generation_config policy!
     with tempfile.TemporaryDirectory(prefix="f02_cfgdrift_") as tmpd2:
-        save_f02_checkpoint(w_gen, tmpd2)
+        meta_save = save_f02_checkpoint(w_gen, tmpd2)
+        saved_fp = meta_save["parent_fingerprint_sha256"]
+
+        # (i) rms_norm_eps drift
         base_drift = copy.deepcopy(base_gen)
         base_drift.config.rms_norm_eps = 1e-2
         cfg_drift_rejected = False
         try:
-            load_f02_checkpoint(base_drift, tmpd2)
+            load_f02_checkpoint(base_drift, tmpd2, expected_parent_sha256=saved_fp)
         except ValueError:
             cfg_drift_rejected = True
         assert cfg_drift_rejected, "Checkpoint loader failed to reject rms_norm_eps drift!"
+
+        # (ii) rope_parameters.rope_theta drift (same param bytes!)
+        base_rope = copy.deepcopy(base_gen)
+        if isinstance(getattr(base_rope.config, "rope_parameters", None), dict):
+            base_rope.config.rope_parameters = dict(base_rope.config.rope_parameters, rope_theta=100.0)
+        else:
+            base_rope.config.rope_theta = 100.0
+        rope_rejected = False
+        try:
+            load_f02_checkpoint(base_rope, tmpd2, expected_parent_sha256=saved_fp)
+        except ValueError:
+            rope_rejected = True
+        assert rope_rejected, "Checkpoint loader failed to reject rope_parameters drift!"
+
+        # (iii) generation_config policy drift (suppress_tokens change)
+        base_gpol = copy.deepcopy(base_gen)
+        base_gpol.generation_config.suppress_tokens = [17]
+        gpol_rejected = False
+        try:
+            load_f02_checkpoint(base_gpol, tmpd2, expected_parent_sha256=saved_fp)
+        except ValueError:
+            gpol_rejected = True
+        assert gpol_rejected, "Checkpoint loader failed to reject generation_config policy drift!"
 
     # 7F. InfiLoop RMS overflow guard ([1e20, 1e20] must raise FloatingPointError) & STARS 1e-13 small-gain accuracy
     agg_ov = InfiLoopLogAggregator(hidden_size=2)
