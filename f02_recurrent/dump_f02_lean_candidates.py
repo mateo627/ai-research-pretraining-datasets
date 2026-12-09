@@ -110,6 +110,8 @@ def main() -> None:
         tok.pad_token_id = tok.eos_token_id
 
     base = AutoModelForCausalLM.from_pretrained(args.parent_dir, dtype=torch.bfloat16, attn_implementation="sdpa").to(device)
+    for p in base.parameters():
+        p.requires_grad_(False)
     base.eval()
     ckpt_meta = json.loads((pathlib.Path(args.f02_ckpt_dir) / "f02_wrapper_meta.json").read_text())
     wrapper = load_f02_checkpoint(base, args.f02_ckpt_dir, expected_parent_sha256=ckpt_meta["parent_fingerprint_sha256"]).to(device)
