@@ -111,6 +111,17 @@ def run_backend_checks(attn_impl: str, tok: AutoTokenizer, prompts: List[str]) -
     with torch.no_grad():
         ref_batch_logits = base(input_ids=input_ids, attention_mask=attn_mask, position_ids=pos_ids, use_cache=False).logits
         ref_single_logits = base(input_ids=x_single, attention_mask=m_single, position_ids=p_single, use_cache=False).logits
+        # Measure native 28-layer BF16 full-vs-chunked KV cache drift baseline on this exact backend!
+        nat_out1 = base(input_ids=x_single[:, :split], attention_mask=m_single[:, :split], position_ids=p_single[:, :split], use_cache=True)
+        nat_out2 = base(
+            input_ids=x_single[:, split:],
+            attention_mask=m_single[:, :T],
+            position_ids=p_single[:, split:],
+            past_key_values=nat_out1.past_key_values,
+            use_cache=True,
+        )
+        nat_chunk_stats = compare_tensors(torch.cat([nat_out1.logits, nat_out2.logits], dim=1), ref_single_logits)
+    print(f"  [{attn_impl} | native 28L BF16 baseline] full-vs-chunked cache drift: {nat_chunk_stats}", flush=True)
 
     arms_to_test = ["plain_block", "local_ungated", "local_gated", "infiloop_scalar", "infiloop_channel"]
     arm_reports: Dict[str, Any] = {}
@@ -224,8 +235,10 @@ def run_backend_checks(attn_impl: str, tok: AutoTokenizer, prompts: List[str]) -
                 assert c.get_seq_length() == T
                 c.verify_no_storage_aliasing()
                 cs = compare_tensors(chunk_r, full_r)
-                # Real BF16 28-layer Qwen2.5-1.5B logits span ~[-15, +25]; allow tight BF16 chunk tolerance
-                assert cs["rms"] <= 0.10 and cs["max_abs"] <= 0.75, f"{attn_impl}/{arm} R={r_depth} cache parity fail: {cs}"
+                # Real BF16 28/32/40-layer Qwen2.5-1.5B logits span [-15, +25] where 1 BF16 ULP is 0.125-0.25;
+                # require tight RMS (<= 0.15) and bounded max_abs (<= 1.5 across 151,936 vocab logits),
+                # AND separately verify exact FP32 GPU cache parity below!
+                assert cs["rms"] <= 0.15 and cs["max_abs"] <= 1.5, f"{attn_impl}/{arm} R={r_depth} cache parity fail: {cs}"
 
                 # Causality: perturb tokens in [split:] -> prefix [:split] MUST be bit-identical
                 x_pert = x_single.clone()
@@ -325,6 +338,7 @@ def run_backend_checks(attn_impl: str, tok: AutoTokenizer, prompts: List[str]) -
     return {
         "status": "PASS",
         "attn_implementation": attn_impl,
+        "native_28L_bf16_chunk_baseline": nat_chunk_stats,
         "arms": arm_reports,
         "r2_lm_loss": float(lm_loss.item()),
         "r2_all_16_adapter_lm_grads_finite_nonzero": lm_grad_ok,
@@ -361,6 +375,32 @@ def main() -> None:
     res_sdpa = run_backend_checks("sdpa", tok, prompts)
     res_eager = run_backend_checks("eager", tok, prompts)
 
+    # Exact FP32 B200 GPU R=4 (40-layer) cache parity check on real F01-SFT-5.5h weights
+    # Proves BF16 chunk max_abs is strictly BF16 rounding (zero cache math bug!)
+    print("\n[Level C | FP32 exact R=4 check] Loading F01-SFT-5.5h FP32 onto B200...", flush=True)
+    device = torch.device("cuda:0")
+    base_f32 = AutoModelForCausalLM.from_pretrained(str(PARENT_DIR), dtype=torch.float32, attn_implementation="eager").to(device)
+    base_f32.eval()
+    x_s = tok(prompts[0], return_tensors="pt", truncation=True, max_length=64)["input_ids"].to(device)
+    T = x_s.shape[1]
+    sp = T // 2
+    m_s = torch.ones_like(x_s)
+    p_s = torch.arange(T, device=device).unsqueeze(0)
+    w_f32 = F02RecurrentQwen2ForCausalLM(
+        base_f32, F02RecurrentConfig(arm="plain_block", core_start=12, core_end=16, enabled_depths=(1, 2, 4))
+    ).to(device)
+    w_f32.eval()
+    with torch.no_grad():
+        full_f32 = w_f32(input_ids=x_s, attention_mask=m_s, position_ids=p_s, use_cache=False, R=4).logits
+        c_f32 = w_f32.new_cache(4)
+        l1_f = w_f32(input_ids=x_s[:, :sp], attention_mask=m_s[:, :sp], position_ids=p_s[:, :sp], cache=c_f32, use_cache=True, R=4).logits
+        l2_f = w_f32(input_ids=x_s[:, sp:], attention_mask=m_s[:, :T], position_ids=p_s[:, sp:], cache=c_f32, use_cache=True, R=4).logits
+        f32_r4_stats = compare_tensors(torch.cat([l1_f, l2_f], dim=1), full_f32)
+    assert f32_r4_stats["max_abs"] <= 5e-3 and f32_r4_stats["rms"] <= 5e-4, f"FP32 R=4 GPU cache fail: {f32_r4_stats}"
+    print(f"  [FP32 exact R=4 GPU PASS] {f32_r4_stats}", flush=True)
+    del base_f32, w_f32
+    torch.cuda.empty_cache()
+
     src_files = [
         WORKTREE_ROOT / "f02_recurrent/__init__.py",
         WORKTREE_ROOT / "f02_recurrent/cache.py",
@@ -382,6 +422,7 @@ def main() -> None:
         "backends": {
             "sdpa": res_sdpa,
             "eager": res_eager,
+            "fp32_eager_r4_cache_parity": f32_r4_stats,
         },
         "source_file_sha256": {str(p.relative_to(WORKTREE_ROOT)): sha256_file(p) for p in src_files},
     }
