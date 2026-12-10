@@ -44,8 +44,13 @@ def alpha_canon(s: str) -> str:
 
 
 def load_strict_blocklists() -> Tuple[Set[str], Set[str], Set[str]]:
-    """Returns (forbidden_norm_goals, forbidden_alpha_goals, forbidden_names)."""
-    forb_norm = set(wb.load_forbidden_goals())
+    """Returns (forbidden_norm_goals, forbidden_alpha_goals, forbidden_names).
+    NOTE: Superseded for Apache-2.0/MIT-only RSI harvesting by `build_ei1_mega_apache_cache_cpu.py`.
+    Fails closed if local Wave 1.5 miniF2F/ProofNet eval files are absent or parse 0 goals.
+    """
+    forb_norm = set(wb.load_forbidden_goals(require_eval_files=True))
+    if not forb_norm:
+        raise RuntimeError("Strict decontamination blocklist is empty; refusing to build cache")
     forb_alpha = {alpha_canon(g) for g in forb_norm}
     forb_names: Set[str] = set()
 

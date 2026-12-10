@@ -156,14 +156,14 @@ def get_lean_env() -> Dict[str, str]:
 def _verify_lean_item(args: Tuple[dict, int]) -> dict:
     rec, timeout_sec = args
     prefix = rec["prefix"]
-    # Find theorem/lemma name in prefix for #print axioms
+    # Find theorem/lemma name in prefix for #print axioms — fail closed if missing!
     m_name = re.findall(r"\b(?:theorem|lemma)\s+([A-Za-z_][A-Za-z0-9_']*)", prefix)
     thm_name = m_name[-1] if m_name else None
 
     def check_one(body: str) -> Tuple[bool, List[str]]:
-        if not body.strip() or FORBIDDEN_RE.search(body):
+        if not body.strip() or FORBIDDEN_RE.search(body) or not thm_name:
             return False, []
-        ax_cmd = f"\n#print axioms {thm_name}\n" if thm_name else "\n"
+        ax_cmd = f"\n#print axioms {thm_name}\n"
         src = f"{prefix}\n{body}{ax_cmd}"
         with tempfile.NamedTemporaryFile("w", suffix=".lean", dir="/tmp", delete=False) as tf:
             tf.write(src)
@@ -182,16 +182,15 @@ def _verify_lean_item(args: Tuple[dict, int]) -> dict:
             if proc.returncode != 0 or "sorryAx" in out or "declaration uses 'sorry'" in out:
                 return False, []
             ax = []
-            if thm_name:
-                m = re.search(rf"{re.escape(thm_name)}'? depends on axioms: \[([^\]]*)\]", out)
-                if m:
-                    ax = [a.strip() for a in m.group(1).split(",") if a.strip()]
-                elif "does not depend on any axioms" in out:
-                    ax = []
-                else:
-                    return False, []
-                if any(a not in ALLOWED_AXIOMS for a in ax):
-                    return False, []
+            m = re.search(rf"(?:^|[\s']){re.escape(thm_name)}'? depends on axioms: \[([^\]]*)\]", out)
+            if m:
+                ax = [a.strip() for a in m.group(1).split(",") if a.strip()]
+            elif re.search(rf"(?:^|[\s']){re.escape(thm_name)}'? does not depend on any axioms", out):
+                ax = []
+            else:
+                return False, []
+            if any(a not in ALLOWED_AXIOMS for a in ax):
+                return False, []
             return True, sorted(ax)
         except Exception:
             return False, []
@@ -416,6 +415,9 @@ def main() -> None:
             "slopsquat_pypi300": score_slopsquat(pathlib.Path(dumps["slopsquat_pypi300"]["jsonl_path"]), pypi_set),
         }
         if not args.skip_lean:
+            actual_lean_sha = hashlib.sha256(LEAN_BIN.read_bytes()).hexdigest()
+            if actual_lean_sha != PINNED_LEAN_SHA:
+                raise RuntimeError(f"Pinned Lean binary SHA-256 mismatch: {actual_lean_sha} != {PINNED_LEAN_SHA}")
             res["proofnet_verified"] = score_lean_jsonl(pathlib.Path(dumps["proofnet_verified"]["jsonl_path"]), args.lean_workers)
             res["minif2f_v2s_test"] = score_lean_jsonl(pathlib.Path(dumps["minif2f_v2s_test"]["jsonl_path"]), args.lean_workers)
         scorecard["models"][lbl] = res

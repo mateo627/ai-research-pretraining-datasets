@@ -114,7 +114,7 @@ def apply(plan, output):
             raise ValueError(f"License review pending: {d['id']}")
         for f in d["files"]:
             safe(f["path"])
-            if not f["path"].startswith(d["prefix"]) or not d["prefix"] or type(f["bytes"]) is not int or f["bytes"] <= 0:
+            if not d.get("prefix") or not isinstance(d["prefix"], str) or not f["path"].startswith(d["prefix"]) or type(f["bytes"]) is not int or f["bytes"] <= 0:
                 raise ValueError("Invalid planned file")
             key = (d["id"],d["revision"],f["path"])
             if key in destinations:

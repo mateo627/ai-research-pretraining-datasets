@@ -27,8 +27,10 @@ def verify(folder, required=()):
         raise ValueError("Incomplete run")
     if not set(required)<=set(files):
         raise ValueError("Manifest does not cover all required files")
-    if not any(name in files for name in ("documents.jsonl","train.jsonl")):
-        raise ValueError("Manifest does not cover a corpus or training mixture")
+    has_jsonl=any(name in files for name in ("documents.jsonl","train.jsonl"))
+    has_parquet=manifest.get("stage")=="v3-parquet-export" and {"train.parquet","validation.parquet"}<=set(files)
+    if not (has_jsonl or has_parquet):
+        raise ValueError("Manifest does not cover a corpus, parquet export, or training mixture")
     for name,sha in files.items():
         path=folder/name
         if (Path(name).name!=name or name in (".","..") or "\\" in name

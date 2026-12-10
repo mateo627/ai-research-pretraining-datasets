@@ -5,7 +5,6 @@ Python 3.10+. Install requirements.txt. No download without --apply.
 import argparse
 import hashlib
 import json
-import os
 from pathlib import Path, PurePosixPath
 import subprocess
 import sys
@@ -30,7 +29,7 @@ def sha256(path):
 
 def safe_path(name):
     p = PurePosixPath(name)
-    if p.is_absolute() or ".." in p.parts or "\\" in name or not p.parts:
+    if p.is_absolute() or ".." in p.parts or "\\" in name or ":" in name or not p.parts:
         raise ValueError(f"Unsafe source path: {name}")
     return Path(*p.parts)
 
@@ -79,14 +78,16 @@ def main():
     candidates = []
     for s in sorted(info.siblings or [], key=lambda x: x.rfilename):
         name = s.rfilename
-        safe_path(name)
         if prefix and not name.startswith(prefix):
             continue
+        safe_path(name)
         if not args.allow_nondata and (not name.endswith(suffixes) or name.rsplit("/",1)[-1].lower() in ("readme.json","dataset_info.json","dataset_infos.json","metadata.json","config.json","license.txt")):
             continue
-        if s.size is None or s.size < 0:
+        if s.size is None or s.size <= 0:
             continue
-        candidates.append({"path":name,"bytes":s.size})
+        lfs = getattr(s, "lfs", None)
+        upstream_sha = (lfs.get("sha256") if isinstance(lfs, dict) else getattr(lfs, "sha256", None)) if lfs is not None else None
+        candidates.append({"path":name,"bytes":s.size,**({"upstream_sha256":upstream_sha} if upstream_sha else {})})
     selected = []
     total = 0
     for f in candidates:
@@ -121,7 +122,11 @@ def main():
         path = Path(hf_hub_download(repo_id=d["source"], repo_type="dataset", filename=entry["path"], revision=rev, local_dir=target))
         if path.resolve() != destination.resolve() or path.stat().st_size != entry["bytes"]:
             raise RuntimeError(f"Downloaded file path/size mismatch: {path}")
-        records.append({**entry,"sha256":sha256(path)})
+        actual_sha = sha256(path)
+        if entry.get("upstream_sha256") and actual_sha != entry["upstream_sha256"]:
+            path.unlink(missing_ok=True)
+            raise RuntimeError(f"Downloaded file SHA-256 mismatch: {path}")
+        records.append({**entry,"sha256":actual_sha})
     manifest = {**plan, "downloaded_at_utc":datetime.now(timezone.utc).isoformat(), "files":records, "license_review":review}
     write_new(target / ("acquisition-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ") + ".json"), manifest)
     print(f"Acquired {len(records)} files; SHA-256 manifest written under {target}")

@@ -35,26 +35,34 @@ def extract_goal_norm(stmt: str) -> str:
     return ei.norm_ws(m.group(1))
 
 
-def load_forbidden_goals() -> Set[str]:
+def load_forbidden_goals(w15_dir: pathlib.Path | None = None, require_eval_files: bool = False) -> Set[str]:
     forb: Set[str] = set()
     for p in (ei.P2_ROSTER_PATH, ei.DEV_PREFLIGHT_PATH):
         if p.exists():
-            d = json.loads(p.read_text())
+            d = json.loads(p.read_text(encoding="utf-8"))
             for t in d.get("targets", []) + d.get("clean_targets", []):
                 if t.get("target_type_str"):
                     forb.add(ei.norm_ws(t["target_type_str"]))
-    # Also forbid ALL miniF2F-v2s and ProofNet-Verified eval statements!
-    w15 = pathlib.Path("/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w15")
+    # Also forbid ALL miniF2F-v2s and ProofNet-Verified eval statements (Wave 1.5 JSONLs use `prefix`!).
+    w15 = w15_dir if w15_dir is not None else pathlib.Path("/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w15")
     for fn in ("Base_minif2f_v2s_test.jsonl", "Base_proofnet_verified.jsonl"):
         fp = w15 / fn
-        if fp.exists():
-            for ln in fp.read_text().splitlines():
-                if not ln.strip():
-                    continue
-                r = json.loads(ln)
-                for k in ("formal_statement", "statement", "header", "prompt"):
-                    if r.get(k):
-                        forb.add(extract_goal_norm(str(r[k])))
+        if not fp.exists():
+            if require_eval_files:
+                raise FileNotFoundError(f"Required decontamination eval file missing: {fp}")
+            continue
+        loaded_from_file = 0
+        for ln in fp.read_text(encoding="utf-8").splitlines():
+            if not ln.strip():
+                continue
+            r = json.loads(ln)
+            for k in ("prefix", "formal_statement", "statement", "header", "prompt"):
+                if r.get(k):
+                    forb.add(extract_goal_norm(str(r[k])))
+                    loaded_from_file += 1
+                    break
+        if loaded_from_file == 0:
+            raise RuntimeError(f"Decontamination parser loaded 0 goals from {fp} (schema mismatch)")
     return forb
 
 
@@ -102,13 +110,16 @@ def main() -> None:
     assert ei.sha256_file(ei.LEAN_BIN) == ei.PINNED_LEAN_SHA
     assert ei.sha256_file(ei.MATHLIB_TUPLE_OLEAN) == ei.PINNED_OLEAN_SHA
 
-    forb = load_forbidden_goals()
+    forb = load_forbidden_goals(require_eval_files=True)
     print(f"[WB-Preflight] Loaded {len(forb)} forbidden dev/miniF2F/ProofNet goals.", flush=True)
 
     ds = load_dataset("internlm/Lean-Workbook", split="train", streaming=True)
     pool: List[dict] = []
     seen: Set[str] = set()
     for idx, row in enumerate(ds):
+        # Strictly require proved status (Audit Wave 9c: excludes 59/317 disproved rows).
+        if str(row.get("status") or "").strip().lower() != "proved":
+            continue
         fs = (row.get("formal_statement") or "").strip()
         if not fs or "theorem " not in fs or ":= by" not in re.sub(r"\s+", " ", fs):
             continue

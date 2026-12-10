@@ -78,9 +78,17 @@ def _run_ds1000_one(args: Tuple[dict, int]) -> bool:
         tf.write(full)
         p = tf.name
     try:
+        safe_env = {
+            "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
+            "HOME": tempfile.gettempdir(),
+            "PYTHONNOUSERSITE": "1",
+        }
         pr = subprocess.run(
-            [sys.executable, p],
-            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout,
+            [sys.executable, "-I", p],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            timeout=timeout,
+            env=safe_env,
         )
         return pr.returncode == 0
     except Exception:

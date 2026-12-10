@@ -69,7 +69,7 @@ class Analytics:
             counter["documents"]+=1
             counter["tokens"]+=r["tokens"]
         sums=self.sums[split]
-        for k in ("heuristic_score","window_lexical_diversity","repeat_line_fraction","chars_per_token","unique_words_per_token","math_relevance","code_relevance","science_relevance"):
+        for k in ("heuristic_score","window_lexical_diversity","repeat_line_fraction","chars_per_token","unique_words_per_token","math_relevance","code_relevance","science_relevance","formal_relevance"):
             sums[k]+=f[k]
     def report(self):
         def items(counter,name):

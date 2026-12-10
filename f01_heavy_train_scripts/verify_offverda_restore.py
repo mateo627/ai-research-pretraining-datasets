@@ -32,9 +32,42 @@ from huggingface_hub import HfApi, snapshot_download
 sys.path.insert(0, "/mnt/rsi-lab/work/f01_heavy_train")
 import train_f01_heavy as tfh  # noqa: E402
 
-SECRET_TOKEN_PATH = "/home/rsi/.t3/userdata/secrets/files/ff29df9cf767b428cf4ce0793bced0e8"
 REPO_ID = "Mateo627/f01-qwen25-1.5b-lean4-heavy"
 DATA_DIR = "/mnt/rsi-lab/work/f01_heavy_train/data"
+
+
+def resolve_hf_token(token_file: str | None = None) -> str:
+    if token_file:
+        tok = Path(token_file).read_text(encoding="utf-8").strip()
+        if tok:
+            return tok
+    env_file = os.environ.get("HF_TOKEN_FILE")
+    if env_file:
+        tok = Path(env_file).read_text(encoding="utf-8").strip()
+        if tok:
+            return tok
+    tok = (os.environ.get("HF_TOKEN") or os.environ.get("HUGGING_FACE_HUB_TOKEN") or "").strip()
+    if tok:
+        return tok
+    raise RuntimeError("Missing HF token: pass --token-file or set HF_TOKEN / HF_TOKEN_FILE")
+
+
+def extract_expected_optimizer_step(meta: dict) -> int:
+    """Compute expected cumulative optimizer step from checkpoint meta JSON (handles resumed_step_offset + plural steps)."""
+    raw_step = None
+    for key in ("global_step", "final_step", "steps", "step"):
+        val = meta.get(key)
+        if val is not None:
+            if isinstance(val, bool):
+                raise ValueError(f"Boolean is not a valid step count for key {key!r}")
+            raw_step = int(val)
+            break
+    if raw_step is None:
+        raise RuntimeError("Missing step metadata in f01_checkpoint_meta.json")
+    offset = meta.get("resumed_step_offset")
+    if offset is not None and not isinstance(offset, bool) and "global_step" not in meta:
+        return int(offset) + raw_step
+    return raw_step
 
 
 def sha256_file(path: Path) -> str:
@@ -48,12 +81,19 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def build_sft_batcher(seq_len: int = 4096, micro_batch: int = 8, seed: int = 43) -> tfh.MixtureBatcher:
+def build_sft_batcher(
+    seq_len: int = 4096,
+    micro_batch: int = 8,
+    seed: int = 43,
+    sft_tokens_path: str | None = None,
+) -> tfh.MixtureBatcher:
+    tok_path = sft_tokens_path or os.path.join(DATA_DIR, "sft_train_tokens.bin")
+    mask_path = tok_path.replace("_tokens.bin", "_mask.bin") if tok_path.endswith("_tokens.bin") else os.path.join(DATA_DIR, "sft_train_mask.bin")
     streams = [
         tfh.MemmapStream(
             "lean4_proof_sft",
-            os.path.join(DATA_DIR, "sft_train_tokens.bin"),
-            os.path.join(DATA_DIR, "sft_train_mask.bin"),
+            tok_path,
+            mask_path,
             seq_len,
             seed=seed + 11,
         ),
@@ -65,7 +105,7 @@ def build_sft_batcher(seq_len: int = 4096, micro_batch: int = 8, seed: int = 43)
 
 def extract_restart_signature(opt_pt_path: Path, peak_lr: float, min_lr: float, warmup_steps: int, grad_accum: int = 8):
     st = torch.load(str(opt_pt_path), map_location="cpu", weights_only=False)
-    batcher = build_sft_batcher()
+    batcher = build_sft_batcher(sft_tokens_path=st.get("sft_tokens_path"))
     batcher.load_state_dict(st["batcher"])
 
     xs, ys = [], []
@@ -117,12 +157,14 @@ def main() -> None:
     ap.add_argument("--min-lr", type=float, default=1e-7)
     ap.add_argument("--warmup-steps", type=int, default=0)
     ap.add_argument("--out-json", required=True)
+    ap.add_argument("--token-file", default=None, help="Optional file containing HF token (defaults to HF_TOKEN / HF_TOKEN_FILE env vars)")
     args = ap.parse_args()
 
-    token = Path(SECRET_TOKEN_PATH).read_text().strip()
+    token = resolve_hf_token(args.token_file)
     api = HfApi(token=token)
     info = api.repo_info(repo_id=REPO_ID, repo_type="model")
-    assert info.private is True, "Target repo must be private!"
+    if info.private is not True:
+        raise RuntimeError(f"REFUSING RESTORE TEST: repo {REPO_ID} is NOT private!")
 
     t0 = time.time()
     tmp_root = Path(tempfile.mkdtemp(prefix=f"f01_restore_test_{args.hf_subdir}_", dir="/tmp"))
@@ -160,14 +202,19 @@ def main() -> None:
         assert verified_files[f"{args.hf_subdir}/model.safetensors"]["sha256"] == sha256_file(local_dir / "model.safetensors")
         assert verified_files[f"{args.hf_subdir}/optimizer_and_stream_state.pt"]["sha256"] == sha256_file(local_dir / "optimizer_and_stream_state.pt")
 
-        # 2. Same-step pairing check (meta vs optimizer state)
-        meta_r = json.loads((restored_dir / "f01_checkpoint_meta.json").read_text())
+        # 2. Same-step pairing check (meta vs optimizer state) — fail closed!
+        meta_r = json.loads((restored_dir / "f01_checkpoint_meta.json").read_text(encoding="utf-8"))
+        expected_opt_step = extract_expected_optimizer_step(meta_r)
         sig_restored = extract_restart_signature(
             restored_dir / "optimizer_and_stream_state.pt", args.peak_lr, args.min_lr, args.warmup_steps
         )
         sig_local = extract_restart_signature(
             local_dir / "optimizer_and_stream_state.pt", args.peak_lr, args.min_lr, args.warmup_steps
         )
+        if sig_restored["step"] != expected_opt_step:
+            raise RuntimeError(
+                f"Same-step pairing FAILED: meta expects optimizer step {expected_opt_step}, got {sig_restored['step']}"
+            )
 
         # 3. Bit-for-bit equality of next-batch token IDs, loss masks, LR, AdamW moments, RNG
         assert sig_restored["step"] == sig_local["step"]
@@ -193,7 +240,7 @@ def main() -> None:
             "repo_private": True,
             "hf_subdir": args.hf_subdir,
             "gpu_used": False,
-            "meta_step": meta_r.get("step") or meta_r.get("global_step"),
+            "meta_step": expected_opt_step,
             "optimizer_step": sig_restored["step"],
             "tokens_total": sig_restored["tokens_total"],
             "all_sha256_verified_count": len(verified_files),

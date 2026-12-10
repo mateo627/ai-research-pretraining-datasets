@@ -15,7 +15,7 @@ import argparse
 import hashlib
 import json
 import os
-import shutil
+import platform
 import subprocess
 import tempfile
 import time
@@ -24,8 +24,23 @@ from pathlib import Path
 from huggingface_hub import HfApi
 
 
-SECRET_TOKEN_PATH = "/home/rsi/.t3/userdata/secrets/files/ff29df9cf767b428cf4ce0793bced0e8"
 REPO_ID = "Mateo627/f01-qwen25-1.5b-lean4-heavy"
+
+
+def resolve_hf_token(token_file: str | None = None) -> str:
+    if token_file:
+        tok = Path(token_file).read_text(encoding="utf-8").strip()
+        if tok:
+            return tok
+    env_file = os.environ.get("HF_TOKEN_FILE")
+    if env_file:
+        tok = Path(env_file).read_text(encoding="utf-8").strip()
+        if tok:
+            return tok
+    tok = (os.environ.get("HF_TOKEN") or os.environ.get("HUGGING_FACE_HUB_TOKEN") or "").strip()
+    if tok:
+        return tok
+    raise RuntimeError("Missing HF token: pass --token-file or set HF_TOKEN / HF_TOKEN_FILE")
 CODE_FILES = [
     "/mnt/rsi-lab/work/f01_heavy_train/train_f01_heavy.py",
     "/mnt/rsi-lab/work/f01_heavy_train/dataset_manifest.json",
@@ -52,6 +67,27 @@ def git_rev(repo: str) -> str:
         return "UNKNOWN"
 
 
+def extract_step(obj: dict) -> int | None:
+    """Extract training step count from checkpoint meta or summary JSON (supports singular & plural keys, including 0; rejects bool)."""
+    for key in ("global_step", "final_step", "steps", "step"):
+        val = obj.get(key)
+        if val is not None:
+            if isinstance(val, bool):
+                raise ValueError(f"Boolean is not a valid step count for key {key!r}")
+            return int(val)
+    return None
+
+
+def verify_same_step_pair(meta: dict, summary: dict) -> tuple[int, int]:
+    meta_step = extract_step(meta)
+    sum_step = extract_step(summary)
+    if meta_step is None or sum_step is None:
+        raise RuntimeError(f"Missing step metadata for paired backup verification: meta_step={meta_step}, summary_step={sum_step}")
+    if meta_step != sum_step:
+        raise RuntimeError(f"Step mismatch between checkpoint meta ({meta_step}) and training summary ({sum_step})")
+    return meta_step, sum_step
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt-dir", required=True)
@@ -59,9 +95,10 @@ def main() -> None:
     ap.add_argument("--hf-subdir", required=True, help="Subdirectory in private HF repo, e.g. sft_3p5h or sft_5p5h")
     ap.add_argument("--receipt-out", required=True, help="Local JSON receipt path")
     ap.add_argument("--launch-config-json", default=None, help="Optional JSON file with exact launch CLI, env, and data recoverability notes")
+    ap.add_argument("--token-file", default=None, help="Optional file containing HF token (defaults to HF_TOKEN / HF_TOKEN_FILE env vars)")
     args = ap.parse_args()
 
-    token = Path(SECRET_TOKEN_PATH).read_text().strip()
+    token = resolve_hf_token(args.token_file)
     api = HfApi(token=token)
 
     info = api.repo_info(repo_id=REPO_ID, repo_type="model")
@@ -79,8 +116,7 @@ def main() -> None:
 
     meta = json.loads(meta_path.read_text())
     summary = json.loads(summary_path.read_text())
-    meta_step = meta.get("global_step") or meta.get("step")
-    sum_step = summary.get("global_step") or summary.get("final_step") or summary.get("step")
+    meta_step, sum_step = verify_same_step_pair(meta, summary)
 
     # Stage provenance files (manifests, code, summary, SHA256SUMS) in a clean temp dir alongside symlinks/refs
     local_hashes: dict[str, dict] = {}
@@ -117,11 +153,11 @@ def main() -> None:
             "repo_id": REPO_ID,
             "repo_private": True,
             "hf_subdir": args.hf_subdir,
-            "source_host": os.uname().nodename,
+            "source_host": platform.node(),
             "source_ckpt_dir": str(ckpt_dir),
             "meta_step": meta_step,
             "summary_step": sum_step,
-            "same_step_pair_verified": (meta_step == sum_step) if (meta_step is not None and sum_step is not None) else True,
+            "same_step_pair_verified": (meta_step == sum_step),
             "git_repo_head": git_rev(GIT_REPO),
             "files": local_hashes,
         }

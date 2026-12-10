@@ -103,7 +103,11 @@ def _extract_last_boxed(text: str) -> Optional[str]:
 
 
 def _norm_ans(s: str) -> str:
-    return s.strip().replace("$", "").replace(" ", "").replace(",", "").lstrip("0") or "0"
+    cleaned = s.strip().replace("$", "").replace(" ", "").replace(",", "")
+    if not cleaned:
+        return ""
+    stripped = cleaned.lstrip("0")
+    return stripped if stripped else "0"
 
 
 def score_math_boxed(jp: pathlib.Path, group_key: Optional[str] = None) -> Dict[str, Any]:
@@ -113,7 +117,9 @@ def score_math_boxed(jp: pathlib.Path, group_key: Optional[str] = None) -> Dict[
     for r in rows:
         txt = r["prediction"].split("\nProblem:")[0]
         ans = _extract_last_boxed(txt)
-        hit = int(ans is not None and _norm_ans(ans) == _norm_ans(r["gold"]))
+        norm_pred = _norm_ans(ans) if ans is not None else ""
+        norm_gold = _norm_ans(r["gold"])
+        hit = int(bool(norm_pred) and norm_pred == norm_gold)
         ok += hit
         if group_key and group_key in r:
             by_grp.setdefault(r[group_key], []).append(hit)
@@ -152,6 +158,7 @@ def score_pb(jp: pathlib.Path) -> Dict[str, Any]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dump-dir", required=True)
+    ap.add_argument("--workers", type=int, default=1, help="Accepted for CLI parity with sibling scorers")
     args = ap.parse_args()
     dump_dir = pathlib.Path(args.dump_dir)
     sc = {

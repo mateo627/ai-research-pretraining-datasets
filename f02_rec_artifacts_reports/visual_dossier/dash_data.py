@@ -84,7 +84,7 @@ def parse_mega():
                 cands=int(h.group(5)), cpus=int(h.group(6)), prog=prog,
                 v1_proofs=int(v1.group(1)), v1_solved=int(v1.group(2)), v1_n=int(v1.group(3)),
                 mtime=os.path.getmtime(P["mega_log"]),
-                done="DONE" in txt or "PACKED" in txt)
+                done=any(tok in txt for tok in ("DONE", "PACKED", "COMPLETE", "Packed")))
 
 
 def bench_rows():

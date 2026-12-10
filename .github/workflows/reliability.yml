@@ -10,6 +10,10 @@ on:
       - '*.json'
       - 'requirements*.txt'
       - '.gitattributes'
+      - 'checkpoints_metadata/**'
+      - 'f01_heavy_train_scripts/**'
+      - 'f02_recurrent/**'
+      - 'ci/reliability.yml'
       - '.github/workflows/reliability.yml'
   pull_request:
     branches: [main]
@@ -42,7 +46,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Compile pipeline code
-        run: python -m compileall -q scripts tests
+        run: python -m compileall -q scripts tests f01_heavy_train_scripts f02_recurrent
       - name: Validate repository and copied sources
         run: python scripts/validate_repository.py
       - name: Execute offline regression suite

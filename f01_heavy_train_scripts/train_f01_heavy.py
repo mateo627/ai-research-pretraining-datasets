@@ -524,11 +524,12 @@ def main():
                 avg_tok_s = tokens_total / max(1e-6, elapsed)
                 mean_loss = loss_accum / args.grad_accum
                 peak_gb = torch.cuda.max_memory_allocated() / (1024**3)
+                prog_frac = min(1.0, local_step / args.max_steps) if args.max_steps > 0 else min(1.0, elapsed / max(1e-6, duration_sec))
                 rec = {
                     "event": "step",
                     "step": step,
                     "elapsed_s": round(elapsed, 2),
-                    "progress_pct": round(100.0 * min(1.0, elapsed / duration_sec), 2),
+                    "progress_pct": round(100.0 * prog_frac, 2),
                     "tokens_total": tokens_total,
                     "inst_tok_s": round(tok_s, 1),
                     "avg_tok_s": round(avg_tok_s, 1),
@@ -586,6 +587,17 @@ def main():
         eval_history.append({"step": step, "elapsed_s": round(final_elapsed, 2), "tokens_total": tokens_total, "evals": final_eval})
         mf.write(json.dumps({"event": "eval_final", "step": step, "elapsed_s": round(final_elapsed, 2), "tokens_total": tokens_total, "evals": final_eval}) + "\n")
         mf.flush()
+        final_val = final_eval.get(best_val_key, {}).get("loss", float("inf"))
+        if final_val < best_val_loss:
+            best_val_loss = final_val
+            best_dir = os.path.join(args.out_dir, f"{save_tag}_best")
+            save_hf_checkpoint(
+                model,
+                tokenizer,
+                best_dir,
+                {"phase": args.phase, "save_tag": save_tag, "step": step, "elapsed_s": round(final_elapsed, 2), "tokens_total": tokens_total, "evals": final_eval},
+            )
+            print(f"  [BEST CKPT SAVED (FINAL)] {best_val_key}={best_val_loss:.4f} -> {best_dir}", flush=True)
 
     final_dir = os.path.join(args.out_dir, f"{save_tag}_final")
     final_meta = {
