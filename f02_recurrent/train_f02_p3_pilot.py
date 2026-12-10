@@ -178,12 +178,20 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument(
         "--arm-preset",
-        choices=["arm_s_ctrl", "arm_rec_plain", "arm_rec_infiloop", "arm_rec_plain_stars", "arm_rec_infiloop_stars"],
+        choices=[
+            "arm_s_ctrl",
+            "arm_rec_plain",
+            "arm_rec_infiloop",
+            "arm_rec_plain_stars",
+            "arm_rec_infiloop_stars",
+            "arm_rec_infiloop_channel_stars",
+        ],
         required=True,
     )
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--run-id", default=None, help="Unique run ID subdirectory (default: preset_timestamp)")
     ap.add_argument("--max-steps", type=int, default=120)
+    ap.add_argument("--lora-rank", type=int, default=8)
     ap.add_argument("--seq-len", type=int, default=2048)
     ap.add_argument("--micro-batch", type=int, default=4)
     ap.add_argument("--grad-accum", type=int, default=8)
@@ -222,7 +230,7 @@ def main() -> None:
     if args.arm_preset == "arm_s_ctrl":
         rec_cfg = F02RecurrentConfig(
             arm="plain_block", core_start=12, core_end=16, enabled_depths=(1,), default_R=1,
-            use_lora_adapters=True, lora_rank=8, adapter_on_first_visit=True,
+            use_lora_adapters=True, lora_rank=args.lora_rank, adapter_on_first_visit=True,
         )
         eval_depths = (1,)
         use_stars = False
@@ -230,7 +238,7 @@ def main() -> None:
     elif args.arm_preset == "arm_rec_plain":
         rec_cfg = F02RecurrentConfig(
             arm="plain_block", core_start=12, core_end=16, enabled_depths=(1, 2, 4), default_R=2,
-            use_lora_adapters=True, lora_rank=8, adapter_on_first_visit=False,
+            use_lora_adapters=True, lora_rank=args.lora_rank, adapter_on_first_visit=False,
         )
         eval_depths = (1, 2, 4)
         use_stars = False
@@ -238,7 +246,7 @@ def main() -> None:
     elif args.arm_preset == "arm_rec_infiloop":
         rec_cfg = F02RecurrentConfig(
             arm="infiloop_scalar", core_start=12, core_end=16, enabled_depths=(1, 2, 4), default_R=2,
-            use_lora_adapters=True, lora_rank=8, adapter_on_first_visit=False,
+            use_lora_adapters=True, lora_rank=args.lora_rank, adapter_on_first_visit=False,
         )
         eval_depths = (1, 2, 4)
         use_stars = False
@@ -246,7 +254,15 @@ def main() -> None:
     elif args.arm_preset == "arm_rec_plain_stars":
         rec_cfg = F02RecurrentConfig(
             arm="plain_block", core_start=12, core_end=16, enabled_depths=(1, 2, 4), default_R=2,
-            use_lora_adapters=True, lora_rank=8, adapter_on_first_visit=False,
+            use_lora_adapters=True, lora_rank=args.lora_rank, adapter_on_first_visit=False,
+        )
+        eval_depths = (1, 2, 4)
+        use_stars = True
+        is_recurrent = True
+    elif args.arm_preset == "arm_rec_infiloop_channel_stars":
+        rec_cfg = F02RecurrentConfig(
+            arm="infiloop_channel", core_start=12, core_end=16, enabled_depths=(1, 2, 4), default_R=2,
+            use_lora_adapters=True, lora_rank=args.lora_rank, adapter_on_first_visit=False,
         )
         eval_depths = (1, 2, 4)
         use_stars = True
@@ -254,7 +270,7 @@ def main() -> None:
     else:
         rec_cfg = F02RecurrentConfig(
             arm="infiloop_scalar", core_start=12, core_end=16, enabled_depths=(1, 2, 4), default_R=2,
-            use_lora_adapters=True, lora_rank=8, adapter_on_first_visit=False,
+            use_lora_adapters=True, lora_rank=args.lora_rank, adapter_on_first_visit=False,
         )
         eval_depths = (1, 2, 4)
         use_stars = True
