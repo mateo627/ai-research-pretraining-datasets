@@ -1,0 +1,20 @@
+[ROSTER v2 CACHED] 173 self-contained PINNED_TYPE_CLEAN unseen lemmas across 17 disjoint dev components
+W1209 04:55:34.401000 214041 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 04:55:34.428000 214041 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[RANKED] G1-FP8-s42 in 46.52s
+[RANKED] G0-FROZEN in 41.85s
+[RANKED] BM25-SYM in 7.39s
+
+=== REGIME: S1_ONESHOT ===
+  [S1_ONESHOT NO_PREMISES] solved_excluded=13/173 (branches={'s1_grind': 10, 's1_simp': 3}) infra=0
+  [S1_ONESHOT G1-FP8-s42] VERIFIED_REPLAYED_POS= 0 ( 0 comps) | excl_zero_used= 0 | hb_miss= 2 | infra=20 | branches={}
+  [S1_ONESHOT G0-FROZEN ] VERIFIED_REPLAYED_POS= 0 ( 0 comps) | excl_zero_used= 0 | hb_miss= 7 | infra=0 | branches={}
+  [S1_ONESHOT BM25-SYM  ] VERIFIED_REPLAYED_POS= 1 ( 1 comps) | excl_zero_used= 0 | hb_miss= 0 | infra=30 | branches={'s1_grind': 1}
+
+=== REGIME: S2_ISOLATED ===
+  [S2_ISOLATED NO_PREMISES] solved_excluded=25/173 (branches={'b_rfl_assump': 4, 'b_nlinarith': 5, 'b_omega': 2, 'b_simp_all': 6, 'b_simp_linarith': 1, 'b_grind': 3, 'b_aesop': 1, 'b_simp_pos': 2, 'b_ring': 1}) infra=0
+  [S2_ISOLATED G1-FP8-s42] VERIFIED_REPLAYED_POS= 1 ( 1 comps) | excl_zero_used= 0 | hb_miss= 0 | infra=60 | branches={'p_rw_top5': 1}
+  [S2_ISOLATED G0-FROZEN ] VERIFIED_REPLAYED_POS= 0 ( 0 comps) | excl_zero_used= 0 | hb_miss= 3 | infra=70 | branches={}
+  [S2_ISOLATED BM25-SYM  ] VERIFIED_REPLAYED_POS= 1 ( 1 comps) | excl_zero_used= 0 | hb_miss= 0 | infra=60 | branches={'p_grind': 1}
+
+PATH2_PILOT_V2_DONE in 4787.2s -> /mnt/rsi-lab/work/path2_pilot/pilot_v2/pilot_v2_summary.json (sha256=b75ab260b765caca0dee98b7c72a6ba129095702a0523affed41f85bb4885697)

@@ -1,0 +1,61 @@
+{
+  "schema_version": "f01-wave17-extended-dump-v1",
+  "created_utc": "2026-12-09T22:29:10Z",
+  "label": "F01_SFT_CTRL",
+  "model_dir": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_ctrl_final",
+  "model_safetensors_sha256": "3b64a83b3acfacbe6d6332c5c5092b1f183d3604346c7eda00801be5bc9ff463",
+  "total_sec": 69.49,
+  "mcq_logprob_scores": {
+    "cti_mcq_1000": {
+      "n": 1000,
+      "correct": 599,
+      "acc_pct": 59.9
+    },
+    "mmlu_computer_security": {
+      "n": 100,
+      "correct": 74,
+      "acc_pct": 74.0
+    },
+    "mmlu_college_mathematics": {
+      "n": 100,
+      "correct": 37,
+      "acc_pct": 37.0
+    },
+    "mmlu_college_computer_science": {
+      "n": 100,
+      "correct": 44,
+      "acc_pct": 44.0
+    },
+    "mmlu_formal_logic": {
+      "n": 126,
+      "correct": 56,
+      "acc_pct": 44.44
+    }
+  },
+  "dumps": {
+    "cti_vsp_500": {
+      "n": 500,
+      "gen_sec": 5.45,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w17/F01_SFT_CTRL_cti_vsp_500.jsonl",
+      "sha256": "7724cbd3a30d38d6dbe2ab827bc16591444f74c9dc22474b7a9ad00cf2fc5753"
+    },
+    "comp_math_100": {
+      "n": 100,
+      "gen_sec": 22.49,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w17/F01_SFT_CTRL_comp_math_100.jsonl",
+      "sha256": "066d43f1ff6e81ceae170f351a2435a7e6565859947f438636d4f53e25d1d9ab"
+    },
+    "minerva_math_272": {
+      "n": 272,
+      "gen_sec": 30.18,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w17/F01_SFT_CTRL_minerva_math_272.jsonl",
+      "sha256": "c49cfb7a07526b1ab80f29013215b6b86c184567580bce1175ae86c2e77c8fb8"
+    },
+    "processbench_math_500": {
+      "n": 500,
+      "gen_sec": 6.4,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w17/F01_SFT_CTRL_processbench_math_500.jsonl",
+      "sha256": "c61e7b6b773ad7045edcf1b800446171e16d71665a0bef8203508b157ef545e5"
+    }
+  }
+}

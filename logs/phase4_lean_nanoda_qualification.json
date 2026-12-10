@@ -1,0 +1,121 @@
+{
+  "lean": {
+    "status": "PASS",
+    "timestamp_utc": "2026-12-08T22:38:30Z",
+    "elan_home": "/mnt/rsi-lab/toolchains/elan",
+    "elan_version": "elan 4.5.0 (36ddaff58 2026-11-30)",
+    "toolchains_installed": {
+      "v4.36.0": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "v4.34.1": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)"
+    },
+    "v4_36_0_bundled_external_checkers": [
+      "leanexport",
+      "nanoda_bin",
+      "lean4lean",
+      "con-leche",
+      "con-ron",
+      "leanchecker-paranoid"
+    ],
+    "v4_36_0_lean_build_and_export_verified": true,
+    "export_format_header": {
+      "meta": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+          "version": "4.36.0"
+        }
+      }
+    },
+    "comparator_v3_status": "BLOCKED_PENDING_MCP_RECOVERY_AND_BUBBLEWRAP"
+  },
+  "nanoda": {
+    "status": "PASS",
+    "timestamp_utc": "2026-12-08T22:38:30Z",
+    "binary": "/mnt/rsi-lab/toolchains/elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin",
+    "binary_sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8",
+    "version": "",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unpermitted_axiom_hard_error": false,
+    "frozen_target_canonical_type": "@Nat) :\n  @Eq.{1} @Nat (@HAdd.hAdd.{0 0 0} @Nat @Nat @Nat (@instHAdd.{0} @Nat @instAddNat) n m)\n    (@HAdd.hAdd.{0 0 0} @Nat @Nat @Nat (@instHAdd.{0} @Nat @instAddNat) m n) :=\n  _",
+    "tests": {
+      "positive_valid_proof": {
+        "passed": true,
+        "rc": 0,
+        "elapsed_s": 0.0047
+      },
+      "control_unused_axiom_allowed": {
+        "passed": true,
+        "rc": 0,
+        "elapsed_s": 0.004
+      },
+      "negative_1_transitive_forbidden_axiom_rejected": {
+        "passed": true,
+        "rc": 101,
+        "error_excerpt": "thread 'main' (13943) panicked at src/tc.rs:230:13:\ndeclaration not found in infer_const, QualTest.forbidden_oracle\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+      },
+      "negative_2_ill_typed_proof_term_rejected": {
+        "passed": true,
+        "rc": 101,
+        "error_excerpt": "thread 'main' (13944) panicked at src/tc.rs:955:71:\nassertion failed: self.def_eq(u, v)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+      },
+      "negative_3_substituted_statement_rejected": {
+        "passed": true,
+        "nanoda_rc": 0,
+        "statement_matched": false,
+        "substituted_canonical_type": "@Nat) :\n  @Eq.{1} @Nat (@HAdd.hAdd.{0 0 0} @Nat @Nat @Nat (@instHAdd.{0} @Nat @instAddNat) a b)\n    (@HAdd.hAdd.{0 0 0} @Nat @Nat @Nat (@instHAdd.{0} @Nat @instAddNat) a b) :=\n  _"
+      }
+    }
+  },
+  "cpu_scaling": [
+    {
+      "workers": 1,
+      "jobs": 48,
+      "wall_s": 0.1831,
+      "checks_per_sec": 262.17,
+      "mean_job_s": 0.0036,
+      "max_job_s": 0.0041
+    },
+    {
+      "workers": 4,
+      "jobs": 48,
+      "wall_s": 0.0569,
+      "checks_per_sec": 843.36,
+      "mean_job_s": 0.004,
+      "max_job_s": 0.005
+    },
+    {
+      "workers": 8,
+      "jobs": 48,
+      "wall_s": 0.0543,
+      "checks_per_sec": 884.04,
+      "mean_job_s": 0.0054,
+      "max_job_s": 0.0089
+    },
+    {
+      "workers": 16,
+      "jobs": 48,
+      "wall_s": 0.0585,
+      "checks_per_sec": 820.95,
+      "mean_job_s": 0.0076,
+      "max_job_s": 0.0179
+    },
+    {
+      "workers": 24,
+      "jobs": 48,
+      "wall_s": 0.0591,
+      "checks_per_sec": 812.66,
+      "mean_job_s": 0.0073,
+      "max_job_s": 0.0225
+    }
+  ]
+}

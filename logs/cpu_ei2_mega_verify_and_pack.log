@@ -1,0 +1,13 @@
+=== Waiting for Round-2 EI2-MEGA mega_candidates.jsonl from B200 ===
+=== Round-2 mega_candidates.jsonl READY! Verifying 1,392 clean targets (108 Astra-9G rows excluded) on 22 CPUs ===
+[EI1-MEGA VERIFY] Loaded 1500 raw targets -> excluded 108 Astra-9F flagged rows -> verifying 1392 targets (22272 cands) on 22 CPUs (shortest-first, double-fresh + 3-axiom)...
+  [EI1-MEGA VERIFY] 200/1392 checked | solved_thms=63 (31.5%) | verified_proofs=108 | 583.6s
+  [EI1-MEGA VERIFY] 400/1392 checked | solved_thms=114 (28.5%) | verified_proofs=198 | 1094.7s
+  [EI1-MEGA VERIFY] 600/1392 checked | solved_thms=169 (28.2%) | verified_proofs=291 | 1625.1s
+  [EI1-MEGA VERIFY] 800/1392 checked | solved_thms=196 (24.5%) | verified_proofs=340 | 2135.0s
+  [EI1-MEGA VERIFY] 1000/1392 checked | solved_thms=218 (21.8%) | verified_proofs=380 | 2675.7s
+  [EI1-MEGA VERIFY] 1200/1392 checked | solved_thms=280 (23.3%) | verified_proofs=487 | 3150.1s
+  [EI1-MEGA VERIFY] 1392/1392 checked | solved_thms=346 (24.9%) | verified_proofs=598 | 3580.0s
+[EI1-MEGA VERIFY] COMPLETE in 3580.0s: solved_thms=346/1392 (24.86%), verified_proofs=598, by_source={'LeanWorkbook.Proved.R2': 150, 'FineLeanCorpus.R2.d1': 51, 'FineLeanCorpus.R2.d2': 17, 'GoedelPsetV1.R2': 128}
+[EI1-MEGA VERIFY] Packed 25/75 EI1-MEGA stream -> /mnt/rsi-lab/work/f01_heavy_train/ei2_mega_harvest/ei1_mega_train_tokens.bin (598 proofs, 67,937 unique tokens)
+=== ROUND-2 EI2-MEGA VERIFY-AND-PACK COMPLETE ===

@@ -1,0 +1,40 @@
+{
+  "schema_version": "f01-wave16-extended-dump-v1",
+  "created_utc": "2026-12-09T22:17:18Z",
+  "label": "Base",
+  "model_dir": "/mnt/rsi-lab/models/Qwen2.5-1.5B",
+  "model_safetensors_sha256": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796",
+  "total_sec": 219.9,
+  "dumps": {
+    "mbpp_plus": {
+      "n": 378,
+      "gen_sec": 39.73,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w16/Base_mbpp_plus.jsonl",
+      "sha256": "f2faed795287c3edea37cb29189a2e51abdc97a751268920f9b6650dc29004bd"
+    },
+    "bigobench_static": {
+      "n": 640,
+      "gen_sec": 8.83,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w16/Base_bigobench_static.jsonl",
+      "sha256": "e414728c582b61ab91ebd517006c85c6788b5fefc05b310a8c4103e0626881cd"
+    },
+    "gsm8k_500": {
+      "n": 500,
+      "gen_sec": 53.71,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w16/Base_gsm8k_500.jsonl",
+      "sha256": "9ef13374bd9cd6e827f3e3906976665eab5cc5e5ce42369c30522a17426d9353"
+    },
+    "humaneval_decompile_o0": {
+      "n": 164,
+      "gen_sec": 44.83,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w16/Base_humaneval_decompile_o0.jsonl",
+      "sha256": "2462c3eb1918e5685c347a19912f8ed25ad5228f0d9ee14c208e07e257b1d6d2"
+    },
+    "livecodebench_test6": {
+      "n": 175,
+      "gen_sec": 67.12,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w16/Base_livecodebench_test6.jsonl",
+      "sha256": "0501e6972211711d86e7398bce5baecdc1fa5c94aab709537971976f70b30492"
+    }
+  }
+}

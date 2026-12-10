@@ -1,0 +1,127 @@
+# Report #9: Benchmarks for Rust/C memory safety, crypto and protocol verification, and smart-contract audits (defensive tracks only)
+
+**Scope:** I only read sources. I created no files, ran no jobs and touched no worktrees or checkpoints. For smart contracts I cover detection, invariant synthesis and patching only. EVMbench's exploit track and exploit-PoC generators are noted only so they can be excluded.
+
+**Bottom line.** Three things in this field have clean, cheap verifier oracles and still give a signal at 1.5B–7B:
+- **Algorithm-level Verus proofs:** VerusBench and the Verus/Dafny slices of Vericoding.
+- **F\* proof synthesis on the HACL\*-derived dataset.**
+- **ACSL loop-invariant synthesis checked by Frama-C WP:** the SV-COMP Loops tasks and LiveFMBench.
+
+Several benchmarks will score near zero for models this size, which tells you nothing: s2n-bignum-bench, VeruSAGE-Bench, AlgoVeri-Lean, CRUST-Bench at full-repo granularity, and EVMbench-Detect. Use them only as ceiling probes. The biggest risk in this domain is not contamination but **verifier escape hatches**, and a keyword blocklist alone does not close them. A NeurIPS 2026 paper documents bypasses that survive "assume false" blocklists ([Beyond `assume false`](https://neurips.cc/virtual/2026/171449)).
+
+**How to read the tags:**
+- **[V]** = I saw the fact in a source this session.
+- **[U]** = unverified (from memory, from conflicting sources, or not opened). **Every [U] needs an independent audit.**
+- **Floor risk** = the chance a 1.5B–7B model scores at or near zero, so the benchmark gives no signal.
+
+---
+
+## 1. Rust and C/C++ memory safety and systems verification
+
+| Benchmark | Paper / repo | Verifier (oracle) | Scale | License | Anti-cheating | 1.5B–7B signal vs floor |
+|---|---|---|---|---|---|---|
+| **VerusBench** (from AutoVerus, OOPSLA'25) | [arXiv 2409.13082](https://arxiv.org/abs/2409.13082v3); repo `microsoft/verus-proof-synthesis` ([leaderboard](https://microsoft.github.io/verus-proof-synthesis/about.html)) | Verus (SMT) | 150 tasks from CloverBench, MBPP, Diffy, Misc [V] | Repo license **[U]** | Spec is fixed and the model supplies proof annotations. Check that `requires`/`ensures` are unchanged and ban `assume`, `admit`, `#[verifier::external_body]` **[U — needs a harness of your own]** | **Good signal.** GPT-4o + AutoVerus ≈90% [V], so it is near the ceiling for frontier models. SAFE (fine-tuned DeepSeekCoder; **model size [U]**) gets 46–53% Acc@1/@10 against GPT-4o baselines of 11.5–24.5%, and the numbers differ between paper versions [V, [2410.15756](https://arxiv.org/html/2410.15756v3)]. Public since 2024, so contamination risk is moderate to high. |
+| **SAFE's CodeNet-Test** | [arXiv 2410.15756](https://arxiv.org/pdf/2410.15756) | Verus | 1,435 synthetic tasks [V] | **[U]** | Same as above | Prompted baselines fall more than 10× from their VerusBench scores [V], so non-fine-tuned small models are at floor. |
+| **VeruSAGE-Bench** (NeurIPS'26) | [arXiv 2512.18436](https://arxiv.org/pdf/2512.18436); `verus-proof-synthesis/benchmarks/VeruSAGE-Bench` | Verus | 849 tasks from 8 verified Rust systems (OS, storage, allocators). Per task ≈498 spec lines and ≈54 proof lines [V] | Upstream code is MIT (NRKernel also Apache-2.0), and each file keeps its original notice [V]. The benchmark's own license **[U]** | Fixed specs | **High floor risk.** Best frontier agent >80% [V], but the long contexts are too much for ≤7B. Use as a ceiling probe only. |
+| **AlphaVerus** (ICML'25) | [arXiv 2412.06176](https://arxiv.org/abs/2412.06176) | Verus | Translates and then verifies HumanEval/MBPP in Verus [V] | **[U]** | Explicit filter for misaligned specs and programs "to prevent reward hacking" [V] | This is a **method**, not a benchmark. Its translate → Treefinement → filter loop is directly usable for bootstrapping small models. Reported with Llama-3.1-70B and no fine-tuning [V]. |
+| **Vericoding** | [arXiv 2509.22908](https://arxiv.org/abs/2509.22908v1) (Dafny@POPL'26 workshop) | Dafny / Verus / Lean | 12,504 specs: 3,029 Dafny, 2,334 Verus, 7,141 Lean. 6,174 are new [V] | **[U]** | Validation checks plus a manual sample audit. Authors report no cheating beyond what the checks caught [V]. What the checks actually are **[U]** | **Best statistical power.** Frontier: Dafny 82%, Verus 44%, Lean 27% [V]. A 7B model should show signal on Dafny, a little on Verus, and floor on Lean. |
+| **AlgoVeri** (ICML'26) | [arXiv 2602.09464](https://arxiv.org/html/2602.09464v1) | Dafny / Verus / Lean, same contracts in all three | 77 problems [V] | **[U]** | Semantic validator against degenerate solutions [V] | Frontier: Dafny 40.3%, Verus 24.7%, Lean 7.8% [V]. **At floor for ≤7B**, and n=77 is too small. |
+| **VERINA** (ICLR'26) | [arXiv 2505.23135](https://arxiv.org/abs/2505.23135v2); `sunblaze-ucb/verina` (GitHub + HF) | Lean 4 + tests | 189 tasks covering code, spec and proof [V] | **[U]** | Splits code, spec and proof into separate scores. Spec soundness and completeness checked against tests **[U]** | Code-generation subtask: signal. Proof subtask: near floor. |
+| **Kani: HarnessLLM / KaPilot** (2026) | [2607.22161](https://arxiv.org/pdf/2607.22161), [2607.21957](https://arxiv.org/pdf/2607.21957) | Kani (bounded model checking) | HarnessLLM: 9 crates, 294 harnesses. KaPilot: 124 unsafe functions (54 gold from verify-rust-std) [V] | **[U]** | None established | **No standard Kani benchmark exists** [V]. Build one from verify-rust-std challenges ([2606.17374](https://arxiv.org/pdf/2606.17374)). |
+| **Prusti / Creusot** | none found | — | — | — | — | **Gap:** no LLM benchmark found [V]. |
+| **SV-COMP Loops → Frama-C WP** | [arXiv 2311.02433](https://arxiv.org/pdf/2311.02433) | Frama-C WP | 106 tasks. ChatGPT got 75/106 valid invariants [V] | sv-benchmarks has per-directory mixed licenses **[U]** | Assertions must not change. The authors note WP rejects some correct invariants [V], so the oracle has false negatives. | **Good signal.** Loop invariants are short. |
+| **LiveFMBench** (May 2026) | [arXiv 2605.01394](https://arxiv.org/abs/2605.01394); HF `fm-universe/Live-FM-Bench` | Frama-C 27.1 WP with Alt-Ergo + Z3 [V] | 630 programs: 360 from 2025 (SV-COMP 2025) plus a pre-2025 split [V]. Per-source counts don't add up **[U]** | **[U]** | **Temporal split against contamination, plus a faithfulness filter** that rejects edits to code or assertions [V] | **Recommended.** Score small models on the 2025 split only. |
+| **AutoSpec / AUTOSPEC+, CASP** | [2404.00762](https://arxiv.org/pdf/2404.00762), [ACL'26 demo](https://aclanthology.org/2026.acl-demo.66.pdf) | Frama-C WP | 7 suites (AUTOSPEC+) [V] | **[U]** | — | Supplementary data |
+| **CBMC / ESBMC / SeaHorn** | ESBMC-AI [2305.14752](https://arxiv.org/html/2305.14752v2); [2405.08848](https://arxiv.org/html/2405.08848v1); agentic CBMC harnesses [2610.23241](https://arxiv.org/pdf/2610.23241) | ESBMC/CBMC counterexamples | NeuroCodeBench (part of SV-COMP since 2023) [V] | **[U]** | Re-run the verifier after repair. The patch must not delete functionality **[U]** | **There is no standard LLM benchmark for CBMC or SeaHorn harnesses** [V]. ESBMC-AI repair accuracy: 90.4% on scanf overflow, 69.7% on array bounds [V], but with GPT-class models. |
+| **seL4: Selene / FVEL** | [Selene 2401.07663](https://arxiv.org/pdf/2401.07663); FVEL (NeurIPS'24 D&B) **[U URL]**; [OSDI'26](https://www.usenix.org/system/files/osdi26-he-baoding.pdf) | Isabelle/HOL | FVEL: 1,077 test theorems [V]. Selene: 340 theorems, proofs 1–5 steps [V] | seL4 is GPL-2 / BSD mix **[U]** | Ban `sorry`/`oops`. **Subtract the Sledgehammer-only baseline** | Fine-tuned Mistral-7B / Llama-3-8B: under 10% (88/1,077) [V]. The OSDI'26 neuro-symbolic system reports 70.4% with Qwen3-1.7B, but **Sledgehammer alone reaches 40.3%** [V], so most of the 1.7B "signal" is the hammer. Self-reported and on a different test set from the ZJU 51.67% result [V]. |
+| **CRUST-Bench** (C → safe Rust) | [arXiv 2504.15254](https://arxiv.org/abs/2504.15254); `anirudhkhatry/CRUST-bench` | rustc + hand-written safe-Rust interfaces + tests | 100 repositories, ≈3,085 interface functions [V] | **[U]** | Fixed interfaces and tests. You must also check for zero `unsafe` **[U — confirm the harness does this]** | Best frontier systems ≈1/3 [V]. **Floor risk is high at repo level.** Use per-function compile and test pass rates as partial credit. |
+| **C2RUST-BENCH** | [arXiv 2504.15144](https://arxiv.org/abs/2504.15144v1) | Tests | 2,905 functions [V] | **[U]** | — | Function-level, so a better fit for small models. |
+| **DARPA TRACTOR (MIT Lincoln Lab)** | [ll.mit.edu/tractor](https://www.ll.mit.edu/tractor); GitHub `DARPA-TRACTOR-Program/PUBLIC-Test-Corpus`, `PUBLIC-aws-translate`; [2609.25121](https://arxiv.org/pdf/2609.25121) | Test vectors; scored on correctness, safety, idiomaticity and performance [V] | Batteries of tens of tests every 6 months; 150 published C programs [V] | Government release **[U]** | Run by an independent test-and-evaluation team, and **new batteries keep rotating in** [V] | **Recommended.** Battery 01 (basic C features) suits small models. |
+| **Syzygy / RustMap** | [2412.14234](https://arxiv.org/pdf/2412.14234), [2503.17741](https://arxiv.org/pdf/2503.17741) | Dynamic equivalence tests (Syzygy: >95% line, 83% branch coverage) [V] | Single-project case studies (Syzygy: Zopfli; RustMap: bzip2) **[U]** | **[U]** | Equivalence tests against the original C | These are **methods**, not benchmarks. |
+
+---
+
+## 2. Cryptography and protocol formal verification
+
+| Benchmark | Paper / repo | Verifier (oracle) | Scale | License | Anti-cheating | 1.5B–7B signal vs floor |
+|---|---|---|---|---|---|---|
+| **F\* proof-oriented programming dataset** (includes HACL\*) | [arXiv 2405.01787](https://arxiv.org/pdf/2405.01787) | F\* checks each top-level definition independently [V] | ≈2,060 source files from HACL\*, EverParse and others [V]; definition count **[U]** | Upstream is Apache-2.0 / MIT **[U]** | Ban `admit()`, `assume`, unchecked `--lax` | **Most promising crypto track for small models.** I recall the paper fine-tuning small models (Phi-2, StarCoder) to be competitive with GPT-4 **[U — verify]**. |
+| **s2n-bignum-bench** (AWS; NeurIPS'26) | [arXiv 2603.14628](https://arxiv.org/abs/2603.14628); `kings-crown/s2n-bignum-bench` | HOL Light within a timeout | 2,284 obligations (2,301 in a later version) covering bignum, EC, ML-KEM, SHA-3 [V] | Paper CC BY 4.0; code **[U]** | **Strong:** diffs the axiom list before and after the proof. `new_axiom` or `CHEAT_TAC` gives a CHEATING verdict [V] | **Certain floor.** Frontier ≤6.35%, and 0/864 then 5/898 on functional correctness [V]. Use as a ceiling probe and as the reference design for anti-cheating. |
+| **CrypFormBench** (FSE'26) | [arXiv 2606.25561](https://arxiv.org/pdf/2606.25561); [site](https://eval4llms.github.io/CrypFormBench) | ProVerif, Tamarin, Scyther, Maude-NPA, AVISPA, CryptoVerif, EasyCrypt | 700 instances, 677 schemes, 160 properties. Five tasks: interpret, generate, complete, transform, correct [V] | **[U]** | Whether everything is tool-checked or partly judge-scored **[U]** | Best: Claude-3.5 at 48.7/100 [V]. Small models: some signal on interpret and complete, floor on generate and correct. |
+| **CryptoFormalEval** (NeurIPS'24 workshop) | [arXiv 2411.13627](https://arxiv.org/abs/2411.13627v1); `Cristian-Curaba/CryptoFormalEval` | Tamarin finds the attack trace, then automatic validation | Novel flawed protocols, preliminary, symbolic only [V] | **[U]** | New protocols lower contamination [V] | Floor for ≤7B (agentic, multi-step Tamarin). |
+| **ICSE'25 LLM-aided symbolic modeling** | [SMU repo](https://ink.library.smu.edu.sg/sis_research/10297) | Tamarin / ProVerif | 18 real protocols [V] | **[U]** | — | Too small (n=18) |
+| **P2FGPT** (Sci. Rep. 2025) | [DOAJ](https://doaj.org/article/d9fdd366b5944305bf5e5c2f9efee72b) | ProVerif | Derived from ProVerif demo docs [V] | **[U]** | — | Contamination risk is high (the docs are public). |
+| **EasyCrypt / Jasmin** | Scratchy (EasyCrypt) [2609.06226](https://arxiv.org/pdf/2609.06226) | EasyCrypt | **[U]** | **[U]** | — | **No Jasmin benchmark exists** [V]. EasyCrypt appears only inside CrypFormBench and Scratchy. |
+| **Lean crypto / ZK** | VeriSoftBench ([UT](https://www.cs.utexas.edu/~isil/verisoftbench.pdf)): 500 Lean obligations, some from Verified-zkEVM [V]. ZK-Eval [2509.11708](https://arxiv.org/html/2509.11708v2) | Lean 4 / Circom-Noir tests | — | **[U]** | — | **No dedicated Lean crypto or ZK benchmark** [V]. |
+| **AICrypto** | [2507.09580](https://arxiv.org/html/2507.09580v5) | **Rubric grading, not a proof checker** [V] | 30 proof problems [V] | — | Weak (rubric) | **Exclude** from verifier-gated reward. |
+| **Crypto-misuse detection:** CryptoAPI-Bench, CamBench, MASC, OWASP Benchmark | [CamBench 2204.06447](https://arxiv.org/pdf/2204.06447); [CryptoAPI-Bench eval 2112.04037](https://arxiv.org/pdf/2112.04037.pdf); LLM studies [2409.06561](https://arxiv.org/html/2409.06561v1), [2411.09772](https://arxiv.org/pdf/2411.09772), [2407.16576](https://arxiv.org/html/2407.16576v1) | Labeled ground truth (Java JCA/JSSE). Not formal | CryptoAPI-Bench: 181 cases / 18 misuse types, or 171 cases (136 misuse + 35 correct), depending on version [V, conflicting] | **[U]** | Includes correct cases to measure false positives [V] | Gives signal but saturates easily and is heavily contaminated. **More than half of LLM reports were false positives** [V]. Score precision, not just recall. |
+
+---
+
+## 3. Smart contracts: detection, invariant synthesis and patching
+
+| Benchmark | Paper / repo | Oracle | Scale | License | Anti-cheating | 1.5B–7B signal vs floor |
+|---|---|---|---|---|---|---|
+| **SmartBugs-curated** | [GitHub](https://github.com/ASSERT-KTH/smartbugs-curated); [2007.04771](https://arxiv.org/pdf/2007.04771) | Labels (DASP categories) | 143 contracts, 208 vulnerabilities [V]. SmartBugs-wild ≈47k **[U]** | Repo license covers everything **except the contracts, which keep their original licenses** [V] | None. **Contamination is documented** and models may key on reentrancy function signatures [V, [2610.38621](https://arxiv.org/pdf/2610.38621)] | Tests memorization. Use only as a sanity check. |
+| **SmartBugs 2.0 set** | [2505.15756](https://arxiv.org/pdf/2505.15756) | Manual annotations | 2,182 instances, 19 tools + LLM [V] | **[U]** | — | Better than curated |
+| **SolidiFI** | [GitHub](https://github.com/nveloso/SolidiFI-benchmark) (fork of DependableSystemsLab) | Injected-bug labels | 9,369 injected bugs, 7 types [V] | **Not stated [U]** | Synthetic injection, so injection artifacts may be easy to spot | Inflated signal from injection artifacts |
+| **EVMbench** (OpenAI + Paradigm + OtterSec, ICML'26), **Detect and Patch only** | [arXiv 2603.04915](https://arxiv.org/abs/2603.04915); [OpenAI post](https://openai.com/index/introducing-evmbench/); `paradigmxyz/evmbench`; detect code in `openai/frontier-evals` | Detect: recall against ground truth plus audit-reward weighting. Patch: tests plus exploit checks in a local Anvil sandbox [V] | 117 vulnerabilities from 40 audits [V] | Paper CC BY 4.0 [V]. `paradigmxyz/evmbench` is Apache-2.0 per an aggregator **[U]**. frontier-evals **[U]** | Historical, public vulnerabilities, so contamination risk is high. A re-evaluation ([2603.10795](https://arxiv.org/pdf/2603.10795)) finds rankings fragile and patch difficulty that "largely reduces to detection" [V] | **Detect: floor for ≤7B** (whole-repo audit; even frontier agents stop after one finding [V]). Patch: low. **Exclude the Exploit track by policy.** How Detect matching is done (LLM judge?) **[U]**. |
+| **PropertyGPT** (NDSS'25) | [arXiv 2405.02580](https://arxiv.org/pdf/2405.02580) | Its own prover plus comparison with Certora ground truth | 623 Certora properties from 23 projects; 90 held out [V] | **[U]** | Held-out property set | 80% recall with GPT-4 [V]. Small models: partial signal. |
+| **FLAMES** (invariants as `require` statements) | [arXiv 2510.21401](https://arxiv.org/abs/2510.21401); ASSERT-KTH GitHub/HF | Compiles, preserves function, blocks exploits **[U]** | Trained on 514,506 verified contracts. 4,835/5,000 compile (96.7%) [V] | **[U]** | — | **Directly relevant**, since FLAMES fine-tunes small LLMs. Compilability alone is a weak oracle; you need functional-preservation tests. |
+| **PromFuzz** | [2503.23718](https://arxiv.org/html/2503.23718v2) | LLM-written invariant checkers plus a fuzzer | 6 checker templates [V] | **[U]** | — | Method |
+| **Halmos / Certora / Foundry invariant benchmarks** | — | — | — | — | — | **No standard LLM invariant-synthesis benchmark for Halmos or Foundry exists** [V]. The DEV.to "2026 fuzzer benchmark" and the `llm-invariant-gen` tool look illustrative. **Do not cite them.** |
+| **Veridise** | — | — | — | — | — | **Nothing public found.** Treat any claimed "Veridise benchmark" as **[U]**. |
+| SmartPoC / ReX "Prompt to Pwn" | [2511.12993](https://arxiv.org/pdf/2511.12993v2), [2508.01371](https://arxiv.org/pdf/2508.01371) | Foundry PoC | — | — | — | **Out of scope (exploit generation). Listed only so it can be excluded.** |
+
+---
+
+## 4. Anti-cheating controls to require in any harness built on these
+
+1. **Lock the spec.** Hash or compare the AST of `requires`/`ensures`, ACSL assertions, theorem statements and Rust interfaces. LiveFMBench's faithfulness filter and CRUST-Bench's fixed interfaces show the pattern.
+2. **Ban escape hatches**, and assume the blocklist is incomplete:
+   - **Verus:** `assume`, `admit`, `external_body`, `#[verifier::external]`
+   - **Dafny:** `{:verify false}`, `assume`, `{:axiom}`
+   - **Lean:** `sorry`, `axiom`, `native_decide`
+   - **F\*:** `admit`, `--lax`
+   - **Isabelle:** `sorry`, `oops`
+   - **HOL Light:** axiom diff, `CHEAT_TAC`
+   - **C2Rust:** `unsafe`
+   - The residual-channel paper ([NeurIPS'26](https://neurips.cc/virtual/2026/171449)) shows blocklists leak. Add **axiom-set diffing** the way s2n-bignum-bench does, and audit success samples by hand.
+3. **Check spec strength.** Weak or trivial specs get exploited under RL, as documented in Dafny ([2605.30914](https://arxiv.org/abs/2605.30914)). Use negative tests or a semantic validator, as AlgoVeri does.
+4. **Subtract the automation baseline.** Report score minus Sledgehammer-only (seL4) or minus Kani Autoharness / Frama-C RTE. Rule-based ACSL generation still beats LLMs on reliability ([2602.13851](https://arxiv.org/html/2602.13851)).
+5. **Use temporal holdouts.** LiveFMBench-2025, TRACTOR's rotating batteries, and the new problems in Vericoding.
+
+---
+
+## 5. Recommended suite for the 1.5B–7B range
+
+- **Primary (verifier-gated, small models score above floor):**
+  - VerusBench (150)
+  - Vericoding Dafny + Verus slices
+  - The F\*/HACL\* dataset
+  - LiveFMBench-2025 + SV-COMP Loops
+  - TRACTOR Battery 01 + C2RUST-BENCH (function level)
+- **Secondary (labels or partial oracles):** FLAMES-style invariant synthesis with tests, PropertyGPT held-out properties, CryptoAPI-Bench scored on precision.
+- **Ceiling probes only (expect zero):** s2n-bignum-bench, VeruSAGE-Bench, AlgoVeri-Lean, CRUST-Bench full repos, EVMbench-Detect/Patch, CrypFormBench generation tasks, FVEL without the hammer.
+
+---
+
+## 6. Claims for the Gemini 4 Neon and GPT-6.2 Astra auditors to verify
+
+1. Licenses of: `microsoft/verus-proof-synthesis`, Vericoding, VERINA, CRUST-Bench, LiveFMBench, SolidiFI, CryptoAPI-Bench, CamBench, `openai/frontier-evals`, and the Apache-2.0 claim for `paradigmxyz/evmbench` (from an aggregator).
+2. SAFE: the base-model size and which paper version's numbers are canonical (46.04 / 52.52 / 79.14 / 70.50% all appear).
+3. The F\* dataset: whether small fine-tuned models really match GPT-4, and the exact definition count. This is from memory.
+4. Which validation checks Vericoding runs, and whether they catch Verus `external_body`.
+5. The OSDI'26 seL4 figure (70.4% with Qwen3-1.7B): how much remains after subtracting the 40.3% Sledgehammer baseline, and whether the test set matches FVEL.
+6. How EVMbench-Detect matches findings (LLM judge or deterministic).
+7. Which C2Rust safety and unsafe checks CRUST-Bench enforces.
+8. The CryptoAPI-Bench case count (181 vs 171) and the LiveFMBench pre-2025 per-source split (317 vs 270).
+9. FLAMES: whether it reports functional-preservation or exploit-blocking results beyond compilability.
+10. The s2n-bignum-bench top score (6.35% vs 5.3%) by version.
+11. The FVEL paper URL and the seL4 license mix.
+12. That no Veridise, Halmos, Foundry, Prusti, Creusot, Jasmin or standalone ProVerif LLM benchmark exists. This is a negative result from my search and should be confirmed independently.
+
+---
+
+**Sources:**
+[AutoVerus 2409.13082](https://arxiv.org/abs/2409.13082v3) · [Verus leaderboard](https://microsoft.github.io/verus-proof-synthesis/about.html) · [VeruSAGE 2512.18436](https://arxiv.org/pdf/2512.18436) · [MSR VeruSAGE](https://www.microsoft.com/en-us/research/publication/verusage-a-study-of-agent-based-verification-for-rust-systems/) · [AlphaVerus 2412.06176](https://arxiv.org/abs/2412.06176) · [SAFE 2410.15756](https://arxiv.org/html/2410.15756v3) · [Vericoding 2509.22908](https://arxiv.org/abs/2509.22908v1) · [AlgoVeri 2602.09464](https://arxiv.org/html/2602.09464v1) · [VERINA 2505.23135](https://arxiv.org/abs/2505.23135v2) · [Beyond `assume false'](https://neurips.cc/virtual/2026/171449) · [Isomorphism audit 2605.23772](https://arxiv.org/pdf/2605.23772) · [Dafny RL hacking 2605.30914](https://arxiv.org/abs/2605.30914) · [DafnyPro 2601.05385](https://arxiv.org/html/2601.05385v1) · [HarnessLLM 2607.22161](https://arxiv.org/pdf/2607.22161) · [KaPilot 2607.21957](https://arxiv.org/pdf/2607.21957) · [Rust std verification 2606.17374](https://arxiv.org/pdf/2606.17374) · [ChatGPT invariants 2311.02433](https://arxiv.org/pdf/2311.02433) · [AutoSpec 2404.00762](https://arxiv.org/pdf/2404.00762) · [AUTOSPEC+ ACL'26](https://aclanthology.org/2026.acl-demo.66.pdf) · [LiveFMBench 2605.01394](https://arxiv.org/abs/2605.01394) · [Beg et al. 2602.13851](https://arxiv.org/html/2602.13851) · [InvWeaver 2607.05478](https://arxiv.org/pdf/2607.05478) · [ESBMC-AI 2305.14752](https://arxiv.org/html/2305.14752v2) · [NN repair 2405.08848](https://arxiv.org/html/2405.08848v1) · [Agentic harness 2610.23241](https://arxiv.org/pdf/2610.23241) · [Agentic model checking 2605.21434](https://arxiv.org/html/2605.21434) · [Selene 2401.07663](https://arxiv.org/pdf/2401.07663) · [OSDI'26 seL4](https://www.usenix.org/system/files/osdi26-he-baoding.pdf) · [ZJU seL4 2603.19715](https://arxiv.org/html/2603.19715v2) · [CRUST-Bench 2504.15254](https://arxiv.org/abs/2504.15254) · [CRUST blog](https://crust-bench.github.io/blog) · [C2RUST-BENCH 2504.15144](https://arxiv.org/abs/2504.15144v1) · [TRACTOR](https://www.ll.mit.edu/tractor) · [TRACTOR paper 2609.25121](https://arxiv.org/pdf/2609.25121) · [DARPA TRACTOR](https://www.darpa.mil/research/programs/translating-all-c-to-rust) · [Syzygy 2412.14234](https://arxiv.org/pdf/2412.14234) · [RustMap 2503.17741](https://arxiv.org/pdf/2503.17741) · [F* neural synthesis 2405.01787](https://arxiv.org/pdf/2405.01787) · [s2n-bignum-bench 2603.14628](https://arxiv.org/abs/2603.14628) · [s2n NeurIPS poster](https://neurips.cc/virtual/2026/poster/139651) · [CrypFormBench 2606.25561](https://arxiv.org/pdf/2606.25561) · [CrypFormBench site](https://eval4llms.github.io/CrypFormBench) · [CryptoFormalEval 2411.13627](https://arxiv.org/abs/2411.13627v1) · [ICSE'25 protocol modeling](https://ink.library.smu.edu.sg/sis_research/10297) · [P2FGPT](https://doaj.org/article/d9fdd366b5944305bf5e5c2f9efee72b) · [MASTA 2611.20671](https://arxiv.org/pdf/2611.20671) · [Scratchy 2609.06226](https://arxiv.org/pdf/2609.06226) · [AICrypto 2507.09580](https://arxiv.org/html/2507.09580v5) · [VeriSoftBench](https://www.cs.utexas.edu/~isil/verisoftbench.pdf) · [ZK-Eval 2509.11708](https://arxiv.org/html/2509.11708v2) · [CamBench 2204.06447](https://arxiv.org/pdf/2204.06447) · [CryptoAPI-Bench eval 2112.04037](https://arxiv.org/pdf/2112.04037.pdf) · [ChatGPT crypto misuse 2409.06561](https://arxiv.org/html/2409.06561v1) · [LLM crypto misuse 2411.09772](https://arxiv.org/pdf/2411.09772) · [Crypto misuse LLM era 2407.16576](https://arxiv.org/html/2407.16576v1) · [SmartBugs-curated](https://github.com/ASSERT-KTH/smartbugs-curated) · [SmartBugs 2007.04771](https://arxiv.org/pdf/2007.04771) · [SolidiFI](https://github.com/nveloso/SolidiFI-benchmark) · [SmartBugs 2.0 eval 2505.15756](https://arxiv.org/pdf/2505.15756) · [Replication/contamination 2610.38621](https://arxiv.org/pdf/2610.38621) · [EVMbench 2603.04915](https://arxiv.org/abs/2603.04915) · [OpenAI EVMbench](https://openai.com/index/introducing-evmbench/) · [EVMbench ICML](https://icml.cc/virtual/2026/poster/64768) · [EVMbench re-eval 2603.10795](https://arxiv.org/pdf/2603.10795) · [evmbench aggregator listing](https://awesome.ecosyste.ms/projects/github.com%2Fparadigmxyz%2Fevmbench) · [PropertyGPT 2405.02580](https://arxiv.org/pdf/2405.02580) · [FLAMES 2510.21401](https://arxiv.org/abs/2510.21401) · [PromFuzz 2503.23718](https://arxiv.org/html/2503.23718v2) · [SmartPoC 2511.12993](https://arxiv.org/pdf/2511.12993v2) · [ReX 2508.01371](https://arxiv.org/pdf/2508.01371)

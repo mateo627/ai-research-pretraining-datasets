@@ -1,0 +1,6 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Repo card metadata block was not found. Setting CardData to empty.
+[EI3-R3] Blocklist (eval + Putnam-672 + R1 + R2): norm=5580, alpha=5561, names=1952
+[EI3-R3] +LeanWorkbook R3: 700 (vac_rm=0) in 973.7s -> total=700
+Repo card metadata block was not found. Setting CardData to empty.
+[EI3-R3] +FineLeanCorpus R3 (d0/d1 only): 500 (vac_rm=0) in 680.2s -> GRAND TOTAL=1200!

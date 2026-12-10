@@ -1,0 +1,72 @@
+{
+  "schema_version": "f01-external-and-bpb-scorecard-v1",
+  "created_utc": "2026-12-10T06:16:50Z",
+  "models": {
+    "F01_EI2_MEGA": {
+      "model_dir": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/ei2_mega_final",
+      "model_safetensors_sha256": "7039c8fca5759d8ba40b7636354a0d9676e4d9aaad26ad01ea44f675e84188c1",
+      "bpb": {
+        "val_sft_proof": {
+          "nll_nats": 1.12356,
+          "ppl": 3.0758,
+          "bpb": 0.51801,
+          "eval_tokens": 137816,
+          "eval_bytes": 431256
+        },
+        "val_lean_oai": {
+          "nll_nats": 1.19985,
+          "ppl": 3.3196,
+          "bpb": 0.55951,
+          "eval_tokens": 524032,
+          "eval_bytes": 1621242
+        },
+        "val_finemath4": {
+          "nll_nats": 1.3914,
+          "ppl": 4.0205,
+          "bpb": 0.57354,
+          "eval_tokens": 524032,
+          "eval_bytes": 1834084
+        },
+        "val_finewebedu": {
+          "nll_nats": 2.29433,
+          "ppl": 9.9178,
+          "bpb": 0.71957,
+          "eval_tokens": 524032,
+          "eval_bytes": 2410552
+        }
+      },
+      "external_scores": {
+        "cruxeval_o": {
+          "n": 800,
+          "correct": 142,
+          "acc_pct": 17.75
+        },
+        "humaneval_plus": {
+          "n": 164,
+          "passed": 45,
+          "pass_at_1_pct": 27.44,
+          "timeouts": 3
+        },
+        "math500": {
+          "n": 500,
+          "correct": 134,
+          "boxed_extracted": 439,
+          "acc_pct": 26.8
+        },
+        "cti_rcm": {
+          "n": 1000,
+          "correct": 93,
+          "cwe_extracted": 984,
+          "acc_pct": 9.3,
+          "majority_baseline_ref": "229/1000 (22.9%)"
+        },
+        "processbench_gsm8k": {
+          "n": 400,
+          "error_acc_pct": 32.85,
+          "correct_abstain_acc_pct": 0.0,
+          "processbench_f1_pct": 0.0
+        }
+      }
+    }
+  }
+}

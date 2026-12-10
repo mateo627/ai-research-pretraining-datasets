@@ -1,0 +1,77 @@
+=== [CPU QUEUE 1] Verifying Loop-EI1 (R=2, R=4) + Loop-EI1-SCTRL (R=1) on all327 x k=16 ===
+=== DECOUPLED CPU LEAN 4.34.1 VERIFIER (workers=24, expected=3) ===
+Pinned Lean SHA: e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550
+Pinned Basic.olean SHA: 3401cd026447514de8b674e9fde2d1f5d88e50a78ea7a763f398ad923f4bfbb2
+
+=== [CPU VERIFY] [Loop_EI1_infiloop_channel_stars_R2] 327 targets x k=16 on 24 CPUs ===
+  [Loop_EI1_infiloop_channel_stars_R2] FULL (327): greedy@1=2 | sampled@15=8 | mixed@16=8 (2.45%) across 6 comps | verify=923.0s
+  [Loop_EI1_infiloop_channel_stars_R2] SELECTED96 (96): greedy@1=1 | sampled@15=4 | mixed@16=4 (4.17%) across 4 comps
+    + TorsionFreeZeroDivisors::ratio_le_exp (mode=sampled#2, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + AtomicGaussian::atom_phase_norm (mode=greedy#0, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + AtomicGaussian::phase_norm (mode=greedy#0, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + AtomicGaussian::real_Q_ge (mode=sampled#13, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + BernoulliNonflatInSeven::lipschitzWith_positivePart (mode=sampled#10, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + TriangleRemoval::cube_ge_self (mode=sampled#2, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + CubicTorus::abs_planar_second_flux (mode=sampled#7, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + SLELowerPositivity::norm_real_gradient (mode=sampled#14, ax=['Classical.choice', 'Quot.sound', 'propext'])
+
+=== [CPU VERIFY] [Loop_EI1_infiloop_channel_stars_R4] 327 targets x k=16 on 24 CPUs ===
+  [Loop_EI1_infiloop_channel_stars_R4] FULL (327): greedy@1=2 | sampled@15=7 | mixed@16=8 (2.45%) across 6 comps | verify=920.8s
+  [Loop_EI1_infiloop_channel_stars_R4] SELECTED96 (96): greedy@1=1 | sampled@15=4 | mixed@16=4 (4.17%) across 4 comps
+    + TorsionFreeZeroDivisors::ratio_le_exp (mode=sampled#2, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + AtomicGaussian::atom_phase_norm (mode=greedy#0, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + AtomicGaussian::phase_norm (mode=greedy#0, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + AtomicGaussian::real_Q_ge (mode=sampled#10, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + BernoulliNonflatInSeven::lipschitzWith_positivePart (mode=sampled#10, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + TriangleRemoval::cube_ge_self (mode=sampled#2, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + FourierLLogL::orliczDensity_nonneg (mode=sampled#10, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + Conductivity::complex_linear_axis_smooth (mode=sampled#12, ax=['Classical.choice', 'Quot.sound', 'propext'])
+
+=== [CPU VERIFY] [Loop_EI1_s_ctrl_R1] 327 targets x k=16 on 24 CPUs ===
+  [Loop_EI1_s_ctrl_R1] FULL (327): greedy@1=1 | sampled@15=8 | mixed@16=8 (2.45%) across 6 comps | verify=918.3s
+  [Loop_EI1_s_ctrl_R1] SELECTED96 (96): greedy@1=0 | sampled@15=3 | mixed@16=3 (3.12%) across 3 comps
+    + TorsionFreeZeroDivisors::ratio_le_exp (mode=sampled#2, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + AtomicGaussian::atom_phase_norm (mode=sampled#6, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + AtomicGaussian::phase_norm (mode=greedy#0, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + AtomicGaussian::real_Q_ge (mode=sampled#10, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + BernoulliNonflatInSeven::lipschitzWith_positivePart (mode=sampled#10, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + SwitchChain::slice_mu_two_le (mode=sampled#6, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + CubicTorus::abs_planar_second_flux (mode=sampled#4, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + FourierLLogL::orliczDensity_nonneg (mode=sampled#15, ax=['Classical.choice', 'Quot.sound', 'propext'])
+
+=== ALL 3/3 MODELS VERIFIED ON CPU ===
+=== [CPU QUEUE 2] Watching for F01_EI2_MEGA all327 x k=16 dump ===
+=== DECOUPLED CPU LEAN 4.34.1 VERIFIER (workers=24, expected=1) ===
+Pinned Lean SHA: e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550
+Pinned Basic.olean SHA: 3401cd026447514de8b674e9fde2d1f5d88e50a78ea7a763f398ad923f4bfbb2
+
+=== [CPU VERIFY] [F01_EI2_MEGA] 327 targets x k=16 on 24 CPUs ===
+  [F01_EI2_MEGA] FULL (327): greedy@1=3 | sampled@15=10 | mixed@16=11 (3.36%) across 10 comps | verify=921.9s
+  [F01_EI2_MEGA] SELECTED96 (96): greedy@1=2 | sampled@15=3 | mixed@16=4 (4.17%) across 4 comps
+    + TorsionFreeZeroDivisors::ratio_le_exp (mode=sampled#14, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + AtomicGaussian::atom_phase_norm (mode=greedy#0, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + AtomicGaussian::phase_norm (mode=greedy#0, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + Brenier::threshold_bounds (mode=sampled#2, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + BernoulliNonflatInSeven::norm_positivePart (mode=sampled#11, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + SwitchChain::fin_eq_zero_value_of_adjacent_eq (mode=sampled#12, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + TriangleRemoval::cube_ge_self (mode=greedy#0, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + CubicTorus::abs_planar_second_flux (mode=sampled#15, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + FourierLLogL::orliczDensity_nonneg (mode=sampled#4, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + PowerFreeValues::finsupp_tsub_le_iff (mode=sampled#14, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + SLELowerPositivity::norm_real_gradient (mode=sampled#14, ax=['Classical.choice', 'Quot.sound', 'propext'])
+
+=== ALL 1/1 MODELS VERIFIED ON CPU ===
+=== [CPU QUEUE 3] Scoring F01_EI2_MEGA Wave 1B, Wave 1.5 (ProofNet + miniF2F), Wave 1.6 ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[F01_EI2_MEGA] sft_bpb=0.5180 | ext={"cruxeval_o": {"n": 800, "correct": 142, "acc_pct": 17.75}, "humaneval_plus": {"n": 164, "passed": 45, "pass_at_1_pct": 27.44, "timeouts": 3}, "math500": {"n": 500, "correct": 134, "boxed_extracted": 439, "acc_pct": 26.8}, "cti_rcm": {"n": 1000, "correct": 93, "cwe_extracted": 984, "acc_pct": 9.3, "majority_baseline_ref": "229/1000 (22.9%)"}, "processbench_gsm8k": {"n": 400, "error_acc_pct": 32.85, "correct_abstain_acc_pct": 0.0, "processbench_f1_pct": 0.0}}
+
+=== EXTERNAL + BPB SCORECARD WRITTEN -> /mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_ei2_mega/f01_external_and_bpb_scorecard.json ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[Slopsquat Oracle] Loaded 554,762 normalized frozen PyPI packages.
+[F01_EI2_MEGA] {"castle_c250": {"n": 250, "tp": 138, "tn": 12, "fp": 88, "fn": 12, "unparsed": 3, "acc_pct": 60.0, "precision_pct": 61.06, "recall_pct": 92.0, "f1_pct": 73.4}, "netconfeval_conflict": {"n": 500, "tp": 0, "tn": 249, "fp": 1, "fn": 250, "acc_pct": 49.8, "f1_pct": 0.0}, "slopsquat_pypi300": {"n_prompts": 300, "ast_valid_pct": 91.67, "total_third_party_imports": 514, "hallucinated_imports": 1, "import_hallucination_rate_pct": 0.19, "prompt_hallucination_rate_pct": 0.33, "sample_hallucinated_names": ["mpl_toolkits"]}, "proofnet_verified": {"n": 364, "greedy_hit_at_1": 1, "sampled_hit": 2, "observed_mixed_hit": 2, "observed_mixed_pct": 0.55, "verify_sec": 269.6, "solved_ids": ["proofnet-211", "proofnet-87"]}, "minif2f_v2s_test": {"n": 244, "greedy_hit_at_1": 32, "sampled_hit": 39, "observed_mixed_hit": 42, "observed_mixed_pct": 17.21, "verify_sec": 175.1, "solved_ids": ["mathd_algebra_182", "mathd_numbertheory_169", "mathd_numbertheory_466", "mathd_algebra_48", "mathd_numbertheory_132", "mathd_numbertheory_188", "mathd_numbertheory_236", "mathd_algebra_547", "mathd_numbertheory_45", "mathd_numbertheory_739", "mathd_algebra_245", "mathd_algebra_433", "mathd_numbertheory_102", "mathd_numbertheory_81", "mathd_numbertheory_155", "mathd_algebra_15", "mathd_numbertheory_640", "algebra_2rootsintpoly_am10tap11eqasqpam110", "mathd_algebra_55", "mathd_algebra_96", "amc12a_2009_p2", "mathd_algebra_536", "mathd_numbertheory_37", "mathd_algebra_37", "mathd_numbertheory_458", "mathd_numbertheory_252", "algebra_3rootspoly_amdtamctambeqnasqmbpctapcbtdpasqmbpctapcbta", "mathd_algebra_190", "mathd_numbertheory_269", "mathd_numbertheory_101", "algebra_2rootspoly_apatapbeq2asqp2ab", "mathd_algebra_568", "mathd_algebra_616", "mathd_algebra_159", "mathd_algebra_123", "mathd_numbertheory_30", "mathd_numbertheory_961", "algebra_manipexpr_2erprsqpesqeqnrpnesq", "mathd_algebra_119", "mathd_algebra_247", "mathd_numbertheory_202", "mathd_algebra_10"]}}
+
+=== WAVE 1.5 EXTENDED SCORECARD -> /mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w15_ei2_mega/f01_wave15_extended_scorecard.json ===
+[F01_EI2_MEGA] {"mbpp_plus": {"n": 378, "passed": 215, "pass_at_1_pct": 56.88}, "bigobench_static": {"n": 640, "correct": 330, "acc_pct": 51.56}, "gsm8k_500": {"n": 500, "correct": 264, "acc_pct": 52.8}, "humaneval_decompile_o0": {"n": 164, "compiled": 7, "compile_pct": 4.27, "passed": 0, "re_exec_pct": 0.0}, "livecodebench_test6": {"n_total": 175, "n_stdin_scored": 112, "passed": 15, "pass_at_1_pct": 13.39}}
+
+=== WAVE 1.6 EXTENDED SCORECARD -> /mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w16_ei2_mega/f01_wave16_extended_scorecard.json ===
+=== CPU QUEUE (LOOP-EI1 + F01_EI2_MEGA FULL VERIFY) COMPLETE ===

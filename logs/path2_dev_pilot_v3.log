@@ -1,0 +1,26 @@
+/mnt/rsi-lab/work/path2_pilot/pilot_v3/p2_v3_run_pilot.py:16: SyntaxWarning: invalid escape sequence '\ '
+  (c) Causal removal ablation (winning tactic with `P \ support` MUST FAIL!)
+[V3 START] 427 exclusively-owned unseen lemmas across 24 dev comps; pool=55851
+W1209 06:37:24.779000 250822 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 06:37:24.805000 250822 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[RANKED] G1-FP8-s42 in 47.7s
+[RANKED] G0-FROZEN in 41.11s
+[RANKED] BM25-SYM in 14.58s
+
+=== STEP 1: MATCHED NO_PREMISES BASELINE ===
+  [NO_PREMISES] solved_excluded=49/427 | infra=2 | branches={'b_grind': 9, 'b_ring': 2, 'b_nlinarith': 9, 'b_simp': 8, 'b_omega': 5, 'b_aesop': 2, 'b_simp_all': 6, 'b_rfl_assump': 4, 'b_simp_pos': 2, 'b_positivity': 1, 'b_field_ring': 1}
+  [ELIGIBLE NON-BASELINE POOL] 376 targets across 24 comps
+
+=== STEP 2: S3_SINGLETON_LADDER — G1-FP8-s42 ===
+  [G1-FP8-s42] search done: raw_local_attributed_solves=9/376; running 5-check double-replay + ablation...
+  [G1-FP8-s42] CERTIFIED_5CHECK=  7 (uncapped=  7, capped3=  7, comps= 6) | gate_30x12=False | infra=21 | rej={'ABLATION_STILL_SOLVED_WITHOUT_SUPPORT': 2} | fams={'grind': 4, 'simp': 2, 'apply_close': 1}
+
+=== STEP 2: S3_SINGLETON_LADDER — G0-FROZEN ===
+  [G0-FROZEN] search done: raw_local_attributed_solves=1/376; running 5-check double-replay + ablation...
+  [G0-FROZEN ] CERTIFIED_5CHECK=  1 (uncapped=  1, capped3=  1, comps= 1) | gate_30x12=False | infra=7 | rej={} | fams={'grind': 1}
+
+=== STEP 2: S3_SINGLETON_LADDER — BM25-SYM ===
+  [BM25-SYM] search done: raw_local_attributed_solves=8/376; running 5-check double-replay + ablation...
+  [BM25-SYM  ] CERTIFIED_5CHECK=  4 (uncapped=  4, capped3=  4, comps= 3) | gate_30x12=False | infra=15 | rej={'SUPPORT_ADMIT1_FAIL:TIMEOUT': 3, 'SUPPORT_ADMIT2_FAIL:TIMEOUT': 1} | fams={'apply_close': 1, 'grind': 2, 'rw_close': 1}
+
+PATH2_V3_DONE in 6669.31s -> /mnt/rsi-lab/work/path2_pilot/pilot_v3/pilot_v3_summary.json (sha256=3edd898e9b1721a0b6910fa223042663843cff71d2bb0d8f6146e42f0762f981)

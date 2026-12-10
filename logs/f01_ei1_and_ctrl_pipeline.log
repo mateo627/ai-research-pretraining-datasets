@@ -1,0 +1,99 @@
+=== [STAGE 1] F01-EI1 ON-POLICY LEAN 4.34.1 HARVEST (500 train-only theorems x k=10) ===
+[EI1] Extracted 500 strictly train-only candidate theorems in 0.5s (0 dev overlap)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+W1209 20:28:43.171000 385930 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 20:28:43.198000 385930 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 9440.72it/s]
+[EI1] Generated 5,000 on-policy candidates in 316.8s; kernel-verifying on 24 CPUs...
+[EI1] KERNEL VERIFIED: 0 proofs across 0/500 train-only theorems (857.9s)
+[EI1] SAVED 0 kernel-verified proofs -> /mnt/rsi-lab/work/f01_heavy_train/ei1_data/ei1_harvest_summary.json
+=== [STAGE 2] F01-EI1 TRAINING (200 steps from sft_5p5h_final pair) ===
+=== [F01-HEAVY] phase=sft | init=/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_5p5h_final | dur=1.00h | B=8x8xS=4096 (262,144 tok/step) | LR=3e-07->1e-07 | compile=True ===
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+W1209 20:48:21.748000 433539 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 20:48:21.773000 433539 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 8303.17it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2222.74it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1380.73it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1818.75it/s]
+Loaded Qwen2.5-1.5B: total_params=1,543,714,304, trainable=1,543,714,304 (100% full 28-layer)
+=== RESUMING OPTIMIZER + STREAM + RNG STATE FROM /mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_5p5h_final/optimizer_and_stream_state.pt ===
+  Restored AdamW moments + replay stream pointers (new primary SFT/EI1 stream).
+  Resumed cleanly from step_offset=5102, tokens_offset=1,337,458,688
+=== RUNNING STEP-0 BASELINE VALIDATION (also compiles backbone) ===
+  [EVAL step=0 t=0.0m] val_lean_oai=1.1128(ppl=3.04) | val_lean_mathlib=0.9746(ppl=2.65) | val_finemath4=1.3474(ppl=3.85) | val_infiwebmath4=1.3804(ppl=3.98) | val_finewebedu=2.2757(ppl=9.73) | val_sft_proof=1.0779(ppl=2.94)
+Step-0 eval + compile finished in 13.7s
+[step=    1   0.8% t=  0.4m] loss=0.7048 gnorm=0.79 lr=3.00e-07 tok=    0.3M rate=  9.7k/s(avg=  9.7k/s) | lean4_proof_sft:0.00ep finemath4_replay:0.21ep finewebedu_replay:0.26ep
+[step=    2   0.8% t=  0.5m] loss=1.1151 gnorm=0.74 lr=3.00e-07 tok=    0.5M rate= 68.9k/s(avg= 17.1k/s) | lean4_proof_sft:0.01ep finemath4_replay:0.21ep finewebedu_replay:0.26ep
+[step=    3   1.0% t=  0.6m] loss=1.0864 gnorm=0.72 lr=3.00e-07 tok=    0.8M rate= 69.1k/s(avg= 22.8k/s) | lean4_proof_sft:0.01ep finemath4_replay:0.21ep finewebedu_replay:0.26ep
+[step=    4   1.1% t=  0.6m] loss=1.0732 gnorm=0.71 lr=3.00e-07 tok=    1.0M rate= 69.0k/s(avg= 27.4k/s) | lean4_proof_sft:0.01ep finemath4_replay:0.21ep finewebedu_replay:0.26ep
+[step=    5   1.2% t=  0.7m] loss=1.0896 gnorm=0.80 lr=3.00e-07 tok=    1.3M rate= 69.0k/s(avg= 31.1k/s) | lean4_proof_sft:0.02ep finemath4_replay:0.21ep finewebedu_replay:0.26ep
+[step=   10   1.7% t=  1.0m] loss=1.0436 gnorm=0.78 lr=2.99e-07 tok=    2.6M rate= 68.7k/s(avg= 42.8k/s) | lean4_proof_sft:0.03ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=   20   2.8% t=  1.7m] loss=1.1265 gnorm=0.75 lr=2.96e-07 tok=    5.2M rate= 67.7k/s(avg= 52.5k/s) | lean4_proof_sft:0.07ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=   30   3.8% t=  2.3m] loss=0.8676 gnorm=0.80 lr=2.90e-07 tok=    7.9M rate= 68.3k/s(avg= 56.9k/s) | lean4_proof_sft:0.10ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=   40   4.9% t=  2.9m] loss=1.2291 gnorm=0.74 lr=2.82e-07 tok=   10.5M rate= 68.3k/s(avg= 59.3k/s) | lean4_proof_sft:0.14ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=   50   6.0% t=  3.6m] loss=1.0573 gnorm=0.75 lr=2.72e-07 tok=   13.1M rate= 68.3k/s(avg= 60.9k/s) | lean4_proof_sft:0.17ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=   60   7.0% t=  4.2m] loss=0.8689 gnorm=0.71 lr=2.60e-07 tok=   15.7M rate= 68.3k/s(avg= 62.1k/s) | lean4_proof_sft:0.21ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=   70   8.1% t=  4.9m] loss=0.8589 gnorm=0.72 lr=2.47e-07 tok=   18.4M rate= 68.3k/s(avg= 62.9k/s) | lean4_proof_sft:0.24ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=   80   9.2% t=  5.5m] loss=1.1838 gnorm=0.68 lr=2.32e-07 tok=   21.0M rate= 68.2k/s(avg= 63.5k/s) | lean4_proof_sft:0.28ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=   90  10.2% t=  6.1m] loss=1.0795 gnorm=0.70 lr=2.17e-07 tok=   23.6M rate= 68.3k/s(avg= 64.0k/s) | lean4_proof_sft:0.31ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=  100  11.3% t=  6.8m] loss=0.9624 gnorm=0.76 lr=2.02e-07 tok=   26.2M rate= 68.3k/s(avg= 64.4k/s) | lean4_proof_sft:0.35ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=  110  12.4% t=  7.4m] loss=1.0985 gnorm=0.66 lr=1.86e-07 tok=   28.8M rate= 68.3k/s(avg= 64.7k/s) | lean4_proof_sft:0.38ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=  120  13.4% t=  8.1m] loss=1.0395 gnorm=0.71 lr=1.71e-07 tok=   31.5M rate= 68.3k/s(avg= 65.0k/s) | lean4_proof_sft:0.42ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=  130  14.5% t=  8.7m] loss=1.0841 gnorm=0.75 lr=1.56e-07 tok=   34.1M rate= 68.2k/s(avg= 65.3k/s) | lean4_proof_sft:0.45ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=  140  15.6% t=  9.3m] loss=1.0732 gnorm=0.75 lr=1.42e-07 tok=   36.7M rate= 68.3k/s(avg= 65.5k/s) | lean4_proof_sft:0.49ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=  150  16.6% t= 10.0m] loss=0.9667 gnorm=0.68 lr=1.30e-07 tok=   39.3M rate= 68.3k/s(avg= 65.6k/s) | lean4_proof_sft:0.52ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=  160  17.7% t= 10.6m] loss=1.2131 gnorm=0.74 lr=1.20e-07 tok=   41.9M rate= 68.3k/s(avg= 65.8k/s) | lean4_proof_sft:0.56ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=  170  18.8% t= 11.3m] loss=1.0686 gnorm=0.74 lr=1.12e-07 tok=   44.6M rate= 68.2k/s(avg= 65.9k/s) | lean4_proof_sft:0.59ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=  180  19.8% t= 11.9m] loss=1.0411 gnorm=0.70 lr=1.05e-07 tok=   47.2M rate= 68.3k/s(avg= 66.1k/s) | lean4_proof_sft:0.63ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=  190  20.9% t= 12.5m] loss=1.0146 gnorm=0.71 lr=1.01e-07 tok=   49.8M rate= 68.3k/s(avg= 66.2k/s) | lean4_proof_sft:0.66ep finemath4_replay:0.22ep finewebedu_replay:0.28ep
+[step=  200  22.0% t= 13.2m] loss=1.0599 gnorm=0.70 lr=1.00e-07 tok=   52.4M rate= 68.2k/s(avg= 66.3k/s) | lean4_proof_sft:0.69ep finemath4_replay:0.22ep finewebedu_replay:0.28ep
+  [EVAL step=200 t=13.2m] val_lean_oai=1.1130(ppl=3.04) | val_lean_mathlib=0.9746(ppl=2.65) | val_finemath4=1.3477(ppl=3.85) | val_infiwebmath4=1.3804(ppl=3.98) | val_finewebedu=2.2757(ppl=9.73) | val_sft_proof=1.0780(ppl=2.94)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.01s/it]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.01s/it]
+  [OPTIMIZER+STREAM STATE SAVED] -> /mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/ei1_final/optimizer_and_stream_state.pt
+=== [SFT COMPLETE] steps=200, tokens=52,428,800 (0.052B), avg_rate=66,276 tok/s, elapsed=0.22h -> /mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/ei1_final ===
+=== [STAGE 3] F01-SFT-CTRL MATCHED-COMPUTE CONTROL (200 steps from IDENTICAL sft_5p5h_final pair) ===
+=== [F01-HEAVY] phase=sft | init=/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_5p5h_final | dur=1.00h | B=8x8xS=4096 (262,144 tok/step) | LR=3e-07->1e-07 | compile=True ===
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+W1209 21:02:19.756000 385928 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 21:02:19.782000 385928 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 9075.44it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1880.61it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2013.95it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1891.60it/s]
+Loaded Qwen2.5-1.5B: total_params=1,543,714,304, trainable=1,543,714,304 (100% full 28-layer)
+=== RESUMING OPTIMIZER + STREAM + RNG STATE FROM /mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_5p5h_final/optimizer_and_stream_state.pt ===
+  Restored FULL batcher + stream pointers + RNG state (exact continuation).
+  Resumed cleanly from step_offset=5102, tokens_offset=1,337,458,688
+=== RUNNING STEP-0 BASELINE VALIDATION (also compiles backbone) ===
+  [EVAL step=0 t=0.0m] val_lean_oai=1.1128(ppl=3.04) | val_lean_mathlib=0.9746(ppl=2.65) | val_finemath4=1.3474(ppl=3.85) | val_infiwebmath4=1.3804(ppl=3.98) | val_finewebedu=2.2757(ppl=9.73) | val_sft_proof=1.0779(ppl=2.94)
+Step-0 eval + compile finished in 13.8s
+[step=    1   0.8% t=  0.5m] loss=1.0613 gnorm=0.74 lr=3.00e-07 tok=    0.3M rate=  9.7k/s(avg=  9.7k/s) | lean4_proof_sft:2.13ep finemath4_replay:0.21ep finewebedu_replay:0.26ep
+[step=    2   0.9% t=  0.5m] loss=1.0708 gnorm=0.79 lr=3.00e-07 tok=    0.5M rate= 69.2k/s(avg= 17.0k/s) | lean4_proof_sft:2.13ep finemath4_replay:0.21ep finewebedu_replay:0.26ep
+[step=    3   1.0% t=  0.6m] loss=1.1815 gnorm=0.65 lr=3.00e-07 tok=    0.8M rate= 68.5k/s(avg= 22.7k/s) | lean4_proof_sft:2.13ep finemath4_replay:0.21ep finewebedu_replay:0.26ep
+[step=    4   1.1% t=  0.6m] loss=1.0683 gnorm=0.78 lr=3.00e-07 tok=    1.0M rate= 69.0k/s(avg= 27.2k/s) | lean4_proof_sft:2.13ep finemath4_replay:0.21ep finewebedu_replay:0.26ep
+[step=    5   1.2% t=  0.7m] loss=1.0217 gnorm=0.71 lr=3.00e-07 tok=    1.3M rate= 68.8k/s(avg= 31.0k/s) | lean4_proof_sft:2.13ep finemath4_replay:0.21ep finewebedu_replay:0.26ep
+[step=   10   1.7% t=  1.0m] loss=1.0249 gnorm=0.68 lr=2.99e-07 tok=    2.6M rate= 68.6k/s(avg= 42.7k/s) | lean4_proof_sft:2.13ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=   20   2.8% t=  1.7m] loss=1.1656 gnorm=0.76 lr=2.96e-07 tok=    5.2M rate= 67.4k/s(avg= 52.3k/s) | lean4_proof_sft:2.14ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=   30   3.9% t=  2.3m] loss=1.1852 gnorm=0.69 lr=2.90e-07 tok=    7.9M rate= 68.3k/s(avg= 56.7k/s) | lean4_proof_sft:2.14ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=   40   4.9% t=  3.0m] loss=1.1144 gnorm=0.75 lr=2.82e-07 tok=   10.5M rate= 68.3k/s(avg= 59.2k/s) | lean4_proof_sft:2.15ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=   50   6.0% t=  3.6m] loss=1.1792 gnorm=0.73 lr=2.72e-07 tok=   13.1M rate= 68.3k/s(avg= 60.8k/s) | lean4_proof_sft:2.15ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=   60   7.0% t=  4.2m] loss=1.1101 gnorm=0.74 lr=2.60e-07 tok=   15.7M rate= 68.4k/s(avg= 62.0k/s) | lean4_proof_sft:2.15ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=   70   8.1% t=  4.9m] loss=0.9812 gnorm=0.73 lr=2.47e-07 tok=   18.4M rate= 68.3k/s(avg= 62.8k/s) | lean4_proof_sft:2.16ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=   80   9.2% t=  5.5m] loss=1.0169 gnorm=0.73 lr=2.32e-07 tok=   21.0M rate= 68.2k/s(avg= 63.4k/s) | lean4_proof_sft:2.16ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=   90  10.2% t=  6.2m] loss=1.1476 gnorm=0.71 lr=2.17e-07 tok=   23.6M rate= 68.2k/s(avg= 63.9k/s) | lean4_proof_sft:2.17ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=  100  11.3% t=  6.8m] loss=0.9856 gnorm=0.75 lr=2.02e-07 tok=   26.2M rate= 68.3k/s(avg= 64.3k/s) | lean4_proof_sft:2.17ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=  110  12.4% t=  7.4m] loss=0.9583 gnorm=0.75 lr=1.86e-07 tok=   28.8M rate= 68.3k/s(avg= 64.7k/s) | lean4_proof_sft:2.17ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=  120  13.4% t=  8.1m] loss=1.0214 gnorm=0.80 lr=1.71e-07 tok=   31.5M rate= 68.3k/s(avg= 65.0k/s) | lean4_proof_sft:2.18ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=  130  14.5% t=  8.7m] loss=0.9708 gnorm=0.80 lr=1.56e-07 tok=   34.1M rate= 68.3k/s(avg= 65.2k/s) | lean4_proof_sft:2.18ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=  140  15.6% t=  9.4m] loss=1.0551 gnorm=0.70 lr=1.42e-07 tok=   36.7M rate= 68.2k/s(avg= 65.4k/s) | lean4_proof_sft:2.19ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=  150  16.6% t= 10.0m] loss=1.0061 gnorm=0.77 lr=1.30e-07 tok=   39.3M rate= 68.3k/s(avg= 65.6k/s) | lean4_proof_sft:2.19ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=  160  17.7% t= 10.6m] loss=0.9254 gnorm=0.74 lr=1.20e-07 tok=   41.9M rate= 68.3k/s(avg= 65.8k/s) | lean4_proof_sft:2.20ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=  170  18.8% t= 11.3m] loss=0.9390 gnorm=0.75 lr=1.12e-07 tok=   44.6M rate= 68.3k/s(avg= 65.9k/s) | lean4_proof_sft:2.20ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=  180  19.9% t= 11.9m] loss=0.9532 gnorm=0.73 lr=1.05e-07 tok=   47.2M rate= 68.3k/s(avg= 66.0k/s) | lean4_proof_sft:2.20ep finemath4_replay:0.21ep finewebedu_replay:0.27ep
+[step=  190  20.9% t= 12.5m] loss=0.8015 gnorm=0.79 lr=1.01e-07 tok=   49.8M rate= 68.3k/s(avg= 66.1k/s) | lean4_proof_sft:2.21ep finemath4_replay:0.22ep finewebedu_replay:0.27ep
+[step=  200  22.0% t= 13.2m] loss=1.4155 gnorm=0.66 lr=1.00e-07 tok=   52.4M rate= 68.3k/s(avg= 66.2k/s) | lean4_proof_sft:2.21ep finemath4_replay:0.22ep finewebedu_replay:0.28ep
+  [EVAL step=200 t=13.2m] val_lean_oai=1.1135(ppl=3.04) | val_lean_mathlib=0.9751(ppl=2.65) | val_finemath4=1.3474(ppl=3.85) | val_infiwebmath4=1.3807(ppl=3.98) | val_finewebedu=2.2757(ppl=9.73) | val_sft_proof=1.0783(ppl=2.94)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.88s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.88s/it]
+  [OPTIMIZER+STREAM STATE SAVED] -> /mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_ctrl_final/optimizer_and_stream_state.pt
+=== [SFT COMPLETE] steps=200, tokens=52,428,800 (0.052B), avg_rate=66,248 tok/s, elapsed=0.22h -> /mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_ctrl_final ===

@@ -1,0 +1,16 @@
+=== [STEP 1] ASTRA 9E OFFICIAL-672-PUTNAM + NONLINEAR VACUITY CLEANER ===
+[Astra9E-Clean] Loaded official PutnamBench blocklist: names=673, norm=671, alpha=671
+[Astra9E-Clean] PutnamBench filter: 2100 -> 2097 (dropped=3); running strong vacuity screen (10w)...
+[Astra9E-Clean] DONE in 732.0s -> 2094 cleared targets (putnam_drops=3, vac_drops=3, by_src={'LeanWorkbook.Proved': 997, 'FineLeanCorpus.d1': 400, 'FineLeanCorpus.d2': 299, 'GoedelRLv2.Completion': 398}) -> /mnt/rsi-lab/work/f01_heavy_train/ei1_data_v2/ei1_mega_astra9e_cleared.json
+=== [STEP 2] B200 MASSIVE ENSEMBLE ON-POLICY HARVEST (F01-SFT-CTRL k=8 + F01-SFT-5.5h k=8) ===
+[EI1-MEGA GEN] Loaded 2094 audit-cleared targets from /mnt/rsi-lab/work/f01_heavy_train/ei1_data_v2/ei1_mega_astra9e_cleared.json (counts={'LeanWorkbook.Proved': 997, 'FineLeanCorpus.d1': 400, 'FineLeanCorpus.d2': 299, 'GoedelRLv2.Completion': 398})
+[EI1-MEGA GEN] Model 1/2: F01_SFT_CTRL (/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_ctrl_final) | k=8 (1g + 7s)
+W1210 00:54:14.144000 1166132 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1210 00:54:14.176000 1166132 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 14330.37it/s]
+[EI1-MEGA GEN] [F01_SFT_CTRL] finished 16752 cands in 988.7s
+[EI1-MEGA GEN] Model 2/2: F01_SFT_5p5h (/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_5p5h_final) | k=8 (1g + 7s)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7744.95it/s]
+[EI1-MEGA GEN] [F01_SFT_5p5h] finished 16752 cands in 895.4s
+[EI1-MEGA GEN] DONE! 2094 targets x 16 cands = 33504 total in 1884.2s -> /mnt/rsi-lab/work/f01_heavy_train/ei1_mega_harvest/mega_candidates.jsonl
+=== B200 F01-EI1-MEGA ENSEMBLE GENERATION COMPLETE ===

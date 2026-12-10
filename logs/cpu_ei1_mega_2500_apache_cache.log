@@ -1,0 +1,7 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Repo card metadata block was not found. Setting CardData to empty.
+[MegaApache-2500] Complete blocklist (incl. local ProofNet+miniF2F prefix + 488 miniF2F + PutnamBench): {'norm_goals': 1317, 'alpha_goals': 1300, 'names': 1793}
+[MegaApache-2500] +LeanWorkbook (proved, verbatim): 1000 (vac_rm=4) in 1079.6s -> total=1000
+Repo card metadata block was not found. Setting CardData to empty.
+[MegaApache-2500] +FineLeanCorpus (d0..2, verbatim): 700 (vac_rm=1) in 798.9s -> total=1700
+[MegaApache-2500] +Goedel-RL-V2 (completion, verbatim): 400 (vac_rm=0) in 519.8s -> total=2100

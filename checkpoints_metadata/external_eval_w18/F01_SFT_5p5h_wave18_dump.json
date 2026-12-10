@@ -1,0 +1,60 @@
+{
+  "schema_version": "f01-wave18-extended-dump-v1",
+  "created_utc": "2026-12-09T22:32:13Z",
+  "label": "F01_SFT_5p5h",
+  "model_dir": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_5p5h_final",
+  "model_safetensors_sha256": "8194c6541ff1a161a661b1e776e0a152d07caeb23ae2f4a1c8dc476f70828930",
+  "total_sec": 51.95,
+  "mcq_logprob_scores": {
+    "mmlu_pro_stem1000": {
+      "n": 1000,
+      "correct": 169,
+      "acc_pct": 16.9
+    },
+    "arc_challenge": {
+      "n": 1165,
+      "correct": 882,
+      "acc_pct": 75.71
+    },
+    "boolq_1000": {
+      "n": 1000,
+      "correct": 674,
+      "acc_pct": 67.4
+    },
+    "bbh_boolean": {
+      "n": 250,
+      "correct": 180,
+      "acc_pct": 72.0
+    },
+    "bbh_track5": {
+      "n": 250,
+      "correct": 50,
+      "acc_pct": 20.0
+    },
+    "bbh_deduct5": {
+      "n": 250,
+      "correct": 48,
+      "acc_pct": 19.2
+    }
+  },
+  "dumps": {
+    "bbh_dyck": {
+      "n": 250,
+      "gen_sec": 1.24,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w18/F01_SFT_5p5h_bbh_dyck.jsonl",
+      "sha256": "01c6b9e270d3f75130edd3adee6e96bc154a1df273153f5d26c78c31061036f9"
+    },
+    "cruxeval_i": {
+      "n": 800,
+      "gen_sec": 9.4,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w18/F01_SFT_5p5h_cruxeval_i.jsonl",
+      "sha256": "c8e60679e2ade80201fb8ca0143ded924782d255703fcec58d1a8fc5646e8ad8"
+    },
+    "ds1000_300": {
+      "n": 300,
+      "gen_sec": 31.46,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w18/F01_SFT_5p5h_ds1000_300.jsonl",
+      "sha256": "9719635ab93a3383378b4d73172601fa002c4b451af885564fde68cb8fcc76c4"
+    }
+  }
+}

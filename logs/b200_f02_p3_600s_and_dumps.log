@@ -1,0 +1,205 @@
+==================================================================
+=== [B200 PURE GPU] F02-REC P3 v2 (600 STEPS x 4 CONTROLS) ===
+==================================================================
+--- Training F02-REC P3 v2 600s: arm_s_ctrl (600 steps, 85/10/5, balanced24, lr=1e-4, wd=0.0) ---
+W1209 22:59:59.500000 768741 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 22:59:59.542000 768741 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7559.36it/s]
+=== F02-REC P3 v2 [arm_s_ctrl] | steps=600 | depth=R=1 | trainable=196,608 | stars=False | lr=0.0001 wd=0.0 ===
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2352.57it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2032.37it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 2516.73it/s]
+  [Before] val_sft_proof={'R1': {'nll_nats': 1.10092, 'ppl': 3.0069, 'bpb': 0.50391, 'masked_tokens': 31725}}
+  step=   1/600 R=1 | ce=1.2901 | gnorm=0.009 | stars=None | sup_tok=21,881 | 0.03m
+  step=  20/600 R=1 | ce=1.2639 | gnorm=0.009 | stars=None | sup_tok=452,921 | 0.22m
+  step=  40/600 R=1 | ce=1.3332 | gnorm=0.009 | stars=None | sup_tok=921,573 | 0.44m
+  step=  60/600 R=1 | ce=1.3137 | gnorm=0.010 | stars=None | sup_tok=1,352,274 | 0.67m
+  step=  80/600 R=1 | ce=0.9844 | gnorm=0.009 | stars=None | sup_tok=1,801,857 | 0.90m
+  step= 100/600 R=1 | ce=1.4646 | gnorm=0.008 | stars=None | sup_tok=2,247,734 | 1.12m
+  step= 120/600 R=1 | ce=0.6362 | gnorm=0.009 | stars=None | sup_tok=2,723,707 | 1.36m
+  step= 140/600 R=1 | ce=0.8742 | gnorm=0.009 | stars=None | sup_tok=3,232,468 | 1.58m
+  step= 160/600 R=1 | ce=1.1433 | gnorm=0.008 | stars=None | sup_tok=3,708,910 | 1.81m
+  step= 180/600 R=1 | ce=0.9085 | gnorm=0.011 | stars=None | sup_tok=4,172,240 | 2.05m
+  step= 200/600 R=1 | ce=1.0870 | gnorm=0.009 | stars=None | sup_tok=4,656,156 | 2.28m
+  step= 220/600 R=1 | ce=0.9832 | gnorm=0.010 | stars=None | sup_tok=5,137,512 | 2.52m
+  step= 240/600 R=1 | ce=1.2941 | gnorm=0.010 | stars=None | sup_tok=5,587,093 | 2.75m
+  step= 260/600 R=1 | ce=1.2051 | gnorm=0.008 | stars=None | sup_tok=6,056,480 | 2.99m
+  step= 280/600 R=1 | ce=1.2095 | gnorm=0.011 | stars=None | sup_tok=6,513,833 | 3.21m
+  step= 300/600 R=1 | ce=1.1738 | gnorm=0.009 | stars=None | sup_tok=6,983,121 | 3.44m
+  step= 320/600 R=1 | ce=1.0278 | gnorm=0.009 | stars=None | sup_tok=7,436,315 | 3.67m
+  step= 340/600 R=1 | ce=0.8794 | gnorm=0.010 | stars=None | sup_tok=7,887,033 | 3.90m
+  step= 360/600 R=1 | ce=1.1771 | gnorm=0.009 | stars=None | sup_tok=8,325,036 | 4.13m
+  step= 380/600 R=1 | ce=1.0372 | gnorm=0.010 | stars=None | sup_tok=8,763,013 | 4.36m
+  step= 400/600 R=1 | ce=1.0028 | gnorm=0.008 | stars=None | sup_tok=9,240,172 | 4.58m
+  step= 420/600 R=1 | ce=1.2136 | gnorm=0.009 | stars=None | sup_tok=9,694,621 | 4.80m
+  step= 440/600 R=1 | ce=0.9446 | gnorm=0.010 | stars=None | sup_tok=10,157,645 | 5.03m
+  step= 460/600 R=1 | ce=1.1443 | gnorm=0.009 | stars=None | sup_tok=10,634,091 | 5.26m
+  step= 480/600 R=1 | ce=1.1603 | gnorm=0.010 | stars=None | sup_tok=11,093,358 | 5.48m
+  step= 500/600 R=1 | ce=1.1566 | gnorm=0.009 | stars=None | sup_tok=11,575,995 | 5.70m
+  step= 520/600 R=1 | ce=1.0952 | gnorm=0.009 | stars=None | sup_tok=12,044,982 | 5.92m
+  step= 540/600 R=1 | ce=1.1210 | gnorm=0.008 | stars=None | sup_tok=12,541,504 | 6.15m
+  step= 560/600 R=1 | ce=0.9655 | gnorm=0.011 | stars=None | sup_tok=13,007,843 | 6.38m
+  step= 580/600 R=1 | ce=0.7614 | gnorm=0.009 | stars=None | sup_tok=13,466,058 | 6.61m
+  step= 600/600 R=1 | ce=1.2321 | gnorm=0.010 | stars=None | sup_tok=13,939,212 | 6.84m
+  [After]  val_sft_proof={'R1': {'nll_nats': 1.10092, 'ppl': 3.0069, 'bpb': 0.5039, 'masked_tokens': 31725}}
+=== F02-REC P3 v2 [arm_s_ctrl_v2_600s] COMPLETE (reload verified!) -> /mnt/rsi-lab/work/f02_rec_artifacts/p3_pilot_v2/arm_s_ctrl_v2_600s ===
+--- Training F02-REC P3 v2 600s: arm_rec_plain (600 steps, 85/10/5, balanced24, lr=1e-4, wd=0.0) ---
+W1209 23:07:25.832000 796915 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 23:07:25.870000 796915 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 13978.67it/s]
+=== F02-REC P3 v2 [arm_rec_plain] | steps=600 | depth=balanced24 | trainable=196,608 | stars=False | lr=0.0001 wd=0.0 ===
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1372.80it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2782.29it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 2746.42it/s]
+  [Before] val_sft_proof={'R1': {'nll_nats': 1.10092, 'ppl': 3.0069, 'bpb': 0.50391, 'masked_tokens': 31725}, 'R2': {'nll_nats': 1.19179, 'ppl': 3.293, 'bpb': 0.5455, 'masked_tokens': 31725}, 'R4': {'nll_nats': 1.77906, 'ppl': 5.9243, 'bpb': 0.8143, 'masked_tokens': 31725}}
+  step=   1/600 R=4 | ce=1.9716 | gnorm=0.084 | stars=None | sup_tok=21,881 | 0.03m
+  step=  20/600 R=2 | ce=1.3409 | gnorm=0.019 | stars=None | sup_tok=452,921 | 0.29m
+  step=  40/600 R=2 | ce=1.4055 | gnorm=0.027 | stars=None | sup_tok=921,573 | 0.56m
+  step=  60/600 R=4 | ce=1.7466 | gnorm=0.200 | stars=None | sup_tok=1,352,274 | 0.84m
+  step=  80/600 R=2 | ce=1.0590 | gnorm=0.041 | stars=None | sup_tok=1,801,857 | 1.13m
+  step= 100/600 R=4 | ce=1.7676 | gnorm=0.116 | stars=None | sup_tok=2,247,734 | 1.41m
+  step= 120/600 R=4 | ce=0.9641 | gnorm=0.194 | stars=None | sup_tok=2,723,707 | 1.70m
+  step= 140/600 R=2 | ce=0.9554 | gnorm=0.064 | stars=None | sup_tok=3,232,468 | 1.99m
+  step= 160/600 R=4 | ce=1.5478 | gnorm=0.241 | stars=None | sup_tok=3,708,910 | 2.26m
+  step= 180/600 R=2 | ce=0.9798 | gnorm=0.069 | stars=None | sup_tok=4,172,240 | 2.52m
+  step= 200/600 R=4 | ce=1.3200 | gnorm=0.170 | stars=None | sup_tok=4,656,156 | 2.81m
+  step= 220/600 R=2 | ce=1.0512 | gnorm=0.061 | stars=None | sup_tok=5,137,512 | 3.10m
+  step= 240/600 R=4 | ce=1.5196 | gnorm=0.157 | stars=None | sup_tok=5,587,093 | 3.38m
+  step= 260/600 R=4 | ce=1.4341 | gnorm=0.155 | stars=None | sup_tok=6,056,480 | 3.64m
+  step= 280/600 R=2 | ce=1.2808 | gnorm=0.066 | stars=None | sup_tok=6,513,833 | 3.90m
+  step= 300/600 R=4 | ce=1.4914 | gnorm=0.225 | stars=None | sup_tok=6,983,121 | 4.15m
+  step= 320/600 R=4 | ce=1.2190 | gnorm=0.164 | stars=None | sup_tok=7,436,315 | 4.41m
+  step= 340/600 R=2 | ce=0.9219 | gnorm=0.076 | stars=None | sup_tok=7,887,033 | 4.65m
+  step= 360/600 R=2 | ce=1.2382 | gnorm=0.075 | stars=None | sup_tok=8,325,036 | 4.93m
+  step= 380/600 R=2 | ce=1.0885 | gnorm=0.078 | stars=None | sup_tok=8,763,013 | 5.22m
+  step= 400/600 R=2 | ce=1.0484 | gnorm=0.101 | stars=None | sup_tok=9,240,172 | 5.51m
+  step= 420/600 R=4 | ce=1.4079 | gnorm=0.175 | stars=None | sup_tok=9,694,621 | 5.79m
+  step= 440/600 R=4 | ce=1.1137 | gnorm=0.233 | stars=None | sup_tok=10,157,645 | 6.08m
+  step= 460/600 R=4 | ce=1.3322 | gnorm=0.188 | stars=None | sup_tok=10,634,091 | 6.36m
+  step= 480/600 R=2 | ce=1.1950 | gnorm=0.075 | stars=None | sup_tok=11,093,358 | 6.65m
+  step= 500/600 R=4 | ce=1.2954 | gnorm=0.167 | stars=None | sup_tok=11,575,995 | 6.93m
+  step= 520/600 R=2 | ce=1.1326 | gnorm=0.079 | stars=None | sup_tok=12,044,982 | 7.22m
+  step= 540/600 R=4 | ce=1.2920 | gnorm=0.159 | stars=None | sup_tok=12,541,504 | 7.52m
+  step= 560/600 R=4 | ce=1.1855 | gnorm=0.240 | stars=None | sup_tok=13,007,843 | 7.81m
+  step= 580/600 R=4 | ce=0.9305 | gnorm=0.215 | stars=None | sup_tok=13,466,058 | 8.10m
+  step= 600/600 R=2 | ce=1.2820 | gnorm=0.079 | stars=None | sup_tok=13,939,212 | 8.38m
+  [After]  val_sft_proof={'R1': {'nll_nats': 1.1011, 'ppl': 3.0075, 'bpb': 0.50399, 'masked_tokens': 31725}, 'R2': {'nll_nats': 1.14167, 'ppl': 3.132, 'bpb': 0.52256, 'masked_tokens': 31725}, 'R4': {'nll_nats': 1.27001, 'ppl': 3.5609, 'bpb': 0.5813, 'masked_tokens': 31725}}
+=== F02-REC P3 v2 [arm_rec_plain_v2_600s] COMPLETE (reload verified!) -> /mnt/rsi-lab/work/f02_rec_artifacts/p3_pilot_v2/arm_rec_plain_v2_600s ===
+--- Training F02-REC P3 v2 600s: arm_rec_infiloop (600 steps, 85/10/5, balanced24, lr=1e-4, wd=0.0) ---
+W1209 23:16:26.993000 830658 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 23:16:27.029000 830658 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7081.75it/s]
+=== F02-REC P3 v2 [arm_rec_infiloop] | steps=600 | depth=balanced24 | trainable=198,145 | stars=False | lr=0.0001 wd=0.0 ===
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2217.53it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2665.59it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 2451.65it/s]
+  [Before] val_sft_proof={'R1': {'nll_nats': 1.10092, 'ppl': 3.0069, 'bpb': 0.50391, 'masked_tokens': 31725}, 'R2': {'nll_nats': 1.13819, 'ppl': 3.1211, 'bpb': 0.52096, 'masked_tokens': 31725}, 'R4': {'nll_nats': 1.34494, 'ppl': 3.8379, 'bpb': 0.61559, 'masked_tokens': 31725}}
+  step=   1/600 R=4 | ce=1.5716 | gnorm=0.404 | stars=None | sup_tok=21,881 | 0.03m
+  step=  20/600 R=2 | ce=1.2947 | gnorm=0.065 | stars=None | sup_tok=452,921 | 0.33m
+  step=  40/600 R=2 | ce=1.3605 | gnorm=0.060 | stars=None | sup_tok=921,573 | 0.64m
+  step=  60/600 R=4 | ce=1.4646 | gnorm=0.301 | stars=None | sup_tok=1,352,274 | 1.05m
+  step=  80/600 R=2 | ce=1.0076 | gnorm=0.062 | stars=None | sup_tok=1,801,857 | 1.39m
+  step= 100/600 R=4 | ce=1.5571 | gnorm=0.205 | stars=None | sup_tok=2,247,734 | 1.73m
+  step= 120/600 R=4 | ce=0.7170 | gnorm=0.277 | stars=None | sup_tok=2,723,707 | 2.08m
+  step= 140/600 R=2 | ce=0.8858 | gnorm=0.061 | stars=None | sup_tok=3,232,468 | 2.39m
+  step= 160/600 R=4 | ce=1.2372 | gnorm=0.307 | stars=None | sup_tok=3,708,910 | 2.67m
+  step= 180/600 R=2 | ce=0.9133 | gnorm=0.024 | stars=None | sup_tok=4,172,240 | 2.94m
+  step= 200/600 R=4 | ce=1.0993 | gnorm=0.083 | stars=None | sup_tok=4,656,156 | 3.21m
+  step= 220/600 R=2 | ce=0.9847 | gnorm=0.012 | stars=None | sup_tok=5,137,512 | 3.49m
+  step= 240/600 R=4 | ce=1.3003 | gnorm=0.049 | stars=None | sup_tok=5,587,093 | 3.75m
+  step= 260/600 R=4 | ce=1.2062 | gnorm=0.016 | stars=None | sup_tok=6,056,480 | 4.03m
+  step= 280/600 R=2 | ce=1.2092 | gnorm=0.004 | stars=None | sup_tok=6,513,833 | 4.32m
+  step= 300/600 R=4 | ce=1.1747 | gnorm=0.014 | stars=None | sup_tok=6,983,121 | 4.59m
+  step= 320/600 R=4 | ce=1.0284 | gnorm=0.004 | stars=None | sup_tok=7,436,315 | 4.86m
+  step= 340/600 R=2 | ce=0.8795 | gnorm=0.001 | stars=None | sup_tok=7,887,033 | 5.15m
+  step= 360/600 R=2 | ce=1.1776 | gnorm=0.000 | stars=None | sup_tok=8,325,036 | 5.42m
+  step= 380/600 R=2 | ce=1.0374 | gnorm=0.001 | stars=None | sup_tok=8,763,013 | 5.68m
+  step= 400/600 R=2 | ce=1.0027 | gnorm=0.001 | stars=None | sup_tok=9,240,172 | 5.96m
+  step= 420/600 R=4 | ce=1.2132 | gnorm=0.002 | stars=None | sup_tok=9,694,621 | 6.24m
+  step= 440/600 R=4 | ce=0.9447 | gnorm=0.001 | stars=None | sup_tok=10,157,645 | 6.54m
+  step= 460/600 R=4 | ce=1.1446 | gnorm=0.002 | stars=None | sup_tok=10,634,091 | 6.84m
+  step= 480/600 R=2 | ce=1.1605 | gnorm=0.000 | stars=None | sup_tok=11,093,358 | 7.20m
+  step= 500/600 R=4 | ce=1.1572 | gnorm=0.003 | stars=None | sup_tok=11,575,995 | 7.49m
+  step= 520/600 R=2 | ce=1.0955 | gnorm=0.000 | stars=None | sup_tok=12,044,982 | 7.79m
+  step= 540/600 R=4 | ce=1.1212 | gnorm=0.001 | stars=None | sup_tok=12,541,504 | 8.09m
+  step= 560/600 R=4 | ce=0.9659 | gnorm=0.001 | stars=None | sup_tok=13,007,843 | 8.40m
+  step= 580/600 R=4 | ce=0.7613 | gnorm=0.000 | stars=None | sup_tok=13,466,058 | 8.69m
+  step= 600/600 R=2 | ce=1.2321 | gnorm=0.000 | stars=None | sup_tok=13,939,212 | 9.01m
+  [After]  val_sft_proof={'R1': {'nll_nats': 1.1011, 'ppl': 3.0075, 'bpb': 0.50399, 'masked_tokens': 31725}, 'R2': {'nll_nats': 1.10119, 'ppl': 3.0078, 'bpb': 0.50403, 'masked_tokens': 31725}, 'R4': {'nll_nats': 1.10133, 'ppl': 3.0082, 'bpb': 0.50409, 'masked_tokens': 31725}}
+=== F02-REC P3 v2 [arm_rec_infiloop_v2_600s] COMPLETE (reload verified!) -> /mnt/rsi-lab/work/f02_rec_artifacts/p3_pilot_v2/arm_rec_infiloop_v2_600s ===
+--- Training F02-REC P3 v2 600s: arm_rec_plain_stars (600 steps, 85/10/5, balanced24, lr=1e-4, wd=0.0) ---
+W1209 23:26:05.331000 873539 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 23:26:05.360000 873539 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7860.21it/s]
+=== F02-REC P3 v2 [arm_rec_plain_stars] | steps=600 | depth=balanced24 | trainable=196,608 | stars=True | lr=0.0001 wd=0.0 ===
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1544.21it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2316.50it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1951.79it/s]
+  [Before] val_sft_proof={'R1': {'nll_nats': 1.10092, 'ppl': 3.0069, 'bpb': 0.50391, 'masked_tokens': 31725}, 'R2': {'nll_nats': 1.19179, 'ppl': 3.293, 'bpb': 0.5455, 'masked_tokens': 31725}, 'R4': {'nll_nats': 1.77906, 'ppl': 5.9243, 'bpb': 0.8143, 'masked_tokens': 31725}}
+  step=   1/600 R=4 | ce=1.9716 | gnorm=0.084 | stars=1.0708320140838623 | sup_tok=21,881 | 0.04m
+  step=  20/600 R=2 | ce=1.3412 | gnorm=0.019 | stars=1.1139103174209595 | sup_tok=452,921 | 0.34m
+  step=  40/600 R=2 | ce=1.4055 | gnorm=0.028 | stars=1.6541134119033813 | sup_tok=921,573 | 0.63m
+  step=  60/600 R=4 | ce=1.7458 | gnorm=0.200 | stars=1.086552619934082 | sup_tok=1,352,274 | 0.93m
+  step=  80/600 R=2 | ce=1.0586 | gnorm=0.041 | stars=1.2871103286743164 | sup_tok=1,801,857 | 1.25m
+  step= 100/600 R=4 | ce=1.7667 | gnorm=0.117 | stars=1.2976367473602295 | sup_tok=2,247,734 | 1.55m
+  step= 120/600 R=4 | ce=0.9629 | gnorm=0.195 | stars=1.0568673610687256 | sup_tok=2,723,707 | 1.84m
+  step= 140/600 R=2 | ce=0.9557 | gnorm=0.065 | stars=1.0747110843658447 | sup_tok=3,232,468 | 2.15m
+  step= 160/600 R=4 | ce=1.5459 | gnorm=0.242 | stars=1.0543195009231567 | sup_tok=3,708,910 | 2.46m
+  step= 180/600 R=2 | ce=0.9796 | gnorm=0.069 | stars=1.002781629562378 | sup_tok=4,172,240 | 2.77m
+  step= 200/600 R=4 | ce=1.3189 | gnorm=0.172 | stars=1.052670955657959 | sup_tok=4,656,156 | 3.06m
+  step= 220/600 R=2 | ce=1.0508 | gnorm=0.062 | stars=0.9849293828010559 | sup_tok=5,137,512 | 3.35m
+  step= 240/600 R=4 | ce=1.5190 | gnorm=0.158 | stars=1.0241875648498535 | sup_tok=5,587,093 | 3.64m
+  step= 260/600 R=4 | ce=1.4331 | gnorm=0.155 | stars=0.9193911552429199 | sup_tok=6,056,480 | 3.91m
+  step= 280/600 R=2 | ce=1.2812 | gnorm=0.066 | stars=1.086378812789917 | sup_tok=6,513,833 | 4.18m
+  step= 300/600 R=4 | ce=1.4908 | gnorm=0.226 | stars=0.9255855083465576 | sup_tok=6,983,121 | 4.47m
+  step= 320/600 R=4 | ce=1.2187 | gnorm=0.164 | stars=0.8910616040229797 | sup_tok=7,436,315 | 4.75m
+  step= 340/600 R=2 | ce=0.9215 | gnorm=0.076 | stars=1.1240742206573486 | sup_tok=7,887,033 | 5.06m
+  step= 360/600 R=2 | ce=1.2381 | gnorm=0.076 | stars=1.0105063915252686 | sup_tok=8,325,036 | 5.35m
+  step= 380/600 R=2 | ce=1.0882 | gnorm=0.078 | stars=1.003539800643921 | sup_tok=8,763,013 | 5.62m
+  step= 400/600 R=2 | ce=1.0487 | gnorm=0.105 | stars=1.0170387029647827 | sup_tok=9,240,172 | 5.89m
+  step= 420/600 R=4 | ce=1.4075 | gnorm=0.176 | stars=0.9351170659065247 | sup_tok=9,694,621 | 6.16m
+  step= 440/600 R=4 | ce=1.1133 | gnorm=0.236 | stars=0.9609236121177673 | sup_tok=10,157,645 | 6.42m
+  step= 460/600 R=4 | ce=1.3326 | gnorm=0.189 | stars=0.951520562171936 | sup_tok=10,634,091 | 6.71m
+  step= 480/600 R=2 | ce=1.1951 | gnorm=0.076 | stars=0.9475011825561523 | sup_tok=11,093,358 | 7.00m
+  step= 500/600 R=4 | ce=1.2953 | gnorm=0.167 | stars=1.0471391677856445 | sup_tok=11,575,995 | 7.28m
+  step= 520/600 R=2 | ce=1.1333 | gnorm=0.080 | stars=0.9519692659378052 | sup_tok=12,044,982 | 7.56m
+  step= 540/600 R=4 | ce=1.2917 | gnorm=0.161 | stars=0.9121609330177307 | sup_tok=12,541,504 | 7.86m
+  step= 560/600 R=4 | ce=1.1852 | gnorm=0.242 | stars=0.9837785959243774 | sup_tok=13,007,843 | 8.15m
+  step= 580/600 R=4 | ce=0.9303 | gnorm=0.215 | stars=0.9189798831939697 | sup_tok=13,466,058 | 8.44m
+  step= 600/600 R=2 | ce=1.2823 | gnorm=0.079 | stars=0.9135289192199707 | sup_tok=13,939,212 | 8.75m
+  [After]  val_sft_proof={'R1': {'nll_nats': 1.1011, 'ppl': 3.0075, 'bpb': 0.50399, 'masked_tokens': 31725}, 'R2': {'nll_nats': 1.14231, 'ppl': 3.134, 'bpb': 0.52285, 'masked_tokens': 31725}, 'R4': {'nll_nats': 1.27012, 'ppl': 3.5613, 'bpb': 0.58135, 'masked_tokens': 31725}}
+=== F02-REC P3 v2 [arm_rec_plain_stars_v2_600s] COMPLETE (reload verified!) -> /mnt/rsi-lab/work/f02_rec_artifacts/p3_pilot_v2/arm_rec_plain_stars_v2_600s ===
+==================================================================
+=== [B200 PURE GPU] F02-REC 600s PROVISIONAL DEV DISCOVERY (all327 x k=16) ===
+==================================================================
+W1209 23:35:27.690000 894931 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 23:35:27.714000 894931 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 11010.38it/s]
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[F02 GPU DUMP DONE] [F02_P3_600s_s_ctrl_R1] R=1 5232 cands in 691.7s -> F02_P3_600s_s_ctrl_R1_all327_k16_candidates.jsonl
+W1209 23:47:04.780000 923262 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 23:47:04.838000 923262 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 9671.28it/s]
+[F02 GPU DUMP DONE] [F02_P3_600s_infiloop_R1] R=1 5232 cands in 909.3s -> F02_P3_600s_infiloop_R1_all327_k16_candidates.jsonl
+W1210 00:02:21.150000 980879 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1210 00:02:21.187000 980879 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 32522.94it/s]
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[F02 GPU DUMP DONE] [F02_P3_600s_infiloop_R2] R=2 5232 cands in 1023.4s -> F02_P3_600s_infiloop_R2_all327_k16_candidates.jsonl
+W1210 00:19:31.687000 1044963 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1210 00:19:31.721000 1044963 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 16252.89it/s]
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[F02 GPU DUMP DONE] [F02_P3_600s_infiloop_R4] R=4 5232 cands in 1306.2s -> F02_P3_600s_infiloop_R4_all327_k16_candidates.jsonl
+W1210 00:41:25.128000 1121938 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1210 00:41:25.162000 1121938 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 14214.42it/s]
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.

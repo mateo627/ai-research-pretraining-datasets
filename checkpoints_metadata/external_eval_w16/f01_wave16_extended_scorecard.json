@@ -1,0 +1,126 @@
+{
+  "schema_version": "f01-wave16-extended-scorecard-v1",
+  "created_utc": "2026-12-09T22:31:58Z",
+  "models": {
+    "Base": {
+      "mbpp_plus": {
+        "n": 378,
+        "passed": 238,
+        "pass_at_1_pct": 62.96
+      },
+      "bigobench_static": {
+        "n": 640,
+        "correct": 271,
+        "acc_pct": 42.34
+      },
+      "gsm8k_500": {
+        "n": 500,
+        "correct": 312,
+        "acc_pct": 62.4
+      },
+      "humaneval_decompile_o0": {
+        "n": 164,
+        "compiled": 10,
+        "compile_pct": 6.1,
+        "passed": 2,
+        "re_exec_pct": 1.22
+      },
+      "livecodebench_test6": {
+        "n_total": 175,
+        "n_stdin_scored": 112,
+        "passed": 14,
+        "pass_at_1_pct": 12.5
+      }
+    },
+    "F01_CPT_6h": {
+      "mbpp_plus": {
+        "n": 378,
+        "passed": 195,
+        "pass_at_1_pct": 51.59
+      },
+      "bigobench_static": {
+        "n": 640,
+        "correct": 324,
+        "acc_pct": 50.62
+      },
+      "gsm8k_500": {
+        "n": 500,
+        "correct": 264,
+        "acc_pct": 52.8
+      },
+      "humaneval_decompile_o0": {
+        "n": 164,
+        "compiled": 8,
+        "compile_pct": 4.88,
+        "passed": 0,
+        "re_exec_pct": 0.0
+      },
+      "livecodebench_test6": {
+        "n_total": 175,
+        "n_stdin_scored": 112,
+        "passed": 16,
+        "pass_at_1_pct": 14.29
+      }
+    },
+    "F01_SFT_5p5h": {
+      "mbpp_plus": {
+        "n": 378,
+        "passed": 218,
+        "pass_at_1_pct": 57.67
+      },
+      "bigobench_static": {
+        "n": 640,
+        "correct": 328,
+        "acc_pct": 51.25
+      },
+      "gsm8k_500": {
+        "n": 500,
+        "correct": 274,
+        "acc_pct": 54.8
+      },
+      "humaneval_decompile_o0": {
+        "n": 164,
+        "compiled": 11,
+        "compile_pct": 6.71,
+        "passed": 1,
+        "re_exec_pct": 0.61
+      },
+      "livecodebench_test6": {
+        "n_total": 175,
+        "n_stdin_scored": 112,
+        "passed": 15,
+        "pass_at_1_pct": 13.39
+      }
+    },
+    "F01_SFT_CTRL": {
+      "mbpp_plus": {
+        "n": 378,
+        "passed": 219,
+        "pass_at_1_pct": 57.94
+      },
+      "bigobench_static": {
+        "n": 640,
+        "correct": 324,
+        "acc_pct": 50.62
+      },
+      "gsm8k_500": {
+        "n": 500,
+        "correct": 262,
+        "acc_pct": 52.4
+      },
+      "humaneval_decompile_o0": {
+        "n": 164,
+        "compiled": 7,
+        "compile_pct": 4.27,
+        "passed": 0,
+        "re_exec_pct": 0.0
+      },
+      "livecodebench_test6": {
+        "n_total": 175,
+        "n_stdin_scored": 112,
+        "passed": 16,
+        "pass_at_1_pct": 14.29
+      }
+    }
+  }
+}

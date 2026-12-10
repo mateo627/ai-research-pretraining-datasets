@@ -1,0 +1,6 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Repo card metadata block was not found. Setting CardData to empty.
+[MegaCache-v2] Strict Astra blocklist loaded: {'norm_goals': 1917, 'alpha_goals': 1916, 'names': 1011}
+[MegaCache-v2] +LeanWorkbook (status==proved ONLY): 350 (vac_rm=2) in 292.0s -> total=350
+[MegaCache-v2] +Nemotron-4.34.1: 550 (vac_rm=0) in 655.8s -> total=900
+Repo card metadata block was not found. Setting CardData to empty.

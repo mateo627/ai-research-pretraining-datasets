@@ -1,0 +1,14 @@
+[EI1-MEGA VERIFY] Loaded 2094 raw targets -> excluded 28 Astra-9F flagged rows -> verifying 2066 targets (33056 cands) on 22 CPUs (shortest-first, double-fresh + 3-axiom)...
+  [EI1-MEGA VERIFY] 200/2066 checked | solved_thms=60 (30.0%) | verified_proofs=97 | 654.9s
+  [EI1-MEGA VERIFY] 400/2066 checked | solved_thms=108 (27.0%) | verified_proofs=176 | 1182.6s
+  [EI1-MEGA VERIFY] 600/2066 checked | solved_thms=169 (28.2%) | verified_proofs=272 | 1682.2s
+  [EI1-MEGA VERIFY] 800/2066 checked | solved_thms=230 (28.8%) | verified_proofs=370 | 2221.6s
+  [EI1-MEGA VERIFY] 1000/2066 checked | solved_thms=287 (28.7%) | verified_proofs=463 | 2719.1s
+  [EI1-MEGA VERIFY] 1200/2066 checked | solved_thms=316 (26.3%) | verified_proofs=512 | 3246.2s
+  [EI1-MEGA VERIFY] 1400/2066 checked | solved_thms=348 (24.9%) | verified_proofs=564 | 3784.6s
+  [EI1-MEGA VERIFY] 1600/2066 checked | solved_thms=368 (23.0%) | verified_proofs=597 | 4310.5s
+  [EI1-MEGA VERIFY] 1800/2066 checked | solved_thms=377 (20.9%) | verified_proofs=610 | 4890.7s
+  [EI1-MEGA VERIFY] 2000/2066 checked | solved_thms=381 (19.1%) | verified_proofs=614 | 5439.1s
+  [EI1-MEGA VERIFY] 2066/2066 checked | solved_thms=381 (18.4%) | verified_proofs=614 | 5629.2s
+[EI1-MEGA VERIFY] COMPLETE in 5629.2s: solved_thms=381/2066 (18.44%), verified_proofs=614, by_source={'LeanWorkbook.Proved': 280, 'FineLeanCorpus.d1': 92, 'FineLeanCorpus.d2': 4, 'GoedelRLv2.Completion': 5}
+[EI1-MEGA VERIFY] Packed 25/75 EI1-MEGA stream -> /mnt/rsi-lab/work/f01_heavy_train/ei1_mega_harvest/ei1_mega_train_tokens.bin (614 proofs, 67,740 unique tokens)

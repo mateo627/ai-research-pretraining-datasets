@@ -1,0 +1,61 @@
+{
+  "schema_version": "f01-wave17-extended-dump-v1",
+  "created_utc": "2026-12-09T22:28:01Z",
+  "label": "F01_SFT_5p5h",
+  "model_dir": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_5p5h_final",
+  "model_safetensors_sha256": "8194c6541ff1a161a661b1e776e0a152d07caeb23ae2f4a1c8dc476f70828930",
+  "total_sec": 70.23,
+  "mcq_logprob_scores": {
+    "cti_mcq_1000": {
+      "n": 1000,
+      "correct": 607,
+      "acc_pct": 60.7
+    },
+    "mmlu_computer_security": {
+      "n": 100,
+      "correct": 75,
+      "acc_pct": 75.0
+    },
+    "mmlu_college_mathematics": {
+      "n": 100,
+      "correct": 35,
+      "acc_pct": 35.0
+    },
+    "mmlu_college_computer_science": {
+      "n": 100,
+      "correct": 43,
+      "acc_pct": 43.0
+    },
+    "mmlu_formal_logic": {
+      "n": 126,
+      "correct": 57,
+      "acc_pct": 45.24
+    }
+  },
+  "dumps": {
+    "cti_vsp_500": {
+      "n": 500,
+      "gen_sec": 5.78,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w17/F01_SFT_5p5h_cti_vsp_500.jsonl",
+      "sha256": "16419142e64da4352ba0160988a6a26254261e06ef2f00b882f2a17be78510a3"
+    },
+    "comp_math_100": {
+      "n": 100,
+      "gen_sec": 21.6,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w17/F01_SFT_5p5h_comp_math_100.jsonl",
+      "sha256": "8fd923f876702fa43572cc3812d6a30c562d1eb793ad42e62d37c270d14625c0"
+    },
+    "minerva_math_272": {
+      "n": 272,
+      "gen_sec": 31.44,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w17/F01_SFT_5p5h_minerva_math_272.jsonl",
+      "sha256": "83dc8c1f5da69576639b1aba630fd32c9323fa4aa54027d5f57b4a1015015dfa"
+    },
+    "processbench_math_500": {
+      "n": 500,
+      "gen_sec": 6.65,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w17/F01_SFT_5p5h_processbench_math_500.jsonl",
+      "sha256": "a8b94a18eb078cba26dba851f981fa2123e6348d95a85aeac60f2f1593654061"
+    }
+  }
+}

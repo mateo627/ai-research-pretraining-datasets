@@ -1,0 +1,105 @@
+==================================================================
+=== [B200 WAVE 2A] PREFLIGHTED F01-EI1-v2 HARVEST + TRAIN + DUMP ===
+==================================================================
+Traceback (most recent call last):
+  File "/mnt/rsi-lab/work/f01_heavy_train/run_f01_ei1_harvest_v2.py", line 548, in <module>
+    main()
+  File "/mnt/rsi-lab/work/f01_heavy_train/run_f01_ei1_harvest_v2.py", line 330, in main
+    dev_allow = set(json.loads(P2_ALLOW_PATH.read_text())["modules"])
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+KeyError: 'modules'
+WARN: F01-EI1-v2 harvest failed closed; skipping EI1-v2 training and proceeding directly to F02-REC P3!
+==================================================================
+=== [B200 WAVE 2B] AUDIT-HARDENED F02-REC P3 v2 (ALL 4 CONTROLS) ===
+==================================================================
+--- Training F02-REC P3 v2: arm_s_ctrl (120 steps, 85/10/5, balanced24, lr=1e-4, wd=0.0) ---
+W1209 22:36:42.259000 688893 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 22:36:42.297000 688893 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 8481.76it/s]
+=== F02-REC P3 v2 [arm_s_ctrl] | steps=120 | depth=R=1 | trainable=196,608 | stars=False | lr=0.0001 wd=0.0 ===
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2388.36it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2204.19it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 2277.39it/s]
+  [Before] val_sft_proof={'R1': {'nll_nats': 1.10092, 'ppl': 3.0069, 'bpb': 0.50391, 'masked_tokens': 31725}}
+  step=   1/120 R=1 | ce=1.2901 | gnorm=0.009 | stars=None | sup_tok=21,881 | 0.03m
+  step=  20/120 R=1 | ce=1.2639 | gnorm=0.009 | stars=None | sup_tok=452,921 | 0.24m
+  step=  40/120 R=1 | ce=1.3330 | gnorm=0.009 | stars=None | sup_tok=921,573 | 0.45m
+  step=  60/120 R=1 | ce=1.3137 | gnorm=0.010 | stars=None | sup_tok=1,352,274 | 0.66m
+  step=  80/120 R=1 | ce=0.9844 | gnorm=0.009 | stars=None | sup_tok=1,801,857 | 0.87m
+  step= 100/120 R=1 | ce=1.4645 | gnorm=0.008 | stars=None | sup_tok=2,247,734 | 1.08m
+  step= 120/120 R=1 | ce=0.6364 | gnorm=0.009 | stars=None | sup_tok=2,723,707 | 1.28m
+  [After]  val_sft_proof={'R1': {'nll_nats': 1.10107, 'ppl': 3.0074, 'bpb': 0.50398, 'masked_tokens': 31725}}
+=== F02-REC P3 v2 [arm_s_ctrl_v2_120s] COMPLETE (reload verified!) -> /mnt/rsi-lab/work/f02_rec_artifacts/p3_pilot_v2/arm_s_ctrl_v2_120s ===
+--- Training F02-REC P3 v2: arm_rec_plain (120 steps, 85/10/5, balanced24, lr=1e-4, wd=0.0) ---
+W1209 22:38:32.634000 694123 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 22:38:32.668000 694123 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 9247.65it/s]
+=== F02-REC P3 v2 [arm_rec_plain] | steps=120 | depth=balanced24 | trainable=196,608 | stars=False | lr=0.0001 wd=0.0 ===
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1990.92it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2235.92it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 2513.49it/s]
+  [Before] val_sft_proof={'R1': {'nll_nats': 1.10092, 'ppl': 3.0069, 'bpb': 0.50391, 'masked_tokens': 31725}, 'R2': {'nll_nats': 1.19179, 'ppl': 3.293, 'bpb': 0.5455, 'masked_tokens': 31725}, 'R4': {'nll_nats': 1.77906, 'ppl': 5.9243, 'bpb': 0.8143, 'masked_tokens': 31725}}
+  step=   1/120 R=4 | ce=1.9716 | gnorm=0.084 | stars=None | sup_tok=21,881 | 0.03m
+  step=  20/120 R=2 | ce=1.3413 | gnorm=0.019 | stars=None | sup_tok=452,921 | 0.28m
+  step=  40/120 R=2 | ce=1.4057 | gnorm=0.027 | stars=None | sup_tok=921,573 | 0.53m
+  step=  60/120 R=4 | ce=1.7462 | gnorm=0.200 | stars=None | sup_tok=1,352,274 | 0.79m
+  step=  80/120 R=2 | ce=1.0589 | gnorm=0.041 | stars=None | sup_tok=1,801,857 | 1.04m
+  step= 100/120 R=4 | ce=1.7673 | gnorm=0.116 | stars=None | sup_tok=2,247,734 | 1.29m
+  step= 120/120 R=4 | ce=0.9641 | gnorm=0.194 | stars=None | sup_tok=2,723,707 | 1.54m
+  [After]  val_sft_proof={'R1': {'nll_nats': 1.1011, 'ppl': 3.0075, 'bpb': 0.50399, 'masked_tokens': 31725}, 'R2': {'nll_nats': 1.16006, 'ppl': 3.1901, 'bpb': 0.53097, 'masked_tokens': 31725}, 'R4': {'nll_nats': 1.42271, 'ppl': 4.1484, 'bpb': 0.6512, 'masked_tokens': 31725}}
+=== F02-REC P3 v2 [arm_rec_plain_v2_120s] COMPLETE (reload verified!) -> /mnt/rsi-lab/work/f02_rec_artifacts/p3_pilot_v2/arm_rec_plain_v2_120s ===
+--- Training F02-REC P3 v2: arm_rec_infiloop (120 steps, 85/10/5, balanced24, lr=1e-4, wd=0.0) ---
+W1209 22:40:42.029000 700446 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 22:40:42.054000 700446 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 10257.62it/s]
+=== F02-REC P3 v2 [arm_rec_infiloop] | steps=120 | depth=balanced24 | trainable=198,145 | stars=False | lr=0.0001 wd=0.0 ===
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1987.96it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2596.69it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 2834.17it/s]
+  [Before] val_sft_proof={'R1': {'nll_nats': 1.10092, 'ppl': 3.0069, 'bpb': 0.50391, 'masked_tokens': 31725}, 'R2': {'nll_nats': 1.13819, 'ppl': 3.1211, 'bpb': 0.52096, 'masked_tokens': 31725}, 'R4': {'nll_nats': 1.34494, 'ppl': 3.8379, 'bpb': 0.61559, 'masked_tokens': 31725}}
+  step=   1/120 R=4 | ce=1.5716 | gnorm=0.404 | stars=None | sup_tok=21,881 | 0.03m
+  step=  20/120 R=2 | ce=1.2948 | gnorm=0.065 | stars=None | sup_tok=452,921 | 0.27m
+  step=  40/120 R=2 | ce=1.3603 | gnorm=0.060 | stars=None | sup_tok=921,573 | 0.54m
+  step=  60/120 R=4 | ce=1.4649 | gnorm=0.301 | stars=None | sup_tok=1,352,274 | 0.82m
+  step=  80/120 R=2 | ce=1.0076 | gnorm=0.062 | stars=None | sup_tok=1,801,857 | 1.09m
+  step= 100/120 R=4 | ce=1.5573 | gnorm=0.205 | stars=None | sup_tok=2,247,734 | 1.35m
+  step= 120/120 R=4 | ce=0.7169 | gnorm=0.277 | stars=None | sup_tok=2,723,707 | 1.62m
+  [After]  val_sft_proof={'R1': {'nll_nats': 1.1011, 'ppl': 3.0075, 'bpb': 0.50399, 'masked_tokens': 31725}, 'R2': {'nll_nats': 1.10868, 'ppl': 3.0303, 'bpb': 0.50746, 'masked_tokens': 31725}, 'R4': {'nll_nats': 1.17209, 'ppl': 3.2287, 'bpb': 0.53648, 'masked_tokens': 31725}}
+=== F02-REC P3 v2 [arm_rec_infiloop_v2_120s] COMPLETE (reload verified!) -> /mnt/rsi-lab/work/f02_rec_artifacts/p3_pilot_v2/arm_rec_infiloop_v2_120s ===
+--- Training F02-REC P3 v2: arm_rec_plain_stars (120 steps, 85/10/5, balanced24, lr=1e-4, wd=0.0) ---
+W1209 22:42:56.754000 706619 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 22:42:56.781000 706619 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7910.95it/s]
+=== F02-REC P3 v2 [arm_rec_plain_stars] | steps=120 | depth=balanced24 | trainable=196,608 | stars=True | lr=0.0001 wd=0.0 ===
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2096.55it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2445.66it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 2442.27it/s]
+  [Before] val_sft_proof={'R1': {'nll_nats': 1.10092, 'ppl': 3.0069, 'bpb': 0.50391, 'masked_tokens': 31725}, 'R2': {'nll_nats': 1.19179, 'ppl': 3.293, 'bpb': 0.5455, 'masked_tokens': 31725}, 'R4': {'nll_nats': 1.77906, 'ppl': 5.9243, 'bpb': 0.8143, 'masked_tokens': 31725}}
+  step=   1/120 R=4 | ce=1.9716 | gnorm=0.084 | stars=1.0708320140838623 | sup_tok=21,881 | 0.04m
+  step=  20/120 R=2 | ce=1.3411 | gnorm=0.019 | stars=1.1139066219329834 | sup_tok=452,921 | 0.31m
+  step=  40/120 R=2 | ce=1.4054 | gnorm=0.028 | stars=1.6541364192962646 | sup_tok=921,573 | 0.60m
+  step=  60/120 R=4 | ce=1.7460 | gnorm=0.200 | stars=1.0865378379821777 | sup_tok=1,352,274 | 0.90m
+  step=  80/120 R=2 | ce=1.0589 | gnorm=0.041 | stars=1.2870969772338867 | sup_tok=1,801,857 | 1.19m
+  step= 100/120 R=4 | ce=1.7668 | gnorm=0.117 | stars=1.2976927757263184 | sup_tok=2,247,734 | 1.49m
+  step= 120/120 R=4 | ce=0.9636 | gnorm=0.195 | stars=1.056875467300415 | sup_tok=2,723,707 | 1.78m
+  [After]  val_sft_proof={'R1': {'nll_nats': 1.1011, 'ppl': 3.0075, 'bpb': 0.50399, 'masked_tokens': 31725}, 'R2': {'nll_nats': 1.15999, 'ppl': 3.1899, 'bpb': 0.53094, 'masked_tokens': 31725}, 'R4': {'nll_nats': 1.42232, 'ppl': 4.1467, 'bpb': 0.65101, 'masked_tokens': 31725}}
+=== F02-REC P3 v2 [arm_rec_plain_stars_v2_120s] COMPLETE (reload verified!) -> /mnt/rsi-lab/work/f02_rec_artifacts/p3_pilot_v2/arm_rec_plain_stars_v2_120s ===
+==================================================================
+=== [B200 WAVE 2C] F02-REC PROVISIONAL DEV DISCOVERY (all327 x k=16) ===
+==================================================================
+W1209 22:45:20.227000 713380 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 22:45:20.259000 713380 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 9485.31it/s]
+Traceback (most recent call last):
+  File "/mnt/rsi-lab/work/f02-rec-worktree/f02_recurrent/dump_f02_lean_candidates.py", line 205, in <module>
+    main()
+  File "/mnt/rsi-lab/work/f02-rec-worktree/f02_recurrent/dump_f02_lean_candidates.py", line 115, in main
+    wrapper = load_f02_checkpoint(base, args.f02_ckpt_dir, expected_parent_sha256=ckpt_meta["parent_fingerprint_sha256"]).to(device)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/rsi-lab/work/f02-rec-worktree/f02_recurrent/architecture.py", line 1100, in load_f02_checkpoint
+    raise ValueError(f"Reloaded parameter count/tie mismatch: {counts} != {meta['parameter_counts']}")
+ValueError: Reloaded parameter count/tie mismatch: {'base_unique_params': 1543714304, 'wrapper_extra_params': 196608, 'total_unique_params': 1543910912, 'trainable_unique_params': 1543910912, 'embeddings_tied_by_ref': True} != {'base_unique_params': 1543714304, 'wrapper_extra_params': 196608, 'total_unique_params': 1543910912, 'trainable_unique_params': 196608, 'embeddings_tied_by_ref': True}

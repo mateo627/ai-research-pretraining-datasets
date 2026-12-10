@@ -1,0 +1,226 @@
+{
+  "schema_version": "f02-rec-p3-pilot-v2-audit-hardened",
+  "created_utc": "2026-12-09T22:45:15Z",
+  "run_id": "arm_rec_plain_stars_v2_120s",
+  "arm_preset": "arm_rec_plain_stars",
+  "depth_schedule": "balanced24",
+  "step_depths_counts": {
+    "2": 60,
+    "4": 60
+  },
+  "steps_completed": 120,
+  "train_sec": 106.59,
+  "total_elapsed_sec": 137.88,
+  "total_tokens": 7864320,
+  "total_shifted_supervised_tokens": 2723707,
+  "total_layer_token_units": 283115520,
+  "jvp_probes_run": 120,
+  "trainable_params": 196608,
+  "trainable_param_names": [
+    "core_adapters.0.q_A",
+    "core_adapters.0.q_B",
+    "core_adapters.0.o_A",
+    "core_adapters.0.o_B",
+    "core_adapters.1.q_A",
+    "core_adapters.1.q_B",
+    "core_adapters.1.o_A",
+    "core_adapters.1.o_B",
+    "core_adapters.2.q_A",
+    "core_adapters.2.q_B",
+    "core_adapters.2.o_A",
+    "core_adapters.2.o_B",
+    "core_adapters.3.q_A",
+    "core_adapters.3.q_B",
+    "core_adapters.3.o_A",
+    "core_adapters.3.o_B"
+  ],
+  "is_preregistered_parent": true,
+  "parent_dir": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_5p5h_final",
+  "parent_model_safetensors_sha256": "8194c6541ff1a161a661b1e776e0a152d07caeb23ae2f4a1c8dc476f70828930",
+  "parent_runtime_fingerprint_sha256": "1745c92759558f0cc3f4cecf61db18a48e641feaec6750ef8870b57c1494623b",
+  "base_frozen_bit_identical_after_training": true,
+  "reload_roundtrip_byte_identical": true,
+  "realized_streams": {
+    "lean4_proof_sft": {
+      "windows": 3299,
+      "input_tokens": 6756352,
+      "shifted_supervised_tokens": 1616280
+    },
+    "finemath4_replay": {
+      "windows": 360,
+      "input_tokens": 737280,
+      "shifted_supervised_tokens": 736920
+    },
+    "finewebedu_replay": {
+      "windows": 181,
+      "input_tokens": 370688,
+      "shifted_supervised_tokens": 370507
+    }
+  },
+  "val_before": {
+    "R1": {
+      "nll_nats": 1.10092,
+      "ppl": 3.0069,
+      "bpb": 0.50391,
+      "masked_tokens": 31725
+    },
+    "R2": {
+      "nll_nats": 1.19179,
+      "ppl": 3.293,
+      "bpb": 0.5455,
+      "masked_tokens": 31725
+    },
+    "R4": {
+      "nll_nats": 1.77906,
+      "ppl": 5.9243,
+      "bpb": 0.8143,
+      "masked_tokens": 31725
+    }
+  },
+  "val_after": {
+    "R1": {
+      "nll_nats": 1.1011,
+      "ppl": 3.0075,
+      "bpb": 0.50399,
+      "masked_tokens": 31725
+    },
+    "R2": {
+      "nll_nats": 1.15999,
+      "ppl": 3.1899,
+      "bpb": 0.53094,
+      "masked_tokens": 31725
+    },
+    "R4": {
+      "nll_nats": 1.42232,
+      "ppl": 4.1467,
+      "bpb": 0.65101,
+      "masked_tokens": 31725
+    }
+  },
+  "checkpoint_meta": {
+    "schema_version": "f02-wrapper-ckpt-v0.1",
+    "rec_config": {
+      "arm": "plain_block",
+      "core_start": 12,
+      "core_end": 16,
+      "enabled_depths": [
+        1,
+        2,
+        4
+      ],
+      "default_R": 2,
+      "use_lora_adapters": true,
+      "lora_rank": 8,
+      "adapter_on_first_visit": false,
+      "lora_init_seed": 17,
+      "schema_version": "f02-rec-arch-v0.1"
+    },
+    "parent_fingerprint_sha256": "1745c92759558f0cc3f4cecf61db18a48e641feaec6750ef8870b57c1494623b",
+    "parent_config_behavior_sha256": "c536fbba33101854eaa767d5bb8c88f5a493400bfae5ca0994a2ba2ecf1faa49",
+    "parent_dtype": "torch.bfloat16",
+    "tokenizer_sha256": null,
+    "generation_config_sha256": null,
+    "parameter_counts": {
+      "base_unique_params": 1543714304,
+      "wrapper_extra_params": 196608,
+      "total_unique_params": 1543910912,
+      "trainable_unique_params": 196608,
+      "embeddings_tied_by_ref": true
+    },
+    "wrapper_state_keys": [
+      "core_adapters.0.o_A",
+      "core_adapters.0.o_B",
+      "core_adapters.0.q_A",
+      "core_adapters.0.q_B",
+      "core_adapters.1.o_A",
+      "core_adapters.1.o_B",
+      "core_adapters.1.q_A",
+      "core_adapters.1.q_B",
+      "core_adapters.2.o_A",
+      "core_adapters.2.o_B",
+      "core_adapters.2.q_A",
+      "core_adapters.2.q_B",
+      "core_adapters.3.o_A",
+      "core_adapters.3.o_B",
+      "core_adapters.3.q_A",
+      "core_adapters.3.q_B"
+    ],
+    "wrapper_state_dtypes": {
+      "core_adapters.0.o_A": "torch.float32",
+      "core_adapters.0.o_B": "torch.float32",
+      "core_adapters.0.q_A": "torch.float32",
+      "core_adapters.0.q_B": "torch.float32",
+      "core_adapters.1.o_A": "torch.float32",
+      "core_adapters.1.o_B": "torch.float32",
+      "core_adapters.1.q_A": "torch.float32",
+      "core_adapters.1.q_B": "torch.float32",
+      "core_adapters.2.o_A": "torch.float32",
+      "core_adapters.2.o_B": "torch.float32",
+      "core_adapters.2.q_A": "torch.float32",
+      "core_adapters.2.q_B": "torch.float32",
+      "core_adapters.3.o_A": "torch.float32",
+      "core_adapters.3.o_B": "torch.float32",
+      "core_adapters.3.q_A": "torch.float32",
+      "core_adapters.3.q_B": "torch.float32"
+    },
+    "wrapper_state_sha256": "7bf99dddb3fc51d5bcfffb6ec824b932a6a3144c5e936b35377c5de6b102bea2"
+  },
+  "history": [
+    {
+      "step": 1,
+      "R": 4,
+      "ce_exact": 1.97158,
+      "grad_norm": 0.0837,
+      "stars_raw": 1.07083,
+      "step_sup_tokens": 21881
+    },
+    {
+      "step": 20,
+      "R": 2,
+      "ce_exact": 1.34114,
+      "grad_norm": 0.0189,
+      "stars_raw": 1.11391,
+      "step_sup_tokens": 23720
+    },
+    {
+      "step": 40,
+      "R": 2,
+      "ce_exact": 1.4054,
+      "grad_norm": 0.0277,
+      "stars_raw": 1.65414,
+      "step_sup_tokens": 21424
+    },
+    {
+      "step": 60,
+      "R": 4,
+      "ce_exact": 1.74599,
+      "grad_norm": 0.2002,
+      "stars_raw": 1.08654,
+      "step_sup_tokens": 18035
+    },
+    {
+      "step": 80,
+      "R": 2,
+      "ce_exact": 1.05895,
+      "grad_norm": 0.0409,
+      "stars_raw": 1.2871,
+      "step_sup_tokens": 19788
+    },
+    {
+      "step": 100,
+      "R": 4,
+      "ce_exact": 1.76676,
+      "grad_norm": 0.1171,
+      "stars_raw": 1.29769,
+      "step_sup_tokens": 25923
+    },
+    {
+      "step": 120,
+      "R": 4,
+      "ce_exact": 0.96363,
+      "grad_norm": 0.1948,
+      "stars_raw": 1.05688,
+      "step_sup_tokens": 16674
+    }
+  ]
+}

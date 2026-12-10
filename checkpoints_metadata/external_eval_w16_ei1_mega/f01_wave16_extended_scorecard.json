@@ -1,0 +1,36 @@
+{
+  "schema_version": "f01-wave16-extended-scorecard-v1",
+  "created_utc": "2026-12-10T03:59:36Z",
+  "models": {
+    "F01_EI1_MEGA": {
+      "mbpp_plus": {
+        "n": 378,
+        "passed": 220,
+        "pass_at_1_pct": 58.2
+      },
+      "bigobench_static": {
+        "n": 640,
+        "correct": 327,
+        "acc_pct": 51.09
+      },
+      "gsm8k_500": {
+        "n": 500,
+        "correct": 261,
+        "acc_pct": 52.2
+      },
+      "humaneval_decompile_o0": {
+        "n": 164,
+        "compiled": 8,
+        "compile_pct": 4.88,
+        "passed": 1,
+        "re_exec_pct": 0.61
+      },
+      "livecodebench_test6": {
+        "n_total": 175,
+        "n_stdin_scored": 112,
+        "passed": 14,
+        "pass_at_1_pct": 12.5
+      }
+    }
+  }
+}

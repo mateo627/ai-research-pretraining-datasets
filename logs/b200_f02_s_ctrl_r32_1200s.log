@@ -1,0 +1,72 @@
+W1210 02:44:09.938000 1488811 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1210 02:44:09.975000 1488811 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 9112.78it/s]
+=== F02-REC P3 v2 [arm_s_ctrl] | steps=1200 | depth=R=1 | trainable=786,432 | stars=False | lr=0.0001 wd=0.0 ===
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1693.98it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1531.33it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 2586.26it/s]
+  [Before] val_sft_proof={'R1': {'nll_nats': 1.10092, 'ppl': 3.0069, 'bpb': 0.50391, 'masked_tokens': 31725}}
+  step=   1/1200 R=1 | ce=1.2901 | gnorm=0.018 | stars=None | sup_tok=21,881 | 0.03m
+  step=  20/1200 R=1 | ce=1.2641 | gnorm=0.017 | stars=None | sup_tok=452,921 | 0.23m
+  step=  40/1200 R=1 | ce=1.3333 | gnorm=0.018 | stars=None | sup_tok=921,573 | 0.45m
+  step=  60/1200 R=1 | ce=1.3141 | gnorm=0.020 | stars=None | sup_tok=1,352,274 | 0.67m
+  step=  80/1200 R=1 | ce=0.9845 | gnorm=0.017 | stars=None | sup_tok=1,801,857 | 0.88m
+  step= 100/1200 R=1 | ce=1.4644 | gnorm=0.015 | stars=None | sup_tok=2,247,734 | 1.10m
+  step= 120/1200 R=1 | ce=0.6363 | gnorm=0.017 | stars=None | sup_tok=2,723,707 | 1.31m
+  step= 140/1200 R=1 | ce=0.8744 | gnorm=0.017 | stars=None | sup_tok=3,232,468 | 1.52m
+  step= 160/1200 R=1 | ce=1.1431 | gnorm=0.016 | stars=None | sup_tok=3,708,910 | 1.73m
+  step= 180/1200 R=1 | ce=0.9086 | gnorm=0.019 | stars=None | sup_tok=4,172,240 | 1.95m
+  step= 200/1200 R=1 | ce=1.0869 | gnorm=0.017 | stars=None | sup_tok=4,656,156 | 2.16m
+  step= 220/1200 R=1 | ce=0.9837 | gnorm=0.018 | stars=None | sup_tok=5,137,512 | 2.38m
+  step= 240/1200 R=1 | ce=1.2939 | gnorm=0.018 | stars=None | sup_tok=5,587,093 | 2.60m
+  step= 260/1200 R=1 | ce=1.2049 | gnorm=0.015 | stars=None | sup_tok=6,056,480 | 2.82m
+  step= 280/1200 R=1 | ce=1.2096 | gnorm=0.022 | stars=None | sup_tok=6,513,833 | 3.04m
+  step= 300/1200 R=1 | ce=1.1734 | gnorm=0.016 | stars=None | sup_tok=6,983,121 | 3.26m
+  step= 320/1200 R=1 | ce=1.0280 | gnorm=0.016 | stars=None | sup_tok=7,436,315 | 3.47m
+  step= 340/1200 R=1 | ce=0.8794 | gnorm=0.018 | stars=None | sup_tok=7,887,033 | 3.69m
+  step= 360/1200 R=1 | ce=1.1771 | gnorm=0.016 | stars=None | sup_tok=8,325,036 | 3.90m
+  step= 380/1200 R=1 | ce=1.0376 | gnorm=0.018 | stars=None | sup_tok=8,763,013 | 4.11m
+  step= 400/1200 R=1 | ce=1.0029 | gnorm=0.015 | stars=None | sup_tok=9,240,172 | 4.33m
+  step= 420/1200 R=1 | ce=1.2137 | gnorm=0.017 | stars=None | sup_tok=9,694,621 | 4.54m
+  step= 440/1200 R=1 | ce=0.9447 | gnorm=0.018 | stars=None | sup_tok=10,157,645 | 4.76m
+  step= 460/1200 R=1 | ce=1.1447 | gnorm=0.016 | stars=None | sup_tok=10,634,091 | 4.97m
+  step= 480/1200 R=1 | ce=1.1604 | gnorm=0.018 | stars=None | sup_tok=11,093,358 | 5.19m
+  step= 500/1200 R=1 | ce=1.1567 | gnorm=0.016 | stars=None | sup_tok=11,575,995 | 5.40m
+  step= 520/1200 R=1 | ce=1.0953 | gnorm=0.016 | stars=None | sup_tok=12,044,982 | 5.61m
+  step= 540/1200 R=1 | ce=1.1215 | gnorm=0.013 | stars=None | sup_tok=12,541,504 | 5.82m
+  step= 560/1200 R=1 | ce=0.9657 | gnorm=0.019 | stars=None | sup_tok=13,007,843 | 6.04m
+  step= 580/1200 R=1 | ce=0.7613 | gnorm=0.016 | stars=None | sup_tok=13,466,058 | 6.26m
+  step= 600/1200 R=1 | ce=1.2321 | gnorm=0.017 | stars=None | sup_tok=13,939,212 | 6.48m
+  step= 620/1200 R=1 | ce=1.0805 | gnorm=0.018 | stars=None | sup_tok=14,419,635 | 6.69m
+  step= 640/1200 R=1 | ce=1.1496 | gnorm=0.021 | stars=None | sup_tok=14,844,796 | 6.91m
+  step= 660/1200 R=1 | ce=1.1802 | gnorm=0.019 | stars=None | sup_tok=15,307,497 | 7.12m
+  step= 680/1200 R=1 | ce=1.1217 | gnorm=0.016 | stars=None | sup_tok=15,793,330 | 7.34m
+  step= 700/1200 R=1 | ce=1.1769 | gnorm=0.017 | stars=None | sup_tok=16,241,704 | 7.55m
+  step= 720/1200 R=1 | ce=1.3421 | gnorm=0.015 | stars=None | sup_tok=16,722,826 | 7.77m
+  step= 740/1200 R=1 | ce=1.0083 | gnorm=0.015 | stars=None | sup_tok=17,170,775 | 7.99m
+  step= 760/1200 R=1 | ce=0.9741 | gnorm=0.016 | stars=None | sup_tok=17,630,722 | 8.21m
+  step= 780/1200 R=1 | ce=1.2288 | gnorm=0.019 | stars=None | sup_tok=18,092,431 | 8.43m
+  step= 800/1200 R=1 | ce=1.2640 | gnorm=0.016 | stars=None | sup_tok=18,570,335 | 8.65m
+  step= 820/1200 R=1 | ce=0.7470 | gnorm=0.017 | stars=None | sup_tok=19,031,344 | 8.86m
+  step= 840/1200 R=1 | ce=1.1261 | gnorm=0.014 | stars=None | sup_tok=19,499,691 | 9.06m
+  step= 860/1200 R=1 | ce=0.9447 | gnorm=0.020 | stars=None | sup_tok=19,959,234 | 9.28m
+  step= 880/1200 R=1 | ce=0.9878 | gnorm=0.020 | stars=None | sup_tok=20,426,480 | 9.49m
+  step= 900/1200 R=1 | ce=1.1658 | gnorm=0.017 | stars=None | sup_tok=20,892,908 | 9.71m
+  step= 920/1200 R=1 | ce=1.1968 | gnorm=0.015 | stars=None | sup_tok=21,348,831 | 9.92m
+  step= 940/1200 R=1 | ce=0.9311 | gnorm=0.019 | stars=None | sup_tok=21,825,850 | 10.14m
+  step= 960/1200 R=1 | ce=1.2860 | gnorm=0.017 | stars=None | sup_tok=22,277,023 | 10.35m
+  step= 980/1200 R=1 | ce=0.9656 | gnorm=0.016 | stars=None | sup_tok=22,717,559 | 10.56m
+  step=1000/1200 R=1 | ce=1.3283 | gnorm=0.018 | stars=None | sup_tok=23,169,308 | 10.78m
+  step=1020/1200 R=1 | ce=1.3309 | gnorm=0.016 | stars=None | sup_tok=23,617,033 | 10.98m
+  step=1040/1200 R=1 | ce=1.5039 | gnorm=0.015 | stars=None | sup_tok=24,113,102 | 11.19m
+  step=1060/1200 R=1 | ce=0.9477 | gnorm=0.016 | stars=None | sup_tok=24,582,196 | 11.40m
+  step=1080/1200 R=1 | ce=1.1003 | gnorm=0.018 | stars=None | sup_tok=25,054,021 | 11.62m
+  step=1100/1200 R=1 | ce=1.1871 | gnorm=0.020 | stars=None | sup_tok=25,512,812 | 11.83m
+  step=1120/1200 R=1 | ce=1.0584 | gnorm=0.018 | stars=None | sup_tok=25,971,221 | 12.05m
+  step=1140/1200 R=1 | ce=1.1271 | gnorm=0.016 | stars=None | sup_tok=26,460,450 | 12.27m
+  step=1160/1200 R=1 | ce=1.2655 | gnorm=0.016 | stars=None | sup_tok=26,913,244 | 12.49m
+  step=1180/1200 R=1 | ce=1.4140 | gnorm=0.017 | stars=None | sup_tok=27,382,181 | 12.71m
+  step=1200/1200 R=1 | ce=1.1478 | gnorm=0.017 | stars=None | sup_tok=27,848,332 | 12.92m
+  [After]  val_sft_proof={'R1': {'nll_nats': 1.10062, 'ppl': 3.006, 'bpb': 0.50377, 'masked_tokens': 31725}}
+=== F02-REC P3 v2 [arm_s_ctrl_r32_1200s] COMPLETE (reload verified!) -> /mnt/rsi-lab/work/f02_rec_artifacts/p3_pilot_v2/arm_s_ctrl_r32_1200s ===

@@ -1,0 +1,220 @@
+=== [F01-HEAVY] phase=sft | init=/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_final | dur=2.00h | B=8x8xS=4096 (262,144 tok/step) | LR=1.2e-06->2e-07 | compile=True ===
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+W1209 18:08:44.828000 321665 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 18:08:44.854000 321665 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 9988.76it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2316.56it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1712.92it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1871.54it/s]
+Loaded Qwen2.5-1.5B: total_params=1,543,714,304, trainable=1,543,714,304 (100% full 28-layer)
+=== RESUMING OPTIMIZER + STREAM + RNG STATE FROM /mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_final/optimizer_and_stream_state.pt ===
+  Restored FULL batcher + stream pointers + RNG state (exact continuation).
+  Resumed cleanly from step_offset=3244, tokens_offset=850,395,136
+=== RUNNING STEP-0 BASELINE VALIDATION (also compiles backbone) ===
+  [EVAL step=0 t=0.0m] val_lean_oai=1.1127(ppl=3.04) | val_lean_mathlib=0.9746(ppl=2.65) | val_finemath4=1.3478(ppl=3.85) | val_infiwebmath4=1.3802(ppl=3.98) | val_finewebedu=2.2757(ppl=9.73) | val_sft_proof=1.0788(ppl=2.94)
+Step-0 eval + compile finished in 13.5s
+[step=    1   0.4% t=  0.4m] loss=1.1685 gnorm=0.75 lr=1.20e-06 tok=    0.3M rate= 10.2k/s(avg= 10.2k/s) | lean4_proof_sft:1.35ep finemath4_replay:0.13ep finewebedu_replay:0.17ep
+[step=    2   0.4% t=  0.5m] loss=1.1332 gnorm=0.74 lr=1.20e-06 tok=    0.5M rate= 69.2k/s(avg= 17.8k/s) | lean4_proof_sft:1.35ep finemath4_replay:0.13ep finewebedu_replay:0.17ep
+[step=    3   0.5% t=  0.6m] loss=1.1106 gnorm=0.82 lr=1.20e-06 tok=    0.8M rate= 69.2k/s(avg= 23.6k/s) | lean4_proof_sft:1.35ep finemath4_replay:0.13ep finewebedu_replay:0.17ep
+[step=    4   0.5% t=  0.6m] loss=0.9556 gnorm=0.80 lr=1.20e-06 tok=    1.0M rate= 69.0k/s(avg= 28.3k/s) | lean4_proof_sft:1.35ep finemath4_replay:0.13ep finewebedu_replay:0.17ep
+[step=    5   0.6% t=  0.7m] loss=0.8903 gnorm=0.73 lr=1.20e-06 tok=    1.3M rate= 68.7k/s(avg= 32.0k/s) | lean4_proof_sft:1.35ep finemath4_replay:0.13ep finewebedu_replay:0.17ep
+[step=   10   0.8% t=  1.0m] loss=1.0719 gnorm=0.73 lr=1.20e-06 tok=    2.6M rate= 68.5k/s(avg= 43.7k/s) | lean4_proof_sft:1.36ep finemath4_replay:0.13ep finewebedu_replay:0.17ep
+[step=   20   1.4% t=  1.6m] loss=0.9765 gnorm=0.77 lr=1.20e-06 tok=    5.2M rate= 68.5k/s(avg= 53.3k/s) | lean4_proof_sft:1.36ep finemath4_replay:0.13ep finewebedu_replay:0.17ep
+[step=   30   1.9% t=  2.3m] loss=1.1153 gnorm=0.75 lr=1.20e-06 tok=    7.9M rate= 67.5k/s(avg= 57.3k/s) | lean4_proof_sft:1.37ep finemath4_replay:0.13ep finewebedu_replay:0.17ep
+[step=   40   2.4% t=  2.9m] loss=1.0456 gnorm=0.73 lr=1.20e-06 tok=   10.5M rate= 68.3k/s(avg= 59.7k/s) | lean4_proof_sft:1.37ep finemath4_replay:0.13ep finewebedu_replay:0.17ep
+[step=   50   3.0% t=  3.6m] loss=0.9475 gnorm=0.63 lr=1.20e-06 tok=   13.1M rate= 68.2k/s(avg= 61.3k/s) | lean4_proof_sft:1.37ep finemath4_replay:0.13ep finewebedu_replay:0.17ep
+[step=   60   3.5% t=  4.2m] loss=1.2448 gnorm=0.77 lr=1.20e-06 tok=   15.7M rate= 68.3k/s(avg= 62.3k/s) | lean4_proof_sft:1.38ep finemath4_replay:0.13ep finewebedu_replay:0.17ep
+[step=   70   4.0% t=  4.8m] loss=1.1988 gnorm=0.70 lr=1.20e-06 tok=   18.4M rate= 68.3k/s(avg= 63.1k/s) | lean4_proof_sft:1.38ep finemath4_replay:0.14ep finewebedu_replay:0.17ep
+[step=   80   4.6% t=  5.5m] loss=1.1534 gnorm=0.75 lr=1.19e-06 tok=   21.0M rate= 68.3k/s(avg= 63.7k/s) | lean4_proof_sft:1.39ep finemath4_replay:0.14ep finewebedu_replay:0.17ep
+[step=   90   5.1% t=  6.1m] loss=1.0163 gnorm=0.68 lr=1.19e-06 tok=   23.6M rate= 68.3k/s(avg= 64.2k/s) | lean4_proof_sft:1.39ep finemath4_replay:0.14ep finewebedu_replay:0.17ep
+[step=  100   5.6% t=  6.8m] loss=0.9792 gnorm=0.74 lr=1.19e-06 tok=   26.2M rate= 68.2k/s(avg= 64.6k/s) | lean4_proof_sft:1.39ep finemath4_replay:0.14ep finewebedu_replay:0.17ep
+[step=  110   6.2% t=  7.4m] loss=1.2061 gnorm=0.74 lr=1.19e-06 tok=   28.8M rate= 68.3k/s(avg= 64.9k/s) | lean4_proof_sft:1.40ep finemath4_replay:0.14ep finewebedu_replay:0.17ep
+[step=  120   6.7% t=  8.0m] loss=0.8964 gnorm=0.74 lr=1.19e-06 tok=   31.5M rate= 68.3k/s(avg= 65.2k/s) | lean4_proof_sft:1.40ep finemath4_replay:0.14ep finewebedu_replay:0.17ep
+[step=  130   7.2% t=  8.7m] loss=0.8494 gnorm=0.75 lr=1.19e-06 tok=   34.1M rate= 68.3k/s(avg= 65.4k/s) | lean4_proof_sft:1.41ep finemath4_replay:0.14ep finewebedu_replay:0.18ep
+[step=  140   7.8% t=  9.3m] loss=1.1782 gnorm=0.76 lr=1.19e-06 tok=   36.7M rate= 68.2k/s(avg= 65.6k/s) | lean4_proof_sft:1.41ep finemath4_replay:0.14ep finewebedu_replay:0.18ep
+[step=  150   8.3% t= 10.0m] loss=0.7781 gnorm=0.81 lr=1.18e-06 tok=   39.3M rate= 68.3k/s(avg= 65.8k/s) | lean4_proof_sft:1.42ep finemath4_replay:0.14ep finewebedu_replay:0.18ep
+[step=  160   8.8% t= 10.6m] loss=1.2171 gnorm=0.75 lr=1.18e-06 tok=   41.9M rate= 68.3k/s(avg= 65.9k/s) | lean4_proof_sft:1.42ep finemath4_replay:0.14ep finewebedu_replay:0.18ep
+[step=  170   9.4% t= 11.2m] loss=1.0067 gnorm=0.73 lr=1.18e-06 tok=   44.6M rate= 68.3k/s(avg= 66.1k/s) | lean4_proof_sft:1.42ep finemath4_replay:0.14ep finewebedu_replay:0.18ep
+[step=  180   9.9% t= 11.9m] loss=1.0799 gnorm=0.70 lr=1.18e-06 tok=   47.2M rate= 68.3k/s(avg= 66.2k/s) | lean4_proof_sft:1.43ep finemath4_replay:0.14ep finewebedu_replay:0.18ep
+[step=  190  10.4% t= 12.5m] loss=0.9508 gnorm=0.72 lr=1.17e-06 tok=   49.8M rate= 68.3k/s(avg= 66.3k/s) | lean4_proof_sft:1.43ep finemath4_replay:0.14ep finewebedu_replay:0.18ep
+[step=  200  11.0% t= 13.2m] loss=1.1539 gnorm=0.69 lr=1.17e-06 tok=   52.4M rate= 68.2k/s(avg= 66.4k/s) | lean4_proof_sft:1.44ep finemath4_replay:0.14ep finewebedu_replay:0.18ep
+[step=  210  11.5% t= 13.8m] loss=1.0146 gnorm=0.66 lr=1.17e-06 tok=   55.1M rate= 68.2k/s(avg= 66.5k/s) | lean4_proof_sft:1.44ep finemath4_replay:0.14ep finewebedu_replay:0.18ep
+[step=  220  12.0% t= 14.4m] loss=1.0060 gnorm=0.72 lr=1.16e-06 tok=   57.7M rate= 68.2k/s(avg= 66.5k/s) | lean4_proof_sft:1.44ep finemath4_replay:0.14ep finewebedu_replay:0.18ep
+[step=  230  12.6% t= 15.1m] loss=1.0128 gnorm=0.80 lr=1.16e-06 tok=   60.3M rate= 68.3k/s(avg= 66.6k/s) | lean4_proof_sft:1.45ep finemath4_replay:0.14ep finewebedu_replay:0.18ep
+[step=  240  13.1% t= 15.7m] loss=1.0882 gnorm=0.68 lr=1.16e-06 tok=   62.9M rate= 68.3k/s(avg= 66.7k/s) | lean4_proof_sft:1.45ep finemath4_replay:0.14ep finewebedu_replay:0.18ep
+[step=  250  13.6% t= 16.4m] loss=1.1295 gnorm=0.81 lr=1.16e-06 tok=   65.5M rate= 68.3k/s(avg= 66.7k/s) | lean4_proof_sft:1.46ep finemath4_replay:0.14ep finewebedu_replay:0.18ep
+[step=  260  14.2% t= 17.0m] loss=1.1448 gnorm=0.75 lr=1.15e-06 tok=   68.2M rate= 68.3k/s(avg= 66.8k/s) | lean4_proof_sft:1.46ep finemath4_replay:0.14ep finewebedu_replay:0.18ep
+[step=  270  14.7% t= 17.6m] loss=0.9524 gnorm=0.67 lr=1.15e-06 tok=   70.8M rate= 68.3k/s(avg= 66.9k/s) | lean4_proof_sft:1.47ep finemath4_replay:0.14ep finewebedu_replay:0.18ep
+[step=  280  15.2% t= 18.3m] loss=0.9681 gnorm=0.71 lr=1.14e-06 tok=   73.4M rate= 68.3k/s(avg= 66.9k/s) | lean4_proof_sft:1.47ep finemath4_replay:0.14ep finewebedu_replay:0.18ep
+[step=  290  15.8% t= 18.9m] loss=1.0402 gnorm=0.75 lr=1.14e-06 tok=   76.0M rate= 68.2k/s(avg= 67.0k/s) | lean4_proof_sft:1.47ep finemath4_replay:0.14ep finewebedu_replay:0.18ep
+[step=  300  16.3% t= 19.6m] loss=1.0770 gnorm=0.71 lr=1.14e-06 tok=   78.6M rate= 68.2k/s(avg= 67.0k/s) | lean4_proof_sft:1.48ep finemath4_replay:0.14ep finewebedu_replay:0.18ep
+  [EVAL step=307 t=20.0m] val_lean_oai=1.1128(ppl=3.04) | val_lean_mathlib=0.9748(ppl=2.65) | val_finemath4=1.3477(ppl=3.85) | val_infiwebmath4=1.3802(ppl=3.98) | val_finewebedu=2.2757(ppl=9.73) | val_sft_proof=1.0785(ppl=2.94)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.97s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.97s/it]
+  [BEST CKPT SAVED] val_sft_proof=1.0785 -> /mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_5p5h_best
+[step=  310  17.0% t= 20.4m] loss=0.9658 gnorm=0.76 lr=1.13e-06 tok=   81.3M rate= 53.6k/s(avg= 66.5k/s) | lean4_proof_sft:1.48ep finemath4_replay:0.15ep finewebedu_replay:0.18ep
+[step=  320  17.5% t= 21.0m] loss=1.1197 gnorm=0.75 lr=1.13e-06 tok=   83.9M rate= 68.3k/s(avg= 66.5k/s) | lean4_proof_sft:1.49ep finemath4_replay:0.15ep finewebedu_replay:0.18ep
+[step=  330  18.1% t= 21.7m] loss=1.0981 gnorm=0.71 lr=1.12e-06 tok=   86.5M rate= 68.3k/s(avg= 66.6k/s) | lean4_proof_sft:1.49ep finemath4_replay:0.15ep finewebedu_replay:0.19ep
+[step=  340  18.6% t= 22.3m] loss=1.1392 gnorm=0.75 lr=1.12e-06 tok=   89.1M rate= 68.3k/s(avg= 66.6k/s) | lean4_proof_sft:1.50ep finemath4_replay:0.15ep finewebedu_replay:0.19ep
+[step=  350  19.1% t= 22.9m] loss=1.1662 gnorm=0.77 lr=1.11e-06 tok=   91.8M rate= 68.2k/s(avg= 66.7k/s) | lean4_proof_sft:1.50ep finemath4_replay:0.15ep finewebedu_replay:0.19ep
+[step=  360  19.6% t= 23.6m] loss=0.8292 gnorm=0.69 lr=1.11e-06 tok=   94.4M rate= 68.2k/s(avg= 66.7k/s) | lean4_proof_sft:1.50ep finemath4_replay:0.15ep finewebedu_replay:0.19ep
+[step=  370  20.2% t= 24.2m] loss=1.1899 gnorm=0.73 lr=1.10e-06 tok=   97.0M rate= 68.3k/s(avg= 66.7k/s) | lean4_proof_sft:1.51ep finemath4_replay:0.15ep finewebedu_replay:0.19ep
+[step=  380  20.7% t= 24.9m] loss=0.9416 gnorm=0.70 lr=1.10e-06 tok=   99.6M rate= 68.3k/s(avg= 66.8k/s) | lean4_proof_sft:1.51ep finemath4_replay:0.15ep finewebedu_replay:0.19ep
+[step=  390  21.2% t= 25.5m] loss=1.1120 gnorm=0.73 lr=1.09e-06 tok=  102.2M rate= 68.2k/s(avg= 66.8k/s) | lean4_proof_sft:1.52ep finemath4_replay:0.15ep finewebedu_replay:0.19ep
+[step=  400  21.8% t= 26.1m] loss=0.9511 gnorm=0.77 lr=1.09e-06 tok=  104.9M rate= 68.3k/s(avg= 66.9k/s) | lean4_proof_sft:1.52ep finemath4_replay:0.15ep finewebedu_replay:0.19ep
+[step=  410  22.3% t= 26.8m] loss=0.9771 gnorm=0.69 lr=1.08e-06 tok=  107.5M rate= 68.3k/s(avg= 66.9k/s) | lean4_proof_sft:1.52ep finemath4_replay:0.15ep finewebedu_replay:0.19ep
+[step=  420  22.9% t= 27.4m] loss=0.9528 gnorm=0.77 lr=1.08e-06 tok=  110.1M rate= 68.3k/s(avg= 66.9k/s) | lean4_proof_sft:1.53ep finemath4_replay:0.15ep finewebedu_replay:0.19ep
+[step=  430  23.4% t= 28.1m] loss=0.8395 gnorm=0.73 lr=1.07e-06 tok=  112.7M rate= 68.3k/s(avg= 67.0k/s) | lean4_proof_sft:1.53ep finemath4_replay:0.15ep finewebedu_replay:0.19ep
+[step=  440  23.9% t= 28.7m] loss=1.2466 gnorm=0.73 lr=1.07e-06 tok=  115.3M rate= 68.2k/s(avg= 67.0k/s) | lean4_proof_sft:1.54ep finemath4_replay:0.15ep finewebedu_replay:0.19ep
+[step=  450  24.4% t= 29.3m] loss=1.1069 gnorm=0.77 lr=1.06e-06 tok=  118.0M rate= 68.3k/s(avg= 67.0k/s) | lean4_proof_sft:1.54ep finemath4_replay:0.15ep finewebedu_replay:0.19ep
+[step=  460  25.0% t= 30.0m] loss=0.8905 gnorm=0.71 lr=1.05e-06 tok=  120.6M rate= 68.3k/s(avg= 67.0k/s) | lean4_proof_sft:1.55ep finemath4_replay:0.15ep finewebedu_replay:0.19ep
+[step=  470  25.5% t= 30.6m] loss=0.9091 gnorm=0.68 lr=1.05e-06 tok=  123.2M rate= 68.2k/s(avg= 67.1k/s) | lean4_proof_sft:1.55ep finemath4_replay:0.15ep finewebedu_replay:0.19ep
+[step=  480  26.1% t= 31.3m] loss=0.8608 gnorm=0.74 lr=1.04e-06 tok=  125.8M rate= 68.3k/s(avg= 67.1k/s) | lean4_proof_sft:1.55ep finemath4_replay:0.15ep finewebedu_replay:0.19ep
+[step=  490  26.6% t= 31.9m] loss=1.1332 gnorm=0.68 lr=1.04e-06 tok=  128.5M rate= 68.3k/s(avg= 67.1k/s) | lean4_proof_sft:1.56ep finemath4_replay:0.15ep finewebedu_replay:0.19ep
+[step=  500  27.1% t= 32.5m] loss=1.0103 gnorm=0.75 lr=1.03e-06 tok=  131.1M rate= 68.3k/s(avg= 67.1k/s) | lean4_proof_sft:1.56ep finemath4_replay:0.15ep finewebedu_replay:0.19ep
+[step=  510  27.6% t= 33.2m] loss=1.0684 gnorm=0.71 lr=1.02e-06 tok=  133.7M rate= 68.3k/s(avg= 67.2k/s) | lean4_proof_sft:1.57ep finemath4_replay:0.15ep finewebedu_replay:0.19ep
+[step=  520  28.2% t= 33.8m] loss=1.0902 gnorm=0.65 lr=1.02e-06 tok=  136.3M rate= 68.3k/s(avg= 67.2k/s) | lean4_proof_sft:1.57ep finemath4_replay:0.15ep finewebedu_replay:0.19ep
+[step=  530  28.7% t= 34.5m] loss=1.1134 gnorm=0.70 lr=1.01e-06 tok=  138.9M rate= 68.0k/s(avg= 67.2k/s) | lean4_proof_sft:1.57ep finemath4_replay:0.15ep finewebedu_replay:0.20ep
+[step=  540  29.2% t= 35.1m] loss=0.9520 gnorm=0.77 lr=1.00e-06 tok=  141.6M rate= 68.4k/s(avg= 67.2k/s) | lean4_proof_sft:1.58ep finemath4_replay:0.15ep finewebedu_replay:0.20ep
+[step=  550  29.8% t= 35.7m] loss=1.1182 gnorm=0.72 lr=9.97e-07 tok=  144.2M rate= 68.3k/s(avg= 67.2k/s) | lean4_proof_sft:1.58ep finemath4_replay:0.15ep finewebedu_replay:0.20ep
+[step=  560  30.3% t= 36.4m] loss=0.8655 gnorm=0.77 lr=9.91e-07 tok=  146.8M rate= 68.3k/s(avg= 67.3k/s) | lean4_proof_sft:1.59ep finemath4_replay:0.16ep finewebedu_replay:0.20ep
+[step=  570  30.9% t= 37.0m] loss=1.3004 gnorm=0.69 lr=9.84e-07 tok=  149.4M rate= 68.3k/s(avg= 67.3k/s) | lean4_proof_sft:1.59ep finemath4_replay:0.16ep finewebedu_replay:0.20ep
+[step=  580  31.4% t= 37.7m] loss=1.2993 gnorm=0.73 lr=9.77e-07 tok=  152.0M rate= 68.3k/s(avg= 67.3k/s) | lean4_proof_sft:1.60ep finemath4_replay:0.16ep finewebedu_replay:0.20ep
+[step=  590  31.9% t= 38.3m] loss=1.0256 gnorm=0.68 lr=9.70e-07 tok=  154.7M rate= 68.3k/s(avg= 67.3k/s) | lean4_proof_sft:1.60ep finemath4_replay:0.16ep finewebedu_replay:0.20ep
+[step=  600  32.5% t= 38.9m] loss=0.9445 gnorm=0.86 lr=9.63e-07 tok=  157.3M rate= 68.3k/s(avg= 67.3k/s) | lean4_proof_sft:1.60ep finemath4_replay:0.16ep finewebedu_replay:0.20ep
+[step=  610  33.0% t= 39.6m] loss=1.1808 gnorm=0.80 lr=9.55e-07 tok=  159.9M rate= 68.3k/s(avg= 67.3k/s) | lean4_proof_sft:1.61ep finemath4_replay:0.16ep finewebedu_replay:0.20ep
+[step=  620  33.5% t= 40.2m] loss=0.9366 gnorm=0.73 lr=9.48e-07 tok=  162.5M rate= 68.3k/s(avg= 67.4k/s) | lean4_proof_sft:1.61ep finemath4_replay:0.16ep finewebedu_replay:0.20ep
+  [EVAL step=620 t=40.2m] val_lean_oai=1.1129(ppl=3.04) | val_lean_mathlib=0.9751(ppl=2.65) | val_finemath4=1.3475(ppl=3.85) | val_infiwebmath4=1.3804(ppl=3.98) | val_finewebedu=2.2757(ppl=9.73) | val_sft_proof=1.0789(ppl=2.94)
+[step=  630  34.1% t= 41.0m] loss=1.1758 gnorm=0.75 lr=9.40e-07 tok=  165.2M rate= 57.1k/s(avg= 67.2k/s) | lean4_proof_sft:1.62ep finemath4_replay:0.16ep finewebedu_replay:0.20ep
+[step=  640  34.7% t= 41.6m] loss=1.1015 gnorm=0.69 lr=9.32e-07 tok=  167.8M rate= 68.5k/s(avg= 67.2k/s) | lean4_proof_sft:1.62ep finemath4_replay:0.16ep finewebedu_replay:0.20ep
+[step=  650  35.2% t= 42.3m] loss=1.2160 gnorm=0.72 lr=9.25e-07 tok=  170.4M rate= 68.2k/s(avg= 67.2k/s) | lean4_proof_sft:1.62ep finemath4_replay:0.16ep finewebedu_replay:0.20ep
+[step=  660  35.8% t= 42.9m] loss=0.9091 gnorm=0.88 lr=9.17e-07 tok=  173.0M rate= 68.3k/s(avg= 67.2k/s) | lean4_proof_sft:1.63ep finemath4_replay:0.16ep finewebedu_replay:0.20ep
+[step=  670  36.3% t= 43.5m] loss=1.2495 gnorm=0.74 lr=9.10e-07 tok=  175.6M rate= 68.3k/s(avg= 67.2k/s) | lean4_proof_sft:1.63ep finemath4_replay:0.16ep finewebedu_replay:0.20ep
+[step=  680  36.8% t= 44.2m] loss=1.2382 gnorm=0.68 lr=9.02e-07 tok=  178.3M rate= 68.3k/s(avg= 67.2k/s) | lean4_proof_sft:1.64ep finemath4_replay:0.16ep finewebedu_replay:0.20ep
+[step=  690  37.4% t= 44.8m] loss=0.9516 gnorm=0.69 lr=8.94e-07 tok=  180.9M rate= 68.3k/s(avg= 67.3k/s) | lean4_proof_sft:1.64ep finemath4_replay:0.16ep finewebedu_replay:0.20ep
+[step=  700  37.9% t= 45.5m] loss=1.1495 gnorm=0.72 lr=8.87e-07 tok=  183.5M rate= 68.3k/s(avg= 67.3k/s) | lean4_proof_sft:1.65ep finemath4_replay:0.16ep finewebedu_replay:0.20ep
+[step=  710  38.4% t= 46.1m] loss=0.9714 gnorm=0.68 lr=8.79e-07 tok=  186.1M rate= 68.3k/s(avg= 67.3k/s) | lean4_proof_sft:1.65ep finemath4_replay:0.16ep finewebedu_replay:0.20ep
+[step=  720  39.0% t= 46.7m] loss=0.9123 gnorm=0.74 lr=8.71e-07 tok=  188.7M rate= 68.2k/s(avg= 67.3k/s) | lean4_proof_sft:1.65ep finemath4_replay:0.16ep finewebedu_replay:0.21ep
+[step=  730  39.5% t= 47.4m] loss=0.9645 gnorm=0.73 lr=8.63e-07 tok=  191.4M rate= 68.3k/s(avg= 67.3k/s) | lean4_proof_sft:1.66ep finemath4_replay:0.16ep finewebedu_replay:0.21ep
+[step=  740  40.0% t= 48.0m] loss=0.9937 gnorm=0.72 lr=8.55e-07 tok=  194.0M rate= 68.3k/s(avg= 67.3k/s) | lean4_proof_sft:1.66ep finemath4_replay:0.16ep finewebedu_replay:0.21ep
+[step=  750  40.5% t= 48.7m] loss=1.2257 gnorm=0.68 lr=8.47e-07 tok=  196.6M rate= 68.3k/s(avg= 67.3k/s) | lean4_proof_sft:1.67ep finemath4_replay:0.16ep finewebedu_replay:0.21ep
+[step=  760  41.1% t= 49.3m] loss=0.9375 gnorm=0.72 lr=8.39e-07 tok=  199.2M rate= 68.2k/s(avg= 67.4k/s) | lean4_proof_sft:1.67ep finemath4_replay:0.16ep finewebedu_replay:0.21ep
+[step=  770  41.6% t= 49.9m] loss=1.0423 gnorm=0.65 lr=8.31e-07 tok=  201.9M rate= 68.3k/s(avg= 67.4k/s) | lean4_proof_sft:1.67ep finemath4_replay:0.16ep finewebedu_replay:0.21ep
+[step=  780  42.1% t= 50.6m] loss=0.9240 gnorm=0.68 lr=8.23e-07 tok=  204.5M rate= 68.3k/s(avg= 67.4k/s) | lean4_proof_sft:1.68ep finemath4_replay:0.16ep finewebedu_replay:0.21ep
+[step=  790  42.7% t= 51.2m] loss=1.1719 gnorm=0.68 lr=8.15e-07 tok=  207.1M rate= 68.3k/s(avg= 67.4k/s) | lean4_proof_sft:1.68ep finemath4_replay:0.16ep finewebedu_replay:0.21ep
+[step=  800  43.2% t= 51.9m] loss=1.1480 gnorm=0.79 lr=8.07e-07 tok=  209.7M rate= 68.3k/s(avg= 67.4k/s) | lean4_proof_sft:1.69ep finemath4_replay:0.17ep finewebedu_replay:0.21ep
+[step=  810  43.8% t= 52.5m] loss=1.2181 gnorm=0.70 lr=7.98e-07 tok=  212.3M rate= 68.3k/s(avg= 67.4k/s) | lean4_proof_sft:1.69ep finemath4_replay:0.17ep finewebedu_replay:0.21ep
+[step=  820  44.3% t= 53.1m] loss=1.0912 gnorm=0.74 lr=7.90e-07 tok=  215.0M rate= 68.3k/s(avg= 67.4k/s) | lean4_proof_sft:1.70ep finemath4_replay:0.17ep finewebedu_replay:0.21ep
+[step=  830  44.8% t= 53.8m] loss=0.9319 gnorm=0.71 lr=7.82e-07 tok=  217.6M rate= 68.3k/s(avg= 67.4k/s) | lean4_proof_sft:1.70ep finemath4_replay:0.17ep finewebedu_replay:0.21ep
+[step=  840  45.4% t= 54.4m] loss=1.1442 gnorm=0.70 lr=7.74e-07 tok=  220.2M rate= 68.3k/s(avg= 67.4k/s) | lean4_proof_sft:1.70ep finemath4_replay:0.17ep finewebedu_replay:0.21ep
+[step=  850  45.9% t= 55.1m] loss=1.1078 gnorm=0.64 lr=7.65e-07 tok=  222.8M rate= 68.2k/s(avg= 67.4k/s) | lean4_proof_sft:1.71ep finemath4_replay:0.17ep finewebedu_replay:0.21ep
+[step=  860  46.4% t= 55.7m] loss=1.2734 gnorm=0.69 lr=7.57e-07 tok=  225.4M rate= 68.2k/s(avg= 67.5k/s) | lean4_proof_sft:1.71ep finemath4_replay:0.17ep finewebedu_replay:0.21ep
+[step=  870  47.0% t= 56.3m] loss=1.1980 gnorm=0.69 lr=7.49e-07 tok=  228.1M rate= 68.2k/s(avg= 67.5k/s) | lean4_proof_sft:1.72ep finemath4_replay:0.17ep finewebedu_replay:0.21ep
+[step=  880  47.5% t= 57.0m] loss=0.8347 gnorm=0.82 lr=7.40e-07 tok=  230.7M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:1.72ep finemath4_replay:0.17ep finewebedu_replay:0.21ep
+[step=  890  48.0% t= 57.6m] loss=1.1228 gnorm=0.79 lr=7.32e-07 tok=  233.3M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:1.72ep finemath4_replay:0.17ep finewebedu_replay:0.21ep
+[step=  900  48.5% t= 58.3m] loss=1.0356 gnorm=0.75 lr=7.24e-07 tok=  235.9M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:1.73ep finemath4_replay:0.17ep finewebedu_replay:0.21ep
+[step=  910  49.1% t= 58.9m] loss=0.8863 gnorm=0.77 lr=7.15e-07 tok=  238.6M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:1.73ep finemath4_replay:0.17ep finewebedu_replay:0.22ep
+[step=  920  49.6% t= 59.5m] loss=0.9503 gnorm=0.73 lr=7.07e-07 tok=  241.2M rate= 68.4k/s(avg= 67.5k/s) | lean4_proof_sft:1.74ep finemath4_replay:0.17ep finewebedu_replay:0.22ep
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.92s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.92s/it]
+  [ROLLING CKPT SAVED] step=928 tok=243.3M -> /mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_5p5h_latest
+[step=  930  50.2% t= 60.2m] loss=1.0554 gnorm=0.74 lr=6.98e-07 tok=  243.8M rate= 63.3k/s(avg= 67.5k/s) | lean4_proof_sft:1.74ep finemath4_replay:0.17ep finewebedu_replay:0.22ep
+  [EVAL step=932 t=60.4m] val_lean_oai=1.1130(ppl=3.04) | val_lean_mathlib=0.9746(ppl=2.65) | val_finemath4=1.3479(ppl=3.85) | val_infiwebmath4=1.3807(ppl=3.98) | val_finewebedu=2.2757(ppl=9.73) | val_sft_proof=1.0780(ppl=2.94)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:04<00:00,  4.82s/it]Writing model shards: 100%|██████████| 1/1 [00:04<00:00,  4.82s/it]
+  [BEST CKPT SAVED] val_sft_proof=1.0780 -> /mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_5p5h_best
+[step=  940  50.9% t= 61.1m] loss=0.9285 gnorm=0.78 lr=6.87e-07 tok=  246.4M rate= 51.6k/s(avg= 67.2k/s) | lean4_proof_sft:1.75ep finemath4_replay:0.17ep finewebedu_replay:0.22ep
+[step=  950  51.4% t= 61.7m] loss=0.8363 gnorm=0.77 lr=6.78e-07 tok=  249.0M rate= 68.3k/s(avg= 67.3k/s) | lean4_proof_sft:1.75ep finemath4_replay:0.17ep finewebedu_replay:0.22ep
+[step=  960  52.0% t= 62.4m] loss=1.0847 gnorm=0.75 lr=6.70e-07 tok=  251.7M rate= 68.3k/s(avg= 67.3k/s) | lean4_proof_sft:1.75ep finemath4_replay:0.17ep finewebedu_replay:0.22ep
+[step=  970  52.5% t= 63.0m] loss=0.9691 gnorm=0.71 lr=6.62e-07 tok=  254.3M rate= 68.3k/s(avg= 67.3k/s) | lean4_proof_sft:1.76ep finemath4_replay:0.17ep finewebedu_replay:0.22ep
+[step=  980  53.0% t= 63.6m] loss=0.8899 gnorm=0.80 lr=6.53e-07 tok=  256.9M rate= 68.4k/s(avg= 67.3k/s) | lean4_proof_sft:1.76ep finemath4_replay:0.17ep finewebedu_replay:0.22ep
+[step=  990  53.6% t= 64.3m] loss=1.0895 gnorm=0.73 lr=6.45e-07 tok=  259.5M rate= 68.3k/s(avg= 67.3k/s) | lean4_proof_sft:1.77ep finemath4_replay:0.17ep finewebedu_replay:0.22ep
+[step= 1000  54.1% t= 64.9m] loss=1.0645 gnorm=0.80 lr=6.37e-07 tok=  262.1M rate= 68.4k/s(avg= 67.3k/s) | lean4_proof_sft:1.77ep finemath4_replay:0.17ep finewebedu_replay:0.22ep
+[step= 1010  54.6% t= 65.6m] loss=1.3086 gnorm=0.72 lr=6.28e-07 tok=  264.8M rate= 68.3k/s(avg= 67.3k/s) | lean4_proof_sft:1.77ep finemath4_replay:0.17ep finewebedu_replay:0.22ep
+[step= 1020  55.2% t= 66.2m] loss=1.0041 gnorm=0.74 lr=6.20e-07 tok=  267.4M rate= 68.0k/s(avg= 67.3k/s) | lean4_proof_sft:1.78ep finemath4_replay:0.17ep finewebedu_replay:0.22ep
+[step= 1030  55.7% t= 66.8m] loss=1.1242 gnorm=0.75 lr=6.12e-07 tok=  270.0M rate= 68.4k/s(avg= 67.3k/s) | lean4_proof_sft:1.78ep finemath4_replay:0.17ep finewebedu_replay:0.22ep
+[step= 1040  56.2% t= 67.5m] loss=1.0145 gnorm=0.74 lr=6.04e-07 tok=  272.6M rate= 68.2k/s(avg= 67.3k/s) | lean4_proof_sft:1.79ep finemath4_replay:0.17ep finewebedu_replay:0.22ep
+[step= 1050  56.8% t= 68.1m] loss=1.0550 gnorm=0.75 lr=5.95e-07 tok=  275.3M rate= 68.3k/s(avg= 67.4k/s) | lean4_proof_sft:1.79ep finemath4_replay:0.18ep finewebedu_replay:0.22ep
+[step= 1060  57.3% t= 68.8m] loss=0.9870 gnorm=0.79 lr=5.87e-07 tok=  277.9M rate= 68.3k/s(avg= 67.4k/s) | lean4_proof_sft:1.80ep finemath4_replay:0.18ep finewebedu_replay:0.22ep
+[step= 1070  57.8% t= 69.4m] loss=0.9673 gnorm=0.74 lr=5.79e-07 tok=  280.5M rate= 68.3k/s(avg= 67.4k/s) | lean4_proof_sft:1.80ep finemath4_replay:0.18ep finewebedu_replay:0.22ep
+[step= 1080  58.4% t= 70.0m] loss=0.8995 gnorm=0.81 lr=5.71e-07 tok=  283.1M rate= 68.3k/s(avg= 67.4k/s) | lean4_proof_sft:1.80ep finemath4_replay:0.18ep finewebedu_replay:0.22ep
+[step= 1090  58.9% t= 70.7m] loss=0.9519 gnorm=0.75 lr=5.63e-07 tok=  285.7M rate= 68.3k/s(avg= 67.4k/s) | lean4_proof_sft:1.81ep finemath4_replay:0.18ep finewebedu_replay:0.22ep
+[step= 1100  59.4% t= 71.3m] loss=0.8792 gnorm=0.74 lr=5.55e-07 tok=  288.4M rate= 68.3k/s(avg= 67.4k/s) | lean4_proof_sft:1.81ep finemath4_replay:0.18ep finewebedu_replay:0.22ep
+[step= 1110  60.0% t= 72.0m] loss=0.9776 gnorm=0.77 lr=5.47e-07 tok=  291.0M rate= 68.3k/s(avg= 67.4k/s) | lean4_proof_sft:1.82ep finemath4_replay:0.18ep finewebedu_replay:0.23ep
+[step= 1120  60.5% t= 72.6m] loss=0.9028 gnorm=0.68 lr=5.39e-07 tok=  293.6M rate= 68.4k/s(avg= 67.4k/s) | lean4_proof_sft:1.82ep finemath4_replay:0.18ep finewebedu_replay:0.23ep
+[step= 1130  61.0% t= 73.2m] loss=1.0921 gnorm=0.75 lr=5.31e-07 tok=  296.2M rate= 68.4k/s(avg= 67.4k/s) | lean4_proof_sft:1.83ep finemath4_replay:0.18ep finewebedu_replay:0.23ep
+[step= 1140  61.6% t= 73.9m] loss=1.0478 gnorm=0.76 lr=5.23e-07 tok=  298.8M rate= 68.4k/s(avg= 67.4k/s) | lean4_proof_sft:1.83ep finemath4_replay:0.18ep finewebedu_replay:0.23ep
+[step= 1150  62.1% t= 74.5m] loss=0.8944 gnorm=0.71 lr=5.15e-07 tok=  301.5M rate= 68.4k/s(avg= 67.4k/s) | lean4_proof_sft:1.83ep finemath4_replay:0.18ep finewebedu_replay:0.23ep
+[step= 1160  62.6% t= 75.1m] loss=1.0946 gnorm=0.67 lr=5.08e-07 tok=  304.1M rate= 68.3k/s(avg= 67.4k/s) | lean4_proof_sft:1.84ep finemath4_replay:0.18ep finewebedu_replay:0.23ep
+[step= 1170  63.1% t= 75.8m] loss=1.1551 gnorm=0.74 lr=5.00e-07 tok=  306.7M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:1.84ep finemath4_replay:0.18ep finewebedu_replay:0.23ep
+[step= 1180  63.7% t= 76.4m] loss=1.0324 gnorm=0.73 lr=4.92e-07 tok=  309.3M rate= 68.4k/s(avg= 67.5k/s) | lean4_proof_sft:1.85ep finemath4_replay:0.18ep finewebedu_replay:0.23ep
+[step= 1190  64.2% t= 77.1m] loss=1.0214 gnorm=0.77 lr=4.85e-07 tok=  312.0M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:1.85ep finemath4_replay:0.18ep finewebedu_replay:0.23ep
+[step= 1200  64.8% t= 77.7m] loss=1.0887 gnorm=0.73 lr=4.77e-07 tok=  314.6M rate= 68.4k/s(avg= 67.5k/s) | lean4_proof_sft:1.85ep finemath4_replay:0.18ep finewebedu_replay:0.23ep
+[step= 1210  65.3% t= 78.3m] loss=1.1479 gnorm=0.78 lr=4.70e-07 tok=  317.2M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:1.86ep finemath4_replay:0.18ep finewebedu_replay:0.23ep
+[step= 1220  65.8% t= 79.0m] loss=0.9417 gnorm=0.72 lr=4.62e-07 tok=  319.8M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:1.86ep finemath4_replay:0.18ep finewebedu_replay:0.23ep
+[step= 1230  66.3% t= 79.6m] loss=0.9100 gnorm=0.71 lr=4.55e-07 tok=  322.4M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:1.87ep finemath4_replay:0.18ep finewebedu_replay:0.23ep
+[step= 1240  66.9% t= 80.3m] loss=0.9861 gnorm=0.72 lr=4.48e-07 tok=  325.1M rate= 68.2k/s(avg= 67.5k/s) | lean4_proof_sft:1.87ep finemath4_replay:0.18ep finewebedu_replay:0.23ep
+  [EVAL step=1245 t=80.6m] val_lean_oai=1.1133(ppl=3.04) | val_lean_mathlib=0.9754(ppl=2.65) | val_finemath4=1.3478(ppl=3.85) | val_infiwebmath4=1.3807(ppl=3.98) | val_finewebedu=2.2757(ppl=9.73) | val_sft_proof=1.0785(ppl=2.94)
+[step= 1250  67.5% t= 81.0m] loss=1.2117 gnorm=0.76 lr=4.39e-07 tok=  327.7M rate= 57.1k/s(avg= 67.4k/s) | lean4_proof_sft:1.88ep finemath4_replay:0.18ep finewebedu_replay:0.23ep
+[step= 1260  68.0% t= 81.7m] loss=1.0856 gnorm=0.74 lr=4.32e-07 tok=  330.3M rate= 68.4k/s(avg= 67.4k/s) | lean4_proof_sft:1.88ep finemath4_replay:0.18ep finewebedu_replay:0.23ep
+[step= 1270  68.6% t= 82.3m] loss=1.0702 gnorm=0.70 lr=4.25e-07 tok=  332.9M rate= 68.3k/s(avg= 67.4k/s) | lean4_proof_sft:1.88ep finemath4_replay:0.18ep finewebedu_replay:0.23ep
+[step= 1280  69.1% t= 82.9m] loss=1.2171 gnorm=0.68 lr=4.18e-07 tok=  335.5M rate= 68.3k/s(avg= 67.4k/s) | lean4_proof_sft:1.89ep finemath4_replay:0.18ep finewebedu_replay:0.23ep
+[step= 1290  69.7% t= 83.6m] loss=1.0274 gnorm=0.73 lr=4.11e-07 tok=  338.2M rate= 68.3k/s(avg= 67.4k/s) | lean4_proof_sft:1.89ep finemath4_replay:0.18ep finewebedu_replay:0.23ep
+[step= 1300  70.2% t= 84.2m] loss=1.0999 gnorm=0.68 lr=4.04e-07 tok=  340.8M rate= 68.3k/s(avg= 67.4k/s) | lean4_proof_sft:1.90ep finemath4_replay:0.19ep finewebedu_replay:0.24ep
+[step= 1310  70.7% t= 84.9m] loss=0.7320 gnorm=0.81 lr=3.98e-07 tok=  343.4M rate= 68.2k/s(avg= 67.4k/s) | lean4_proof_sft:1.90ep finemath4_replay:0.19ep finewebedu_replay:0.24ep
+[step= 1320  71.2% t= 85.5m] loss=1.1365 gnorm=0.71 lr=3.91e-07 tok=  346.0M rate= 68.3k/s(avg= 67.4k/s) | lean4_proof_sft:1.90ep finemath4_replay:0.19ep finewebedu_replay:0.24ep
+[step= 1330  71.8% t= 86.1m] loss=1.0938 gnorm=0.77 lr=3.85e-07 tok=  348.7M rate= 68.2k/s(avg= 67.5k/s) | lean4_proof_sft:1.91ep finemath4_replay:0.19ep finewebedu_replay:0.24ep
+[step= 1340  72.3% t= 86.8m] loss=1.0415 gnorm=0.73 lr=3.78e-07 tok=  351.3M rate= 68.2k/s(avg= 67.5k/s) | lean4_proof_sft:1.91ep finemath4_replay:0.19ep finewebedu_replay:0.24ep
+[step= 1350  72.8% t= 87.4m] loss=0.9307 gnorm=0.73 lr=3.72e-07 tok=  353.9M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:1.92ep finemath4_replay:0.19ep finewebedu_replay:0.24ep
+[step= 1360  73.4% t= 88.1m] loss=0.9912 gnorm=0.78 lr=3.65e-07 tok=  356.5M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:1.92ep finemath4_replay:0.19ep finewebedu_replay:0.24ep
+[step= 1370  73.9% t= 88.7m] loss=0.9366 gnorm=0.76 lr=3.59e-07 tok=  359.1M rate= 68.4k/s(avg= 67.5k/s) | lean4_proof_sft:1.93ep finemath4_replay:0.19ep finewebedu_replay:0.24ep
+[step= 1380  74.5% t= 89.3m] loss=0.9823 gnorm=0.68 lr=3.53e-07 tok=  361.8M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:1.93ep finemath4_replay:0.19ep finewebedu_replay:0.24ep
+[step= 1390  75.0% t= 90.0m] loss=1.1321 gnorm=0.73 lr=3.47e-07 tok=  364.4M rate= 68.2k/s(avg= 67.5k/s) | lean4_proof_sft:1.93ep finemath4_replay:0.19ep finewebedu_replay:0.24ep
+[step= 1400  75.5% t= 90.6m] loss=0.8501 gnorm=0.70 lr=3.41e-07 tok=  367.0M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:1.94ep finemath4_replay:0.19ep finewebedu_replay:0.24ep
+[step= 1410  76.0% t= 91.3m] loss=1.0016 gnorm=0.77 lr=3.36e-07 tok=  369.6M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:1.94ep finemath4_replay:0.19ep finewebedu_replay:0.24ep
+[step= 1420  76.6% t= 91.9m] loss=0.9346 gnorm=0.94 lr=3.30e-07 tok=  372.2M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:1.95ep finemath4_replay:0.19ep finewebedu_replay:0.24ep
+[step= 1430  77.1% t= 92.5m] loss=1.0158 gnorm=0.85 lr=3.24e-07 tok=  374.9M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:1.95ep finemath4_replay:0.19ep finewebedu_replay:0.24ep
+[step= 1440  77.7% t= 93.2m] loss=1.2866 gnorm=0.73 lr=3.19e-07 tok=  377.5M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:1.95ep finemath4_replay:0.19ep finewebedu_replay:0.24ep
+[step= 1450  78.2% t= 93.8m] loss=1.1708 gnorm=0.73 lr=3.13e-07 tok=  380.1M rate= 68.4k/s(avg= 67.5k/s) | lean4_proof_sft:1.96ep finemath4_replay:0.19ep finewebedu_replay:0.24ep
+[step= 1460  78.7% t= 94.5m] loss=1.1938 gnorm=0.68 lr=3.08e-07 tok=  382.7M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:1.96ep finemath4_replay:0.19ep finewebedu_replay:0.24ep
+[step= 1470  79.2% t= 95.1m] loss=1.0763 gnorm=0.75 lr=3.03e-07 tok=  385.4M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:1.97ep finemath4_replay:0.19ep finewebedu_replay:0.24ep
+[step= 1480  79.8% t= 95.7m] loss=1.0494 gnorm=0.79 lr=2.98e-07 tok=  388.0M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:1.97ep finemath4_replay:0.19ep finewebedu_replay:0.24ep
+[step= 1490  80.3% t= 96.4m] loss=0.9656 gnorm=0.79 lr=2.93e-07 tok=  390.6M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:1.98ep finemath4_replay:0.19ep finewebedu_replay:0.25ep
+[step= 1500  80.8% t= 97.0m] loss=1.1627 gnorm=0.76 lr=2.88e-07 tok=  393.2M rate= 68.2k/s(avg= 67.5k/s) | lean4_proof_sft:1.98ep finemath4_replay:0.19ep finewebedu_replay:0.25ep
+[step= 1510  81.4% t= 97.7m] loss=0.9682 gnorm=0.79 lr=2.84e-07 tok=  395.8M rate= 68.3k/s(avg= 67.6k/s) | lean4_proof_sft:1.98ep finemath4_replay:0.19ep finewebedu_replay:0.25ep
+[step= 1520  81.9% t= 98.3m] loss=1.1625 gnorm=0.77 lr=2.79e-07 tok=  398.5M rate= 68.2k/s(avg= 67.6k/s) | lean4_proof_sft:1.99ep finemath4_replay:0.19ep finewebedu_replay:0.25ep
+[step= 1530  82.5% t= 98.9m] loss=1.0176 gnorm=0.75 lr=2.75e-07 tok=  401.1M rate= 68.0k/s(avg= 67.6k/s) | lean4_proof_sft:1.99ep finemath4_replay:0.19ep finewebedu_replay:0.25ep
+[step= 1540  83.0% t= 99.6m] loss=0.9827 gnorm=0.73 lr=2.70e-07 tok=  403.7M rate= 68.3k/s(avg= 67.6k/s) | lean4_proof_sft:2.00ep finemath4_replay:0.19ep finewebedu_replay:0.25ep
+[step= 1550  83.5% t=100.2m] loss=1.0747 gnorm=0.76 lr=2.66e-07 tok=  406.3M rate= 68.3k/s(avg= 67.6k/s) | lean4_proof_sft:2.00ep finemath4_replay:0.20ep finewebedu_replay:0.25ep
+  [EVAL step=1558 t=100.7m] val_lean_oai=1.1130(ppl=3.04) | val_lean_mathlib=0.9751(ppl=2.65) | val_finemath4=1.3475(ppl=3.85) | val_infiwebmath4=1.3805(ppl=3.98) | val_finewebedu=2.2757(ppl=9.73) | val_sft_proof=1.0782(ppl=2.94)
+[step= 1560  84.2% t=101.0m] loss=1.1914 gnorm=0.70 lr=2.61e-07 tok=  408.9M rate= 57.1k/s(avg= 67.5k/s) | lean4_proof_sft:2.00ep finemath4_replay:0.20ep finewebedu_replay:0.25ep
+[step= 1570  84.7% t=101.6m] loss=1.1604 gnorm=0.71 lr=2.57e-07 tok=  411.6M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:2.01ep finemath4_replay:0.20ep finewebedu_replay:0.25ep
+[step= 1580  85.2% t=102.3m] loss=1.2484 gnorm=0.72 lr=2.53e-07 tok=  414.2M rate= 68.2k/s(avg= 67.5k/s) | lean4_proof_sft:2.01ep finemath4_replay:0.20ep finewebedu_replay:0.25ep
+[step= 1590  85.8% t=102.9m] loss=0.9536 gnorm=0.89 lr=2.50e-07 tok=  416.8M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:2.02ep finemath4_replay:0.20ep finewebedu_replay:0.25ep
+[step= 1600  86.3% t=103.6m] loss=0.7919 gnorm=0.75 lr=2.46e-07 tok=  419.4M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:2.02ep finemath4_replay:0.20ep finewebedu_replay:0.25ep
+[step= 1610  86.8% t=104.2m] loss=1.1588 gnorm=0.68 lr=2.43e-07 tok=  422.1M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:2.03ep finemath4_replay:0.20ep finewebedu_replay:0.25ep
+[step= 1620  87.4% t=104.8m] loss=1.0955 gnorm=0.61 lr=2.39e-07 tok=  424.7M rate= 68.2k/s(avg= 67.5k/s) | lean4_proof_sft:2.03ep finemath4_replay:0.20ep finewebedu_replay:0.25ep
+[step= 1630  87.9% t=105.5m] loss=0.8883 gnorm=0.72 lr=2.36e-07 tok=  427.3M rate= 68.2k/s(avg= 67.5k/s) | lean4_proof_sft:2.03ep finemath4_replay:0.20ep finewebedu_replay:0.25ep
+[step= 1640  88.4% t=106.1m] loss=0.8346 gnorm=0.76 lr=2.33e-07 tok=  429.9M rate= 68.2k/s(avg= 67.5k/s) | lean4_proof_sft:2.04ep finemath4_replay:0.20ep finewebedu_replay:0.25ep
+[step= 1650  89.0% t=106.8m] loss=1.0906 gnorm=0.78 lr=2.30e-07 tok=  432.5M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:2.04ep finemath4_replay:0.20ep finewebedu_replay:0.25ep
+[step= 1660  89.5% t=107.4m] loss=1.0006 gnorm=0.69 lr=2.27e-07 tok=  435.2M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:2.05ep finemath4_replay:0.20ep finewebedu_replay:0.25ep
+[step= 1670  90.0% t=108.0m] loss=1.1338 gnorm=0.75 lr=2.25e-07 tok=  437.8M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:2.05ep finemath4_replay:0.20ep finewebedu_replay:0.25ep
+[step= 1680  90.6% t=108.7m] loss=1.0989 gnorm=0.86 lr=2.22e-07 tok=  440.4M rate= 68.3k/s(avg= 67.5k/s) | lean4_proof_sft:2.06ep finemath4_replay:0.20ep finewebedu_replay:0.26ep
+[step= 1690  91.1% t=109.3m] loss=0.9947 gnorm=0.75 lr=2.20e-07 tok=  443.0M rate= 68.2k/s(avg= 67.5k/s) | lean4_proof_sft:2.06ep finemath4_replay:0.20ep finewebedu_replay:0.26ep
+[step= 1700  91.6% t=109.9m] loss=1.0911 gnorm=0.82 lr=2.17e-07 tok=  445.6M rate= 68.3k/s(avg= 67.6k/s) | lean4_proof_sft:2.06ep finemath4_replay:0.20ep finewebedu_replay:0.26ep
+[step= 1710  92.2% t=110.6m] loss=0.8760 gnorm=0.74 lr=2.15e-07 tok=  448.3M rate= 68.3k/s(avg= 67.6k/s) | lean4_proof_sft:2.07ep finemath4_replay:0.20ep finewebedu_replay:0.26ep
+[step= 1720  92.7% t=111.2m] loss=0.8698 gnorm=0.68 lr=2.13e-07 tok=  450.9M rate= 68.3k/s(avg= 67.6k/s) | lean4_proof_sft:2.07ep finemath4_replay:0.20ep finewebedu_replay:0.26ep
+[step= 1730  93.2% t=111.9m] loss=1.0396 gnorm=0.74 lr=2.11e-07 tok=  453.5M rate= 68.3k/s(avg= 67.6k/s) | lean4_proof_sft:2.08ep finemath4_replay:0.20ep finewebedu_replay:0.26ep
+[step= 1740  93.8% t=112.5m] loss=1.1673 gnorm=0.72 lr=2.10e-07 tok=  456.1M rate= 68.3k/s(avg= 67.6k/s) | lean4_proof_sft:2.08ep finemath4_replay:0.20ep finewebedu_replay:0.26ep
+[step= 1750  94.3% t=113.2m] loss=1.0827 gnorm=0.74 lr=2.08e-07 tok=  458.8M rate= 68.3k/s(avg= 67.6k/s) | lean4_proof_sft:2.08ep finemath4_replay:0.20ep finewebedu_replay:0.26ep
+[step= 1760  94.8% t=113.8m] loss=1.0563 gnorm=0.70 lr=2.07e-07 tok=  461.4M rate= 68.3k/s(avg= 67.6k/s) | lean4_proof_sft:2.09ep finemath4_replay:0.20ep finewebedu_replay:0.26ep
+[step= 1770  95.4% t=114.4m] loss=0.9013 gnorm=0.75 lr=2.05e-07 tok=  464.0M rate= 68.2k/s(avg= 67.6k/s) | lean4_proof_sft:2.09ep finemath4_replay:0.20ep finewebedu_replay:0.26ep
+[step= 1780  95.9% t=115.1m] loss=1.1276 gnorm=0.77 lr=2.04e-07 tok=  466.6M rate= 68.3k/s(avg= 67.6k/s) | lean4_proof_sft:2.10ep finemath4_replay:0.20ep finewebedu_replay:0.26ep
+[step= 1790  96.4% t=115.7m] loss=1.0952 gnorm=0.77 lr=2.03e-07 tok=  469.2M rate= 68.3k/s(avg= 67.6k/s) | lean4_proof_sft:2.10ep finemath4_replay:0.20ep finewebedu_replay:0.26ep
+[step= 1800  97.0% t=116.4m] loss=1.3299 gnorm=0.74 lr=2.02e-07 tok=  471.9M rate= 68.3k/s(avg= 67.6k/s) | lean4_proof_sft:2.10ep finemath4_replay:0.21ep finewebedu_replay:0.26ep
+[step= 1810  97.5% t=117.0m] loss=1.1448 gnorm=0.80 lr=2.02e-07 tok=  474.5M rate= 68.3k/s(avg= 67.6k/s) | lean4_proof_sft:2.11ep finemath4_replay:0.21ep finewebedu_replay:0.26ep
+[step= 1820  98.0% t=117.6m] loss=1.0389 gnorm=0.78 lr=2.01e-07 tok=  477.1M rate= 68.3k/s(avg= 67.6k/s) | lean4_proof_sft:2.11ep finemath4_replay:0.21ep finewebedu_replay:0.26ep
+[step= 1830  98.6% t=118.3m] loss=1.0457 gnorm=0.69 lr=2.01e-07 tok=  479.7M rate= 68.2k/s(avg= 67.6k/s) | lean4_proof_sft:2.12ep finemath4_replay:0.21ep finewebedu_replay:0.26ep
+[step= 1840  99.1% t=118.9m] loss=1.2347 gnorm=0.73 lr=2.00e-07 tok=  482.3M rate= 68.2k/s(avg= 67.6k/s) | lean4_proof_sft:2.12ep finemath4_replay:0.21ep finewebedu_replay:0.26ep
+[step= 1850  99.6% t=119.6m] loss=1.0599 gnorm=0.77 lr=2.00e-07 tok=  485.0M rate= 68.3k/s(avg= 67.6k/s) | lean4_proof_sft:2.13ep finemath4_replay:0.21ep finewebedu_replay:0.26ep
+  [EVAL step=1858 t=120.1m] val_lean_oai=1.1128(ppl=3.04) | val_lean_mathlib=0.9746(ppl=2.65) | val_finemath4=1.3474(ppl=3.85) | val_infiwebmath4=1.3804(ppl=3.98) | val_finewebedu=2.2757(ppl=9.73) | val_sft_proof=1.0779(ppl=2.94)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.00s/it]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.00s/it]
+  [OPTIMIZER+STREAM STATE SAVED] -> /mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_5p5h_final/optimizer_and_stream_state.pt
+=== [SFT COMPLETE] steps=1858, tokens=487,063,552 (0.487B), avg_rate=67,612 tok/s, elapsed=2.00h -> /mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_5p5h_final ===

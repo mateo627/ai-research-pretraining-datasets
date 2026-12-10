@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "checks": {
+    "linkage": {
+      "passed": true,
+      "venv_prefix": "/mnt/rsi-lab/envs/rsi-gpu",
+      "loaded_cuda_libs": {
+        "libcublas.so.13": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/cu13/lib/libcublas.so.13",
+        "libcublasLt.so.13": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/cu13/lib/libcublasLt.so.13",
+        "libcuda.so.580.178.04": "/usr/lib/x86_64-linux-gnu/libcuda.so.580.178.04",
+        "libcudart.so.13": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/cu13/lib/libcudart.so.13",
+        "libcudnn.so.9": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn.so.9",
+        "libcudnn_engines_precompiled.so.9": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn_engines_precompiled.so.9",
+        "libcudnn_engines_runtime_compiled.so.9": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn_engines_runtime_compiled.so.9",
+        "libcudnn_engines_tensor_ir.so.9": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn_engines_tensor_ir.so.9",
+        "libcudnn_graph.so.9": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn_graph.so.9",
+        "libcudnn_heuristic.so.9": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn_heuristic.so.9",
+        "libnccl.so.2": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/nccl/lib/libnccl.so.2",
+        "libnvJitLink.so.13": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/cu13/lib/libnvJitLink.so.13",
+        "libnvrtc-builtins.so.13.0": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/cu13/lib/libnvrtc-builtins.so.13.0",
+        "libnvrtc.so.13": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/nvidia/cu13/lib/libnvrtc.so.13"
+      }
+    },
+    "bf16_fp16_sdpa": {
+      "passed": true,
+      "bf16_gemm_rel_err": 0.001661943388171494,
+      "fp16_gemm_rel_err": 0.00020780747581738979,
+      "bf16_conv2d_rel_err": 0.00166131102014333,
+      "prefill_cudnn_sdpa_max_err": 0.00920867919921875,
+      "prefill_flash_sdpa_max_err": 0.00920867919921875,
+      "decode_cudnn_guard_active": true,
+      "decode_auto_gqa_max_err": 0.0012576580047607422
+    },
+    "determinism": {
+      "passed": true
+    },
+    "triton_inductor": {
+      "passed": true,
+      "triton_version": "3.8.0",
+      "ptxas_path": "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/triton/backends/nvidia/bin/ptxas-blackwell",
+      "ptxas_version": "ptxas-blackwell: NVIDIA (R) Ptx optimizing assembler\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Fri_Apr_24_07:22:02_PM_PDT_2026\nCuda compilation tools, release 13.3, V13.3.33\nBuild cuda_13.3.r13.3/compiler.37862127_0",
+      "ptxas_sha256": "7fdd01a4cf50e30746da98989c9272a907f491e6fd7fecfda14642e4375f88fb",
+      "spawned_executables": [
+        "/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/triton/backends/nvidia/bin/ptxas-blackwell",
+        "/mnt/rsi-lab/toolchains/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+        "/usr/bin/x86_64-linux-gnu-gcc-15",
+        "/usr/sbin/ldconfig",
+        "file"
+      ],
+      "rel_err": 0.004025579430162907,
+      "max_err": 0.15796661376953125
+    },
+    "fp8_independent_gate": {
+      "passed": true,
+      "scaled_mm_api": "torch.nn.functional.scaled_mm",
+      "e4m3_rel_err": 0.0375327467918396,
+      "e5m2_rel_err": 0.05900072306394577,
+      "bf16_4096_ms": 0.0873,
+      "bf16_4096_tflops": 1573.4,
+      "fp8_4096_ms": 0.0459,
+      "fp8_4096_tflops": 2994.2,
+      "fp8_speedup_vs_bf16": 1.9,
+      "torchao_version": "0.18.0+cu130",
+      "torchao_native_C_loaded": false,
+      "torchao_layer_type": "Float8Linear",
+      "torchao_float8_fwd_rel_err": 0.036808378994464874,
+      "torchao_float8_wgrad_rel_err": 0.027272721752524376
+    }
+  },
+  "host": {
+    "python": "3.12.16 (main, Dec  1 2026, 15:53:36) [Clang 23.1.3 ]",
+    "executable": "/mnt/rsi-lab/envs/rsi-gpu/bin/python",
+    "torch": "2.14.1+cu130",
+    "torch_cuda": "13.0",
+    "cudnn_version": 92400,
+    "device_name": "NVIDIA B200",
+    "compute_capability": [
+      10,
+      0
+    ],
+    "arch_list": [
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ],
+    "nvidia_smi": "580.178.04, NVIDIA B200, GPU-ad586a7a-5b26-6e75-7175-89b26a90caba, Disabled"
+  }
+}

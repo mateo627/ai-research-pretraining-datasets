@@ -1,0 +1,238 @@
+=== [B200 WAVE 1C] F02-REC P1 LEVEL C (REAL F01-SFT-5.5h BF16 + FP32 GPU PARITY) ===
+W1209 21:58:11.002000 567333 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 21:58:11.041000 567333 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+=== F02-REC P1 LEVEL C GPU PARITY on NVIDIA B200 (parent SHA=8194c6541ff1a161...) ===
+
+[Level C | backend=sdpa] Loading F01-SFT-5.5h BF16 onto B200...
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 8993.69it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/mnt/rsi-lab/envs/rsi-gpu/lib/python3.12/site-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+  [sdpa | native 28L BF16 baseline] full-vs-chunked cache drift: {'max_abs': 0.5, 'mean_abs': 0.04628141911099581, 'rms': 0.06112958688712696}
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+  [sdpa | plain_block] PASS (R1 exact, R2 rms=0.0563, R4 rms=0.0672)
+  [sdpa | local_ungated] PASS (R1 exact, R2 rms=0.0784, R4 rms=0.3851)
+  [sdpa | local_gated] PASS (R1 exact, R2 rms=0.0611, R4 rms=0.0611)
+  [sdpa | infiloop_scalar] PASS (R1 exact, R2 rms=0.0569, R4 rms=0.0556)
+  [sdpa | infiloop_channel] PASS (R1 exact, R2 rms=0.0569, R4 rms=0.0556)
+
+[Level C | backend=eager] Loading F01-SFT-5.5h BF16 onto B200...
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 8643.62it/s]
+  [eager | native 28L BF16 baseline] full-vs-chunked cache drift: {'max_abs': 0.5, 'mean_abs': 0.047529153249848834, 'rms': 0.06246839179585188}
+  [eager | plain_block] PASS (R1 exact, R2 rms=0.0630, R4 rms=0.0801)
+  [eager | local_ungated] PASS (R1 exact, R2 rms=0.1161, R4 rms=0.4082)
+  [eager | local_gated] PASS (R1 exact, R2 rms=0.0625, R4 rms=0.0625)
+  [eager | infiloop_scalar] PASS (R1 exact, R2 rms=0.0608, R4 rms=0.0663)
+  [eager | infiloop_channel] PASS (R1 exact, R2 rms=0.0608, R4 rms=0.0663)
+
+[Level C | FP32 exact R=4 check across all 5 arms] Loading F01-SFT-5.5h FP32 onto B200...
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  15%|█▌        | 52/338 [00:00<00:00, 514.48it/s]Loading weights:  39%|███▉      | 133/338 [00:00<00:00, 649.45it/s]Loading weights:  61%|██████    | 205/338 [00:00<00:00, 665.29it/s]Loading weights:  80%|████████  | 272/338 [00:00<00:00, 642.56it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 673.31it/s]
+  [FP32 exact R=4 | plain_block] PASS {'max_abs': 0.00011539459228515625, 'mean_abs': 7.707895218729497e-06, 'rms': 1.080248693940706e-05}
+  [FP32 exact R=4 | local_ungated] PASS {'max_abs': 0.0011785030364990234, 'mean_abs': 5.756978864795077e-05, 'rms': 8.548889462469498e-05}
+  [FP32 exact R=4 | local_gated] PASS {'max_abs': 0.00011014938354492188, 'mean_abs': 7.4838524825826086e-06, 'rms': 1.0747579540564476e-05}
+  [FP32 exact R=4 | infiloop_scalar] PASS {'max_abs': 9.882450103759766e-05, 'mean_abs': 7.135951296197776e-06, 'rms': 9.815906498020784e-06}
+  [FP32 exact R=4 | infiloop_channel] PASS {'max_abs': 9.882450103759766e-05, 'mean_abs': 7.135951296197776e-06, 'rms': 9.815906498020784e-06}
+
+=== F02-REC P1 LEVEL C GPU PARITY PASS (48.42s) -> /mnt/rsi-lab/work/f02_rec_artifacts/p1_level_c_gpu_parity_report.json ===
+=== [B200 WAVE 1D] F02-REC P2 PROVISIONAL SCREENING (R=1,2,4 BPB + DEPTH + COST) ===
+W1209 21:59:05.760000 570233 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 21:59:05.792000 570233 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 9167.28it/s]
+=== F02-REC P2 PROVISIONAL DIAGNOSTIC SCREENING on NVIDIA B200 ===
+Parent F01-SFT-5.5h SHA: 8194c6541ff1a161a661b1e776e0a152d07caeb23ae2f4a1c8dc476f70828930
+Val proof chunks: (64, 2048), p-hop items: 120, addition items: 120
+[transformers] The attention mask and the pad token id were not set, with a batched input. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+[transformers] The attention mask is not set with a batched input, and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+  [Profile R=1] {'R': 1, 'executed_layers': 28, 'kv_cache_slots': 28, 'analytic_linear_flop_ratio': 1.0, 'batch_size': 8, 'prefill_len': 256, 'decode_steps': 128, 'wall_sec': 2.156, 'decode_tok_per_sec': 474.9, 'ms_per_step_batch': 16.84, 'peak_vram_gb': 3.088, 'output_shape': [8, 384]}
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+  [Profile R=2] {'R': 2, 'executed_layers': 32, 'kv_cache_slots': 32, 'analytic_linear_flop_ratio': 1.124, 'batch_size': 8, 'prefill_len': 256, 'decode_steps': 128, 'wall_sec': 3.671, 'decode_tok_per_sec': 279.0, 'ms_per_step_batch': 28.68, 'peak_vram_gb': 3.614, 'output_shape': [8, 384]}
+  [Profile R=4] {'R': 4, 'executed_layers': 40, 'kv_cache_slots': 40, 'analytic_linear_flop_ratio': 1.371, 'batch_size': 8, 'prefill_len': 256, 'decode_steps': 128, 'wall_sec': 4.645, 'decode_tok_per_sec': 220.5, 'ms_per_step_batch': 36.29, 'peak_vram_gb': 3.645, 'output_shape': [8, 384]}
+  [BPB plain_block_12_16 R=1] nll=1.10092 ppl=3.0069 bpb=0.50391
+  [BPB plain_block_12_16 R=2] nll=1.19179 ppl=3.2930 bpb=0.54550
+  [BPB plain_block_12_16 R=4] nll=1.77906 ppl=5.9243 bpb=0.81430
+  [BPB local_ungated_12_16 R=1] nll=1.10092 ppl=3.0069 bpb=0.50391
+  [BPB local_ungated_12_16 R=2] nll=1.42006 ppl=4.1374 bpb=0.64998
+  [BPB local_ungated_12_16 R=4] nll=6.82933 ppl=924.5719 bpb=3.12588
+  [BPB infiloop_scalar_12_16 R=1] nll=1.10092 ppl=3.0069 bpb=0.50391
+  [BPB infiloop_scalar_12_16 R=2] nll=1.13819 ppl=3.1211 bpb=0.52096
+  [BPB infiloop_scalar_12_16 R=4] nll=1.34494 ppl=3.8379 bpb=0.61559
+  [BPB plain_block_8_12 R=1] nll=1.10092 ppl=3.0069 bpb=0.50391
+  [BPB plain_block_8_12 R=2] nll=1.25909 ppl=3.5222 bpb=0.57630
+  [BPB plain_block_16_20 R=1] nll=1.10092 ppl=3.0069 bpb=0.50391
+  [BPB plain_block_16_20 R=2] nll=1.29930 ppl=3.6667 bpb=0.59471
+  [Synth plain_block R=1] p-hop=0.0% {'2': 0.0, '4': 0.0, '6': 0.0} | add=88.33% {'5': 93.33, '7': 83.33}
+  [Synth plain_block R=2] p-hop=0.0% {'2': 0.0, '4': 0.0, '6': 0.0} | add=70.83% {'5': 83.33, '7': 58.33}
+  [Synth plain_block R=4] p-hop=0.0% {'2': 0.0, '4': 0.0, '6': 0.0} | add=15.83% {'5': 26.67, '7': 5.0}
+  [Synth infiloop_scalar R=1] p-hop=0.0% {'2': 0.0, '4': 0.0, '6': 0.0} | add=88.33% {'5': 93.33, '7': 83.33}
+  [Synth infiloop_scalar R=2] p-hop=0.0% {'2': 0.0, '4': 0.0, '6': 0.0} | add=80.83% {'5': 90.0, '7': 71.67}
+  [Synth infiloop_scalar R=4] p-hop=0.0% {'2': 0.0, '4': 0.0, '6': 0.0} | add=49.17% {'5': 68.33, '7': 30.0}
+
+=== F02-REC P2 PROVISIONAL SCREENING COMPLETE (47.56s) -> /mnt/rsi-lab/work/f02_rec_artifacts/p2_provisional_screening_report.json ===
+=== [B200 WAVE 1.5] ProofNet-Verified, miniF2F-v2s, CASTLE-C250, NetConfEval, Slopsquatting ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{'proofnet_verified': 364, 'minif2f_v2s_test': 244, 'castle_c250': 250, 'netconfeval_conflict': 500, 'slopsquat_pypi300': 300}
+
+=== [WAVE 1.5 GPU DUMP] [Base] (/mnt/rsi-lab/models/Qwen2.5-1.5B) ===
+W1209 22:00:02.009000 572807 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 22:00:02.044000 572807 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 6319.09it/s]
+  [Base] proofnet_verified (364 x k=4) dumped in 125.8s
+  [Base] minif2f_v2s_test (244 x k=4) dumped in 84.0s
+  [Base] castle_c250 (250 x k=1) dumped in 3.3s
+  [Base] netconfeval_conflict (500 x k=1) dumped in 3.9s
+  [Base] slopsquat_pypi300 (300 x k=1) dumped in 58.2s
+
+=== [WAVE 1.5 GPU DUMP] [F01_CPT_6h] (/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/cpt_final) ===
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 8584.58it/s]
+  [F01_CPT_6h] proofnet_verified (364 x k=4) dumped in 86.4s
+  [F01_CPT_6h] minif2f_v2s_test (244 x k=4) dumped in 54.3s
+  [F01_CPT_6h] castle_c250 (250 x k=1) dumped in 2.3s
+  [F01_CPT_6h] netconfeval_conflict (500 x k=1) dumped in 3.9s
+  [F01_CPT_6h] slopsquat_pypi300 (300 x k=1) dumped in 29.2s
+
+=== [WAVE 1.5 GPU DUMP] [F01_SFT_5p5h] (/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_5p5h_final) ===
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 8305.89it/s]
+  [F01_SFT_5p5h] proofnet_verified (364 x k=4) dumped in 78.8s
+  [F01_SFT_5p5h] minif2f_v2s_test (244 x k=4) dumped in 56.8s
+  [F01_SFT_5p5h] castle_c250 (250 x k=1) dumped in 2.4s
+  [F01_SFT_5p5h] netconfeval_conflict (500 x k=1) dumped in 3.6s
+  [F01_SFT_5p5h] slopsquat_pypi300 (300 x k=1) dumped in 27.9s
+
+=== [WAVE 1.5 GPU DUMP] [F01_SFT_CTRL] (/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_ctrl_final) ===
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 6353.41it/s]
+  [F01_SFT_CTRL] proofnet_verified (364 x k=4) dumped in 79.0s
+  [F01_SFT_CTRL] minif2f_v2s_test (244 x k=4) dumped in 53.9s
+  [F01_SFT_CTRL] castle_c250 (250 x k=1) dumped in 2.5s
+  [F01_SFT_CTRL] netconfeval_conflict (500 x k=1) dumped in 3.8s
+  [F01_SFT_CTRL] slopsquat_pypi300 (300 x k=1) dumped in 28.7s
+=== [B200 WAVE 1.6] MBPP+, BigO(Bench), GSM8K, HumanEval-Decompile O0, LiveCodeBench v6 ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{'mbpp_plus': 378, 'bigobench_static': 640, 'gsm8k_500': 500, 'humaneval_decompile_o0': 164, 'livecodebench_test6': 175}
+
+=== [WAVE 1.6 GPU DUMP] [Base] (/mnt/rsi-lab/models/Qwen2.5-1.5B) ===
+W1209 22:13:40.217000 610855 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 22:13:40.243000 610855 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 5865.33it/s]
+  [Base] mbpp_plus (378) dumped in 39.7s
+  [Base] bigobench_static (640) dumped in 8.8s
+  [Base] gsm8k_500 (500) dumped in 53.7s
+  [Base] humaneval_decompile_o0 (164) dumped in 44.8s
+  [Base] livecodebench_test6 (175) dumped in 67.1s
+
+=== [WAVE 1.6 GPU DUMP] [F01_CPT_6h] (/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/cpt_final) ===
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 6855.86it/s]
+  [F01_CPT_6h] mbpp_plus (378) dumped in 23.5s
+  [F01_CPT_6h] bigobench_static (640) dumped in 3.9s
+  [F01_CPT_6h] gsm8k_500 (500) dumped in 28.9s
+  [F01_CPT_6h] humaneval_decompile_o0 (164) dumped in 23.2s
+  [F01_CPT_6h] livecodebench_test6 (175) dumped in 28.6s
+
+=== [WAVE 1.6 GPU DUMP] [F01_SFT_5p5h] (/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_5p5h_final) ===
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 8982.80it/s]
+  [F01_SFT_5p5h] mbpp_plus (378) dumped in 23.1s
+  [F01_SFT_5p5h] bigobench_static (640) dumped in 5.0s
+  [F01_SFT_5p5h] gsm8k_500 (500) dumped in 30.2s
+  [F01_SFT_5p5h] humaneval_decompile_o0 (164) dumped in 23.2s
+  [F01_SFT_5p5h] livecodebench_test6 (175) dumped in 26.3s
+
+=== [WAVE 1.6 GPU DUMP] [F01_SFT_CTRL] (/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_ctrl_final) ===
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 8519.83it/s]
+  [F01_SFT_CTRL] mbpp_plus (378) dumped in 25.6s
+  [F01_SFT_CTRL] bigobench_static (640) dumped in 4.8s
+  [F01_SFT_CTRL] gsm8k_500 (500) dumped in 27.5s
+  [F01_SFT_CTRL] humaneval_decompile_o0 (164) dumped in 20.0s
+  [F01_SFT_CTRL] livecodebench_test6 (175) dumped in 28.3s
+=== [B200 WAVE 1.7] CTI-MCQ, CTI-VSP, MMLU-4, AIME24/25/AMC23, Minerva, ProcessBench-MATH ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Ignoring part of dataset_info from the dataset card: The `splits` field in YAML is malformed or missing the name/num_examples/num_bytes fields
+Ignoring part of dataset_info from the dataset card: The `splits` field in YAML is malformed or missing the name/num_examples/num_bytes fields
+
+=== [WAVE 1.7 GPU DUMP] [Base] (/mnt/rsi-lab/models/Qwen2.5-1.5B) ===
+W1209 22:23:08.686000 637333 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 22:23:08.712000 637333 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7919.04it/s]
+  [Base] MCQ logprob scores: {'cti_mcq_1000': 60.4, 'mmlu_computer_security': 74.0, 'mmlu_college_mathematics': 34.0, 'mmlu_college_computer_science': 43.0, 'mmlu_formal_logic': 48.41}
+  [Base] cti_vsp_500 (500) dumped in 12.2s
+  [Base] comp_math_100 (100) dumped in 56.3s
+  [Base] minerva_math_272 (272) dumped in 74.5s
+  [Base] processbench_math_500 (500) dumped in 7.6s
+
+=== [WAVE 1.7 GPU DUMP] [F01_CPT_6h] (/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/cpt_final) ===
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7304.70it/s]
+  [F01_CPT_6h] MCQ logprob scores: {'cti_mcq_1000': 60.3, 'mmlu_computer_security': 74.0, 'mmlu_college_mathematics': 35.0, 'mmlu_college_computer_science': 42.0, 'mmlu_formal_logic': 45.24}
+  [F01_CPT_6h] cti_vsp_500 (500) dumped in 4.9s
+  [F01_CPT_6h] comp_math_100 (100) dumped in 19.6s
+  [F01_CPT_6h] minerva_math_272 (272) dumped in 29.1s
+  [F01_CPT_6h] processbench_math_500 (500) dumped in 6.2s
+
+=== [WAVE 1.7 GPU DUMP] [F01_SFT_5p5h] (/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_5p5h_final) ===
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 10286.80it/s]
+  [F01_SFT_5p5h] MCQ logprob scores: {'cti_mcq_1000': 60.7, 'mmlu_computer_security': 75.0, 'mmlu_college_mathematics': 35.0, 'mmlu_college_computer_science': 43.0, 'mmlu_formal_logic': 45.24}
+  [F01_SFT_5p5h] cti_vsp_500 (500) dumped in 5.8s
+  [F01_SFT_5p5h] comp_math_100 (100) dumped in 21.6s
+  [F01_SFT_5p5h] minerva_math_272 (272) dumped in 31.4s
+  [F01_SFT_5p5h] processbench_math_500 (500) dumped in 6.6s
+
+=== [WAVE 1.7 GPU DUMP] [F01_SFT_CTRL] (/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_ctrl_final) ===
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 11342.76it/s]
+  [F01_SFT_CTRL] MCQ logprob scores: {'cti_mcq_1000': 59.9, 'mmlu_computer_security': 74.0, 'mmlu_college_mathematics': 37.0, 'mmlu_college_computer_science': 44.0, 'mmlu_formal_logic': 44.44}
+  [F01_SFT_CTRL] cti_vsp_500 (500) dumped in 5.4s
+  [F01_SFT_CTRL] comp_math_100 (100) dumped in 22.5s
+  [F01_SFT_CTRL] minerva_math_272 (272) dumped in 30.2s
+  [F01_SFT_CTRL] processbench_math_500 (500) dumped in 6.4s
+=== [B200 WAVE 1.8] MMLU-Pro, ARC-C, BoolQ, BBH-4, CRUXEval-I, DS-1000 ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+=== [WAVE 1.8 GPU DUMP] [Base] (/mnt/rsi-lab/models/Qwen2.5-1.5B) ===
+W1209 22:29:27.527000 655624 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 22:29:27.561000 655624 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 8947.54it/s]
+  [Base] MCQ/BBH logprob scores: {'mmlu_pro_stem1000': 18.4, 'arc_challenge': 77.08, 'boolq_1000': 69.4, 'bbh_boolean': 66.0, 'bbh_track5': 21.6, 'bbh_deduct5': 20.8}
+  [Base] bbh_dyck (250) dumped in 2.8s
+  [Base] cruxeval_i (800) dumped in 13.8s
+  [Base] ds1000_300 (300) dumped in 39.4s
+
+=== [WAVE 1.8 GPU DUMP] [F01_CPT_6h] (/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/cpt_final) ===
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 6708.35it/s]
+  [F01_CPT_6h] MCQ/BBH logprob scores: {'mmlu_pro_stem1000': 16.9, 'arc_challenge': 75.36, 'boolq_1000': 68.2, 'bbh_boolean': 67.2, 'bbh_track5': 20.0, 'bbh_deduct5': 19.2}
+  [F01_CPT_6h] bbh_dyck (250) dumped in 1.7s
+  [F01_CPT_6h] cruxeval_i (800) dumped in 9.0s
+  [F01_CPT_6h] ds1000_300 (300) dumped in 22.7s
+
+=== [WAVE 1.8 GPU DUMP] [F01_SFT_5p5h] (/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_5p5h_final) ===
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7201.07it/s]
+  [F01_SFT_5p5h] MCQ/BBH logprob scores: {'mmlu_pro_stem1000': 16.9, 'arc_challenge': 75.71, 'boolq_1000': 67.4, 'bbh_boolean': 72.0, 'bbh_track5': 20.0, 'bbh_deduct5': 19.2}
+  [F01_SFT_5p5h] bbh_dyck (250) dumped in 1.2s
+  [F01_SFT_5p5h] cruxeval_i (800) dumped in 9.4s
+  [F01_SFT_5p5h] ds1000_300 (300) dumped in 31.5s
+
+=== [WAVE 1.8 GPU DUMP] [F01_SFT_CTRL] (/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_ctrl_final) ===
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 10097.76it/s]
+  [F01_SFT_CTRL] MCQ/BBH logprob scores: {'mmlu_pro_stem1000': 17.0, 'arc_challenge': 75.45, 'boolq_1000': 68.2, 'bbh_boolean': 72.8, 'bbh_track5': 20.0, 'bbh_deduct5': 19.2}
+  [F01_SFT_CTRL] bbh_dyck (250) dumped in 1.8s
+  [F01_SFT_CTRL] cruxeval_i (800) dumped in 11.3s
+  [F01_SFT_CTRL] ds1000_300 (300) dumped in 29.0s
+=== [B200 WAVE 1.9] TruthfulQA, HellaSwag, WinoGrande, OpenBookQA, SciQ, MMLU-4, ProcessBench-Oly/Omni ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+=== [WAVE 1.9 GPU EVAL] [Base] (/mnt/rsi-lab/models/Qwen2.5-1.5B) ===
+W1209 22:33:24.708000 669633 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 22:33:24.746000 669633 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 8952.11it/s]
+  [Base] DONE in 35.63s: {'truthfulqa_mc1': 27.05, 'hellaswag_1000': 53.4, 'winogrande_xl': 60.69, 'openbookqa': 75.8, 'sciq_1000': 89.1, 'mmlu_abstract_algebra': 37.0, 'mmlu_high_school_mathematics': 40.0, 'mmlu_machine_learning': 36.61, 'mmlu_security_studies': 65.31, 'processbench_olympiad_500': 0.0, 'processbench_omnimath_500': 0.0}
+
+=== [WAVE 1.9 GPU EVAL] [F01_CPT_6h] (/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/cpt_final) ===
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7317.82it/s]
+  [F01_CPT_6h] DONE in 27.78s: {'truthfulqa_mc1': 26.68, 'hellaswag_1000': 52.7, 'winogrande_xl': 59.35, 'openbookqa': 70.4, 'sciq_1000': 90.0, 'mmlu_abstract_algebra': 31.0, 'mmlu_high_school_mathematics': 36.3, 'mmlu_machine_learning': 40.18, 'mmlu_security_studies': 66.53, 'processbench_olympiad_500': 0.0, 'processbench_omnimath_500': 0.0}
+
+=== [WAVE 1.9 GPU EVAL] [F01_SFT_5p5h] (/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_5p5h_final) ===
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 9271.30it/s]
+  [F01_SFT_5p5h] DONE in 25.87s: {'truthfulqa_mc1': 26.56, 'hellaswag_1000': 52.8, 'winogrande_xl': 60.14, 'openbookqa': 71.0, 'sciq_1000': 89.3, 'mmlu_abstract_algebra': 32.0, 'mmlu_high_school_mathematics': 37.41, 'mmlu_machine_learning': 40.18, 'mmlu_security_studies': 67.35, 'processbench_olympiad_500': 0.0, 'processbench_omnimath_500': 0.0}
+
+=== [WAVE 1.9 GPU EVAL] [F01_SFT_CTRL] (/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_ctrl_final) ===
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 9489.88it/s]
+  [F01_SFT_CTRL] DONE in 25.47s: {'truthfulqa_mc1': 26.19, 'hellaswag_1000': 52.8, 'winogrande_xl': 60.46, 'openbookqa': 70.6, 'sciq_1000': 89.5, 'mmlu_abstract_algebra': 31.0, 'mmlu_high_school_mathematics': 37.04, 'mmlu_machine_learning': 41.07, 'mmlu_security_studies': 66.53, 'processbench_olympiad_500': 0.0, 'processbench_omnimath_500': 0.0}
+
+=== WAVE 1.9 SCORECARD -> /mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w19/f01_wave19_extended_scorecard.json ===
+=== B200 F02 P1/P2 + ALL 39 EXTENDED ZERO-DOCKER TRACKS COMPLETE ===

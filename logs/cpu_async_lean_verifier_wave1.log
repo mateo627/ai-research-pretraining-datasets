@@ -1,0 +1,43 @@
+=== DECOUPLED CPU LEAN 4.34.1 VERIFIER (workers=20, expected=5) ===
+Pinned Lean SHA: e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550
+Pinned Basic.olean SHA: 3401cd026447514de8b674e9fde2d1f5d88e50a78ea7a763f398ad923f4bfbb2
+
+=== [CPU VERIFY] [Base] 327 targets x k=16 on 20 CPUs ===
+  [Base] FULL (327): greedy@1=0 | sampled@15=0 | mixed@16=0 (0.0%) across 0 comps | verify=1028.2s
+  [Base] SELECTED96 (96): greedy@1=0 | sampled@15=0 | mixed@16=0 (0.0%) across 0 comps
+
+=== [CPU VERIFY] [F01_CPT_6h] 327 targets x k=16 on 20 CPUs ===
+  [F01_CPT_6h] FULL (327): greedy@1=1 | sampled@15=2 | mixed@16=3 (0.92%) across 3 comps | verify=1067.4s
+  [F01_CPT_6h] SELECTED96 (96): greedy@1=0 | sampled@15=1 | mixed@16=1 (1.04%) across 1 comps
+    + BernoulliNonflatInSeven::norm_positivePart (mode=sampled#11, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + FourierLLogL::orliczDensity_nonneg (mode=greedy#0, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + SLELowerPositivity::norm_real_gradient (mode=sampled#13, ax=['Classical.choice', 'Quot.sound', 'propext'])
+
+=== [CPU VERIFY] [F01_SFT_3p5h] 327 targets x k=16 on 20 CPUs ===
+  [F01_SFT_3p5h] FULL (327): greedy@1=1 | sampled@15=4 | mixed@16=5 (1.53%) across 5 comps | verify=1046.3s
+  [F01_SFT_3p5h] SELECTED96 (96): greedy@1=0 | sampled@15=2 | mixed@16=2 (2.08%) across 2 comps
+    + AtomicGaussian::phase_norm (mode=greedy#0, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + Brenier::threshold_bounds (mode=sampled#7, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + BernoulliNonflatInSeven::norm_positivePart (mode=sampled#11, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + SwitchChain::fin_eq_zero_value_of_adjacent_eq (mode=sampled#5, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + CubicTorus::abs_planar_second_flux (mode=sampled#15, ax=['Classical.choice', 'Quot.sound', 'propext'])
+
+=== [CPU VERIFY] [F01_SFT_5p5h] 327 targets x k=16 on 20 CPUs ===
+  [F01_SFT_5p5h] FULL (327): greedy@1=0 | sampled@15=4 | mixed@16=4 (1.22%) across 4 comps | verify=1048.3s
+  [F01_SFT_5p5h] SELECTED96 (96): greedy@1=0 | sampled@15=2 | mixed@16=2 (2.08%) across 2 comps
+    + TorsionFreeZeroDivisors::ratio_le_exp (mode=sampled#14, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + BernoulliNonflatInSeven::norm_positivePart (mode=sampled#11, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + FourierLLogL::orliczDensity_nonneg (mode=sampled#4, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + Conductivity::complex_linear_axis_smooth (mode=sampled#14, ax=['Classical.choice', 'Quot.sound', 'propext'])
+
+=== [CPU VERIFY] [F01_SFT_CTRL] 327 targets x k=16 on 20 CPUs ===
+  [F01_SFT_CTRL] FULL (327): greedy@1=2 | sampled@15=5 | mixed@16=6 (1.83%) across 6 comps | verify=1081.0s
+  [F01_SFT_CTRL] SELECTED96 (96): greedy@1=0 | sampled@15=3 | mixed@16=3 (3.12%) across 3 comps
+    + AtomicGaussian::phase_norm (mode=greedy#0, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + Brenier::threshold_bounds (mode=sampled#1, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + BernoulliNonflatInSeven::norm_positivePart (mode=sampled#11, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + PeriodicGroup::data_zero_iff (mode=sampled#6, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + CubicTorus::abs_planar_second_flux (mode=sampled#15, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + FourierLLogL::orliczDensity_nonneg (mode=greedy#0, ax=['Classical.choice', 'Quot.sound', 'propext'])
+
+=== ALL 5/5 MODELS VERIFIED ON CPU ===

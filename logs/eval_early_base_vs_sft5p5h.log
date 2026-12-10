@@ -1,0 +1,21 @@
+=== F01 LEAN 4.34.1 AUDIT-HARDENED EVAL v2 (selected96, k=16) ===
+Pinned Lean 4.34.1 SHA: e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550
+Pinned Basic.olean SHA: 3401cd026447514de8b674e9fde2d1f5d88e50a78ea7a763f398ad923f4bfbb2
+Preflight manifest SHA: d921b32ac5747accd8ec6bfde77f4133543e0573da2ddb230c42f6dfae9b674e
+Panel targets: 96 clean unseen non-baseline lemmas across 24 comps (0 overlap)
+
+=== EVALUATING [Base] (/mnt/rsi-lab/models/Qwen2.5-1.5B) on 96 preflight-clean lemmas (1 greedy + 15 sampled) ===
+W1209 20:10:33.703000 353493 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 20:10:33.728000 353493 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 9006.26it/s]
+  [Base] Generated 1536 candidates in 191.6s; verifying offline Lean 4.34.1 (18w)...
+  [Base] greedy_hit@1=0/96 (0.0%) | sampled_hit@15=0/96 (0.0%) | observed_mixed_hit@16=0/96 (0.0%) across 0 comps | gen=191.6s, lean=345.5s
+
+=== EVALUATING [F01_SFT_5p5h] (/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_5p5h_final) on 96 preflight-clean lemmas (1 greedy + 15 sampled) ===
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 10972.80it/s]
+  [F01_SFT_5p5h] Generated 1536 candidates in 157.5s; verifying offline Lean 4.34.1 (18w)...
+  [F01_SFT_5p5h] greedy_hit@1=0/96 (0.0%) | sampled_hit@15=2/96 (2.1%) | observed_mixed_hit@16=2/96 (2.1%) across 2 comps | gen=157.5s, lean=347.3s
+    + AtomicGaussian::atom_phase_norm (mode=sampled#8, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + TriangleRemoval::cube_ge_self (mode=sampled#1, ax=['Classical.choice', 'Quot.sound', 'propext'])
+
+=== EVAL SAVED -> /mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/eval_early_base_vs_sft5p5h_selected96.json ===

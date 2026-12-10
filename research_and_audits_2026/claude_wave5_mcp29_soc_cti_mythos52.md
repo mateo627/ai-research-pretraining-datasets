@@ -1,0 +1,12 @@
+# Wave 5 · MCP Claude Proxy #29 (`claude_proxy` / `claude-mythos-5-2`): Defensive SOC / Blue-Team, ExCyTIn-Bench, CTI & YARA/Sigma Benchmarks
+
+## Bottom Line
+Four task families give deterministic, non-zero signal at 1.5B–7B without Docker/KVM: **CTI-RCM / CTI-VSP**, **NL2KQL parse & schema validity (with schema in prompt)**, **Sigma field-level matching (SIGMERGE / ShellCom2Sigma)**, and **Suricata/YARA engine acceptance**. No published benchmark yet runs small-model-generated Sigma/YARA rules against benign+malicious corpora for TP/FP (parts exist: `OTRF/Security-Datasets` MIT + `NextronSystems/evtx-baseline` Apache-2.0 + `anvil` MIT). ExCyTIn-Bench, CTI-REALM, and Simbian CDB either require Docker or score near zero below ~14B.
+
+## Key Verified Benchmarks & Findings
+- **MCQ saturated / low value:** `CyberMetric` (no license, Qwen3-4B 87.4% > humans 72.2%), `SecQA` (CC BY-NC-SA 4.0), `SecBench` (80% Chinese, Qwen2-7B 87.7%).
+- **Static deterministic non-MCQ:** `CTI-RCM` (CVE→CWE exact match, 1k items, CC BY-NC-SA 4.0; Qwen3-4B 49.95% → FT 4B 81.15%), `CTI-VSP` (CVSS v3.1 MAD), `CTI-ATE` (ATT&CK F1), `CyberSOCEval` (NOT 25% floor — multi-select exact match, random ~0.63–1.7%; code MIT, data per-subdir; malware slice hits 128k context).
+- **Executable / env oracles:** `ExCyTIn-Bench` (`arXiv:2507.14201`, MIT code / CDLA-Permissive-2.0 data, 8 Docker MySQL containers ~10 GB, Phi-4-14B 0.085, ≤8B floor); `Simbian Cyber Defense Benchmark` (`arXiv:2604.19533`, in-memory SQLite, dataset by email, frontier 3.8%); `CTI-REALM` (`arXiv:2603.13517`, Docker/Inspect/Kusto, follow-up notes detection F1 checks pasted rows not executed query!); `DeepTempo SOCBench` (Apache-2.0 NetFlow Python).
+- **Detection-rule synthesis:** `SIGMERGE` (USENIX Security '26, Zenodo CC BY 4.0 1.8 GB; zero-shot Qwen3-1.7B 30.99 → FT 74.69); `NL2KQL` (MIT, `arXiv:2512.06660`: schema-in-prompt Gemma-3-1B 0.332 / DeepSeek-Coder-6.7B 0.710 schema-valid; zero-shot without schema 0.000–0.027); `LanG` (`arXiv:2604.05440`); `GenTI` (`arXiv:2606.05844`, flagged unreliable table!).
+- **Pipeline reliability warning (`arXiv:2609.08765`):** Single prompt/regex choices moved scores >80 points across 8 cyber benchmarks (238/998 checked items had label errors).
+- **Corrections flagged:** `"AttackEval"` (`2401.09002`, `2604.03598`) is jailbreak/prompt-injection, NOT blue-team; `"SOCBench"` refers to two unrelated projects.

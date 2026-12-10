@@ -1,0 +1,3 @@
+=== [CPU QUEUE 1] Waiting for Round-3 Loop-EI2 multi-depth (R=1/2/4) mega_candidates.jsonl ===
+=== [CPU QUEUE 1] Verifying & packing 979 post-Astra-9H Round-3 targets on 24 CPUs ===
+[EI1-MEGA VERIFY] Loaded 979 raw targets -> excluded 0 Astra-9F flagged rows -> verifying 979 targets (15664 cands) on 24 CPUs (shortest-first, double-fresh + 3-axiom)...

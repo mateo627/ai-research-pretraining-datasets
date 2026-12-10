@@ -1,0 +1,11 @@
+W1209 01:24:33.998000 122095 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 01:24:34.024000 122095 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Traceback (most recent call last):
+  File "/mnt/f/AI_RESEARCH_WORKSPACE/research_v952/g2_role1_harvester.py", line 655, in <module>
+    main()
+  File "/mnt/f/AI_RESEARCH_WORKSPACE/research_v952/g2_role1_harvester.py", line 651, in main
+    man = run_production_harvest(guard, roster_obj, args.out_dir, live_rank_provider, seeds=SEEDS, min_challenges=24, min_components=20, is_synthetic_fixture=False, fail_on_infra_error=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/f/AI_RESEARCH_WORKSPACE/research_v952/g2_role1_harvester.py", line 475, in run_production_harvest
+    raise RuntimeError(f"HARVEST_INVALIDATED_BY_INFRA_ERRORS: count={total_infra_errors} -> see {man_p}")
+RuntimeError: HARVEST_INVALIDATED_BY_INFRA_ERRORS: count=10 -> see /mnt/e/AI_RESEARCH_DATA/runs/v952_wave24_g2_harvest_outputs/harvest_manifest.json

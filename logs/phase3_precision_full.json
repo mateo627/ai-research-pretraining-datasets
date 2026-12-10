@@ -1,0 +1,70 @@
+{
+  "cuda": "PASS",
+  "precision": {
+    "status": "PASS",
+    "timestamp_utc": "2026-12-08T22:37:49Z",
+    "driver_and_gpu": "580.178.04, NVIDIA B200, GPU-ad586a7a-5b26-6e75-7175-89b26a90caba, 183359 MiB, Disabled, Disabled",
+    "training_steps_vs_fp32": {
+      "fp32": {
+        "passed": true,
+        "loss": 0.15809889137744904
+      },
+      "bf16_native": {
+        "passed": true,
+        "loss": 0.15809029340744019,
+        "fwd_rel_err_vs_fp32": 0.003493617055937648,
+        "grad_rel_err_vs_fp32": 0.003355271415784955,
+        "weight_post_adamw_rel_err_vs_fp32": 0.0024664090014994144
+      },
+      "fp16_amp_gradscaler": {
+        "passed": true,
+        "loss": 0.15809881687164307,
+        "fwd_rel_err_vs_fp32": 0.0003070778911933303,
+        "grad_rel_err_vs_fp32": 0.0003890313673764467,
+        "weight_post_adamw_rel_err_vs_fp32": 0.00023407634580507874,
+        "note": "FP32 master weights + AMP FP16 + GradScaler (pure FP16 AdamW with eps=1e-8 underflows to NaN as expected)."
+      }
+    },
+    "sdpa_vs_cpu_fp64": {
+      "passed": true,
+      "gqa_config": {
+        "B": 2,
+        "H_q": 12,
+        "H_kv": 2,
+        "S": 128,
+        "D": 128
+      },
+      "prefill_cudnn_max_err_vs_cpu_fp64": 0.00803685188293457,
+      "prefill_flash_max_err_vs_cpu_fp64": 0.00803685188293457,
+      "decode_sm100_cudnn_guard_blocked": true,
+      "decode_sm100_cudnn_guard_warning_matched": true,
+      "decode_auto_gqa_max_err_vs_cpu_fp64": 0.0016341805458068848
+    },
+    "compiled_float8_mlp_qwen1_5b_shape": {
+      "passed_predeclared_0_08_tol": false,
+      "all_finite": true,
+      "predeclared_rel_tol": 0.08,
+      "shape": {
+        "tokens": 4096,
+        "d_model": 1536,
+        "d_ff": 8960
+      },
+      "fwd_rel_err_vs_bf16": 0.052428144961595535,
+      "dx_rel_err_vs_bf16": 0.08311346173286438,
+      "dw0_rel_err_vs_bf16": 0.08332821726799011,
+      "dw2_rel_err_vs_bf16": 0.06969017535448074,
+      "compiled_bf16_fwd_bwd_ms": 1.4368,
+      "compiled_fp8_fwd_bwd_ms": 1.9237,
+      "compiled_fp8_end_to_end_speedup_vs_bf16": 0.747
+    },
+    "checkpoint_restart_parity": {
+      "passed": true,
+      "max_param_diff_resumed_vs_uninterrupted": 0.0,
+      "step2_manifest": {
+        "step": 2,
+        "weights_sha256": "e567858128c16a6366eefd6417acda8f5e5454ca5b80af6763fac9a81b5a4644",
+        "train_state_sha256": "a3b00c2d102e84be9b041a300fc4bf10d4d5a12bfdc78a7dba3df86e31200494"
+      }
+    }
+  }
+}

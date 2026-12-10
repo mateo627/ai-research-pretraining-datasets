@@ -1,0 +1,61 @@
+{
+  "schema_version": "f01-wave17-extended-dump-v1",
+  "created_utc": "2026-12-09T22:25:45Z",
+  "label": "Base",
+  "model_dir": "/mnt/rsi-lab/models/Qwen2.5-1.5B",
+  "model_safetensors_sha256": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796",
+  "total_sec": 159.17,
+  "mcq_logprob_scores": {
+    "cti_mcq_1000": {
+      "n": 1000,
+      "correct": 604,
+      "acc_pct": 60.4
+    },
+    "mmlu_computer_security": {
+      "n": 100,
+      "correct": 74,
+      "acc_pct": 74.0
+    },
+    "mmlu_college_mathematics": {
+      "n": 100,
+      "correct": 34,
+      "acc_pct": 34.0
+    },
+    "mmlu_college_computer_science": {
+      "n": 100,
+      "correct": 43,
+      "acc_pct": 43.0
+    },
+    "mmlu_formal_logic": {
+      "n": 126,
+      "correct": 61,
+      "acc_pct": 48.41
+    }
+  },
+  "dumps": {
+    "cti_vsp_500": {
+      "n": 500,
+      "gen_sec": 12.2,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w17/Base_cti_vsp_500.jsonl",
+      "sha256": "f1885a056fe735c2786ae9ae16afb9b467838e9941a968637b488244dc2ae72b"
+    },
+    "comp_math_100": {
+      "n": 100,
+      "gen_sec": 56.29,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w17/Base_comp_math_100.jsonl",
+      "sha256": "0c316b63f701a2b27d3328eb17a8105d71cd5dd79225f8aa717a39af6d1c3a92"
+    },
+    "minerva_math_272": {
+      "n": 272,
+      "gen_sec": 74.48,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w17/Base_minerva_math_272.jsonl",
+      "sha256": "26e3eb2420f0c73ec7718caf1d2e7b5213fa1c172fe0f104bbed93eac67bf981"
+    },
+    "processbench_math_500": {
+      "n": 500,
+      "gen_sec": 7.59,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w17/Base_processbench_math_500.jsonl",
+      "sha256": "b8604f132aa2e209ffce7f5954176efd13899df024ce5876f52cc26c9f2f6e16"
+    }
+  }
+}

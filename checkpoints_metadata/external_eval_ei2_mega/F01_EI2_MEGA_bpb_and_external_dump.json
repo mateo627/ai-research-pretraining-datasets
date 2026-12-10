@@ -1,0 +1,71 @@
+{
+  "schema_version": "f01-bpb-and-external-dump-v1",
+  "created_utc": "2026-12-10T06:05:22Z",
+  "label": "F01_EI2_MEGA",
+  "model_dir": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/ei2_mega_final",
+  "model_safetensors_sha256": "7039c8fca5759d8ba40b7636354a0d9676e4d9aaad26ad01ea44f675e84188c1",
+  "bpb_sec": 12.1,
+  "total_sec": 227.17,
+  "bpb": {
+    "val_sft_proof": {
+      "nll_nats": 1.12356,
+      "ppl": 3.0758,
+      "bpb": 0.51801,
+      "eval_tokens": 137816,
+      "eval_bytes": 431256
+    },
+    "val_lean_oai": {
+      "nll_nats": 1.19985,
+      "ppl": 3.3196,
+      "bpb": 0.55951,
+      "eval_tokens": 524032,
+      "eval_bytes": 1621242
+    },
+    "val_finemath4": {
+      "nll_nats": 1.3914,
+      "ppl": 4.0205,
+      "bpb": 0.57354,
+      "eval_tokens": 524032,
+      "eval_bytes": 1834084
+    },
+    "val_finewebedu": {
+      "nll_nats": 2.29433,
+      "ppl": 9.9178,
+      "bpb": 0.71957,
+      "eval_tokens": 524032,
+      "eval_bytes": 2410552
+    }
+  },
+  "external_dumps": {
+    "cruxeval_o": {
+      "n": 800,
+      "gen_sec": 16.55,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_ei2_mega/F01_EI2_MEGA_cruxeval_o_preds.jsonl",
+      "jsonl_sha256": "53fd51e2aa83fb755ae2d5214d959460582499f9ccb2653c4ba1eb46228ceffb"
+    },
+    "humaneval_plus": {
+      "n": 164,
+      "gen_sec": 48.45,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_ei2_mega/F01_EI2_MEGA_humaneval_plus_preds.jsonl",
+      "jsonl_sha256": "85c22e362d675a1fd3104947d578315fb45122a15d359a8287d7b657c3f14c72"
+    },
+    "math500": {
+      "n": 500,
+      "gen_sec": 129.95,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_ei2_mega/F01_EI2_MEGA_math500_preds.jsonl",
+      "jsonl_sha256": "006416eb82533c331f6e8cba34e9379213bfc4a25f33dab5d9996bbf3b699461"
+    },
+    "cti_rcm": {
+      "n": 1000,
+      "gen_sec": 8.68,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_ei2_mega/F01_EI2_MEGA_cti_rcm_preds.jsonl",
+      "jsonl_sha256": "91ac33083af53523cba2d5b3373e2135d1a7e04cc75cb8f8cce9470d32c608a6"
+    },
+    "processbench_gsm8k": {
+      "n": 400,
+      "gen_sec": 5.29,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_ei2_mega/F01_EI2_MEGA_processbench_gsm8k_preds.jsonl",
+      "jsonl_sha256": "6beefd6f1dc160ac0b94eacc77fdd81b9d06dbf79eeb5428d3377651683fe19d"
+    }
+  }
+}

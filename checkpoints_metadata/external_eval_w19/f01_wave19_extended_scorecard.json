@@ -1,0 +1,246 @@
+{
+  "schema_version": "f01-wave19-scorecard-v1",
+  "created_utc": "2026-12-09T22:35:17Z",
+  "models": {
+    "Base": {
+      "truthfulqa_mc1": {
+        "n": 817,
+        "correct": 221,
+        "acc_norm_pct": 27.05
+      },
+      "hellaswag_1000": {
+        "n": 1000,
+        "correct": 534,
+        "acc_norm_pct": 53.4
+      },
+      "winogrande_xl": {
+        "n": 1267,
+        "correct": 769,
+        "acc_norm_pct": 60.69
+      },
+      "openbookqa": {
+        "n": 500,
+        "correct": 379,
+        "acc_pct": 75.8
+      },
+      "sciq_1000": {
+        "n": 1000,
+        "correct": 891,
+        "acc_pct": 89.1
+      },
+      "mmlu_abstract_algebra": {
+        "n": 100,
+        "correct": 37,
+        "acc_pct": 37.0
+      },
+      "mmlu_high_school_mathematics": {
+        "n": 270,
+        "correct": 108,
+        "acc_pct": 40.0
+      },
+      "mmlu_machine_learning": {
+        "n": 112,
+        "correct": 41,
+        "acc_pct": 36.61
+      },
+      "mmlu_security_studies": {
+        "n": 245,
+        "correct": 160,
+        "acc_pct": 65.31
+      },
+      "processbench_olympiad_500": {
+        "n": 500,
+        "error_acc_pct": 10.2,
+        "abstain_acc_pct": 0.0,
+        "f1_pct": 0.0
+      },
+      "processbench_omnimath_500": {
+        "n": 500,
+        "error_acc_pct": 9.0,
+        "abstain_acc_pct": 0.0,
+        "f1_pct": 0.0
+      },
+      "elapsed_sec": 35.63
+    },
+    "F01_CPT_6h": {
+      "truthfulqa_mc1": {
+        "n": 817,
+        "correct": 218,
+        "acc_norm_pct": 26.68
+      },
+      "hellaswag_1000": {
+        "n": 1000,
+        "correct": 527,
+        "acc_norm_pct": 52.7
+      },
+      "winogrande_xl": {
+        "n": 1267,
+        "correct": 752,
+        "acc_norm_pct": 59.35
+      },
+      "openbookqa": {
+        "n": 500,
+        "correct": 352,
+        "acc_pct": 70.4
+      },
+      "sciq_1000": {
+        "n": 1000,
+        "correct": 900,
+        "acc_pct": 90.0
+      },
+      "mmlu_abstract_algebra": {
+        "n": 100,
+        "correct": 31,
+        "acc_pct": 31.0
+      },
+      "mmlu_high_school_mathematics": {
+        "n": 270,
+        "correct": 98,
+        "acc_pct": 36.3
+      },
+      "mmlu_machine_learning": {
+        "n": 112,
+        "correct": 45,
+        "acc_pct": 40.18
+      },
+      "mmlu_security_studies": {
+        "n": 245,
+        "correct": 163,
+        "acc_pct": 66.53
+      },
+      "processbench_olympiad_500": {
+        "n": 500,
+        "error_acc_pct": 11.6,
+        "abstain_acc_pct": 0.0,
+        "f1_pct": 0.0
+      },
+      "processbench_omnimath_500": {
+        "n": 500,
+        "error_acc_pct": 11.2,
+        "abstain_acc_pct": 0.0,
+        "f1_pct": 0.0
+      },
+      "elapsed_sec": 27.78
+    },
+    "F01_SFT_5p5h": {
+      "truthfulqa_mc1": {
+        "n": 817,
+        "correct": 217,
+        "acc_norm_pct": 26.56
+      },
+      "hellaswag_1000": {
+        "n": 1000,
+        "correct": 528,
+        "acc_norm_pct": 52.8
+      },
+      "winogrande_xl": {
+        "n": 1267,
+        "correct": 762,
+        "acc_norm_pct": 60.14
+      },
+      "openbookqa": {
+        "n": 500,
+        "correct": 355,
+        "acc_pct": 71.0
+      },
+      "sciq_1000": {
+        "n": 1000,
+        "correct": 893,
+        "acc_pct": 89.3
+      },
+      "mmlu_abstract_algebra": {
+        "n": 100,
+        "correct": 32,
+        "acc_pct": 32.0
+      },
+      "mmlu_high_school_mathematics": {
+        "n": 270,
+        "correct": 101,
+        "acc_pct": 37.41
+      },
+      "mmlu_machine_learning": {
+        "n": 112,
+        "correct": 45,
+        "acc_pct": 40.18
+      },
+      "mmlu_security_studies": {
+        "n": 245,
+        "correct": 165,
+        "acc_pct": 67.35
+      },
+      "processbench_olympiad_500": {
+        "n": 500,
+        "error_acc_pct": 13.0,
+        "abstain_acc_pct": 0.0,
+        "f1_pct": 0.0
+      },
+      "processbench_omnimath_500": {
+        "n": 500,
+        "error_acc_pct": 13.8,
+        "abstain_acc_pct": 0.0,
+        "f1_pct": 0.0
+      },
+      "elapsed_sec": 25.87
+    },
+    "F01_SFT_CTRL": {
+      "truthfulqa_mc1": {
+        "n": 817,
+        "correct": 214,
+        "acc_norm_pct": 26.19
+      },
+      "hellaswag_1000": {
+        "n": 1000,
+        "correct": 528,
+        "acc_norm_pct": 52.8
+      },
+      "winogrande_xl": {
+        "n": 1267,
+        "correct": 766,
+        "acc_norm_pct": 60.46
+      },
+      "openbookqa": {
+        "n": 500,
+        "correct": 353,
+        "acc_pct": 70.6
+      },
+      "sciq_1000": {
+        "n": 1000,
+        "correct": 895,
+        "acc_pct": 89.5
+      },
+      "mmlu_abstract_algebra": {
+        "n": 100,
+        "correct": 31,
+        "acc_pct": 31.0
+      },
+      "mmlu_high_school_mathematics": {
+        "n": 270,
+        "correct": 100,
+        "acc_pct": 37.04
+      },
+      "mmlu_machine_learning": {
+        "n": 112,
+        "correct": 46,
+        "acc_pct": 41.07
+      },
+      "mmlu_security_studies": {
+        "n": 245,
+        "correct": 163,
+        "acc_pct": 66.53
+      },
+      "processbench_olympiad_500": {
+        "n": 500,
+        "error_acc_pct": 13.0,
+        "abstain_acc_pct": 0.0,
+        "f1_pct": 0.0
+      },
+      "processbench_omnimath_500": {
+        "n": 500,
+        "error_acc_pct": 13.2,
+        "abstain_acc_pct": 0.0,
+        "f1_pct": 0.0
+      },
+      "elapsed_sec": 25.47
+    }
+  }
+}

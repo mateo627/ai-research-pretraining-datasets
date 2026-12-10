@@ -1,0 +1,21 @@
+[ROSTER READY] 41 PINNED_TYPE_CLEAN unseen pure-Mathlib targets across 13 disjoint dev components
+[POOL] 55851 import-valid Mathlib premises loaded
+W1209 04:01:54.027000 174492 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 04:01:54.053000 174492 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[RANKED] G1-FP8-s42 in 48.72s
+[RANKED] G0-FROZEN in 42.58s
+[RANKED] BM25-SYM in 4.51s
+
+=== RUNNING REGIME: S1_ONESHOT ===
+  [S1_ONESHOT NO_PREMISES] solved=0/41, budget_exhausted=0, infra/timeout=2
+  [S1_ONESHOT G1-FP8-s42] VERIFIED_POS= 0 ( 0 comps) | excl_zero_used= 0 | proof_fail=39 (hb= 1) | infra/to=2
+  [S1_ONESHOT G0-FROZEN ] VERIFIED_POS= 0 ( 0 comps) | excl_zero_used= 0 | proof_fail=39 (hb= 7) | infra/to=2
+  [S1_ONESHOT BM25-SYM  ] VERIFIED_POS= 0 ( 0 comps) | excl_zero_used= 0 | proof_fail=38 (hb= 0) | infra/to=3
+
+=== RUNNING REGIME: S2_BOUNDED_LADDER ===
+  [S2_BOUNDED_LADDER NO_PREMISES] solved=0/41, budget_exhausted=0, infra/timeout=2
+  [S2_BOUNDED_LADDER G1-FP8-s42] VERIFIED_POS= 0 ( 0 comps) | excl_zero_used= 0 | proof_fail=39 (hb= 1) | infra/to=2
+  [S2_BOUNDED_LADDER G0-FROZEN ] VERIFIED_POS= 0 ( 0 comps) | excl_zero_used= 0 | proof_fail=39 (hb= 7) | infra/to=2
+  [S2_BOUNDED_LADDER BM25-SYM  ] VERIFIED_POS= 0 ( 0 comps) | excl_zero_used= 0 | proof_fail=37 (hb= 0) | infra/to=4
+
+PATH2_PILOT_DONE in 2133.62s -> /mnt/rsi-lab/work/path2_pilot/pilot_run/pilot_summary.json (sha256=43c6987e5e409234975e589ad53da9d5bfe046b1a42930e6410f49e86321fa56)

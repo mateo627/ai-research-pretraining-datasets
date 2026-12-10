@@ -1,0 +1,4 @@
+[WB-Preflight] Loaded 427 forbidden dev/miniF2F/ProofNet goals.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[WB-Preflight] Extracted 700 decontaminated standalone theorems in 3.8s; preflighting in Lean 4.34.1 (10w)...
+[WB-Preflight] DONE! 320 guaranteed-elaborable standalone Lean 4.34.1 theorems cached in 243.2s -> /mnt/rsi-lab/work/f01_heavy_train/ei1_data_v2/preflighted_targets_cache.json

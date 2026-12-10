@@ -1,0 +1,40 @@
+{
+  "schema_version": "f01-wave16-extended-dump-v1",
+  "created_utc": "2026-12-10T03:48:00Z",
+  "label": "F01_EI1_MEGA",
+  "model_dir": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/ei1_mega_final",
+  "model_safetensors_sha256": "d9774653d05265961cc5759cbf6d6f4bb30f1c02351d75d4a5441139c1152f6d",
+  "total_sec": 244.58,
+  "dumps": {
+    "mbpp_plus": {
+      "n": 378,
+      "gen_sec": 47.36,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w16_ei1_mega/F01_EI1_MEGA_mbpp_plus.jsonl",
+      "sha256": "908833f965bd7a0cade282c6e52841fedd072e25f17744fedc53abb33f886728"
+    },
+    "bigobench_static": {
+      "n": 640,
+      "gen_sec": 7.57,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w16_ei1_mega/F01_EI1_MEGA_bigobench_static.jsonl",
+      "sha256": "7d29199800e7657432451a32ae70eac6cc5366d411e92e28c813bc494746a737"
+    },
+    "gsm8k_500": {
+      "n": 500,
+      "gen_sec": 50.94,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w16_ei1_mega/F01_EI1_MEGA_gsm8k_500.jsonl",
+      "sha256": "c67aa536b205c7030a818bd4de1754c731d37ab60c7b549a2f4e30b3ccccfded"
+    },
+    "humaneval_decompile_o0": {
+      "n": 164,
+      "gen_sec": 53.51,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w16_ei1_mega/F01_EI1_MEGA_humaneval_decompile_o0.jsonl",
+      "sha256": "4d4d85b1d499fc9e64ccc0166c06e72570a5e5af0cfd99c03b60b961e208cff8"
+    },
+    "livecodebench_test6": {
+      "n": 175,
+      "gen_sec": 79.25,
+      "jsonl_path": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w16_ei1_mega/F01_EI1_MEGA_livecodebench_test6.jsonl",
+      "sha256": "5b5ed257094ac7818a1dec7beca9e483b2b59fffed8544da066c952ee26923bf"
+    }
+  }
+}

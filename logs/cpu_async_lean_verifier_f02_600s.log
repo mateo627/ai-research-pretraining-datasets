@@ -1,0 +1,49 @@
+=== DECOUPLED CPU LEAN 4.34.1 VERIFIER (workers=20, expected=6) ===
+Pinned Lean SHA: e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550
+Pinned Basic.olean SHA: 3401cd026447514de8b674e9fde2d1f5d88e50a78ea7a763f398ad923f4bfbb2
+
+=== [CPU VERIFY] [F02_P3_600s_s_ctrl_R1] 327 targets x k=16 on 20 CPUs ===
+  [F02_P3_600s_s_ctrl_R1] FULL (327): greedy@1=1 | sampled@15=8 | mixed@16=9 (2.75%) across 7 comps | verify=1345.1s
+  [F02_P3_600s_s_ctrl_R1] SELECTED96 (96): greedy@1=0 | sampled@15=3 | mixed@16=3 (3.12%) across 3 comps
+    + TorsionFreeZeroDivisors::ratio_le_exp (mode=sampled#2, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + AtomicGaussian::atom_phase_norm (mode=sampled#10, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + AtomicGaussian::phase_norm (mode=sampled#4, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + AtomicGaussian::real_Q_ge (mode=sampled#4, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + Brenier::threshold_bounds (mode=sampled#12, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + BernoulliNonflatInSeven::lipschitzWith_positivePart (mode=sampled#10, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + HeilbronnTriangle::translate_box_length (mode=sampled#4, ax=['propext'])
+    + TriangleRemoval::cube_ge_self (mode=sampled#2, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + FourierLLogL::orliczDensity_nonneg (mode=greedy#0, ax=['Classical.choice', 'Quot.sound', 'propext'])
+
+=== [CPU VERIFY] [F02_P3_600s_infiloop_R1] 327 targets x k=16 on 20 CPUs ===
+  [F02_P3_600s_infiloop_R1] FULL (327): greedy@1=1 | sampled@15=7 | mixed@16=7 (2.14%) across 6 comps | verify=1330.9s
+  [F02_P3_600s_infiloop_R1] SELECTED96 (96): greedy@1=0 | sampled@15=2 | mixed@16=2 (2.08%) across 2 comps
+    + TorsionFreeZeroDivisors::ratio_le_exp (mode=sampled#14, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + AtomicGaussian::atom_phase_norm (mode=sampled#3, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + AtomicGaussian::phase_norm (mode=sampled#11, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + SwitchChain::fin_eq_zero_value_of_adjacent_eq (mode=sampled#9, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + PeriodicGroup::data_zero_iff (mode=sampled#13, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + CubicTorus::fin_three_other_coordinates (mode=sampled#13, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + FourierLLogL::orliczDensity_nonneg (mode=greedy#0, ax=['Classical.choice', 'Quot.sound', 'propext'])
+
+=== [CPU VERIFY] [F02_P3_600s_infiloop_R2] 327 targets x k=16 on 20 CPUs ===
+  [F02_P3_600s_infiloop_R2] FULL (327): greedy@1=1 | sampled@15=6 | mixed@16=7 (2.14%) across 5 comps | verify=1283.8s
+  [F02_P3_600s_infiloop_R2] SELECTED96 (96): greedy@1=0 | sampled@15=2 | mixed@16=2 (2.08%) across 2 comps
+    + TorsionFreeZeroDivisors::ratio_le_exp (mode=sampled#2, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + AtomicGaussian::atom_phase_norm (mode=sampled#10, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + AtomicGaussian::phase_norm (mode=sampled#4, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + AtomicGaussian::real_Q_ge (mode=sampled#4, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + Brenier::threshold_bounds (mode=sampled#12, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + BernoulliNonflatInSeven::lipschitzWith_positivePart (mode=sampled#10, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + FourierLLogL::orliczDensity_nonneg (mode=greedy#0, ax=['Classical.choice', 'Quot.sound', 'propext'])
+
+=== [CPU VERIFY] [F02_P3_600s_infiloop_R4] 327 targets x k=16 on 20 CPUs ===
+  [F02_P3_600s_infiloop_R4] FULL (327): greedy@1=1 | sampled@15=6 | mixed@16=6 (1.83%) across 4 comps | verify=1076.9s
+  [F02_P3_600s_infiloop_R4] SELECTED96 (96): greedy@1=0 | sampled@15=2 | mixed@16=2 (2.08%) across 2 comps
+    + TorsionFreeZeroDivisors::ratio_le_exp (mode=sampled#2, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + AtomicGaussian::atom_phase_norm (mode=sampled#10, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + AtomicGaussian::phase_norm (mode=sampled#8, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + AtomicGaussian::real_Q_ge (mode=sampled#4, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + BernoulliNonflatInSeven::lipschitzWith_positivePart (mode=sampled#4, ax=['Classical.choice', 'Quot.sound', 'propext'])
+    + FourierLLogL::orliczDensity_nonneg (mode=greedy#0, ax=['Classical.choice', 'Quot.sound', 'propext'])
+[STOP] Max wait exceeded (4/6 verified)
