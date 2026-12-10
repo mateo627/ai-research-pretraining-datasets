@@ -1,0 +1,336 @@
+{
+  "schema_version": "f01-external-and-bpb-scorecard-v1",
+  "created_utc": "2026-12-09T21:55:49Z",
+  "models": {
+    "Base": {
+      "model_dir": "/mnt/rsi-lab/models/Qwen2.5-1.5B",
+      "model_safetensors_sha256": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796",
+      "bpb": {
+        "val_sft_proof": {
+          "nll_nats": 1.81848,
+          "ppl": 6.1625,
+          "bpb": 0.83839,
+          "eval_tokens": 137816,
+          "eval_bytes": 431256
+        },
+        "val_lean_oai": {
+          "nll_nats": 1.83074,
+          "ppl": 6.2385,
+          "bpb": 0.85371,
+          "eval_tokens": 524032,
+          "eval_bytes": 1621242
+        },
+        "val_finemath4": {
+          "nll_nats": 1.43557,
+          "ppl": 4.2021,
+          "bpb": 0.59175,
+          "eval_tokens": 524032,
+          "eval_bytes": 1834084
+        },
+        "val_finewebedu": {
+          "nll_nats": 2.31161,
+          "ppl": 10.0907,
+          "bpb": 0.72499,
+          "eval_tokens": 524032,
+          "eval_bytes": 2410552
+        }
+      },
+      "external_scores": {
+        "cruxeval_o": {
+          "n": 800,
+          "correct": 152,
+          "acc_pct": 19.0
+        },
+        "humaneval_plus": {
+          "n": 164,
+          "passed": 51,
+          "pass_at_1_pct": 31.1,
+          "timeouts": 4
+        },
+        "math500": {
+          "n": 500,
+          "correct": 151,
+          "boxed_extracted": 438,
+          "acc_pct": 30.2
+        },
+        "cti_rcm": {
+          "n": 1000,
+          "correct": 89,
+          "cwe_extracted": 984,
+          "acc_pct": 8.9,
+          "majority_baseline_ref": "229/1000 (22.9%)"
+        },
+        "processbench_gsm8k": {
+          "n": 400,
+          "error_acc_pct": 28.99,
+          "correct_abstain_acc_pct": 0.52,
+          "processbench_f1_pct": 1.02
+        }
+      }
+    },
+    "F01_CPT_6h": {
+      "model_dir": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/cpt_final",
+      "model_safetensors_sha256": "97b210ab95d4427a0a3cd8f3dfcb54372c18ff46e8c06194889af28431abf796",
+      "bpb": {
+        "val_sft_proof": {
+          "nll_nats": 1.19672,
+          "ppl": 3.3092,
+          "bpb": 0.55173,
+          "eval_tokens": 137816,
+          "eval_bytes": 431256
+        },
+        "val_lean_oai": {
+          "nll_nats": 1.16528,
+          "ppl": 3.2068,
+          "bpb": 0.54339,
+          "eval_tokens": 524032,
+          "eval_bytes": 1621242
+        },
+        "val_finemath4": {
+          "nll_nats": 1.39037,
+          "ppl": 4.0163,
+          "bpb": 0.57312,
+          "eval_tokens": 524032,
+          "eval_bytes": 1834084
+        },
+        "val_finewebedu": {
+          "nll_nats": 2.29345,
+          "ppl": 9.909,
+          "bpb": 0.71929,
+          "eval_tokens": 524032,
+          "eval_bytes": 2410552
+        }
+      },
+      "external_scores": {
+        "cruxeval_o": {
+          "n": 800,
+          "correct": 144,
+          "acc_pct": 18.0
+        },
+        "humaneval_plus": {
+          "n": 164,
+          "passed": 48,
+          "pass_at_1_pct": 29.27,
+          "timeouts": 3
+        },
+        "math500": {
+          "n": 500,
+          "correct": 134,
+          "boxed_extracted": 437,
+          "acc_pct": 26.8
+        },
+        "cti_rcm": {
+          "n": 1000,
+          "correct": 88,
+          "cwe_extracted": 984,
+          "acc_pct": 8.8,
+          "majority_baseline_ref": "229/1000 (22.9%)"
+        },
+        "processbench_gsm8k": {
+          "n": 400,
+          "error_acc_pct": 30.43,
+          "correct_abstain_acc_pct": 0.0,
+          "processbench_f1_pct": 0.0
+        }
+      }
+    },
+    "F01_SFT_3p5h": {
+      "model_dir": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_final",
+      "model_safetensors_sha256": "961de59fbb840b2ac822090d8263cd10e8079e5d1caa0a4947e864bfb177c919",
+      "bpb": {
+        "val_sft_proof": {
+          "nll_nats": 1.12209,
+          "ppl": 3.0713,
+          "bpb": 0.51733,
+          "eval_tokens": 137816,
+          "eval_bytes": 431256
+        },
+        "val_lean_oai": {
+          "nll_nats": 1.19757,
+          "ppl": 3.3121,
+          "bpb": 0.55845,
+          "eval_tokens": 524032,
+          "eval_bytes": 1621242
+        },
+        "val_finemath4": {
+          "nll_nats": 1.39122,
+          "ppl": 4.0198,
+          "bpb": 0.57347,
+          "eval_tokens": 524032,
+          "eval_bytes": 1834084
+        },
+        "val_finewebedu": {
+          "nll_nats": 2.29418,
+          "ppl": 9.9163,
+          "bpb": 0.71952,
+          "eval_tokens": 524032,
+          "eval_bytes": 2410552
+        }
+      },
+      "external_scores": {
+        "cruxeval_o": {
+          "n": 800,
+          "correct": 140,
+          "acc_pct": 17.5
+        },
+        "humaneval_plus": {
+          "n": 164,
+          "passed": 43,
+          "pass_at_1_pct": 26.22,
+          "timeouts": 3
+        },
+        "math500": {
+          "n": 500,
+          "correct": 139,
+          "boxed_extracted": 433,
+          "acc_pct": 27.8
+        },
+        "cti_rcm": {
+          "n": 1000,
+          "correct": 90,
+          "cwe_extracted": 984,
+          "acc_pct": 9.0,
+          "majority_baseline_ref": "229/1000 (22.9%)"
+        },
+        "processbench_gsm8k": {
+          "n": 400,
+          "error_acc_pct": 33.82,
+          "correct_abstain_acc_pct": 0.0,
+          "processbench_f1_pct": 0.0
+        }
+      }
+    },
+    "F01_SFT_5p5h": {
+      "model_dir": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_5p5h_final",
+      "model_safetensors_sha256": "8194c6541ff1a161a661b1e776e0a152d07caeb23ae2f4a1c8dc476f70828930",
+      "bpb": {
+        "val_sft_proof": {
+          "nll_nats": 1.12192,
+          "ppl": 3.0707,
+          "bpb": 0.51725,
+          "eval_tokens": 137816,
+          "eval_bytes": 431256
+        },
+        "val_lean_oai": {
+          "nll_nats": 1.19744,
+          "ppl": 3.3116,
+          "bpb": 0.55839,
+          "eval_tokens": 524032,
+          "eval_bytes": 1621242
+        },
+        "val_finemath4": {
+          "nll_nats": 1.39127,
+          "ppl": 4.02,
+          "bpb": 0.57349,
+          "eval_tokens": 524032,
+          "eval_bytes": 1834084
+        },
+        "val_finewebedu": {
+          "nll_nats": 2.29421,
+          "ppl": 9.9166,
+          "bpb": 0.71953,
+          "eval_tokens": 524032,
+          "eval_bytes": 2410552
+        }
+      },
+      "external_scores": {
+        "cruxeval_o": {
+          "n": 800,
+          "correct": 140,
+          "acc_pct": 17.5
+        },
+        "humaneval_plus": {
+          "n": 164,
+          "passed": 43,
+          "pass_at_1_pct": 26.22,
+          "timeouts": 3
+        },
+        "math500": {
+          "n": 500,
+          "correct": 139,
+          "boxed_extracted": 436,
+          "acc_pct": 27.8
+        },
+        "cti_rcm": {
+          "n": 1000,
+          "correct": 90,
+          "cwe_extracted": 984,
+          "acc_pct": 9.0,
+          "majority_baseline_ref": "229/1000 (22.9%)"
+        },
+        "processbench_gsm8k": {
+          "n": 400,
+          "error_acc_pct": 32.37,
+          "correct_abstain_acc_pct": 0.0,
+          "processbench_f1_pct": 0.0
+        }
+      }
+    },
+    "F01_SFT_CTRL": {
+      "model_dir": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_ctrl_final",
+      "model_safetensors_sha256": "3b64a83b3acfacbe6d6332c5c5092b1f183d3604346c7eda00801be5bc9ff463",
+      "bpb": {
+        "val_sft_proof": {
+          "nll_nats": 1.12187,
+          "ppl": 3.0706,
+          "bpb": 0.51723,
+          "eval_tokens": 137816,
+          "eval_bytes": 431256
+        },
+        "val_lean_oai": {
+          "nll_nats": 1.19743,
+          "ppl": 3.3116,
+          "bpb": 0.55839,
+          "eval_tokens": 524032,
+          "eval_bytes": 1621242
+        },
+        "val_finemath4": {
+          "nll_nats": 1.39129,
+          "ppl": 4.02,
+          "bpb": 0.5735,
+          "eval_tokens": 524032,
+          "eval_bytes": 1834084
+        },
+        "val_finewebedu": {
+          "nll_nats": 2.29425,
+          "ppl": 9.917,
+          "bpb": 0.71954,
+          "eval_tokens": 524032,
+          "eval_bytes": 2410552
+        }
+      },
+      "external_scores": {
+        "cruxeval_o": {
+          "n": 800,
+          "correct": 139,
+          "acc_pct": 17.38
+        },
+        "humaneval_plus": {
+          "n": 164,
+          "passed": 45,
+          "pass_at_1_pct": 27.44,
+          "timeouts": 3
+        },
+        "math500": {
+          "n": 500,
+          "correct": 131,
+          "boxed_extracted": 435,
+          "acc_pct": 26.2
+        },
+        "cti_rcm": {
+          "n": 1000,
+          "correct": 91,
+          "cwe_extracted": 984,
+          "acc_pct": 9.1,
+          "majority_baseline_ref": "229/1000 (22.9%)"
+        },
+        "processbench_gsm8k": {
+          "n": 400,
+          "error_acc_pct": 31.4,
+          "correct_abstain_acc_pct": 0.0,
+          "processbench_f1_pct": 0.0
+        }
+      }
+    }
+  }
+}

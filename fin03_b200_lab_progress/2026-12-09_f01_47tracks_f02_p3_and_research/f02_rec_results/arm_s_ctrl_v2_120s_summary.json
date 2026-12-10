@@ -1,0 +1,199 @@
+{
+  "schema_version": "f02-rec-p3-pilot-v2-audit-hardened",
+  "created_utc": "2026-12-09T22:38:26Z",
+  "run_id": "arm_s_ctrl_v2_120s",
+  "arm_preset": "arm_s_ctrl",
+  "depth_schedule": "R=1",
+  "step_depths_counts": {
+    "1": 120
+  },
+  "steps_completed": 120,
+  "train_sec": 76.8,
+  "total_elapsed_sec": 103.85,
+  "total_tokens": 7864320,
+  "total_shifted_supervised_tokens": 2723707,
+  "total_layer_token_units": 220200960,
+  "jvp_probes_run": 0,
+  "trainable_params": 196608,
+  "trainable_param_names": [
+    "core_adapters.0.q_A",
+    "core_adapters.0.q_B",
+    "core_adapters.0.o_A",
+    "core_adapters.0.o_B",
+    "core_adapters.1.q_A",
+    "core_adapters.1.q_B",
+    "core_adapters.1.o_A",
+    "core_adapters.1.o_B",
+    "core_adapters.2.q_A",
+    "core_adapters.2.q_B",
+    "core_adapters.2.o_A",
+    "core_adapters.2.o_B",
+    "core_adapters.3.q_A",
+    "core_adapters.3.q_B",
+    "core_adapters.3.o_A",
+    "core_adapters.3.o_B"
+  ],
+  "is_preregistered_parent": true,
+  "parent_dir": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_5p5h_final",
+  "parent_model_safetensors_sha256": "8194c6541ff1a161a661b1e776e0a152d07caeb23ae2f4a1c8dc476f70828930",
+  "parent_runtime_fingerprint_sha256": "1745c92759558f0cc3f4cecf61db18a48e641feaec6750ef8870b57c1494623b",
+  "base_frozen_bit_identical_after_training": true,
+  "reload_roundtrip_byte_identical": true,
+  "realized_streams": {
+    "lean4_proof_sft": {
+      "windows": 3299,
+      "input_tokens": 6756352,
+      "shifted_supervised_tokens": 1616280
+    },
+    "finemath4_replay": {
+      "windows": 360,
+      "input_tokens": 737280,
+      "shifted_supervised_tokens": 736920
+    },
+    "finewebedu_replay": {
+      "windows": 181,
+      "input_tokens": 370688,
+      "shifted_supervised_tokens": 370507
+    }
+  },
+  "val_before": {
+    "R1": {
+      "nll_nats": 1.10092,
+      "ppl": 3.0069,
+      "bpb": 0.50391,
+      "masked_tokens": 31725
+    }
+  },
+  "val_after": {
+    "R1": {
+      "nll_nats": 1.10107,
+      "ppl": 3.0074,
+      "bpb": 0.50398,
+      "masked_tokens": 31725
+    }
+  },
+  "checkpoint_meta": {
+    "schema_version": "f02-wrapper-ckpt-v0.1",
+    "rec_config": {
+      "arm": "plain_block",
+      "core_start": 12,
+      "core_end": 16,
+      "enabled_depths": [
+        1
+      ],
+      "default_R": 1,
+      "use_lora_adapters": true,
+      "lora_rank": 8,
+      "adapter_on_first_visit": true,
+      "lora_init_seed": 17,
+      "schema_version": "f02-rec-arch-v0.1"
+    },
+    "parent_fingerprint_sha256": "1745c92759558f0cc3f4cecf61db18a48e641feaec6750ef8870b57c1494623b",
+    "parent_config_behavior_sha256": "c536fbba33101854eaa767d5bb8c88f5a493400bfae5ca0994a2ba2ecf1faa49",
+    "parent_dtype": "torch.bfloat16",
+    "tokenizer_sha256": null,
+    "generation_config_sha256": null,
+    "parameter_counts": {
+      "base_unique_params": 1543714304,
+      "wrapper_extra_params": 196608,
+      "total_unique_params": 1543910912,
+      "trainable_unique_params": 196608,
+      "embeddings_tied_by_ref": true
+    },
+    "wrapper_state_keys": [
+      "core_adapters.0.o_A",
+      "core_adapters.0.o_B",
+      "core_adapters.0.q_A",
+      "core_adapters.0.q_B",
+      "core_adapters.1.o_A",
+      "core_adapters.1.o_B",
+      "core_adapters.1.q_A",
+      "core_adapters.1.q_B",
+      "core_adapters.2.o_A",
+      "core_adapters.2.o_B",
+      "core_adapters.2.q_A",
+      "core_adapters.2.q_B",
+      "core_adapters.3.o_A",
+      "core_adapters.3.o_B",
+      "core_adapters.3.q_A",
+      "core_adapters.3.q_B"
+    ],
+    "wrapper_state_dtypes": {
+      "core_adapters.0.o_A": "torch.float32",
+      "core_adapters.0.o_B": "torch.float32",
+      "core_adapters.0.q_A": "torch.float32",
+      "core_adapters.0.q_B": "torch.float32",
+      "core_adapters.1.o_A": "torch.float32",
+      "core_adapters.1.o_B": "torch.float32",
+      "core_adapters.1.q_A": "torch.float32",
+      "core_adapters.1.q_B": "torch.float32",
+      "core_adapters.2.o_A": "torch.float32",
+      "core_adapters.2.o_B": "torch.float32",
+      "core_adapters.2.q_A": "torch.float32",
+      "core_adapters.2.q_B": "torch.float32",
+      "core_adapters.3.o_A": "torch.float32",
+      "core_adapters.3.o_B": "torch.float32",
+      "core_adapters.3.q_A": "torch.float32",
+      "core_adapters.3.q_B": "torch.float32"
+    },
+    "wrapper_state_sha256": "c20d81538a2b1b485684b1c992d30d8bf6495436e22eea779d0eb24b0c492754"
+  },
+  "history": [
+    {
+      "step": 1,
+      "R": 1,
+      "ce_exact": 1.29012,
+      "grad_norm": 0.0087,
+      "stars_raw": null,
+      "step_sup_tokens": 21881
+    },
+    {
+      "step": 20,
+      "R": 1,
+      "ce_exact": 1.26386,
+      "grad_norm": 0.0086,
+      "stars_raw": null,
+      "step_sup_tokens": 23720
+    },
+    {
+      "step": 40,
+      "R": 1,
+      "ce_exact": 1.33304,
+      "grad_norm": 0.0091,
+      "stars_raw": null,
+      "step_sup_tokens": 21424
+    },
+    {
+      "step": 60,
+      "R": 1,
+      "ce_exact": 1.31367,
+      "grad_norm": 0.0101,
+      "stars_raw": null,
+      "step_sup_tokens": 18035
+    },
+    {
+      "step": 80,
+      "R": 1,
+      "ce_exact": 0.98442,
+      "grad_norm": 0.0089,
+      "stars_raw": null,
+      "step_sup_tokens": 19788
+    },
+    {
+      "step": 100,
+      "R": 1,
+      "ce_exact": 1.46449,
+      "grad_norm": 0.0077,
+      "stars_raw": null,
+      "step_sup_tokens": 25923
+    },
+    {
+      "step": 120,
+      "R": 1,
+      "ce_exact": 0.63642,
+      "grad_norm": 0.0093,
+      "stars_raw": null,
+      "step_sup_tokens": 16674
+    }
+  ]
+}

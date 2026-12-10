@@ -1,0 +1,202 @@
+{
+  "schema_version": "f01-wave18-extended-scorecard-v1",
+  "created_utc": "2026-12-09T22:34:33Z",
+  "models": {
+    "Base": {
+      "mcq_logprob": {
+        "mmlu_pro_stem1000": {
+          "n": 1000,
+          "correct": 184,
+          "acc_pct": 18.4
+        },
+        "arc_challenge": {
+          "n": 1165,
+          "correct": 898,
+          "acc_pct": 77.08
+        },
+        "boolq_1000": {
+          "n": 1000,
+          "correct": 694,
+          "acc_pct": 69.4
+        },
+        "bbh_boolean": {
+          "n": 250,
+          "correct": 165,
+          "acc_pct": 66.0
+        },
+        "bbh_track5": {
+          "n": 250,
+          "correct": 54,
+          "acc_pct": 21.6
+        },
+        "bbh_deduct5": {
+          "n": 250,
+          "correct": 52,
+          "acc_pct": 20.8
+        }
+      },
+      "bbh_dyck": {
+        "n": 250,
+        "correct": 41,
+        "acc_pct": 16.4
+      },
+      "cruxeval_i": {
+        "n": 800,
+        "passed": 30,
+        "acc_pct": 3.75
+      },
+      "ds1000_300": {
+        "n": 300,
+        "passed": 2,
+        "acc_pct": 0.67
+      }
+    },
+    "F01_CPT_6h": {
+      "mcq_logprob": {
+        "mmlu_pro_stem1000": {
+          "n": 1000,
+          "correct": 169,
+          "acc_pct": 16.9
+        },
+        "arc_challenge": {
+          "n": 1165,
+          "correct": 878,
+          "acc_pct": 75.36
+        },
+        "boolq_1000": {
+          "n": 1000,
+          "correct": 682,
+          "acc_pct": 68.2
+        },
+        "bbh_boolean": {
+          "n": 250,
+          "correct": 168,
+          "acc_pct": 67.2
+        },
+        "bbh_track5": {
+          "n": 250,
+          "correct": 50,
+          "acc_pct": 20.0
+        },
+        "bbh_deduct5": {
+          "n": 250,
+          "correct": 48,
+          "acc_pct": 19.2
+        }
+      },
+      "bbh_dyck": {
+        "n": 250,
+        "correct": 35,
+        "acc_pct": 14.0
+      },
+      "cruxeval_i": {
+        "n": 800,
+        "passed": 28,
+        "acc_pct": 3.5
+      },
+      "ds1000_300": {
+        "n": 300,
+        "passed": 3,
+        "acc_pct": 1.0
+      }
+    },
+    "F01_SFT_5p5h": {
+      "mcq_logprob": {
+        "mmlu_pro_stem1000": {
+          "n": 1000,
+          "correct": 169,
+          "acc_pct": 16.9
+        },
+        "arc_challenge": {
+          "n": 1165,
+          "correct": 882,
+          "acc_pct": 75.71
+        },
+        "boolq_1000": {
+          "n": 1000,
+          "correct": 674,
+          "acc_pct": 67.4
+        },
+        "bbh_boolean": {
+          "n": 250,
+          "correct": 180,
+          "acc_pct": 72.0
+        },
+        "bbh_track5": {
+          "n": 250,
+          "correct": 50,
+          "acc_pct": 20.0
+        },
+        "bbh_deduct5": {
+          "n": 250,
+          "correct": 48,
+          "acc_pct": 19.2
+        }
+      },
+      "bbh_dyck": {
+        "n": 250,
+        "correct": 35,
+        "acc_pct": 14.0
+      },
+      "cruxeval_i": {
+        "n": 800,
+        "passed": 30,
+        "acc_pct": 3.75
+      },
+      "ds1000_300": {
+        "n": 300,
+        "passed": 2,
+        "acc_pct": 0.67
+      }
+    },
+    "F01_SFT_CTRL": {
+      "mcq_logprob": {
+        "mmlu_pro_stem1000": {
+          "n": 1000,
+          "correct": 170,
+          "acc_pct": 17.0
+        },
+        "arc_challenge": {
+          "n": 1165,
+          "correct": 879,
+          "acc_pct": 75.45
+        },
+        "boolq_1000": {
+          "n": 1000,
+          "correct": 682,
+          "acc_pct": 68.2
+        },
+        "bbh_boolean": {
+          "n": 250,
+          "correct": 182,
+          "acc_pct": 72.8
+        },
+        "bbh_track5": {
+          "n": 250,
+          "correct": 50,
+          "acc_pct": 20.0
+        },
+        "bbh_deduct5": {
+          "n": 250,
+          "correct": 48,
+          "acc_pct": 19.2
+        }
+      },
+      "bbh_dyck": {
+        "n": 250,
+        "correct": 34,
+        "acc_pct": 13.6
+      },
+      "cruxeval_i": {
+        "n": 800,
+        "passed": 28,
+        "acc_pct": 3.5
+      },
+      "ds1000_300": {
+        "n": 300,
+        "passed": 2,
+        "acc_pct": 0.67
+      }
+    }
+  }
+}
