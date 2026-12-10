@@ -1,0 +1,823 @@
+{
+  "schema_version": "f01-wave15-extended-scorecard-v1",
+  "created_utc": "2026-12-10T08:09:14Z",
+  "models": {
+    "F01_EI3_MEGA": {
+      "castle_c250": {
+        "n": 250,
+        "tp": 139,
+        "tn": 11,
+        "fp": 89,
+        "fn": 11,
+        "unparsed": 3,
+        "acc_pct": 60.0,
+        "precision_pct": 60.96,
+        "recall_pct": 92.67,
+        "f1_pct": 73.54
+      },
+      "netconfeval_conflict": {
+        "n": 500,
+        "tp": 0,
+        "tn": 249,
+        "fp": 1,
+        "fn": 250,
+        "acc_pct": 49.8,
+        "f1_pct": 0.0
+      },
+      "slopsquat_pypi300": {
+        "n_prompts": 300,
+        "ast_valid_pct": 90.33,
+        "total_third_party_imports": 513,
+        "hallucinated_imports": 1,
+        "import_hallucination_rate_pct": 0.19,
+        "prompt_hallucination_rate_pct": 0.33,
+        "sample_hallucinated_names": [
+          "mpl_toolkits"
+        ]
+      },
+      "proofnet_verified": {
+        "n": 364,
+        "greedy_hit_at_1": 1,
+        "sampled_hit": 3,
+        "observed_mixed_hit": 3,
+        "observed_mixed_pct": 0.82,
+        "verify_sec": 265.2,
+        "solved_ids": [
+          "proofnet-211",
+          "proofnet-38",
+          "proofnet-87"
+        ],
+        "solved_records": [
+          {
+            "id": "proofnet-211",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [
+                "propext"
+              ],
+              "proof_body": "  refine \u27e81, 2, ?_\u27e9\n  simp"
+            }
+          },
+          {
+            "id": "proofnet-38",
+            "greedy_solved": false,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "sampled",
+              "idx": 3,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  simp [Set.subset_def]"
+            }
+          },
+          {
+            "id": "proofnet-87",
+            "greedy_solved": false,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "sampled",
+              "idx": 1,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  rcases eq_bot_or_eq_top I with h | h\n  \u00b7 rw [h, eq_bot_iff]\n    simp\n  \u00b7 rw [h, eq_top_iff]\n    simp\n  /-Informal Statement\n  Let $R$ be the ring of $2 \\times 2$ matrices over the real numbers; suppose that $I$ is an ideal of $R$. Show that if $I = R$, then there exists an invertible matrix $M$ such that $M^{-1} IM = 0$.\n  -/"
+            }
+          }
+        ]
+      },
+      "minif2f_v2s_test": {
+        "n": 244,
+        "greedy_hit_at_1": 35,
+        "sampled_hit": 40,
+        "observed_mixed_hit": 45,
+        "observed_mixed_pct": 18.44,
+        "verify_sec": 176.5,
+        "solved_ids": [
+          "mathd_algebra_182",
+          "mathd_numbertheory_169",
+          "mathd_algebra_462",
+          "mathd_numbertheory_466",
+          "mathd_algebra_48",
+          "mathd_numbertheory_132",
+          "mathd_numbertheory_188",
+          "mathd_numbertheory_236",
+          "mathd_algebra_547",
+          "mathd_algebra_510",
+          "mathd_numbertheory_45",
+          "mathd_numbertheory_739",
+          "mathd_algebra_245",
+          "mathd_algebra_433",
+          "mathd_algebra_35",
+          "mathd_numbertheory_102",
+          "mathd_numbertheory_81",
+          "mathd_numbertheory_155",
+          "mathd_algebra_15",
+          "mathd_numbertheory_211",
+          "mathd_numbertheory_640",
+          "algebra_2rootsintpoly_am10tap11eqasqpam110",
+          "mathd_algebra_55",
+          "mathd_algebra_96",
+          "amc12a_2009_p2",
+          "mathd_algebra_536",
+          "mathd_numbertheory_37",
+          "mathd_numbertheory_458",
+          "mathd_numbertheory_252",
+          "algebra_3rootspoly_amdtamctambeqnasqmbpctapcbtdpasqmbpctapcbta",
+          "mathd_algebra_190",
+          "mathd_numbertheory_269",
+          "mathd_numbertheory_101",
+          "algebra_2rootspoly_apatapbeq2asqp2ab",
+          "mathd_algebra_568",
+          "mathd_algebra_616",
+          "mathd_algebra_159",
+          "mathd_numbertheory_30",
+          "mathd_numbertheory_961",
+          "algebra_manipexpr_2erprsqpesqeqnrpnesq",
+          "mathd_algebra_119",
+          "mathd_numbertheory_84",
+          "mathd_algebra_247",
+          "mathd_numbertheory_202",
+          "mathd_algebra_10"
+        ],
+        "solved_records": [
+          {
+            "id": "mathd_algebra_182",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  ring_nf"
+            }
+          },
+          {
+            "id": "mathd_numbertheory_169",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [],
+              "proof_body": "  decide +kernel"
+            }
+          },
+          {
+            "id": "mathd_algebra_462",
+            "greedy_solved": false,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "sampled",
+              "idx": 2,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  decide +kernel"
+            }
+          },
+          {
+            "id": "mathd_numbertheory_466",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  simp [Finset.sum_range_succ, Nat.mod_eq_of_lt (by decide : 1 < 9)]"
+            }
+          },
+          {
+            "id": "mathd_algebra_48",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  rw [h\u2080, h\u2081]\n  ring"
+            }
+          },
+          {
+            "id": "mathd_numbertheory_132",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [],
+              "proof_body": "  decide +kernel"
+            }
+          },
+          {
+            "id": "mathd_numbertheory_188",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [],
+              "proof_body": "  decide +kernel"
+            }
+          },
+          {
+            "id": "mathd_numbertheory_236",
+            "greedy_solved": false,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "sampled",
+              "idx": 1,
+              "axioms": [
+                "propext"
+              ],
+              "proof_body": "  decide +kernel"
+            }
+          },
+          {
+            "id": "mathd_algebra_547",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  rw [h\u2080, h\u2081]\n  norm_num"
+            }
+          },
+          {
+            "id": "mathd_algebra_510",
+            "greedy_solved": true,
+            "sampled_solved": false,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  have h\u2081' : x * y = 24 := by nlinarith\n  have h\u2082 : x ^ 2 + y ^ 2 = 11 ^ 2 := by nlinarith\n  rw [h\u2082, Real.sqrt_sq (by positivity)]"
+            }
+          },
+          {
+            "id": "mathd_numbertheory_45",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [],
+              "proof_body": "  decide +kernel"
+            }
+          },
+          {
+            "id": "mathd_numbertheory_739",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [],
+              "proof_body": "  decide +kernel"
+            }
+          },
+          {
+            "id": "mathd_algebra_245",
+            "greedy_solved": false,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "sampled",
+              "idx": 1,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  field_simp\n  ring_nf"
+            }
+          },
+          {
+            "id": "mathd_algebra_433",
+            "greedy_solved": false,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "sampled",
+              "idx": 2,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  norm_num [h\u2080]"
+            }
+          },
+          {
+            "id": "mathd_algebra_35",
+            "greedy_solved": false,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "sampled",
+              "idx": 2,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  rw [h\u2080, h\u2081]\n  norm_num"
+            }
+          },
+          {
+            "id": "mathd_numbertheory_102",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [
+                "propext"
+              ],
+              "proof_body": "  decide +kernel"
+            }
+          },
+          {
+            "id": "mathd_numbertheory_81",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [],
+              "proof_body": "  decide +kernel"
+            }
+          },
+          {
+            "id": "mathd_numbertheory_155",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  decide +kernel"
+            }
+          },
+          {
+            "id": "mathd_algebra_15",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  simp [h\u2080 2 6]"
+            }
+          },
+          {
+            "id": "mathd_numbertheory_211",
+            "greedy_solved": true,
+            "sampled_solved": false,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  decide +kernel"
+            }
+          },
+          {
+            "id": "mathd_numbertheory_640",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [],
+              "proof_body": "  decide +kernel"
+            }
+          },
+          {
+            "id": "algebra_2rootsintpoly_am10tap11eqasqpam110",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  ring_nf"
+            }
+          },
+          {
+            "id": "mathd_algebra_55",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  rw [h\u2080, h\u2081]\n  norm_num"
+            }
+          },
+          {
+            "id": "mathd_algebra_96",
+            "greedy_solved": false,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "sampled",
+              "idx": 2,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  have := h\u2080.1\n  have := h\u2080.2\n  have := h\u2081\n  have := h\u2082\n  have := h\u2083\n  nlinarith"
+            }
+          },
+          {
+            "id": "amc12a_2009_p2",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  norm_num [amc12a_2009_p2]"
+            }
+          },
+          {
+            "id": "mathd_algebra_536",
+            "greedy_solved": true,
+            "sampled_solved": false,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  norm_num [mathd_algebra_536]"
+            }
+          },
+          {
+            "id": "mathd_numbertheory_37",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [],
+              "proof_body": "  decide +kernel"
+            }
+          },
+          {
+            "id": "mathd_numbertheory_458",
+            "greedy_solved": true,
+            "sampled_solved": false,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  have h\u2081 : n % 8 = 7 := by omega\n  have h\u2082 : n % 4 = 3 := by omega\n  omega"
+            }
+          },
+          {
+            "id": "mathd_numbertheory_252",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [],
+              "proof_body": "  decide +kernel"
+            }
+          },
+          {
+            "id": "algebra_3rootspoly_amdtamctambeqnasqmbpctapcbtdpasqmbpctapcbta",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  ring_nf"
+            }
+          },
+          {
+            "id": "mathd_algebra_190",
+            "greedy_solved": false,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "sampled",
+              "idx": 1,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  norm_num"
+            }
+          },
+          {
+            "id": "mathd_numbertheory_269",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [
+                "propext"
+              ],
+              "proof_body": "  decide +kernel"
+            }
+          },
+          {
+            "id": "mathd_numbertheory_101",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [],
+              "proof_body": "  decide +kernel"
+            }
+          },
+          {
+            "id": "algebra_2rootspoly_apatapbeq2asqp2ab",
+            "greedy_solved": false,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "sampled",
+              "idx": 2,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  ring_nf"
+            }
+          },
+          {
+            "id": "mathd_algebra_568",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  ring_nf"
+            }
+          },
+          {
+            "id": "mathd_algebra_616",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  simp [h\u2080, h\u2081]"
+            }
+          },
+          {
+            "id": "mathd_algebra_159",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  have h := h\u2080 1\n  simp only [h\u2081, sub_self, zero_mul, add_zero] at h\n  linarith"
+            }
+          },
+          {
+            "id": "mathd_numbertheory_30",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [
+                "propext"
+              ],
+              "proof_body": "  decide +kernel"
+            }
+          },
+          {
+            "id": "mathd_numbertheory_961",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [],
+              "proof_body": "  decide +kernel"
+            }
+          },
+          {
+            "id": "algebra_manipexpr_2erprsqpesqeqnrpnesq",
+            "greedy_solved": false,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "sampled",
+              "idx": 3,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  simp only [mul_add, mul_pow, sq, add_mul, mul_assoc, \u2190 Finset.sum_mul, \u2190 Finset.mul_sum,\n    \u2190 Finset.sum_add_distrib, \u2190 Finset.sum_add_distrib, \u2190 Finset.sum_add_distrib, \u2190 Finset.sum_add_distrib]\n  ring"
+            }
+          },
+          {
+            "id": "mathd_algebra_119",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  have h := congrArg (fun x : \u211d => x - 2) h\u2080\n  linarith"
+            }
+          },
+          {
+            "id": "mathd_numbertheory_84",
+            "greedy_solved": false,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "sampled",
+              "idx": 2,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  norm_num"
+            }
+          },
+          {
+            "id": "mathd_algebra_247",
+            "greedy_solved": true,
+            "sampled_solved": false,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  rw [h\u2080, h\u2081, h\u2082]\n  norm_num"
+            }
+          },
+          {
+            "id": "mathd_numbertheory_202",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [
+                "propext"
+              ],
+              "proof_body": "  decide +kernel"
+            }
+          },
+          {
+            "id": "mathd_algebra_10",
+            "greedy_solved": true,
+            "sampled_solved": true,
+            "solved": true,
+            "winner": {
+              "mode": "greedy",
+              "idx": 0,
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "proof_body": "  norm_num [abs]"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

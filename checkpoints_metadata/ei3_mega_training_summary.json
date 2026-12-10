@@ -1,0 +1,206 @@
+{
+  "schema_version": "f01-qwen15b-lean4-heavy-summary-v1",
+  "phase": "sft",
+  "save_tag": "ei3_mega",
+  "finished_utc": "2026-12-10T07:47:32Z",
+  "init_model": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/ei2_mega_final",
+  "resumed_from_state": null,
+  "resumed_step_offset": 0,
+  "resumed_tokens_offset": 0,
+  "steps": 400,
+  "elapsed_sec": 1587.67,
+  "tokens_total": 104857600,
+  "avg_tokens_per_sec": 66045.13,
+  "peak_mem_gib": 104.03,
+  "hyperparams": {
+    "phase": "sft",
+    "init_model": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/ei2_mega_final",
+    "out_dir": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy",
+    "duration_hours": 6.0,
+    "seq_len": 4096,
+    "micro_batch": 8,
+    "grad_accum": 8,
+    "peak_lr": 1.5e-06,
+    "min_lr": 2e-07,
+    "warmup_steps": 20,
+    "weight_decay": 0.1,
+    "grad_clip": 1.0,
+    "eval_interval_min": 20.0,
+    "save_interval_min": 60.0,
+    "seed": 47,
+    "save_tag": "ei3_mega",
+    "max_steps": 400,
+    "resume_state": "",
+    "save_optimizer_state": true,
+    "sft_tokens_path": "/mnt/rsi-lab/work/f01_heavy_train/ei3_mega_harvest/ei1_mega_train_tokens.bin",
+    "sft_mask_path": "/mnt/rsi-lab/work/f01_heavy_train/ei3_mega_harvest/ei1_mega_train_mask.bin",
+    "compile": true
+  },
+  "streams": {
+    "lean4_proof_sft": {
+      "tokens_consumed": 89051136,
+      "epochs_seen": 0.6957
+    },
+    "finemath4_replay": {
+      "tokens_consumed": 10510336,
+      "epochs_seen": 0.0162
+    },
+    "finewebedu_replay": {
+      "tokens_consumed": 5296128,
+      "epochs_seen": 0.0212
+    }
+  },
+  "step0_eval": {
+    "val_lean_oai": {
+      "loss": 1.1145,
+      "ppl": 3.048
+    },
+    "val_lean_mathlib": {
+      "loss": 0.97721,
+      "ppl": 2.657
+    },
+    "val_finemath4": {
+      "loss": 1.34753,
+      "ppl": 3.848
+    },
+    "val_infiwebmath4": {
+      "loss": 1.38053,
+      "ppl": 3.977
+    },
+    "val_finewebedu": {
+      "loss": 2.27572,
+      "ppl": 9.735
+    },
+    "val_sft_proof": {
+      "loss": 1.08082,
+      "ppl": 2.947
+    }
+  },
+  "final_eval": {
+    "val_lean_oai": {
+      "loss": 1.11438,
+      "ppl": 3.048
+    },
+    "val_lean_mathlib": {
+      "loss": 0.97721,
+      "ppl": 2.657
+    },
+    "val_finemath4": {
+      "loss": 1.3479,
+      "ppl": 3.849
+    },
+    "val_infiwebmath4": {
+      "loss": 1.3807,
+      "ppl": 3.978
+    },
+    "val_finewebedu": {
+      "loss": 2.27572,
+      "ppl": 9.735
+    },
+    "val_sft_proof": {
+      "loss": 1.08046,
+      "ppl": 2.946
+    }
+  },
+  "best_val_key": "val_sft_proof",
+  "best_val_loss": 1.08058,
+  "eval_history": [
+    {
+      "step": 0,
+      "elapsed_s": 0.0,
+      "tokens_total": 0,
+      "evals": {
+        "val_lean_oai": {
+          "loss": 1.1145,
+          "ppl": 3.048
+        },
+        "val_lean_mathlib": {
+          "loss": 0.97721,
+          "ppl": 2.657
+        },
+        "val_finemath4": {
+          "loss": 1.34753,
+          "ppl": 3.848
+        },
+        "val_infiwebmath4": {
+          "loss": 1.38053,
+          "ppl": 3.977
+        },
+        "val_finewebedu": {
+          "loss": 2.27572,
+          "ppl": 9.735
+        },
+        "val_sft_proof": {
+          "loss": 1.08082,
+          "ppl": 2.947
+        }
+      }
+    },
+    {
+      "step": 303,
+      "elapsed_s": 1202.47,
+      "tokens_total": 79429632,
+      "evals": {
+        "val_lean_oai": {
+          "loss": 1.11438,
+          "ppl": 3.048
+        },
+        "val_lean_mathlib": {
+          "loss": 0.97689,
+          "ppl": 2.656
+        },
+        "val_finemath4": {
+          "loss": 1.34766,
+          "ppl": 3.848
+        },
+        "val_infiwebmath4": {
+          "loss": 1.38102,
+          "ppl": 3.979
+        },
+        "val_finewebedu": {
+          "loss": 2.27572,
+          "ppl": 9.735
+        },
+        "val_sft_proof": {
+          "loss": 1.08058,
+          "ppl": 2.946
+        }
+      }
+    },
+    {
+      "step": 400,
+      "elapsed_s": 1587.67,
+      "tokens_total": 104857600,
+      "evals": {
+        "val_lean_oai": {
+          "loss": 1.11438,
+          "ppl": 3.048
+        },
+        "val_lean_mathlib": {
+          "loss": 0.97721,
+          "ppl": 2.657
+        },
+        "val_finemath4": {
+          "loss": 1.3479,
+          "ppl": 3.849
+        },
+        "val_infiwebmath4": {
+          "loss": 1.3807,
+          "ppl": 3.978
+        },
+        "val_finewebedu": {
+          "loss": 2.27572,
+          "ppl": 9.735
+        },
+        "val_sft_proof": {
+          "loss": 1.08046,
+          "ppl": 2.946
+        }
+      }
+    }
+  ],
+  "final_weight_sha256": {
+    "config.json": "41a4cac95a2870a2af8456431fe5094ff28c5181f15eec195cb564102eade485",
+    "model.safetensors": "5f2f2c7052897085be7a7bd7c29c3020ff30909353c0b9fa699d054b18232f4a"
+  }
+}

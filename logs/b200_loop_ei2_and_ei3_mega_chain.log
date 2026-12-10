@@ -71,3 +71,212 @@ W1210 06:45:40.728000 2138949 torch/utils/_pytree.py:630] <enum 'ScaleCalculatio
 Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 9237.71it/s]
 [transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
 [transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[F02 GPU DUMP DONE] [Loop_EI2_infiloop_channel_stars_R2] R=2 5232 cands in 524.1s -> Loop_EI2_infiloop_channel_stars_R2_all327_k16_candidates.jsonl
+W1210 06:54:31.658000 2169569 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1210 06:54:31.693000 2169569 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 8476.28it/s]
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[F02 GPU DUMP DONE] [Loop_EI2_infiloop_channel_stars_R4] R=4 5232 cands in 656.5s -> Loop_EI2_infiloop_channel_stars_R4_all327_k16_candidates.jsonl
+=== [B200 STAGE 4] Waiting for Round-3 EI3-MEGA verify-and-pack ===
+=== [B200 STAGE 5] LAUNCHING F01-EI3-MEGA TRAINING (400 STEPS, B200, distilling Loop-EI2 R=1/2/4 proofs!) ===
+=== [F01-HEAVY] phase=sft | init=/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/ei2_mega_final | dur=6.00h | B=8x8xS=4096 (262,144 tok/step) | LR=1.5e-06->2e-07 | compile=True ===
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+W1210 07:20:40.964000 2259729 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1210 07:20:40.991000 2259729 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 9165.27it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1838.46it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1951.07it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1945.28it/s]
+Loaded Qwen2.5-1.5B: total_params=1,543,714,304, trainable=1,543,714,304 (100% full 28-layer)
+=== RUNNING STEP-0 BASELINE VALIDATION (also compiles backbone) ===
+  [EVAL step=0 t=0.0m] val_lean_oai=1.1145(ppl=3.05) | val_lean_mathlib=0.9772(ppl=2.66) | val_finemath4=1.3475(ppl=3.85) | val_infiwebmath4=1.3805(ppl=3.98) | val_finewebedu=2.2757(ppl=9.73) | val_sft_proof=1.0808(ppl=2.95)
+Step-0 eval + compile finished in 13.8s
+[step=    1   0.2% t=  0.6m] loss=0.9979 gnorm=0.86 lr=7.50e-08 tok=    0.3M rate=  7.0k/s(avg=  7.0k/s) | lean4_proof_sft:0.00ep finemath4_replay:0.00ep finewebedu_replay:0.00ep
+[step=    2   0.2% t=  0.7m] loss=0.9247 gnorm=0.85 lr=1.50e-07 tok=    0.5M rate= 68.5k/s(avg= 12.7k/s) | lean4_proof_sft:0.00ep finemath4_replay:0.00ep finewebedu_replay:0.00ep
+[step=    3   0.2% t=  0.8m] loss=0.9434 gnorm=1.02 lr=2.25e-07 tok=    0.8M rate= 68.8k/s(avg= 17.5k/s) | lean4_proof_sft:0.01ep finemath4_replay:0.00ep finewebedu_replay:0.00ep
+[step=    4   0.2% t=  0.8m] loss=1.1257 gnorm=0.84 lr=3.00e-07 tok=    1.0M rate= 68.5k/s(avg= 21.5k/s) | lean4_proof_sft:0.01ep finemath4_replay:0.00ep finewebedu_replay:0.00ep
+[step=    5   0.2% t=  0.9m] loss=1.1545 gnorm=0.81 lr=3.75e-07 tok=    1.3M rate= 68.8k/s(avg= 24.9k/s) | lean4_proof_sft:0.01ep finemath4_replay:0.00ep finewebedu_replay:0.00ep
+[step=   10   0.3% t=  1.2m] loss=0.8786 gnorm=0.90 lr=7.50e-07 tok=    2.6M rate= 68.3k/s(avg= 36.5k/s) | lean4_proof_sft:0.02ep finemath4_replay:0.00ep finewebedu_replay:0.00ep
+[step=   20   0.5% t=  1.8m] loss=1.0139 gnorm=0.90 lr=1.50e-06 tok=    5.2M rate= 68.0k/s(avg= 47.5k/s) | lean4_proof_sft:0.04ep finemath4_replay:0.00ep finewebedu_replay:0.00ep
+[step=   30   0.7% t=  2.5m] loss=1.0784 gnorm=0.75 lr=1.48e-06 tok=    7.9M rate= 68.1k/s(avg= 52.8k/s) | lean4_proof_sft:0.05ep finemath4_replay:0.00ep finewebedu_replay:0.00ep
+[step=   40   0.9% t=  3.1m] loss=0.8309 gnorm=0.94 lr=1.47e-06 tok=   10.5M rate= 66.1k/s(avg= 55.6k/s) | lean4_proof_sft:0.07ep finemath4_replay:0.00ep finewebedu_replay:0.00ep
+[step=   50   1.1% t=  3.8m] loss=1.0169 gnorm=0.84 lr=1.45e-06 tok=   13.1M rate= 68.0k/s(avg= 57.7k/s) | lean4_proof_sft:0.09ep finemath4_replay:0.00ep finewebedu_replay:0.00ep
+[step=   60   1.2% t=  4.4m] loss=1.1844 gnorm=0.73 lr=1.43e-06 tok=   15.7M rate= 68.1k/s(avg= 59.2k/s) | lean4_proof_sft:0.10ep finemath4_replay:0.00ep finewebedu_replay:0.00ep
+[step=   70   1.4% t=  5.1m] loss=0.9816 gnorm=0.80 lr=1.41e-06 tok=   18.4M rate= 67.9k/s(avg= 60.3k/s) | lean4_proof_sft:0.12ep finemath4_replay:0.00ep finewebedu_replay:0.00ep
+[step=   80   1.6% t=  5.7m] loss=1.2234 gnorm=0.77 lr=1.38e-06 tok=   21.0M rate= 68.0k/s(avg= 61.2k/s) | lean4_proof_sft:0.14ep finemath4_replay:0.00ep finewebedu_replay:0.00ep
+[step=   90   1.8% t=  6.4m] loss=1.1162 gnorm=0.70 lr=1.35e-06 tok=   23.6M rate= 68.0k/s(avg= 61.9k/s) | lean4_proof_sft:0.16ep finemath4_replay:0.00ep finewebedu_replay:0.00ep
+[step=  100   1.9% t=  7.0m] loss=0.9916 gnorm=0.88 lr=1.31e-06 tok=   26.2M rate= 67.9k/s(avg= 62.4k/s) | lean4_proof_sft:0.17ep finemath4_replay:0.00ep finewebedu_replay:0.01ep
+[step=  110   2.1% t=  7.6m] loss=1.0261 gnorm=0.81 lr=1.28e-06 tok=   28.8M rate= 68.0k/s(avg= 62.9k/s) | lean4_proof_sft:0.19ep finemath4_replay:0.00ep finewebedu_replay:0.01ep
+[step=  120   2.3% t=  8.3m] loss=1.2331 gnorm=0.80 lr=1.24e-06 tok=   31.5M rate= 68.0k/s(avg= 63.3k/s) | lean4_proof_sft:0.21ep finemath4_replay:0.01ep finewebedu_replay:0.01ep
+[step=  130   2.5% t=  8.9m] loss=0.9199 gnorm=0.91 lr=1.19e-06 tok=   34.1M rate= 68.0k/s(avg= 63.6k/s) | lean4_proof_sft:0.23ep finemath4_replay:0.01ep finewebedu_replay:0.01ep
+[step=  140   2.7% t=  9.6m] loss=0.8941 gnorm=0.89 lr=1.15e-06 tok=   36.7M rate= 68.0k/s(avg= 63.9k/s) | lean4_proof_sft:0.24ep finemath4_replay:0.01ep finewebedu_replay:0.01ep
+[step=  150   2.8% t= 10.2m] loss=1.0097 gnorm=0.78 lr=1.10e-06 tok=   39.3M rate= 67.9k/s(avg= 64.2k/s) | lean4_proof_sft:0.26ep finemath4_replay:0.01ep finewebedu_replay:0.01ep
+[step=  160   3.0% t= 10.9m] loss=1.1816 gnorm=0.75 lr=1.06e-06 tok=   41.9M rate= 67.9k/s(avg= 64.4k/s) | lean4_proof_sft:0.28ep finemath4_replay:0.01ep finewebedu_replay:0.01ep
+[step=  170   3.2% t= 11.5m] loss=1.2866 gnorm=0.73 lr=1.01e-06 tok=   44.6M rate= 67.9k/s(avg= 64.6k/s) | lean4_proof_sft:0.30ep finemath4_replay:0.01ep finewebedu_replay:0.01ep
+[step=  180   3.4% t= 12.1m] loss=1.0986 gnorm=0.79 lr=9.57e-07 tok=   47.2M rate= 68.1k/s(avg= 64.8k/s) | lean4_proof_sft:0.31ep finemath4_replay:0.01ep finewebedu_replay:0.01ep
+[step=  190   3.5% t= 12.8m] loss=0.7989 gnorm=0.80 lr=9.06e-07 tok=   49.8M rate= 68.0k/s(avg= 64.9k/s) | lean4_proof_sft:0.33ep finemath4_replay:0.01ep finewebedu_replay:0.01ep
+[step=  200   3.7% t= 13.4m] loss=0.9717 gnorm=0.73 lr=8.55e-07 tok=   52.4M rate= 68.0k/s(avg= 65.1k/s) | lean4_proof_sft:0.35ep finemath4_replay:0.01ep finewebedu_replay:0.01ep
+[step=  210   3.9% t= 14.1m] loss=1.1530 gnorm=0.81 lr=8.04e-07 tok=   55.1M rate= 68.0k/s(avg= 65.2k/s) | lean4_proof_sft:0.37ep finemath4_replay:0.01ep finewebedu_replay:0.01ep
+[step=  220   4.1% t= 14.7m] loss=0.8697 gnorm=0.88 lr=7.53e-07 tok=   57.7M rate= 68.0k/s(avg= 65.3k/s) | lean4_proof_sft:0.38ep finemath4_replay:0.01ep finewebedu_replay:0.01ep
+[step=  230   4.3% t= 15.4m] loss=0.9575 gnorm=0.84 lr=7.03e-07 tok=   60.3M rate= 68.0k/s(avg= 65.5k/s) | lean4_proof_sft:0.40ep finemath4_replay:0.01ep finewebedu_replay:0.01ep
+[step=  240   4.4% t= 16.0m] loss=0.9734 gnorm=0.86 lr=6.54e-07 tok=   62.9M rate= 68.0k/s(avg= 65.6k/s) | lean4_proof_sft:0.42ep finemath4_replay:0.01ep finewebedu_replay:0.01ep
+[step=  250   4.6% t= 16.6m] loss=1.0702 gnorm=0.82 lr=6.06e-07 tok=   65.5M rate= 68.0k/s(avg= 65.7k/s) | lean4_proof_sft:0.44ep finemath4_replay:0.01ep finewebedu_replay:0.01ep
+[step=  260   4.8% t= 17.3m] loss=0.7452 gnorm=0.77 lr=5.59e-07 tok=   68.2M rate= 68.0k/s(avg= 65.7k/s) | lean4_proof_sft:0.45ep finemath4_replay:0.01ep finewebedu_replay:0.01ep
+[step=  270   5.0% t= 17.9m] loss=1.0029 gnorm=0.88 lr=5.15e-07 tok=   70.8M rate= 68.0k/s(avg= 65.8k/s) | lean4_proof_sft:0.47ep finemath4_replay:0.01ep finewebedu_replay:0.01ep
+[step=  280   5.2% t= 18.6m] loss=1.0981 gnorm=0.68 lr=4.72e-07 tok=   73.4M rate= 68.0k/s(avg= 65.9k/s) | lean4_proof_sft:0.49ep finemath4_replay:0.01ep finewebedu_replay:0.01ep
+[step=  290   5.3% t= 19.2m] loss=0.9504 gnorm=0.78 lr=4.32e-07 tok=   76.0M rate= 68.0k/s(avg= 66.0k/s) | lean4_proof_sft:0.51ep finemath4_replay:0.01ep finewebedu_replay:0.02ep
+[step=  300   5.5% t= 19.8m] loss=1.1083 gnorm=0.75 lr=3.94e-07 tok=   78.6M rate= 67.9k/s(avg= 66.0k/s) | lean4_proof_sft:0.52ep finemath4_replay:0.01ep finewebedu_replay:0.02ep
+  [EVAL step=303 t=20.0m] val_lean_oai=1.1144(ppl=3.05) | val_lean_mathlib=0.9769(ppl=2.66) | val_finemath4=1.3477(ppl=3.85) | val_infiwebmath4=1.3810(ppl=3.98) | val_finewebedu=2.2757(ppl=9.73) | val_sft_proof=1.0806(ppl=2.95)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.57s/it]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.57s/it]
+  [BEST CKPT SAVED] val_sft_proof=1.0806 -> /mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/ei3_mega_best
+[step=  310   5.7% t= 20.7m] loss=1.0692 gnorm=0.77 lr=3.59e-07 tok=   81.3M rate= 52.6k/s(avg= 65.5k/s) | lean4_proof_sft:0.54ep finemath4_replay:0.01ep finewebedu_replay:0.02ep
+[step=  320   5.9% t= 21.3m] loss=1.1011 gnorm=0.74 lr=3.27e-07 tok=   83.9M rate= 68.0k/s(avg= 65.6k/s) | lean4_proof_sft:0.56ep finemath4_replay:0.01ep finewebedu_replay:0.02ep
+[step=  330   6.1% t= 22.0m] loss=0.8283 gnorm=0.87 lr=2.98e-07 tok=   86.5M rate= 68.0k/s(avg= 65.6k/s) | lean4_proof_sft:0.57ep finemath4_replay:0.01ep finewebedu_replay:0.02ep
+[step=  340   6.3% t= 22.6m] loss=0.8747 gnorm=0.91 lr=2.73e-07 tok=   89.1M rate= 67.9k/s(avg= 65.7k/s) | lean4_proof_sft:0.59ep finemath4_replay:0.01ep finewebedu_replay:0.02ep
+[step=  350   6.5% t= 23.2m] loss=1.1020 gnorm=0.79 lr=2.51e-07 tok=   91.8M rate= 68.0k/s(avg= 65.8k/s) | lean4_proof_sft:0.61ep finemath4_replay:0.01ep finewebedu_replay:0.02ep
+[step=  360   6.6% t= 23.9m] loss=0.7872 gnorm=0.82 lr=2.33e-07 tok=   94.4M rate= 68.0k/s(avg= 65.8k/s) | lean4_proof_sft:0.63ep finemath4_replay:0.01ep finewebedu_replay:0.02ep
+[step=  370   6.8% t= 24.5m] loss=0.9878 gnorm=0.74 lr=2.19e-07 tok=   97.0M rate= 68.1k/s(avg= 65.9k/s) | lean4_proof_sft:0.64ep finemath4_replay:0.01ep finewebedu_replay:0.02ep
+[step=  380   7.0% t= 25.2m] loss=1.0758 gnorm=0.70 lr=2.09e-07 tok=   99.6M rate= 68.1k/s(avg= 65.9k/s) | lean4_proof_sft:0.66ep finemath4_replay:0.02ep finewebedu_replay:0.02ep
+[step=  390   7.2% t= 25.8m] loss=1.0024 gnorm=0.75 lr=2.02e-07 tok=  102.2M rate= 67.9k/s(avg= 66.0k/s) | lean4_proof_sft:0.68ep finemath4_replay:0.02ep finewebedu_replay:0.02ep
+[step=  400   7.3% t= 26.5m] loss=1.0662 gnorm=0.74 lr=2.00e-07 tok=  104.9M rate= 68.0k/s(avg= 66.0k/s) | lean4_proof_sft:0.70ep finemath4_replay:0.02ep finewebedu_replay:0.02ep
+  [EVAL step=400 t=26.5m] val_lean_oai=1.1144(ppl=3.05) | val_lean_mathlib=0.9772(ppl=2.66) | val_finemath4=1.3479(ppl=3.85) | val_infiwebmath4=1.3807(ppl=3.98) | val_finewebedu=2.2757(ppl=9.73) | val_sft_proof=1.0805(ppl=2.95)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.55s/it]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.55s/it]
+  [OPTIMIZER+STREAM STATE SAVED] -> /mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/ei3_mega_final/optimizer_and_stream_state.pt
+=== [SFT COMPLETE] steps=400, tokens=104,857,600 (0.105B), avg_rate=66,045 tok/s, elapsed=0.44h -> /mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/ei3_mega_final ===
+=== [B200 STAGE 6] Dumping F01_EI3_MEGA on all327 + Waves 1B, 1.5, 1.6, 1.7, 1.9 ===
+=== DECOUPLED B200 LEAN CANDIDATE DUMPER (all327: 327 targets x k=16) ===
+
+=== [GPU DUMP] [F01_EI3_MEGA] (/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/ei3_mega_final) | 327 targets x k=16 (bs=128, max_new=256) ===
+W1210 07:47:53.241000 2343229 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1210 07:47:53.274000 2343229 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 8353.07it/s]
+  [GPU DUMP DONE] [F01_EI3_MEGA] 5232 candidates in 348.4s (15.0 cand/s) -> F01_EI3_MEGA_all327_k16_candidates.jsonl
+
+=== ALL 1 GPU DUMPS COMPLETE in 348.4s ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+=== [EXTERNAL + BPB GPU DUMP] [F01_EI3_MEGA] (/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/ei3_mega_final) | gen=True ===
+W1210 07:53:51.169000 2354300 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1210 07:53:51.198000 2354300 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7049.88it/s]
+  [F01_EI3_MEGA] BPB (12.1s): sft_proof=0.5181 (nll=1.1238) | lean_oai=0.5594 | finemath4=0.5736 | finewebedu=0.7196
+  [F01_EI3_MEGA] cruxeval_o: 800 items dumped in 17.2s
+  [F01_EI3_MEGA] humaneval_plus: 164 items dumped in 47.6s
+  [F01_EI3_MEGA] math500: 500 items dumped in 134.3s
+  [F01_EI3_MEGA] cti_rcm: 1000 items dumped in 8.9s
+  [F01_EI3_MEGA] processbench_gsm8k: 400 items dumped in 5.3s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{'proofnet_verified': 364, 'minif2f_v2s_test': 244, 'castle_c250': 250, 'netconfeval_conflict': 500, 'slopsquat_pypi300': 300}
+
+=== [WAVE 1.5 GPU DUMP] [F01_EI3_MEGA] (/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/ei3_mega_final) ===
+W1210 07:57:50.733000 2367231 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1210 07:57:50.770000 2367231 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 6480.09it/s]
+  [F01_EI3_MEGA] proofnet_verified (364 x k=4) dumped in 139.9s
+  [F01_EI3_MEGA] minif2f_v2s_test (244 x k=4) dumped in 90.8s
+  [F01_EI3_MEGA] castle_c250 (250 x k=1) dumped in 4.2s
+  [F01_EI3_MEGA] netconfeval_conflict (500 x k=1) dumped in 4.3s
+  [F01_EI3_MEGA] slopsquat_pypi300 (300 x k=1) dumped in 63.5s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{'mbpp_plus': 378, 'bigobench_static': 640, 'gsm8k_500': 500, 'humaneval_decompile_o0': 164, 'livecodebench_test6': 175}
+
+=== [WAVE 1.6 GPU DUMP] [F01_EI3_MEGA] (/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/ei3_mega_final) ===
+W1210 08:03:12.710000 2383926 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1210 08:03:12.747000 2383926 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 9585.94it/s]
+  [F01_EI3_MEGA] mbpp_plus (378) dumped in 46.7s
+  [F01_EI3_MEGA] bigobench_static (640) dumped in 8.1s
+  [F01_EI3_MEGA] gsm8k_500 (500) dumped in 52.9s
+  [F01_EI3_MEGA] humaneval_decompile_o0 (164) dumped in 50.9s
+  [F01_EI3_MEGA] livecodebench_test6 (175) dumped in 68.9s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Ignoring part of dataset_info from the dataset card: The `splits` field in YAML is malformed or missing the name/num_examples/num_bytes fields
+Ignoring part of dataset_info from the dataset card: The `splits` field in YAML is malformed or missing the name/num_examples/num_bytes fields
+
+=== [WAVE 1.7 GPU DUMP] [F01_EI3_MEGA] (/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/ei3_mega_final) ===
+W1210 08:07:20.953000 2396808 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1210 08:07:20.980000 2396808 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 11020.57it/s]
+  [F01_EI3_MEGA] MCQ logprob scores: {'cti_mcq_1000': 61.0, 'mmlu_computer_security': 74.0, 'mmlu_college_mathematics': 36.0, 'mmlu_college_computer_science': 43.0, 'mmlu_formal_logic': 45.24}
+  [F01_EI3_MEGA] cti_vsp_500 (500) dumped in 12.0s
+  [F01_EI3_MEGA] comp_math_100 (100) dumped in 50.7s
+  [F01_EI3_MEGA] minerva_math_272 (272) dumped in 71.1s
+  [F01_EI3_MEGA] processbench_math_500 (500) dumped in 7.9s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+=== [WAVE 1.9 GPU EVAL] [F01_EI3_MEGA] (/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/ei3_mega_final) ===
+W1210 08:10:07.604000 2408085 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1210 08:10:07.638000 2408085 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7868.28it/s]
+  [F01_EI3_MEGA] DONE in 35.46s: {'truthfulqa_mc1': 26.81, 'hellaswag_1000': 52.5, 'winogrande_xl': 60.38, 'openbookqa': 70.0, 'sciq_1000': 89.4, 'mmlu_abstract_algebra': 33.0, 'mmlu_high_school_mathematics': 36.3, 'mmlu_machine_learning': 41.96, 'mmlu_security_studies': 66.53, 'processbench_olympiad_500': 0.0, 'processbench_omnimath_500': 0.0}
+
+=== WAVE 1.9 SCORECARD -> /mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_w19_ei3_mega/f01_wave19_extended_scorecard.json ===
+=== [B200 STAGE 7] Training Flagship Loop-EI3 Champion (infiloop_channel_stars r=32, 1000 steps) on F01-EI3-MEGA ===
+W1210 08:10:46.422000 2410772 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1210 08:10:46.461000 2410772 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7655.49it/s]
+=== F02-REC P3 v2 [arm_rec_infiloop_channel_stars] | steps=1000 | depth=balanced24 | trainable=789,504 | stars=True | lr=0.0001 wd=0.0 ===
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 734.33it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2216.28it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 2485.90it/s]
+  [Before] val_sft_proof={'R1': {'nll_nats': 1.10314, 'ppl': 3.0136, 'bpb': 0.50492, 'masked_tokens': 31725}, 'R2': {'nll_nats': 1.14057, 'ppl': 3.1286, 'bpb': 0.52206, 'masked_tokens': 31725}, 'R4': {'nll_nats': 1.34942, 'ppl': 3.8552, 'bpb': 0.61765, 'masked_tokens': 31725}}
+  step=   1/1000 R=4 | ce=1.5743 | gnorm=0.334 | stars=1.4255177974700928 | sup_tok=24,327 | 0.04m
+  step=  20/1000 R=4 | ce=1.1820 | gnorm=0.343 | stars=1.1430222988128662 | sup_tok=459,580 | 0.35m
+  step=  40/1000 R=4 | ce=1.2508 | gnorm=0.245 | stars=1.6362268924713135 | sup_tok=915,170 | 0.68m
+  step=  60/1000 R=4 | ce=1.2684 | gnorm=0.272 | stars=1.147862195968628 | sup_tok=1,362,852 | 1.02m
+  step=  80/1000 R=2 | ce=1.1541 | gnorm=0.058 | stars=1.0258772373199463 | sup_tok=1,846,804 | 1.35m
+  step= 100/1000 R=4 | ce=1.1277 | gnorm=0.276 | stars=0.944774866104126 | sup_tok=2,316,670 | 1.68m
+  step= 120/1000 R=2 | ce=0.9905 | gnorm=0.044 | stars=0.8835383057594299 | sup_tok=2,772,138 | 2.02m
+  step= 140/1000 R=4 | ce=0.8802 | gnorm=0.190 | stars=0.8708375096321106 | sup_tok=3,230,575 | 2.35m
+  step= 160/1000 R=2 | ce=1.0934 | gnorm=0.013 | stars=0.8302758932113647 | sup_tok=3,723,293 | 2.67m
+  step= 180/1000 R=4 | ce=1.1144 | gnorm=0.014 | stars=0.902553141117096 | sup_tok=4,196,265 | 3.03m
+  step= 200/1000 R=4 | ce=1.3469 | gnorm=0.014 | stars=0.7909572720527649 | sup_tok=4,652,815 | 3.35m
+  step= 220/1000 R=2 | ce=1.0403 | gnorm=0.004 | stars=0.8495670557022095 | sup_tok=5,110,477 | 3.69m
+  step= 240/1000 R=4 | ce=1.1414 | gnorm=0.006 | stars=0.7324607372283936 | sup_tok=5,590,927 | 4.03m
+  step= 260/1000 R=4 | ce=1.0162 | gnorm=0.003 | stars=0.7278361320495605 | sup_tok=6,030,220 | 4.37m
+  step= 280/1000 R=2 | ce=0.9104 | gnorm=0.001 | stars=0.703157901763916 | sup_tok=6,480,013 | 4.70m
+  step= 300/1000 R=4 | ce=0.9573 | gnorm=0.003 | stars=0.6845335364341736 | sup_tok=6,945,786 | 5.03m
+  step= 320/1000 R=2 | ce=1.2160 | gnorm=0.001 | stars=0.674052357673645 | sup_tok=7,406,321 | 5.37m
+  step= 340/1000 R=2 | ce=1.1427 | gnorm=0.001 | stars=0.6483247876167297 | sup_tok=7,873,927 | 5.67m
+  step= 360/1000 R=4 | ce=1.0002 | gnorm=0.002 | stars=0.6698960661888123 | sup_tok=8,361,955 | 5.98m
+  step= 380/1000 R=4 | ce=0.8877 | gnorm=0.001 | stars=0.6605913043022156 | sup_tok=8,819,227 | 6.27m
+  step= 400/1000 R=4 | ce=1.1986 | gnorm=0.002 | stars=0.6446090936660767 | sup_tok=9,283,794 | 6.56m
+  step= 420/1000 R=2 | ce=1.0905 | gnorm=0.001 | stars=0.6406602263450623 | sup_tok=9,730,064 | 6.86m
+  step= 440/1000 R=2 | ce=0.9536 | gnorm=0.001 | stars=0.6200007796287537 | sup_tok=10,208,723 | 7.15m
+  step= 460/1000 R=4 | ce=1.1017 | gnorm=0.002 | stars=0.6264654397964478 | sup_tok=10,674,419 | 7.45m
+  step= 480/1000 R=2 | ce=1.1108 | gnorm=0.001 | stars=0.6187628507614136 | sup_tok=11,155,160 | 7.74m
+  step= 500/1000 R=2 | ce=1.1401 | gnorm=0.001 | stars=0.6176201105117798 | sup_tok=11,600,929 | 8.03m
+  step= 520/1000 R=2 | ce=1.5207 | gnorm=0.001 | stars=0.6164796948432922 | sup_tok=12,057,942 | 8.31m
+  step= 540/1000 R=4 | ce=1.1507 | gnorm=0.002 | stars=0.6122980713844299 | sup_tok=12,528,871 | 8.60m
+  step= 560/1000 R=2 | ce=1.1129 | gnorm=0.001 | stars=0.6004347801208496 | sup_tok=12,994,972 | 8.93m
+  step= 580/1000 R=4 | ce=1.2568 | gnorm=0.002 | stars=0.5844842195510864 | sup_tok=13,470,478 | 9.25m
+  step= 600/1000 R=4 | ce=1.0762 | gnorm=0.003 | stars=0.6028909683227539 | sup_tok=13,919,205 | 9.56m
+  step= 620/1000 R=4 | ce=1.0441 | gnorm=0.002 | stars=0.6049813628196716 | sup_tok=14,387,564 | 9.86m
+  step= 640/1000 R=4 | ce=1.2793 | gnorm=0.004 | stars=0.5991688966751099 | sup_tok=14,849,577 | 10.18m
+  step= 660/1000 R=2 | ce=1.3016 | gnorm=0.001 | stars=0.5929972529411316 | sup_tok=15,313,531 | 10.48m
+  step= 680/1000 R=2 | ce=1.5829 | gnorm=0.001 | stars=0.6409341096878052 | sup_tok=15,826,699 | 10.77m
+  step= 700/1000 R=2 | ce=1.2158 | gnorm=0.001 | stars=0.5928272604942322 | sup_tok=16,295,791 | 11.08m
+  step= 720/1000 R=2 | ce=1.2030 | gnorm=0.001 | stars=0.5990194082260132 | sup_tok=16,771,885 | 11.38m
+  step= 740/1000 R=4 | ce=1.3055 | gnorm=0.002 | stars=0.6131213903427124 | sup_tok=17,249,329 | 11.67m
+  step= 760/1000 R=2 | ce=1.1729 | gnorm=0.001 | stars=0.5809707641601562 | sup_tok=17,707,968 | 11.97m
+  step= 780/1000 R=4 | ce=1.3686 | gnorm=0.004 | stars=0.5971474647521973 | sup_tok=18,172,616 | 12.27m
+  step= 800/1000 R=4 | ce=1.2691 | gnorm=0.002 | stars=0.576979398727417 | sup_tok=18,646,620 | 12.59m
+  step= 820/1000 R=2 | ce=0.9395 | gnorm=0.001 | stars=0.5902958512306213 | sup_tok=19,097,789 | 12.91m
+  step= 840/1000 R=2 | ce=1.1048 | gnorm=0.001 | stars=0.5787194967269897 | sup_tok=19,562,432 | 13.23m
+  step= 860/1000 R=4 | ce=1.0588 | gnorm=0.003 | stars=0.6120829582214355 | sup_tok=20,002,823 | 13.55m
+  step= 880/1000 R=2 | ce=1.1254 | gnorm=0.002 | stars=0.6108969449996948 | sup_tok=20,486,749 | 13.86m
+  step= 900/1000 R=4 | ce=1.2111 | gnorm=0.004 | stars=0.5748318433761597 | sup_tok=20,942,585 | 14.15m
+  step= 920/1000 R=4 | ce=0.9734 | gnorm=0.003 | stars=0.5752741098403931 | sup_tok=21,351,353 | 14.45m
+  step= 940/1000 R=2 | ce=0.9586 | gnorm=0.001 | stars=0.5596536993980408 | sup_tok=21,808,717 | 14.74m
+  step= 960/1000 R=2 | ce=1.2568 | gnorm=0.001 | stars=0.568088173866272 | sup_tok=22,273,100 | 15.04m
+  step= 980/1000 R=4 | ce=1.0324 | gnorm=0.006 | stars=0.5678297281265259 | sup_tok=22,760,496 | 15.32m
+  step=1000/1000 R=4 | ce=1.2513 | gnorm=0.002 | stars=0.5772136449813843 | sup_tok=23,198,859 | 15.61m
+  [After]  val_sft_proof={'R1': {'nll_nats': 1.10316, 'ppl': 3.0137, 'bpb': 0.50493, 'masked_tokens': 31725}, 'R2': {'nll_nats': 1.1027, 'ppl': 3.0123, 'bpb': 0.50472, 'masked_tokens': 31725}, 'R4': {'nll_nats': 1.10251, 'ppl': 3.0117, 'bpb': 0.50464, 'masked_tokens': 31725}}
+=== F02-REC P3 v2 [loop_ei3_infiloop_channel_stars_r32_1000s] COMPLETE (reload verified!) -> /mnt/rsi-lab/work/f02_rec_artifacts/loop_ei3_r32/loop_ei3_infiloop_channel_stars_r32_1000s ===
+W1210 08:26:59.138000 2434840 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1210 08:26:59.163000 2434840 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 8773.77it/s]
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.

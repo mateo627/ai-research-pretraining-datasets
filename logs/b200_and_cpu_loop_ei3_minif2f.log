@@ -1,0 +1,19 @@
+=== [B200] Dumping Loop-EI3 R=2 on miniF2F-v2s (244 x k=4) ===
+W1210 08:27:35.250000 2435107 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1210 08:27:35.279000 2435107 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 9584.19it/s]
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[F02 MINIF2F DUMP DONE] [Loop_EI3_R2] R=2 244x4 in 107.6s -> /mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_loop_ei3_minif2f/Loop_EI3_R2_minif2f_v2s_test.jsonl
+=== [B200] Dumping Loop-EI3 R=4 on miniF2F-v2s (244 x k=4) ===
+W1210 08:29:28.135000 2435374 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1210 08:29:28.164000 2435374 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 9300.44it/s]
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[F02 MINIF2F DUMP DONE] [Loop_EI3_R4] R=4 244x4 in 125.5s -> /mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/external_eval_loop_ei3_minif2f/Loop_EI3_R4_minif2f_v2s_test.jsonl
+=== [24 CPUs] Verifying Loop-EI3 R=2 & R=4 miniF2F-v2s in pinned Lean 4.34.1 (double-fresh + 3-axiom) ===
+  File "<stdin>", line 10
+    print(f"[LOOP-EI3 MINIF2F] {lbl}: greedy@1={res[lbl][\"greedy_hit_at_1\"]} | sampled={res[lbl][\"sampled_hit\"]} | mixed@4={res[lbl][\"observed_mixed_hit\"]}/{res[lbl][\"n\"]} ({res[lbl][\"observed_mixed_pct\"]}%) | verify={res[lbl][\"verify_sec\"]}s", flush=True)
+                                                          ^
+SyntaxError: unexpected character after line continuation character

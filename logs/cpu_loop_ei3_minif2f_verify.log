@@ -1,0 +1,27 @@
+[LOOP-EI3 MINIF2F] Loop_EI3_R2: greedy@1=36 | sampled=43 | mixed@4=51/244 (20.9%) | verify=170.9s
+[LOOP-EI3 MINIF2F] Loop_EI3_R4: greedy@1=37 | sampled=39 | mixed@4=47/244 (19.26%) | verify=172.5s
+[LOOP-EI3 MINIF2F UNION] {
+  "F01_EI3_R1": 45,
+  "Loop_EI3_R2": 51,
+  "Loop_EI3_R4": 47,
+  "union_R1_R2": 53,
+  "union_R1_R2_R4": 55,
+  "new_by_R2_only": [
+    "amc12a_2008_p2",
+    "amc12a_2017_p2",
+    "induction_sum_odd",
+    "mathd_algebra_101",
+    "mathd_algebra_104",
+    "mathd_algebra_37",
+    "mathd_algebra_67",
+    "mathd_numbertheory_149"
+  ],
+  "new_by_R4_only": [
+    "algebra_sqineq_36azm9asqle36zsq",
+    "amc12a_2017_p2",
+    "induction_sum_odd",
+    "mathd_algebra_104",
+    "mathd_algebra_123",
+    "mathd_algebra_67"
+  ]
+}

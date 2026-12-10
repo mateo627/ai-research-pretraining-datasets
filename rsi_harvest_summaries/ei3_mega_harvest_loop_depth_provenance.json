@@ -1,0 +1,20 @@
+{
+  "total_verified_proofs": 568,
+  "total_solved_theorems": 339,
+  "proofs_by_first_matching_depth": {
+    "1": 352,
+    "2": 129,
+    "4": 87
+  },
+  "proofs_found_at_depth": {
+    "1": 352,
+    "2": 313,
+    "4": 257
+  },
+  "proofs_exclusively_R1": 150,
+  "proofs_exclusively_R2_or_R4_loop": 216,
+  "proofs_shared_R1_and_loop": 202,
+  "theorems_with_R1_proof": 269,
+  "theorems_solved_ONLY_by_R2_or_R4_loop": 70,
+  "theorems_solved_ONLY_by_R4_loop": 18
+}

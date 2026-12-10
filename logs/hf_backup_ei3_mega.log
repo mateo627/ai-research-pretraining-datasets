@@ -1,0 +1,4723 @@
+[backup] Hashing native checkpoint + optimizer pair in /mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/ei3_mega_final...
+  ei3_mega/chat_template.jinja: 2,427 B  sha256=44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5
+  ei3_mega/config.json: 1,397 B  sha256=41a4cac95a2870a2af8456431fe5094ff28c5181f15eec195cb564102eade485
+  ei3_mega/f01_checkpoint_meta.json: 4,513 B  sha256=fa49df973a5949ef22f6f91ebe6438a9ffcf4b5073aab6935a5a7b5895d5c403
+  ei3_mega/generation_config.json: 139 B  sha256=8a2171a4f539ac50f25aaff3f487e5a41cac09f1459da93db307c0be7bc68e55
+  ei3_mega/model.safetensors: 3,087,467,144 B  sha256=5f2f2c7052897085be7a7bd7c29c3020ff30909353c0b9fa699d054b18232f4a
+  ei3_mega/optimizer_and_stream_state.pt: 6,177,404,991 B  sha256=8c03ceab98e42aeb38361e2e468ee1a099fd9ec508bb7f63a7affea5ff557d39
+  ei3_mega/tokenizer.json: 11,421,892 B  sha256=3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8
+  ei3_mega/tokenizer_config.json: 696 B  sha256=5f007d04324afa93876e2a484190e868136c69dfe0e1a29a1063eae583df9d32
+  ei3_mega/provenance/ei3_mega_training_summary.json: 4,724 B  sha256=a9911b27b1c2c453b862d0a6ce71deb6b61c06c0142c9e85057ad9b475cc8394
+  ei3_mega/provenance/train_f01_heavy.py: 29,382 B  sha256=186539c2b343a3ce206853d82808e7cd8024cec443b4daf51fbb20efdc61c774
+  ei3_mega/provenance/dataset_manifest.json: 3,128 B  sha256=216fd54e14a9b419d5f69032be3804d192f7454cbaa7b998933adf3a7d46b7e4
+  ei3_mega/provenance/hf_mixture_manifest.json: 1,952 B  sha256=0d131a99cc9ce8ce9352a17329a80a1279ba0f0176e6c1ec730b0acacc73b4f1
+[backup] Uploading 14 files atomically to PRIVATE Mateo627/f01-qwen25-1.5b-lean4-heavy/ei3_mega/...
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[AProcessing Files (1 / 3)      :   0%|          | 11.4MB / 9.28GB,   ???B/s  
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 87.1kB / 6.18GB            [A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 87.1kB / 6.18GB            [A[A[AProcessing Files (1 / 3)      :   0%|          | 11.5MB / 9.28GB, 1.09MB/s  
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 87.1kB / 6.18GB            [A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 87.1kB / 6.18GB            [A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 87.1kB / 6.18GB            [A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 87.1kB / 6.18GB            [A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 87.1kB / 6.18GB            [A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 87.1kB / 6.18GB            [A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 87.1kB / 6.18GB            [A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 87.1kB / 6.18GB            [A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 87.1kB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   0%|          |  606kB / 3.09GB            [A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          |  655kB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   0%|          |  606kB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   0%|          | 12.7MB / 9.28GB, 1.10MB/s  
+New Data Upload               :   0%|          | 1.17MB /  268MB,  112kB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          |  655kB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   0%|          |  606kB / 3.09GB            [A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          |  655kB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   0%|          |  606kB / 3.09GB            [A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          |  655kB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   0%|          | 1.21MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   0%|          | 13.3MB / 9.28GB, 1.13MB/s  
+New Data Upload               :   1%|          | 1.78MB /  268MB,  167kB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 1.22MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   0%|          | 3.03MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   0%|          | 15.7MB / 9.28GB, 1.35MB/s  
+New Data Upload               :   2%|▏         | 4.16MB /  268MB,  391kB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 2.93MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   0%|          | 4.24MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   0%|          | 18.6MB / 9.28GB, 1.61MB/s  
+New Data Upload               :   3%|▎         | 7.08MB /  268MB,  663kB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 5.20MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   0%|          | 6.06MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   0%|          | 22.7MB / 9.28GB, 1.98MB/s  
+New Data Upload               :   4%|▍         | 11.2MB /  268MB, 1.04MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 5.20MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   0%|          | 7.88MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   0%|          | 24.5MB / 9.28GB, 2.13MB/s  
+New Data Upload               :   5%|▍         | 13.0MB /  268MB, 1.20MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 8.04MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   0%|          | 10.9MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   0%|          | 30.4MB / 9.28GB, 2.66MB/s  
+New Data Upload               :   7%|▋         | 18.9MB /  268MB, 1.74MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 9.74MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   0%|          | 14.5MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   0%|          | 35.7MB / 9.28GB, 3.13MB/s  
+New Data Upload               :   9%|▉         | 24.2MB /  268MB, 2.22MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 11.4MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   1%|          | 17.0MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   0%|          | 39.8MB / 9.28GB, 3.49MB/s  
+New Data Upload               :  11%|█         | 28.3MB /  268MB, 2.59MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 13.1MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   1%|          | 20.6MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   0%|          | 45.2MB / 9.28GB, 3.95MB/s  
+New Data Upload               :  13%|█▎        | 33.7MB /  268MB, 3.06MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 14.9MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   1%|          | 24.2MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   1%|          | 50.5MB / 9.28GB, 4.41MB/s  
+New Data Upload               :  15%|█▍        | 39.0MB /  268MB, 3.53MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 14.9MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   1%|          | 28.5MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   1%|          | 54.7MB / 9.28GB, 4.76MB/s  
+New Data Upload               :  16%|█▌        | 43.2MB /  268MB, 3.89MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 16.6MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   1%|          | 32.1MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   1%|          | 60.1MB / 9.28GB, 5.21MB/s  
+New Data Upload               :  18%|█▊        | 48.6MB /  268MB, 4.35MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 18.3MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   1%|          | 35.7MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   1%|          | 65.4MB / 9.28GB, 5.66MB/s  
+New Data Upload               :  20%|██        | 53.9MB /  268MB, 4.80MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 20.0MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   1%|▏         | 39.4MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   1%|          | 70.8MB / 9.28GB, 6.10MB/s  
+New Data Upload               :  22%|██▏       | 59.3MB /  268MB, 5.24MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 21.7MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   1%|▏         | 41.2MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   1%|          | 74.3MB / 9.28GB, 6.36MB/s  
+New Data Upload               :  23%|██▎       | 62.8MB /  268MB, 5.52MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 23.4MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   1%|▏         | 44.8MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   1%|          | 79.6MB / 9.28GB, 6.79MB/s  
+New Data Upload               :  25%|██▌       | 68.1MB /  268MB, 5.96MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 25.1MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 46.6MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   1%|          | 83.1MB / 9.28GB, 7.05MB/s  
+New Data Upload               :  27%|██▋       | 71.6MB /  268MB, 6.22MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 26.8MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 50.3MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   1%|          | 88.5MB / 9.28GB, 7.47MB/s  
+New Data Upload               :  29%|██▊       | 77.0MB /  268MB, 6.65MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 29.1MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 53.9MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   1%|          | 94.4MB / 9.28GB, 7.94MB/s  
+New Data Upload               :  31%|███       | 82.9MB /  268MB, 7.13MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   0%|          | 30.8MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 55.7MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   1%|          | 97.9MB / 9.28GB, 8.19MB/s  
+New Data Upload               :  32%|███▏      | 86.4MB /  268MB, 7.38MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   1%|          | 32.5MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 60.0MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   1%|          |  104MB / 9.28GB, 8.65MB/s  
+New Data Upload               :  34%|███▍      | 92.3MB /  268MB, 7.85MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   1%|          | 34.2MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 63.6MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   1%|          |  109MB / 9.28GB, 9.05MB/s  
+New Data Upload               :  36%|███▋      | 97.7MB /  268MB, 8.26MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   1%|          | 35.9MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 66.0MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   1%|          |  113MB / 9.28GB, 9.34MB/s  
+New Data Upload               :  38%|███▊      |  102MB /  268MB, 8.56MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   1%|          | 38.1MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 67.1MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   1%|▏         |  117MB / 9.28GB, 9.55MB/s  
+New Data Upload               :  39%|███▉      |  105MB /  268MB, 8.78MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   1%|          | 39.8MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 67.1MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   1%|▏         |  118MB / 9.28GB, 9.62MB/s  
+New Data Upload               :  40%|███▉      |  107MB /  268MB, 8.85MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   1%|          | 45.4MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 67.1MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   1%|▏         |  124MB / 9.28GB, 10.0MB/s  
+New Data Upload               :  34%|███▎      |  112MB /  335MB, 9.27MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   1%|          | 49.3MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 67.1MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   1%|▏         |  128MB / 9.28GB, 10.3MB/s  
+New Data Upload               :  35%|███▍      |  116MB /  335MB, 9.54MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   1%|          | 56.0MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 67.1MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   1%|▏         |  135MB / 9.28GB, 10.8MB/s  
+New Data Upload               :  37%|███▋      |  123MB /  335MB, 10.0MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   1%|          | 58.9MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 67.1MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   1%|▏         |  137MB / 9.28GB, 11.0MB/s  
+New Data Upload               :  38%|███▊      |  126MB /  335MB, 10.2MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   1%|          | 62.2MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 67.1MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   2%|▏         |  141MB / 9.28GB, 11.1MB/s  
+New Data Upload               :  39%|███▊      |  129MB /  335MB, 10.4MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   1%|          | 66.7MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 67.1MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   2%|▏         |  145MB / 9.28GB, 11.4MB/s  
+New Data Upload               :  40%|███▉      |  134MB /  335MB, 10.7MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   1%|          | 71.7MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 67.1MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   2%|▏         |  150MB / 9.28GB, 11.8MB/s  
+New Data Upload               :  34%|███▍      |  139MB /  402MB, 11.1MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   1%|          | 75.7MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 67.1MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   2%|▏         |  154MB / 9.28GB, 12.0MB/s  
+New Data Upload               :  35%|███▌      |  143MB /  402MB, 11.3MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   1%|▏         | 80.7MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 67.1MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   2%|▏         |  159MB / 9.28GB, 12.4MB/s  
+New Data Upload               :  37%|███▋      |  148MB /  402MB, 11.7MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   1%|▏         | 86.8MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 67.1MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   2%|▏         |  165MB / 9.28GB, 12.8MB/s  
+New Data Upload               :  38%|███▊      |  154MB /  402MB, 12.1MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   1%|▏         | 91.3MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 67.7MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   2%|▏         |  170MB / 9.28GB, 13.1MB/s  
+New Data Upload               :  34%|███▍      |  159MB /  469MB, 12.4MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   2%|▏         | 97.5MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 67.7MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   2%|▏         |  177MB / 9.28GB, 13.6MB/s  
+New Data Upload               :  35%|███▌      |  165MB /  469MB, 12.9MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   2%|▏         |  102MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 67.7MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   2%|▏         |  181MB / 9.28GB, 13.8MB/s  
+New Data Upload               :  32%|███▏      |  170MB /  536MB, 13.1MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   2%|▏         |  108MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 68.3MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   2%|▏         |  188MB / 9.28GB, 14.3MB/s  
+New Data Upload               :  33%|███▎      |  176MB /  536MB, 13.6MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   2%|▏         |  111MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 69.5MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   2%|▏         |  192MB / 9.28GB, 14.5MB/s  
+New Data Upload               :  34%|███▎      |  180MB /  536MB, 13.8MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   2%|▏         |  115MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 70.1MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   2%|▏         |  197MB / 9.28GB, 14.8MB/s  
+New Data Upload               :  35%|███▍      |  185MB /  536MB, 14.2MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   2%|▏         |  119MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 73.2MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   2%|▏         |  203MB / 9.28GB, 15.3MB/s  
+New Data Upload               :  36%|███▌      |  192MB /  536MB, 14.6MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   2%|▏         |  125MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 73.2MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   2%|▏         |  210MB / 9.28GB, 15.7MB/s  
+New Data Upload               :  33%|███▎      |  198MB /  603MB, 15.0MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   2%|▏         |  132MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   2%|▏         | 76.8MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   2%|▏         |  220MB / 9.28GB, 16.4MB/s  
+New Data Upload               :  35%|███▍      |  209MB /  603MB, 15.8MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   2%|▏         |  141MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   3%|▎         | 80.5MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   3%|▎         |  233MB / 9.28GB, 17.4MB/s  
+New Data Upload               :  37%|███▋      |  221MB /  603MB, 16.7MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   2%|▏         |  146MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   3%|▎         | 83.5MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   3%|▎         |  241MB / 9.28GB, 17.9MB/s  
+New Data Upload               :  38%|███▊      |  230MB /  603MB, 17.3MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   2%|▏         |  153MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   3%|▎         | 87.2MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   3%|▎         |  252MB / 9.28GB, 18.7MB/s  
+New Data Upload               :  40%|███▉      |  241MB /  603MB, 18.1MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   3%|▎         |  159MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   3%|▎         | 90.9MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   3%|▎         |  261MB / 9.28GB, 19.3MB/s  
+New Data Upload               :  41%|████▏     |  250MB /  603MB, 18.7MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   3%|▎         |  162MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   3%|▎         | 93.3MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   3%|▎         |  267MB / 9.28GB, 19.7MB/s  
+New Data Upload               :  42%|████▏     |  255MB /  603MB, 19.0MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   3%|▎         |  166MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   3%|▎         |  101MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   3%|▎         |  278MB / 9.28GB, 20.5MB/s  
+New Data Upload               :  40%|███▉      |  267MB /  671MB, 19.8MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   3%|▎         |  171MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   3%|▎         |  106MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   3%|▎         |  288MB / 9.28GB, 21.1MB/s  
+New Data Upload               :  41%|████      |  277MB /  671MB, 20.5MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   3%|▎         |  175MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   4%|▎         |  115MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   3%|▎         |  302MB / 9.28GB, 22.1MB/s  
+New Data Upload               :  43%|████▎     |  289MB /  671MB, 21.4MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   3%|▎         |  184MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   4%|▍         |  121MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   3%|▎         |  317MB / 9.28GB, 23.2MB/s  
+New Data Upload               :  38%|███▊      |  304MB /  805MB, 22.5MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   3%|▎         |  193MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   4%|▍         |  130MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   4%|▎         |  334MB / 9.28GB, 24.3MB/s  
+New Data Upload               :  40%|███▉      |  321MB /  805MB, 23.7MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   3%|▎         |  200MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   4%|▍         |  135MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   4%|▎         |  346MB / 9.28GB, 25.2MB/s  
+New Data Upload               :  41%|████▏     |  334MB /  805MB, 24.5MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   3%|▎         |  208MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   5%|▍         |  142MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   4%|▍         |  361MB / 9.28GB, 26.3MB/s  
+New Data Upload               :  43%|████▎     |  349MB /  805MB, 25.6MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   4%|▎         |  218MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   5%|▍         |  147MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   4%|▍         |  376MB / 9.28GB, 27.3MB/s  
+New Data Upload               :  45%|████▌     |  364MB /  805MB, 26.6MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   4%|▎         |  227MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   5%|▍         |  152MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   4%|▍         |  391MB / 9.28GB, 28.3MB/s  
+New Data Upload               :  47%|████▋     |  379MB /  805MB, 27.7MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   4%|▍         |  234MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   5%|▌         |  161MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   4%|▍         |  406MB / 9.28GB, 29.3MB/s  
+New Data Upload               :  45%|████▌     |  393MB /  872MB, 28.7MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   4%|▍         |  240MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   6%|▌         |  173MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   5%|▍         |  425MB / 9.28GB, 30.7MB/s  
+New Data Upload               :  44%|████▍     |  411MB /  939MB, 29.9MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   4%|▍         |  250MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   6%|▌         |  179MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   5%|▍         |  440MB / 9.28GB, 31.7MB/s  
+New Data Upload               :  45%|████▌     |  426MB /  939MB, 30.9MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   4%|▍         |  258MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   6%|▌         |  187MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   5%|▍         |  457MB / 9.28GB, 32.9MB/s  
+New Data Upload               :  44%|████▍     |  443MB / 1.01GB, 32.1MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   4%|▍         |  266MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   6%|▋         |  200MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   5%|▌         |  478MB / 9.28GB, 34.3MB/s  
+New Data Upload               :  46%|████▌     |  464MB / 1.01GB, 33.5MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   4%|▍         |  276MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   7%|▋         |  205MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   5%|▌         |  492MB / 9.28GB, 35.2MB/s  
+New Data Upload               :  48%|████▊     |  478MB / 1.01GB, 34.4MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   5%|▍         |  285MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   7%|▋         |  214MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   5%|▌         |  510MB / 9.28GB, 36.4MB/s  
+New Data Upload               :  49%|████▉     |  496MB / 1.01GB, 35.7MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   5%|▍         |  292MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   7%|▋         |  223MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   6%|▌         |  527MB / 9.28GB, 37.5MB/s  
+New Data Upload               :  51%|█████     |  513MB / 1.01GB, 36.8MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   5%|▍         |  302MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   7%|▋         |  228MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   6%|▌         |  542MB / 9.28GB, 38.5MB/s  
+New Data Upload               :  49%|████▉     |  528MB / 1.07GB, 37.7MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   5%|▌         |  312MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   8%|▊         |  237MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   6%|▌         |  561MB / 9.28GB, 39.7MB/s  
+New Data Upload               :  51%|█████     |  547MB / 1.07GB, 39.0MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   5%|▌         |  323MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   8%|▊         |  250MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   6%|▋         |  584MB / 9.28GB, 41.3MB/s  
+New Data Upload               :  53%|█████▎    |  569MB / 1.07GB, 40.5MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   5%|▌         |  334MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   8%|▊         |  255MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   6%|▋         |  600MB / 9.28GB, 42.3MB/s  
+New Data Upload               :  55%|█████▍    |  586MB / 1.07GB, 41.5MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   6%|▌         |  344MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   8%|▊         |  260MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   7%|▋         |  615MB / 9.28GB, 43.2MB/s  
+New Data Upload               :  56%|█████▌    |  601MB / 1.07GB, 42.4MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   6%|▌         |  353MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   9%|▊         |  265MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   7%|▋         |  630MB / 9.28GB, 44.0MB/s  
+New Data Upload               :  57%|█████▋    |  615MB / 1.07GB, 43.3MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   6%|▌         |  370MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   9%|▉         |  272MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   7%|▋         |  653MB / 9.28GB, 45.6MB/s  
+New Data Upload               :  60%|█████▉    |  639MB / 1.07GB, 44.9MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   6%|▌         |  376MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   9%|▉         |  282MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   7%|▋         |  669MB / 9.28GB, 46.5MB/s  
+New Data Upload               :  57%|█████▋    |  655MB / 1.14GB, 45.8MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   6%|▌         |  385MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:   9%|▉         |  291MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   7%|▋         |  688MB / 9.28GB, 47.7MB/s  
+New Data Upload               :  59%|█████▉    |  674MB / 1.14GB, 47.0MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   6%|▋         |  397MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  10%|▉         |  300MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   8%|▊         |  708MB / 9.28GB, 48.9MB/s  
+New Data Upload               :  61%|██████    |  694MB / 1.14GB, 48.2MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   7%|▋         |  405MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  10%|█         |  309MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   8%|▊         |  726MB / 9.28GB, 50.0MB/s  
+New Data Upload               :  59%|█████▉    |  712MB / 1.21GB, 49.3MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   7%|▋         |  416MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  10%|█         |  319MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   8%|▊         |  746MB / 9.28GB, 51.2MB/s  
+New Data Upload               :  61%|██████    |  732MB / 1.21GB, 50.6MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   7%|▋         |  423MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  11%|█         |  328MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   8%|▊         |  762MB / 9.28GB, 52.1MB/s  
+New Data Upload               :  62%|██████▏   |  748MB / 1.21GB, 51.4MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   7%|▋         |  438MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  11%|█         |  338MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   8%|▊         |  788MB / 9.28GB, 53.8MB/s  
+New Data Upload               :  61%|██████    |  774MB / 1.27GB, 53.1MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   7%|▋         |  450MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  11%|█▏        |  350MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   9%|▉         |  812MB / 9.28GB, 55.3MB/s  
+New Data Upload               :  60%|█████▉    |  798MB / 1.34GB, 54.7MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   8%|▊         |  467MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  12%|█▏        |  362MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   9%|▉         |  840MB / 9.28GB, 57.2MB/s  
+New Data Upload               :  62%|██████▏   |  826MB / 1.34GB, 56.5MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   8%|▊         |  478MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  12%|█▏        |  373MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :   9%|▉         |  862MB / 9.28GB, 58.5MB/s  
+New Data Upload               :  63%|██████▎   |  848MB / 1.34GB, 57.8MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   8%|▊         |  494MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  12%|█▏        |  384MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  10%|▉         |  889MB / 9.28GB, 60.2MB/s  
+New Data Upload               :  65%|██████▌   |  875MB / 1.34GB, 59.5MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   8%|▊         |  506MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  13%|█▎        |  397MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  10%|▉         |  914MB / 9.28GB, 61.7MB/s  
+New Data Upload               :  61%|██████    |  900MB / 1.48GB, 61.1MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   8%|▊         |  515MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  13%|█▎        |  407MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  10%|█         |  933MB / 9.28GB, 62.7MB/s  
+New Data Upload               :  62%|██████▏   |  919MB / 1.48GB, 62.1MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   9%|▊         |  531MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  14%|█▎        |  421MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  10%|█         |  963MB / 9.28GB, 64.7MB/s  
+New Data Upload               :  64%|██████▍   |  949MB / 1.48GB, 64.0MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   9%|▊         |  540MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  14%|█▍        |  439MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  11%|█         |  990MB / 9.28GB, 66.3MB/s  
+New Data Upload               :  66%|██████▌   |  976MB / 1.48GB, 65.7MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   9%|▉         |  550MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  15%|█▍        |  455MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  11%|█         | 1.02GB / 9.28GB, 67.9MB/s  
+New Data Upload               :  62%|██████▏   | 1.00GB / 1.61GB, 67.3MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   9%|▉         |  562MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  15%|█▌        |  468MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  11%|█         | 1.04GB / 9.28GB, 69.4MB/s  
+New Data Upload               :  64%|██████▍   | 1.03GB / 1.61GB, 68.7MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   9%|▉         |  573MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  16%|█▌        |  488MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  12%|█▏        | 1.07GB / 9.28GB, 71.3MB/s  
+New Data Upload               :  66%|██████▌   | 1.06GB / 1.61GB, 70.7MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:   9%|▉         |  584MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  16%|█▋        |  505MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  12%|█▏        | 1.10GB / 9.28GB, 72.9MB/s  
+New Data Upload               :  65%|██████▍   | 1.09GB / 1.68GB, 72.3MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  10%|▉         |  592MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  17%|█▋        |  521MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  12%|█▏        | 1.12GB / 9.28GB, 74.2MB/s  
+New Data Upload               :  64%|██████▎   | 1.11GB / 1.74GB, 73.6MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  10%|▉         |  598MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  17%|█▋        |  535MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  12%|█▏        | 1.14GB / 9.28GB, 75.2MB/s  
+New Data Upload               :  65%|██████▍   | 1.13GB / 1.74GB, 74.6MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  10%|▉         |  608MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  18%|█▊        |  552MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  13%|█▎        | 1.17GB / 9.28GB, 76.8MB/s  
+New Data Upload               :  66%|██████▋   | 1.16GB / 1.74GB, 76.2MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  10%|▉         |  615MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  18%|█▊        |  570MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  13%|█▎        | 1.20GB / 9.28GB, 78.1MB/s  
+New Data Upload               :  68%|██████▊   | 1.18GB / 1.74GB, 77.5MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  10%|█         |  625MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  19%|█▉        |  581MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  13%|█▎        | 1.22GB / 9.28GB, 79.2MB/s  
+New Data Upload               :  66%|██████▋   | 1.20GB / 1.81GB, 78.6MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  10%|█         |  632MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  19%|█▉        |  597MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  13%|█▎        | 1.24GB / 9.28GB, 80.4MB/s  
+New Data Upload               :  68%|██████▊   | 1.23GB / 1.81GB, 79.8MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  10%|█         |  636MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  20%|█▉        |  611MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  14%|█▎        | 1.26GB / 9.28GB, 81.2MB/s  
+New Data Upload               :  69%|██████▊   | 1.24GB / 1.81GB, 80.6MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  10%|█         |  642MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  20%|██        |  623MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  14%|█▍        | 1.28GB / 9.28GB, 82.0MB/s  
+New Data Upload               :  67%|██████▋   | 1.26GB / 1.88GB, 81.4MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  10%|█         |  645MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  21%|██        |  640MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  14%|█▍        | 1.30GB / 9.28GB, 82.9MB/s  
+New Data Upload               :  68%|██████▊   | 1.28GB / 1.88GB, 82.4MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  11%|█         |  652MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  21%|██▏       |  658MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  14%|█▍        | 1.32GB / 9.28GB, 84.2MB/s  
+New Data Upload               :  67%|██████▋   | 1.31GB / 1.94GB, 83.6MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  11%|█         |  662MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  22%|██▏       |  678MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  15%|█▍        | 1.35GB / 9.28GB, 85.9MB/s  
+New Data Upload               :  69%|██████▉   | 1.34GB / 1.94GB, 85.4MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  11%|█         |  673MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  23%|██▎       |  697MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  15%|█▍        | 1.38GB / 9.28GB, 87.6MB/s  
+New Data Upload               :  68%|██████▊   | 1.37GB / 2.01GB, 87.1MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  11%|█         |  681MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  23%|██▎       |  710MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  15%|█▌        | 1.40GB / 9.28GB, 88.6MB/s  
+New Data Upload               :  69%|██████▉   | 1.39GB / 2.01GB, 88.0MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  11%|█▏        |  696MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  24%|██▎       |  728MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  15%|█▌        | 1.44GB / 9.28GB, 90.5MB/s  
+New Data Upload               :  68%|██████▊   | 1.42GB / 2.08GB, 90.0MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  11%|█▏        |  707MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  24%|██▍       |  744MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  16%|█▌        | 1.46GB / 9.28GB, 91.9MB/s  
+New Data Upload               :  70%|██████▉   | 1.45GB / 2.08GB, 91.4MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  12%|█▏        |  723MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  25%|██▍       |  759MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  16%|█▌        | 1.49GB / 9.28GB, 93.6MB/s  
+New Data Upload               :  71%|███████   | 1.48GB / 2.08GB, 93.1MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  12%|█▏        |  740MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  25%|██▌       |  775MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  16%|█▋        | 1.53GB / 9.28GB, 95.5MB/s  
+New Data Upload               :  73%|███████▎  | 1.51GB / 2.08GB, 95.0MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  12%|█▏        |  753MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  26%|██▌       |  790MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  17%|█▋        | 1.56GB / 9.28GB, 97.0MB/s  
+New Data Upload               :  70%|██████▉   | 1.54GB / 2.21GB, 96.5MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  12%|█▏        |  767MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  26%|██▌       |  806MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  17%|█▋        | 1.58GB / 9.28GB, 98.5MB/s  
+New Data Upload               :  71%|███████   | 1.57GB / 2.21GB, 98.0MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  13%|█▎        |  780MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  26%|██▋       |  817MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  17%|█▋        | 1.61GB / 9.28GB, 99.6MB/s  
+New Data Upload               :  72%|███████▏  | 1.59GB / 2.21GB, 99.1MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  13%|█▎        |  793MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  27%|██▋       |  834MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  18%|█▊        | 1.64GB / 9.28GB,  101MB/s  
+New Data Upload               :  69%|██████▉   | 1.62GB / 2.35GB,  101MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  13%|█▎        |  814MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  27%|██▋       |  845MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  18%|█▊        | 1.67GB / 9.28GB,  103MB/s  
+New Data Upload               :  71%|███████   | 1.66GB / 2.35GB,  102MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  14%|█▎        |  837MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  28%|██▊       |  854MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  18%|█▊        | 1.70GB / 9.28GB,  105MB/s  
+New Data Upload               :  72%|███████▏  | 1.69GB / 2.35GB,  104MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  14%|█▍        |  860MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  28%|██▊       |  866MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  19%|█▊        | 1.74GB / 9.28GB,  107MB/s  
+New Data Upload               :  71%|███████▏  | 1.72GB / 2.41GB,  106MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  14%|█▍        |  871MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  29%|██▊       |  881MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  19%|█▉        | 1.76GB / 9.28GB,  108MB/s  
+New Data Upload               :  72%|███████▏  | 1.75GB / 2.41GB,  107MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  14%|█▍        |  891MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  29%|██▉       |  890MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  19%|█▉        | 1.79GB / 9.28GB,  109MB/s  
+New Data Upload               :  72%|███████▏  | 1.78GB / 2.48GB,  109MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  15%|█▍        |  917MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  29%|██▉       |  901MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  20%|█▉        | 1.83GB / 9.28GB,  111MB/s  
+New Data Upload               :  73%|███████▎  | 1.82GB / 2.48GB,  111MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  15%|█▌        |  942MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  30%|██▉       |  912MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  20%|██        | 1.87GB / 9.28GB,  113MB/s  
+New Data Upload               :  73%|███████▎  | 1.85GB / 2.55GB,  113MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  16%|█▌        |  972MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  30%|██▉       |  918MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  21%|██        | 1.90GB / 9.28GB,  115MB/s  
+New Data Upload               :  72%|███████▏  | 1.89GB / 2.62GB,  115MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  16%|█▌        |  990MB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  30%|███       |  932MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  21%|██        | 1.93GB / 9.28GB,  117MB/s  
+New Data Upload               :  73%|███████▎  | 1.92GB / 2.62GB,  116MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  16%|█▋        | 1.01GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  31%|███       |  943MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  21%|██        | 1.97GB / 9.28GB,  118MB/s  
+New Data Upload               :  73%|███████▎  | 1.95GB / 2.68GB,  118MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  17%|█▋        | 1.03GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  31%|███       |  956MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  22%|██▏       | 2.00GB / 9.28GB,  120MB/s  
+New Data Upload               :  74%|███████▍  | 1.99GB / 2.68GB,  120MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  17%|█▋        | 1.05GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  31%|███▏      |  972MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  22%|██▏       | 2.04GB / 9.28GB,  122MB/s  
+New Data Upload               :  75%|███████▌  | 2.02GB / 2.68GB,  121MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  17%|█▋        | 1.08GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  32%|███▏      |  981MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  22%|██▏       | 2.07GB / 9.28GB,  124MB/s  
+New Data Upload               :  75%|███████▍  | 2.06GB / 2.75GB,  123MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  18%|█▊        | 1.10GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  32%|███▏      |  995MB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  23%|██▎       | 2.11GB / 9.28GB,  125MB/s  
+New Data Upload               :  76%|███████▌  | 2.09GB / 2.75GB,  125MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  18%|█▊        | 1.12GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  32%|███▏      | 1.00GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  23%|██▎       | 2.14GB / 9.28GB,  127MB/s  
+New Data Upload               :  75%|███████▌  | 2.12GB / 2.82GB,  126MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  19%|█▊        | 1.14GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  33%|███▎      | 1.02GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  23%|██▎       | 2.18GB / 9.28GB,  129MB/s  
+New Data Upload               :  77%|███████▋  | 2.16GB / 2.82GB,  128MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  19%|█▉        | 1.17GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  34%|███▎      | 1.04GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  24%|██▍       | 2.22GB / 9.28GB,  131MB/s  
+New Data Upload               :  75%|███████▍  | 2.20GB / 2.95GB,  130MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  19%|█▉        | 1.19GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  34%|███▍      | 1.05GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  24%|██▍       | 2.26GB / 9.28GB,  133MB/s  
+New Data Upload               :  76%|███████▌  | 2.24GB / 2.95GB,  132MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  20%|█▉        | 1.21GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  35%|███▍      | 1.07GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  25%|██▍       | 2.29GB / 9.28GB,  134MB/s  
+New Data Upload               :  75%|███████▌  | 2.28GB / 3.02GB,  134MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  20%|█▉        | 1.22GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  35%|███▌      | 1.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  25%|██▌       | 2.33GB / 9.28GB,  136MB/s  
+New Data Upload               :  77%|███████▋  | 2.31GB / 3.02GB,  135MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  20%|██        | 1.24GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  36%|███▌      | 1.11GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  25%|██▌       | 2.36GB / 9.28GB,  138MB/s  
+New Data Upload               :  76%|███████▌  | 2.35GB / 3.08GB,  137MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  20%|██        | 1.26GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  36%|███▋      | 1.12GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  26%|██▌       | 2.39GB / 9.28GB,  139MB/s  
+New Data Upload               :  77%|███████▋  | 2.38GB / 3.08GB,  139MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  21%|██        | 1.27GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  37%|███▋      | 1.14GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  26%|██▌       | 2.42GB / 9.28GB,  140MB/s  
+New Data Upload               :  78%|███████▊  | 2.41GB / 3.08GB,  140MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  21%|██        | 1.28GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  38%|███▊      | 1.16GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  26%|██▋       | 2.45GB / 9.28GB,  142MB/s  
+New Data Upload               :  77%|███████▋  | 2.44GB / 3.15GB,  141MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  21%|██        | 1.30GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  38%|███▊      | 1.18GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  27%|██▋       | 2.49GB / 9.28GB,  144MB/s  
+New Data Upload               :  77%|███████▋  | 2.48GB / 3.22GB,  143MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  21%|██▏       | 1.32GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  39%|███▊      | 1.20GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  27%|██▋       | 2.52GB / 9.28GB,  145MB/s  
+New Data Upload               :  78%|███████▊  | 2.51GB / 3.22GB,  144MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  22%|██▏       | 1.33GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  39%|███▉      | 1.22GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  28%|██▊       | 2.56GB / 9.28GB,  146MB/s  
+New Data Upload               :  79%|███████▉  | 2.55GB / 3.22GB,  146MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  22%|██▏       | 1.35GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  40%|████      | 1.24GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  28%|██▊       | 2.60GB / 9.28GB,  148MB/s  
+New Data Upload               :  79%|███████▊  | 2.58GB / 3.29GB,  148MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  22%|██▏       | 1.36GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  41%|████      | 1.26GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  28%|██▊       | 2.64GB / 9.28GB,  150MB/s  
+New Data Upload               :  80%|███████▉  | 2.62GB / 3.29GB,  150MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  22%|██▏       | 1.38GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  42%|████▏     | 1.28GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  29%|██▉       | 2.67GB / 9.28GB,  151MB/s  
+New Data Upload               :  81%|████████  | 2.66GB / 3.29GB,  151MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  23%|██▎       | 1.39GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  42%|████▏     | 1.30GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  29%|██▉       | 2.71GB / 9.28GB,  153MB/s  
+New Data Upload               :  80%|████████  | 2.69GB / 3.35GB,  153MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  23%|██▎       | 1.41GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  43%|████▎     | 1.32GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  30%|██▉       | 2.74GB / 9.28GB,  155MB/s  
+New Data Upload               :  80%|███████▉  | 2.73GB / 3.42GB,  154MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  23%|██▎       | 1.43GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  43%|████▎     | 1.34GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  30%|██▉       | 2.78GB / 9.28GB,  156MB/s  
+New Data Upload               :  81%|████████  | 2.76GB / 3.42GB,  156MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  23%|██▎       | 1.44GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  44%|████▍     | 1.36GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  30%|███       | 2.81GB / 9.28GB,  157MB/s  
+New Data Upload               :  80%|████████  | 2.79GB / 3.49GB,  157MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  24%|██▎       | 1.46GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  45%|████▍     | 1.38GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  31%|███       | 2.85GB / 9.28GB,  159MB/s  
+New Data Upload               :  81%|████████▏ | 2.84GB / 3.49GB,  159MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  24%|██▍       | 1.48GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  45%|████▌     | 1.40GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  31%|███       | 2.89GB / 9.28GB,  161MB/s  
+New Data Upload               :  81%|████████  | 2.88GB / 3.55GB,  160MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  24%|██▍       | 1.50GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  46%|████▌     | 1.41GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  32%|███▏      | 2.92GB / 9.28GB,  162MB/s  
+New Data Upload               :  82%|████████▏ | 2.91GB / 3.55GB,  162MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  25%|██▍       | 1.52GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  46%|████▋     | 1.43GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  32%|███▏      | 2.97GB / 9.28GB,  164MB/s  
+New Data Upload               :  82%|████████▏ | 2.95GB / 3.62GB,  164MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  25%|██▍       | 1.53GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  47%|████▋     | 1.45GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  32%|███▏      | 3.00GB / 9.28GB,  165MB/s  
+New Data Upload               :  81%|████████  | 2.98GB / 3.69GB,  165MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  25%|██▌       | 1.56GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  48%|████▊     | 1.47GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  33%|███▎      | 3.04GB / 9.28GB,  167MB/s  
+New Data Upload               :  82%|████████▏ | 3.02GB / 3.69GB,  166MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  26%|██▌       | 1.59GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  48%|████▊     | 1.48GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  33%|███▎      | 3.08GB / 9.28GB,  169MB/s  
+New Data Upload               :  83%|████████▎ | 3.07GB / 3.69GB,  168MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  26%|██▌       | 1.61GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  49%|████▊     | 1.50GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  34%|███▎      | 3.12GB / 9.28GB,  171MB/s  
+New Data Upload               :  83%|████████▎ | 3.11GB / 3.76GB,  170MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  26%|██▌       | 1.62GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  49%|████▉     | 1.52GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  34%|███▍      | 3.15GB / 9.28GB,  172MB/s  
+New Data Upload               :  82%|████████▏ | 3.14GB / 3.82GB,  171MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  27%|██▋       | 1.64GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  50%|████▉     | 1.54GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  34%|███▍      | 3.19GB / 9.28GB,  173MB/s  
+New Data Upload               :  82%|████████▏ | 3.18GB / 3.89GB,  173MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  27%|██▋       | 1.66GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  50%|█████     | 1.56GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  35%|███▍      | 3.23GB / 9.28GB,  175MB/s  
+New Data Upload               :  83%|████████▎ | 3.22GB / 3.89GB,  175MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  27%|██▋       | 1.68GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  51%|█████     | 1.57GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  35%|███▌      | 3.27GB / 9.28GB,  176MB/s  
+New Data Upload               :  84%|████████▎ | 3.25GB / 3.89GB,  176MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  28%|██▊       | 1.71GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  52%|█████▏    | 1.60GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  36%|███▌      | 3.32GB / 9.28GB,  179MB/s  
+New Data Upload               :  85%|████████▍ | 3.31GB / 3.89GB,  179MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  28%|██▊       | 1.73GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  52%|█████▏    | 1.61GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  36%|███▌      | 3.36GB / 9.28GB,  180MB/s  
+New Data Upload               :  84%|████████▍ | 3.34GB / 3.96GB,  180MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  28%|██▊       | 1.75GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  53%|█████▎    | 1.63GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  37%|███▋      | 3.40GB / 9.28GB,  182MB/s  
+New Data Upload               :  84%|████████▍ | 3.38GB / 4.02GB,  182MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  29%|██▊       | 1.77GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  54%|█████▎    | 1.65GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  37%|███▋      | 3.43GB / 9.28GB,  184MB/s  
+New Data Upload               :  85%|████████▌ | 3.42GB / 4.02GB,  183MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  29%|██▉       | 1.79GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  54%|█████▍    | 1.67GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  37%|███▋      | 3.47GB / 9.28GB,  185MB/s  
+New Data Upload               :  84%|████████▍ | 3.46GB / 4.09GB,  185MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  29%|██▉       | 1.81GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  55%|█████▍    | 1.69GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  38%|███▊      | 3.52GB / 9.28GB,  187MB/s  
+New Data Upload               :  86%|████████▌ | 3.50GB / 4.09GB,  187MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  30%|██▉       | 1.83GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  56%|█████▌    | 1.71GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  38%|███▊      | 3.56GB / 9.28GB,  189MB/s  
+New Data Upload               :  87%|████████▋ | 3.54GB / 4.09GB,  188MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  30%|██▉       | 1.85GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  56%|█████▌    | 1.73GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  39%|███▊      | 3.59GB / 9.28GB,  189MB/s  
+New Data Upload               :  86%|████████▌ | 3.58GB / 4.16GB,  189MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  30%|███       | 1.87GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  57%|█████▋    | 1.75GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  39%|███▉      | 3.63GB / 9.28GB,  191MB/s  
+New Data Upload               :  86%|████████▌ | 3.62GB / 4.22GB,  191MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  31%|███       | 1.89GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  57%|█████▋    | 1.76GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  40%|███▉      | 3.67GB / 9.28GB,  192MB/s  
+New Data Upload               :  86%|████████▋ | 3.65GB / 4.22GB,  192MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  31%|███       | 1.91GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  58%|█████▊    | 1.78GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  40%|███▉      | 3.70GB / 9.28GB,  194MB/s  
+New Data Upload               :  87%|████████▋ | 3.69GB / 4.22GB,  193MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  31%|███▏      | 1.94GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  58%|█████▊    | 1.80GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  40%|████      | 3.75GB / 9.28GB,  196MB/s  
+New Data Upload               :  87%|████████▋ | 3.74GB / 4.29GB,  195MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  32%|███▏      | 1.96GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  59%|█████▉    | 1.82GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  41%|████      | 3.79GB / 9.28GB,  197MB/s  
+New Data Upload               :  88%|████████▊ | 3.77GB / 4.29GB,  197MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  32%|███▏      | 1.98GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  59%|█████▉    | 1.83GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  41%|████      | 3.82GB / 9.28GB,  198MB/s  
+New Data Upload               :  86%|████████▌ | 3.80GB / 4.43GB,  197MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  32%|███▏      | 2.00GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  60%|█████▉    | 1.84GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  42%|████▏     | 3.85GB / 9.28GB,  199MB/s  
+New Data Upload               :  87%|████████▋ | 3.84GB / 4.43GB,  198MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  33%|███▎      | 2.02GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  60%|█████▉    | 1.85GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  42%|████▏     | 3.88GB / 9.28GB,  199MB/s  
+New Data Upload               :  87%|████████▋ | 3.87GB / 4.43GB,  199MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  33%|███▎      | 2.04GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  61%|██████    | 1.87GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  42%|████▏     | 3.92GB / 9.28GB,  201MB/s  
+New Data Upload               :  87%|████████▋ | 3.90GB / 4.49GB,  200MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  33%|███▎      | 2.06GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  61%|██████    | 1.89GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  43%|████▎     | 3.96GB / 9.28GB,  202MB/s  
+New Data Upload               :  88%|████████▊ | 3.94GB / 4.49GB,  202MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  34%|███▎      | 2.08GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  62%|██████▏   | 1.90GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  43%|████▎     | 3.99GB / 9.28GB,  203MB/s  
+New Data Upload               :  87%|████████▋ | 3.98GB / 4.56GB,  203MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  34%|███▍      | 2.10GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  62%|██████▏   | 1.92GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  43%|████▎     | 4.02GB / 9.28GB,  204MB/s  
+New Data Upload               :  87%|████████▋ | 4.01GB / 4.63GB,  204MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  34%|███▍      | 2.12GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  63%|██████▎   | 1.93GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  44%|████▍     | 4.06GB / 9.28GB,  205MB/s  
+New Data Upload               :  87%|████████▋ | 4.05GB / 4.63GB,  205MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  35%|███▍      | 2.14GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  63%|██████▎   | 1.95GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  44%|████▍     | 4.10GB / 9.28GB,  207MB/s  
+New Data Upload               :  88%|████████▊ | 4.09GB / 4.63GB,  207MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  35%|███▍      | 2.16GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  64%|██████▍   | 1.97GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  45%|████▍     | 4.14GB / 9.28GB,  208MB/s  
+New Data Upload               :  88%|████████▊ | 4.13GB / 4.69GB,  208MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  35%|███▌      | 2.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  64%|██████▍   | 1.98GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  45%|████▌     | 4.18GB / 9.28GB,  209MB/s  
+New Data Upload               :  87%|████████▋ | 4.17GB / 4.76GB,  209MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  36%|███▌      | 2.20GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  65%|██████▍   | 2.00GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  45%|████▌     | 4.22GB / 9.28GB,  211MB/s  
+New Data Upload               :  88%|████████▊ | 4.20GB / 4.76GB,  210MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  36%|███▌      | 2.22GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  65%|██████▌   | 2.02GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  46%|████▌     | 4.25GB / 9.28GB,  211MB/s  
+New Data Upload               :  89%|████████▉ | 4.24GB / 4.76GB,  211MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  36%|███▋      | 2.25GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  66%|██████▌   | 2.03GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  46%|████▌     | 4.29GB / 9.28GB,  213MB/s  
+New Data Upload               :  87%|████████▋ | 4.27GB / 4.90GB,  212MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  37%|███▋      | 2.26GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  66%|██████▌   | 2.04GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  47%|████▋     | 4.32GB / 9.28GB,  213MB/s  
+New Data Upload               :  88%|████████▊ | 4.30GB / 4.90GB,  213MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  37%|███▋      | 2.28GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  66%|██████▋   | 2.05GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  47%|████▋     | 4.34GB / 9.28GB,  213MB/s  
+New Data Upload               :  88%|████████▊ | 4.32GB / 4.90GB,  213MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  37%|███▋      | 2.30GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  67%|██████▋   | 2.06GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  47%|████▋     | 4.37GB / 9.28GB,  214MB/s  
+New Data Upload               :  88%|████████▊ | 4.36GB / 4.96GB,  214MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  38%|███▊      | 2.32GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  67%|██████▋   | 2.07GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  47%|████▋     | 4.40GB / 9.28GB,  215MB/s  
+New Data Upload               :  88%|████████▊ | 4.39GB / 4.96GB,  214MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  38%|███▊      | 2.34GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  67%|██████▋   | 2.08GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  48%|████▊     | 4.43GB / 9.28GB,  215MB/s  
+New Data Upload               :  88%|████████▊ | 4.41GB / 5.03GB,  214MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  38%|███▊      | 2.36GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  68%|██████▊   | 2.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  48%|████▊     | 4.46GB / 9.28GB,  215MB/s  
+New Data Upload               :  88%|████████▊ | 4.45GB / 5.03GB,  215MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  39%|███▊      | 2.38GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  68%|██████▊   | 2.10GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  48%|████▊     | 4.50GB / 9.28GB,  217MB/s  
+New Data Upload               :  87%|████████▋ | 4.48GB / 5.16GB,  216MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  39%|███▉      | 2.40GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  69%|██████▊   | 2.12GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  49%|████▉     | 4.53GB / 9.28GB,  218MB/s  
+New Data Upload               :  88%|████████▊ | 4.52GB / 5.16GB,  217MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  39%|███▉      | 2.43GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  69%|██████▉   | 2.13GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  49%|████▉     | 4.58GB / 9.28GB,  219MB/s  
+New Data Upload               :  88%|████████▊ | 4.56GB / 5.16GB,  219MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  40%|███▉      | 2.45GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  70%|██████▉   | 2.15GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  50%|████▉     | 4.61GB / 9.28GB,  220MB/s  
+New Data Upload               :  88%|████████▊ | 4.59GB / 5.23GB,  220MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  40%|████      | 2.47GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  70%|██████▉   | 2.16GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  50%|█████     | 4.65GB / 9.28GB,  221MB/s  
+New Data Upload               :  87%|████████▋ | 4.63GB / 5.30GB,  221MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  40%|████      | 2.48GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  70%|███████   | 2.17GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  50%|█████     | 4.67GB / 9.28GB,  221MB/s  
+New Data Upload               :  88%|████████▊ | 4.65GB / 5.30GB,  221MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  41%|████      | 2.51GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  71%|███████   | 2.18GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  51%|█████     | 4.70GB / 9.28GB,  222MB/s  
+New Data Upload               :  87%|████████▋ | 4.68GB / 5.37GB,  221MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  41%|████      | 2.53GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  71%|███████   | 2.20GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  51%|█████     | 4.73GB / 9.28GB,  223MB/s  
+New Data Upload               :  87%|████████▋ | 4.72GB / 5.43GB,  222MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  41%|████▏     | 2.55GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  72%|███████▏  | 2.21GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  51%|█████▏    | 4.77GB / 9.28GB,  224MB/s  
+New Data Upload               :  88%|████████▊ | 4.76GB / 5.43GB,  223MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  42%|████▏     | 2.57GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  72%|███████▏  | 2.22GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  52%|█████▏    | 4.81GB / 9.28GB,  225MB/s  
+New Data Upload               :  88%|████████▊ | 4.80GB / 5.43GB,  225MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  42%|████▏     | 2.60GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  73%|███████▎  | 2.24GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  52%|█████▏    | 4.85GB / 9.28GB,  226MB/s  
+New Data Upload               :  88%|████████▊ | 4.84GB / 5.50GB,  226MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  42%|████▏     | 2.62GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  73%|███████▎  | 2.26GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  53%|█████▎    | 4.90GB / 9.28GB,  228MB/s  
+New Data Upload               :  88%|████████▊ | 4.88GB / 5.57GB,  227MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  43%|████▎     | 2.65GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  74%|███████▍  | 2.28GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  53%|█████▎    | 4.94GB / 9.28GB,  229MB/s  
+New Data Upload               :  88%|████████▊ | 4.92GB / 5.57GB,  229MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  43%|████▎     | 2.67GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  74%|███████▍  | 2.29GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  54%|█████▎    | 4.98GB / 9.28GB,  230MB/s  
+New Data Upload               :  88%|████████▊ | 4.97GB / 5.63GB,  230MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  44%|████▎     | 2.69GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  75%|███████▍  | 2.31GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  54%|█████▍    | 5.01GB / 9.28GB,  231MB/s  
+New Data Upload               :  89%|████████▊ | 5.00GB / 5.63GB,  231MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  44%|████▍     | 2.71GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  75%|███████▌  | 2.33GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  54%|█████▍    | 5.05GB / 9.28GB,  232MB/s  
+New Data Upload               :  88%|████████▊ | 5.04GB / 5.70GB,  232MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  44%|████▍     | 2.74GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  76%|███████▌  | 2.35GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  55%|█████▍    | 5.10GB / 9.28GB,  234MB/s  
+New Data Upload               :  89%|████████▉ | 5.08GB / 5.70GB,  233MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  45%|████▍     | 2.76GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  76%|███████▋  | 2.36GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  55%|█████▌    | 5.13GB / 9.28GB,  234MB/s  
+New Data Upload               :  89%|████████▊ | 5.11GB / 5.77GB,  234MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  45%|████▍     | 2.78GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  77%|███████▋  | 2.37GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  56%|█████▌    | 5.16GB / 9.28GB,  235MB/s  
+New Data Upload               :  89%|████████▉ | 5.15GB / 5.77GB,  235MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  45%|████▌     | 2.79GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  78%|███████▊  | 2.39GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  56%|█████▌    | 5.20GB / 9.28GB,  236MB/s  
+New Data Upload               :  89%|████████▉ | 5.18GB / 5.83GB,  236MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  46%|████▌     | 2.82GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  78%|███████▊  | 2.41GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  56%|█████▋    | 5.23GB / 9.28GB,  237MB/s  
+New Data Upload               :  88%|████████▊ | 5.22GB / 5.90GB,  237MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  46%|████▌     | 2.83GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  78%|███████▊  | 2.42GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  57%|█████▋    | 5.26GB / 9.28GB,  237MB/s  
+New Data Upload               :  89%|████████▉ | 5.25GB / 5.90GB,  237MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  46%|████▋     | 2.86GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  79%|███████▊  | 2.42GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  57%|█████▋    | 5.30GB / 9.28GB,  238MB/s  
+New Data Upload               :  88%|████████▊ | 5.28GB / 5.97GB,  238MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  47%|████▋     | 2.89GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  79%|███████▉  | 2.43GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  58%|█████▊    | 5.33GB / 9.28GB,  239MB/s  
+New Data Upload               :  89%|████████▉ | 5.32GB / 5.97GB,  239MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  47%|████▋     | 2.90GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  79%|███████▉  | 2.45GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  58%|█████▊    | 5.36GB / 9.28GB,  239MB/s  
+New Data Upload               :  90%|████████▉ | 5.35GB / 5.97GB,  239MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  47%|████▋     | 2.92GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  80%|███████▉  | 2.46GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  58%|█████▊    | 5.39GB / 9.28GB,  240MB/s  
+New Data Upload               :  88%|████████▊ | 5.38GB / 6.10GB,  239MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  48%|████▊     | 2.95GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  80%|████████  | 2.48GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  59%|█████▊    | 5.43GB / 9.28GB,  241MB/s  
+New Data Upload               :  89%|████████▉ | 5.42GB / 6.10GB,  241MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  48%|████▊     | 2.96GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  81%|████████  | 2.49GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  59%|█████▉    | 5.46GB / 9.28GB,  241MB/s  
+New Data Upload               :  89%|████████▉ | 5.45GB / 6.10GB,  241MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  48%|████▊     | 2.98GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  81%|████████  | 2.51GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  59%|█████▉    | 5.50GB / 9.28GB,  242MB/s  
+New Data Upload               :  89%|████████▉ | 5.49GB / 6.17GB,  242MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  49%|████▊     | 3.00GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  82%|████████▏ | 2.52GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  60%|█████▉    | 5.53GB / 9.28GB,  243MB/s  
+New Data Upload               :  88%|████████▊ | 5.52GB / 6.24GB,  242MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  49%|████▉     | 3.01GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  82%|████████▏ | 2.53GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  60%|█████▉    | 5.55GB / 9.28GB,  242MB/s  
+New Data Upload               :  89%|████████▉ | 5.54GB / 6.24GB,  242MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  49%|████▉     | 3.04GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  82%|████████▏ | 2.55GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  60%|██████    | 5.60GB / 9.28GB,  244MB/s  
+New Data Upload               :  90%|████████▉ | 5.58GB / 6.24GB,  243MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  50%|████▉     | 3.06GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  83%|████████▎ | 2.57GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  61%|██████    | 5.64GB / 9.28GB,  245MB/s  
+New Data Upload               :  89%|████████▉ | 5.63GB / 6.30GB,  245MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  50%|████▉     | 3.08GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  84%|████████▎ | 2.58GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  61%|██████    | 5.67GB / 9.28GB,  245MB/s  
+New Data Upload               :  89%|████████▉ | 5.66GB / 6.37GB,  245MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  50%|█████     | 3.10GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  84%|████████▍ | 2.60GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  62%|██████▏   | 5.71GB / 9.28GB,  246MB/s  
+New Data Upload               :  89%|████████▉ | 5.70GB / 6.37GB,  246MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  51%|█████     | 3.13GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  85%|████████▍ | 2.62GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  62%|██████▏   | 5.75GB / 9.28GB,  247MB/s  
+New Data Upload               :  89%|████████▉ | 5.74GB / 6.44GB,  247MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  51%|█████     | 3.15GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  85%|████████▌ | 2.63GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  62%|██████▏   | 5.79GB / 9.28GB,  248MB/s  
+New Data Upload               :  89%|████████▉ | 5.78GB / 6.50GB,  248MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  51%|█████▏    | 3.17GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  86%|████████▌ | 2.65GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  63%|██████▎   | 5.83GB / 9.28GB,  249MB/s  
+New Data Upload               :  89%|████████▉ | 5.82GB / 6.50GB,  249MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  52%|█████▏    | 3.19GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  86%|████████▋ | 2.67GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  63%|██████▎   | 5.87GB / 9.28GB,  250MB/s  
+New Data Upload               :  90%|█████████ | 5.86GB / 6.50GB,  250MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  52%|█████▏    | 3.21GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  87%|████████▋ | 2.68GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  64%|██████▎   | 5.91GB / 9.28GB,  251MB/s  
+New Data Upload               :  91%|█████████ | 5.89GB / 6.50GB,  251MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  52%|█████▏    | 3.23GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  87%|████████▋ | 2.70GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  64%|██████▍   | 5.94GB / 9.28GB,  252MB/s  
+New Data Upload               :  90%|█████████ | 5.93GB / 6.57GB,  251MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  53%|█████▎    | 3.25GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  88%|████████▊ | 2.72GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  65%|██████▍   | 5.99GB / 9.28GB,  253MB/s  
+New Data Upload               :  90%|████████▉ | 5.97GB / 6.64GB,  252MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  53%|█████▎    | 3.27GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  89%|████████▊ | 2.74GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  65%|██████▍   | 6.02GB / 9.28GB,  253MB/s  
+New Data Upload               :  90%|█████████ | 6.00GB / 6.64GB,  253MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  53%|█████▎    | 3.29GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  89%|████████▉ | 2.75GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  65%|██████▌   | 6.06GB / 9.28GB,  254MB/s  
+New Data Upload               :  90%|█████████ | 6.04GB / 6.71GB,  254MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  53%|█████▎    | 3.30GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  90%|████████▉ | 2.76GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  66%|██████▌   | 6.08GB / 9.28GB,  254MB/s  
+New Data Upload               :  90%|█████████ | 6.06GB / 6.71GB,  254MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  54%|█████▎    | 3.32GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  90%|█████████ | 2.79GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  66%|██████▌   | 6.12GB / 9.28GB,  255MB/s  
+New Data Upload               :  91%|█████████ | 6.10GB / 6.71GB,  254MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  54%|█████▍    | 3.33GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  91%|█████████ | 2.80GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  66%|██████▋   | 6.15GB / 9.28GB,  255MB/s  
+New Data Upload               :  91%|█████████▏| 6.13GB / 6.71GB,  255MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  54%|█████▍    | 3.35GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  91%|█████████▏| 2.82GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  67%|██████▋   | 6.18GB / 9.28GB,  256MB/s  
+New Data Upload               :  92%|█████████▏| 6.16GB / 6.71GB,  255MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  54%|█████▍    | 3.36GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  92%|█████████▏| 2.84GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  67%|██████▋   | 6.21GB / 9.28GB,  256MB/s  
+New Data Upload               :  92%|█████████▏| 6.20GB / 6.71GB,  256MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  55%|█████▍    | 3.37GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  92%|█████████▏| 2.85GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  67%|██████▋   | 6.24GB / 9.28GB,  256MB/s  
+New Data Upload               :  93%|█████████▎| 6.22GB / 6.71GB,  256MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  55%|█████▍    | 3.38GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  93%|█████████▎| 2.86GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  67%|██████▋   | 6.25GB / 9.28GB,  255MB/s  
+New Data Upload               :  92%|█████████▏| 6.24GB / 6.77GB,  255MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  55%|█████▍    | 3.39GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  93%|█████████▎| 2.88GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  68%|██████▊   | 6.28GB / 9.28GB,  255MB/s  
+New Data Upload               :  93%|█████████▎| 6.27GB / 6.77GB,  255MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  55%|█████▌    | 3.41GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  94%|█████████▍| 2.90GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  68%|██████▊   | 6.32GB / 9.28GB,  256MB/s  
+New Data Upload               :  93%|█████████▎| 6.30GB / 6.77GB,  256MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  55%|█████▌    | 3.43GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  95%|█████████▍| 2.92GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  69%|██████▊   | 6.36GB / 9.28GB,  257MB/s  
+New Data Upload               :  94%|█████████▎| 6.34GB / 6.77GB,  257MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  56%|█████▌    | 3.44GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  95%|█████████▌| 2.94GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  69%|██████▉   | 6.39GB / 9.28GB,  257MB/s  
+New Data Upload               :  94%|█████████▍| 6.37GB / 6.77GB,  257MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  56%|█████▌    | 3.46GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  96%|█████████▌| 2.96GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  69%|██████▉   | 6.42GB / 9.28GB,  258MB/s  
+New Data Upload               :  94%|█████████▎| 6.41GB / 6.84GB,  258MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  56%|█████▌    | 3.47GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  96%|█████████▌| 2.96GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  69%|██████▉   | 6.44GB / 9.28GB,  257MB/s  
+New Data Upload               :  94%|█████████▍| 6.42GB / 6.84GB,  257MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  56%|█████▋    | 3.49GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  96%|█████████▋| 2.98GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  70%|██████▉   | 6.48GB / 9.28GB,  258MB/s  
+New Data Upload               :  94%|█████████▍| 6.46GB / 6.84GB,  258MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  57%|█████▋    | 3.50GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  97%|█████████▋| 2.99GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  70%|███████   | 6.50GB / 9.28GB,  258MB/s  
+New Data Upload               :  94%|█████████▍| 6.49GB / 6.91GB,  258MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  57%|█████▋    | 3.52GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  97%|█████████▋| 3.00GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  70%|███████   | 6.53GB / 9.28GB,  258MB/s  
+New Data Upload               :  94%|█████████▍| 6.52GB / 6.91GB,  258MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  57%|█████▋    | 3.54GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  98%|█████████▊| 3.01GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  71%|███████   | 6.56GB / 9.28GB,  258MB/s  
+New Data Upload               :  95%|█████████▍| 6.55GB / 6.91GB,  258MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  57%|█████▋    | 3.55GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  98%|█████████▊| 3.02GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  71%|███████   | 6.58GB / 9.28GB,  258MB/s  
+New Data Upload               :  94%|█████████▍| 6.57GB / 6.97GB,  258MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  58%|█████▊    | 3.56GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  98%|█████████▊| 3.03GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  71%|███████   | 6.60GB / 9.28GB,  257MB/s  
+New Data Upload               :  94%|█████████▍| 6.59GB / 6.97GB,  257MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  58%|█████▊    | 3.58GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  98%|█████████▊| 3.03GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  71%|███████▏  | 6.63GB / 9.28GB,  257MB/s  
+New Data Upload               :  95%|█████████▍| 6.61GB / 6.97GB,  257MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  58%|█████▊    | 3.61GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  98%|█████████▊| 3.04GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  72%|███████▏  | 6.66GB / 9.28GB,  257MB/s  
+New Data Upload               :  95%|█████████▌| 6.64GB / 6.97GB,  257MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  59%|█████▊    | 3.63GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  99%|█████████▊| 3.05GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  72%|███████▏  | 6.69GB / 9.28GB,  258MB/s  
+New Data Upload               :  96%|█████████▌| 6.67GB / 6.97GB,  257MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  59%|█████▉    | 3.65GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  99%|█████████▉| 3.06GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  72%|███████▏  | 6.72GB / 9.28GB,  258MB/s  
+New Data Upload               :  95%|█████████▌| 6.70GB / 7.04GB,  258MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  59%|█████▉    | 3.66GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  99%|█████████▉| 3.06GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  73%|███████▎  | 6.73GB / 9.28GB,  257MB/s  
+New Data Upload               :  95%|█████████▌| 6.72GB / 7.04GB,  257MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  60%|█████▉    | 3.68GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  99%|█████████▉| 3.06GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  73%|███████▎  | 6.75GB / 9.28GB,  257MB/s  
+New Data Upload               :  96%|█████████▌| 6.74GB / 7.04GB,  256MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  60%|█████▉    | 3.70GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  99%|█████████▉| 3.06GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  73%|███████▎  | 6.78GB / 9.28GB,  256MB/s  
+New Data Upload               :  96%|█████████▌| 6.76GB / 7.04GB,  256MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  60%|██████    | 3.72GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  99%|█████████▉| 3.06GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  73%|███████▎  | 6.79GB / 9.28GB,  256MB/s  
+New Data Upload               :  95%|█████████▌| 6.78GB / 7.11GB,  256MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  61%|██████    | 3.74GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  99%|█████████▉| 3.06GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  73%|███████▎  | 6.81GB / 9.28GB,  255MB/s  
+New Data Upload               :  96%|█████████▌| 6.80GB / 7.11GB,  255MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  61%|██████    | 3.75GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  99%|█████████▉| 3.07GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  74%|███████▎  | 6.83GB / 9.28GB,  255MB/s  
+New Data Upload               :  96%|█████████▌| 6.82GB / 7.11GB,  255MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  61%|██████    | 3.77GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  99%|█████████▉| 3.07GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  74%|███████▍  | 6.85GB / 9.28GB,  254MB/s  
+New Data Upload               :  96%|█████████▌| 6.83GB / 7.11GB,  254MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  61%|██████▏   | 3.79GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  99%|█████████▉| 3.07GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  74%|███████▍  | 6.86GB / 9.28GB,  253MB/s  
+New Data Upload               :  95%|█████████▌| 6.85GB / 7.18GB,  253MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  61%|██████▏   | 3.80GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  99%|█████████▉| 3.07GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  74%|███████▍  | 6.87GB / 9.28GB,  252MB/s  
+New Data Upload               :  96%|█████████▌| 6.86GB / 7.18GB,  252MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  62%|██████▏   | 3.81GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  99%|█████████▉| 3.07GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  74%|███████▍  | 6.89GB / 9.28GB,  252MB/s  
+New Data Upload               :  96%|█████████▌| 6.88GB / 7.18GB,  252MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  62%|██████▏   | 3.83GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  99%|█████████▉| 3.07GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  74%|███████▍  | 6.91GB / 9.28GB,  251MB/s  
+New Data Upload               :  95%|█████████▌| 6.89GB / 7.24GB,  251MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  62%|██████▏   | 3.85GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  99%|█████████▉| 3.07GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  75%|███████▍  | 6.92GB / 9.28GB,  250MB/s  
+New Data Upload               :  95%|█████████▌| 6.91GB / 7.24GB,  250MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  63%|██████▎   | 3.86GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  99%|█████████▉| 3.07GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  75%|███████▍  | 6.94GB / 9.28GB,  250MB/s  
+New Data Upload               :  96%|█████████▌| 6.93GB / 7.24GB,  250MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  63%|██████▎   | 3.89GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  99%|█████████▉| 3.07GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  75%|███████▌  | 6.97GB / 9.28GB,  250MB/s  
+New Data Upload               :  96%|█████████▌| 6.95GB / 7.24GB,  250MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  63%|██████▎   | 3.90GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  99%|█████████▉| 3.07GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  75%|███████▌  | 6.98GB / 9.28GB,  249MB/s  
+New Data Upload               :  96%|█████████▌| 6.96GB / 7.24GB,  248MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  63%|██████▎   | 3.91GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  99%|█████████▉| 3.07GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  75%|███████▌  | 6.99GB / 9.28GB,  248MB/s  
+New Data Upload               :  95%|█████████▌| 6.98GB / 7.31GB,  248MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  64%|██████▎   | 3.93GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  99%|█████████▉| 3.07GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  76%|███████▌  | 7.01GB / 9.28GB,  247MB/s  
+New Data Upload               :  96%|█████████▌| 7.00GB / 7.31GB,  247MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  64%|██████▍   | 3.95GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors:  99%|█████████▉| 3.07GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  76%|███████▌  | 7.03GB / 9.28GB,  247MB/s  
+New Data Upload               :  96%|█████████▌| 7.02GB / 7.31GB,  247MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  64%|██████▍   | 3.97GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.07GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  76%|███████▌  | 7.05GB / 9.28GB,  247MB/s  
+New Data Upload               :  96%|█████████▋| 7.04GB / 7.31GB,  246MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  64%|██████▍   | 3.98GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.07GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  76%|███████▌  | 7.07GB / 9.28GB,  246MB/s  
+New Data Upload               :  96%|█████████▌| 7.05GB / 7.38GB,  246MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  65%|██████▍   | 4.00GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.07GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  76%|███████▋  | 7.09GB / 9.28GB,  245MB/s  
+New Data Upload               :  96%|█████████▌| 7.07GB / 7.38GB,  245MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  65%|██████▌   | 4.02GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.07GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  77%|███████▋  | 7.11GB / 9.28GB,  245MB/s  
+New Data Upload               :  96%|█████████▌| 7.09GB / 7.38GB,  245MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  66%|██████▌   | 4.05GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.07GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  77%|███████▋  | 7.13GB / 9.28GB,  245MB/s  
+New Data Upload               :  96%|█████████▌| 7.12GB / 7.44GB,  245MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  66%|██████▌   | 4.07GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.07GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  77%|███████▋  | 7.15GB / 9.28GB,  244MB/s  
+New Data Upload               :  96%|█████████▌| 7.14GB / 7.44GB,  244MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  66%|██████▌   | 4.09GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.08GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  77%|███████▋  | 7.17GB / 9.28GB,  244MB/s  
+New Data Upload               :  96%|█████████▌| 7.16GB / 7.44GB,  244MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  66%|██████▋   | 4.10GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.08GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  78%|███████▊  | 7.19GB / 9.28GB,  244MB/s  
+New Data Upload               :  96%|█████████▌| 7.18GB / 7.51GB,  243MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  67%|██████▋   | 4.12GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.08GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  78%|███████▊  | 7.21GB / 9.28GB,  243MB/s  
+New Data Upload               :  96%|█████████▌| 7.19GB / 7.51GB,  243MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  67%|██████▋   | 4.14GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.08GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  78%|███████▊  | 7.23GB / 9.28GB,  243MB/s  
+New Data Upload               :  96%|█████████▌| 7.21GB / 7.51GB,  243MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  67%|██████▋   | 4.16GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.08GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  78%|███████▊  | 7.25GB / 9.28GB,  243MB/s  
+New Data Upload               :  96%|█████████▋| 7.24GB / 7.51GB,  242MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  68%|██████▊   | 4.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.08GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  78%|███████▊  | 7.27GB / 9.28GB,  242MB/s  
+New Data Upload               :  96%|█████████▌| 7.25GB / 7.58GB,  242MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  68%|██████▊   | 4.19GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.08GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  78%|███████▊  | 7.28GB / 9.28GB,  241MB/s  
+New Data Upload               :  96%|█████████▌| 7.27GB / 7.58GB,  241MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  68%|██████▊   | 4.20GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.08GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  79%|███████▊  | 7.30GB / 9.28GB,  241MB/s  
+New Data Upload               :  95%|█████████▌| 7.28GB / 7.64GB,  240MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  68%|██████▊   | 4.22GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.08GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  79%|███████▉  | 7.31GB / 9.28GB,  240MB/s  
+New Data Upload               :  95%|█████████▌| 7.30GB / 7.64GB,  240MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  69%|██████▊   | 4.24GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.08GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  79%|███████▉  | 7.33GB / 9.28GB,  240MB/s  
+New Data Upload               :  96%|█████████▌| 7.32GB / 7.64GB,  240MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  69%|██████▉   | 4.26GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.08GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  79%|███████▉  | 7.36GB / 9.28GB,  240MB/s  
+New Data Upload               :  96%|█████████▌| 7.34GB / 7.64GB,  240MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  69%|██████▉   | 4.28GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.08GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  79%|███████▉  | 7.37GB / 9.28GB,  239MB/s  
+New Data Upload               :  96%|█████████▋| 7.36GB / 7.64GB,  239MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  70%|██████▉   | 4.30GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.08GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  80%|███████▉  | 7.39GB / 9.28GB,  239MB/s  
+New Data Upload               :  96%|█████████▋| 7.38GB / 7.64GB,  239MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  70%|██████▉   | 4.32GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.08GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  80%|███████▉  | 7.41GB / 9.28GB,  239MB/s  
+New Data Upload               :  96%|█████████▌| 7.40GB / 7.71GB,  238MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  70%|███████   | 4.34GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.08GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  80%|████████  | 7.43GB / 9.28GB,  238MB/s  
+New Data Upload               :  96%|█████████▌| 7.42GB / 7.71GB,  238MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  71%|███████   | 4.36GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.08GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  80%|████████  | 7.45GB / 9.28GB,  238MB/s  
+New Data Upload               :  96%|█████████▋| 7.44GB / 7.71GB,  238MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  71%|███████   | 4.38GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  81%|████████  | 7.48GB / 9.28GB,  238MB/s  
+New Data Upload               :  96%|█████████▌| 7.46GB / 7.78GB,  238MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  71%|███████   | 4.39GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  81%|████████  | 7.49GB / 9.28GB,  237MB/s  
+New Data Upload               :  96%|█████████▌| 7.48GB / 7.78GB,  237MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  71%|███████▏  | 4.41GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  81%|████████  | 7.51GB / 9.28GB,  237MB/s  
+New Data Upload               :  96%|█████████▋| 7.50GB / 7.78GB,  237MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  72%|███████▏  | 4.44GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  81%|████████  | 7.54GB / 9.28GB,  237MB/s  
+New Data Upload               :  97%|█████████▋| 7.52GB / 7.78GB,  237MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  72%|███████▏  | 4.46GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  81%|████████▏ | 7.55GB / 9.28GB,  236MB/s  
+New Data Upload               :  96%|█████████▌| 7.54GB / 7.85GB,  236MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  72%|███████▏  | 4.47GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  82%|████████▏ | 7.57GB / 9.28GB,  236MB/s  
+New Data Upload               :  96%|█████████▋| 7.55GB / 7.85GB,  235MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  73%|███████▎  | 4.48GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  82%|████████▏ | 7.58GB / 9.28GB,  235MB/s  
+New Data Upload               :  96%|█████████▌| 7.57GB / 7.91GB,  235MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  73%|███████▎  | 4.51GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  82%|████████▏ | 7.61GB / 9.28GB,  235MB/s  
+New Data Upload               :  96%|█████████▌| 7.59GB / 7.91GB,  235MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  73%|███████▎  | 4.53GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  82%|████████▏ | 7.63GB / 9.28GB,  235MB/s  
+New Data Upload               :  96%|█████████▋| 7.62GB / 7.91GB,  235MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  74%|███████▍  | 4.56GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  83%|████████▎ | 7.66GB / 9.28GB,  235MB/s  
+New Data Upload               :  96%|█████████▌| 7.65GB / 7.98GB,  235MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  74%|███████▍  | 4.58GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  83%|████████▎ | 7.68GB / 9.28GB,  235MB/s  
+New Data Upload               :  96%|█████████▌| 7.66GB / 7.98GB,  235MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  74%|███████▍  | 4.60GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  83%|████████▎ | 7.70GB / 9.28GB,  234MB/s  
+New Data Upload               :  96%|█████████▋| 7.68GB / 7.98GB,  234MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  75%|███████▍  | 4.62GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  83%|████████▎ | 7.72GB / 9.28GB,  234MB/s  
+New Data Upload               :  96%|█████████▋| 7.70GB / 7.98GB,  234MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  75%|███████▌  | 4.63GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  83%|████████▎ | 7.73GB / 9.28GB,  234MB/s  
+New Data Upload               :  96%|█████████▌| 7.72GB / 8.05GB,  233MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  75%|███████▌  | 4.65GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  84%|████████▎ | 7.75GB / 9.28GB,  233MB/s  
+New Data Upload               :  96%|█████████▌| 7.74GB / 8.05GB,  233MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  76%|███████▌  | 4.67GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  84%|████████▎ | 7.77GB / 9.28GB,  233MB/s  
+New Data Upload               :  96%|█████████▋| 7.75GB / 8.05GB,  233MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  76%|███████▌  | 4.69GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  84%|████████▍ | 7.79GB / 9.28GB,  232MB/s  
+New Data Upload               :  97%|█████████▋| 7.77GB / 8.05GB,  232MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  76%|███████▌  | 4.71GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  84%|████████▍ | 7.80GB / 9.28GB,  232MB/s  
+New Data Upload               :  97%|█████████▋| 7.79GB / 8.05GB,  232MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  76%|███████▋  | 4.72GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  84%|████████▍ | 7.82GB / 9.28GB,  231MB/s  
+New Data Upload               :  96%|█████████▌| 7.80GB / 8.11GB,  231MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  77%|███████▋  | 4.73GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  84%|████████▍ | 7.83GB / 9.28GB,  230MB/s  
+New Data Upload               :  96%|█████████▋| 7.81GB / 8.11GB,  230MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  77%|███████▋  | 4.75GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  85%|████████▍ | 7.84GB / 9.28GB,  230MB/s  
+New Data Upload               :  96%|█████████▋| 7.83GB / 8.11GB,  229MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  77%|███████▋  | 4.77GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  85%|████████▍ | 7.86GB / 9.28GB,  229MB/s  
+New Data Upload               :  96%|█████████▌| 7.85GB / 8.18GB,  229MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  77%|███████▋  | 4.78GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  85%|████████▍ | 7.88GB / 9.28GB,  229MB/s  
+New Data Upload               :  96%|█████████▌| 7.87GB / 8.18GB,  229MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  78%|███████▊  | 4.80GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  85%|████████▌ | 7.90GB / 9.28GB,  229MB/s  
+New Data Upload               :  96%|█████████▋| 7.89GB / 8.18GB,  229MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  78%|███████▊  | 4.83GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  85%|████████▌ | 7.92GB / 9.28GB,  229MB/s  
+New Data Upload               :  96%|█████████▌| 7.91GB / 8.25GB,  229MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  78%|███████▊  | 4.85GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  86%|████████▌ | 7.94GB / 9.28GB,  229MB/s  
+New Data Upload               :  96%|█████████▌| 7.93GB / 8.25GB,  228MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  79%|███████▊  | 4.86GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  86%|████████▌ | 7.96GB / 9.28GB,  228MB/s  
+New Data Upload               :  96%|█████████▋| 7.94GB / 8.25GB,  228MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  79%|███████▉  | 4.88GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  86%|████████▌ | 7.98GB / 9.28GB,  228MB/s  
+New Data Upload               :  96%|█████████▌| 7.96GB / 8.32GB,  227MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  79%|███████▉  | 4.90GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  86%|████████▌ | 8.00GB / 9.28GB,  227MB/s  
+New Data Upload               :  96%|█████████▌| 7.98GB / 8.32GB,  227MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  80%|███████▉  | 4.92GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  86%|████████▋ | 8.02GB / 9.28GB,  227MB/s  
+New Data Upload               :  96%|█████████▋| 8.00GB / 8.32GB,  227MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  80%|████████  | 4.94GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  87%|████████▋ | 8.04GB / 9.28GB,  227MB/s  
+New Data Upload               :  97%|█████████▋| 8.03GB / 8.32GB,  227MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  80%|████████  | 4.97GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  87%|████████▋ | 8.06GB / 9.28GB,  227MB/s  
+New Data Upload               :  97%|█████████▋| 8.05GB / 8.32GB,  227MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  81%|████████  | 4.98GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  87%|████████▋ | 8.08GB / 9.28GB,  227MB/s  
+New Data Upload               :  96%|█████████▌| 8.07GB / 8.38GB,  227MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  81%|████████  | 5.00GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  87%|████████▋ | 8.10GB / 9.28GB,  227MB/s  
+New Data Upload               :  96%|█████████▋| 8.09GB / 8.38GB,  227MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  81%|████████▏ | 5.02GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  88%|████████▊ | 8.12GB / 9.28GB,  226MB/s  
+New Data Upload               :  96%|█████████▌| 8.11GB / 8.45GB,  226MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  82%|████████▏ | 5.04GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  88%|████████▊ | 8.14GB / 9.28GB,  226MB/s  
+New Data Upload               :  96%|█████████▌| 8.12GB / 8.45GB,  226MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  82%|████████▏ | 5.06GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  88%|████████▊ | 8.16GB / 9.28GB,  226MB/s  
+New Data Upload               :  96%|█████████▋| 8.14GB / 8.45GB,  226MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  82%|████████▏ | 5.08GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  88%|████████▊ | 8.18GB / 9.28GB,  226MB/s  
+New Data Upload               :  96%|█████████▌| 8.17GB / 8.52GB,  226MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  83%|████████▎ | 5.10GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  88%|████████▊ | 8.20GB / 9.28GB,  225MB/s  
+New Data Upload               :  96%|█████████▌| 8.18GB / 8.52GB,  225MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  83%|████████▎ | 5.11GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  89%|████████▊ | 8.21GB / 9.28GB,  225MB/s  
+New Data Upload               :  96%|█████████▋| 8.20GB / 8.52GB,  225MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  83%|████████▎ | 5.13GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  89%|████████▊ | 8.23GB / 9.28GB,  224MB/s  
+New Data Upload               :  96%|█████████▋| 8.22GB / 8.52GB,  224MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  83%|████████▎ | 5.15GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  89%|████████▉ | 8.25GB / 9.28GB,  224MB/s  
+New Data Upload               :  97%|█████████▋| 8.23GB / 8.52GB,  224MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  84%|████████▎ | 5.17GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  89%|████████▉ | 8.27GB / 9.28GB,  224MB/s  
+New Data Upload               :  96%|█████████▌| 8.26GB / 8.58GB,  224MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  84%|████████▍ | 5.19GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  89%|████████▉ | 8.29GB / 9.28GB,  224MB/s  
+New Data Upload               :  96%|█████████▋| 8.28GB / 8.58GB,  224MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  84%|████████▍ | 5.20GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  89%|████████▉ | 8.30GB / 9.28GB,  223MB/s  
+New Data Upload               :  97%|█████████▋| 8.29GB / 8.58GB,  223MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  85%|████████▍ | 5.22GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  90%|████████▉ | 8.32GB / 9.28GB,  223MB/s  
+New Data Upload               :  97%|█████████▋| 8.31GB / 8.58GB,  223MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  85%|████████▍ | 5.25GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  90%|████████▉ | 8.34GB / 9.28GB,  223MB/s  
+New Data Upload               :  96%|█████████▋| 8.33GB / 8.65GB,  223MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  85%|████████▌ | 5.26GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  90%|█████████ | 8.36GB / 9.28GB,  222MB/s  
+New Data Upload               :  96%|█████████▋| 8.34GB / 8.65GB,  222MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  85%|████████▌ | 5.27GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  90%|█████████ | 8.37GB / 9.28GB,  221MB/s  
+New Data Upload               :  97%|█████████▋| 8.35GB / 8.65GB,  221MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  86%|████████▌ | 5.29GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  90%|█████████ | 8.39GB / 9.28GB,  221MB/s  
+New Data Upload               :  97%|█████████▋| 8.37GB / 8.65GB,  221MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  86%|████████▌ | 5.30GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  91%|█████████ | 8.40GB / 9.28GB,  220MB/s  
+New Data Upload               :  96%|█████████▌| 8.39GB / 8.72GB,  220MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  86%|████████▌ | 5.33GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  91%|█████████ | 8.42GB / 9.28GB,  220MB/s  
+New Data Upload               :  96%|█████████▋| 8.41GB / 8.72GB,  220MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  86%|████████▋ | 5.34GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  91%|█████████ | 8.44GB / 9.28GB,  220MB/s  
+New Data Upload               :  96%|█████████▌| 8.42GB / 8.79GB,  220MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  87%|████████▋ | 5.36GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  91%|█████████ | 8.46GB / 9.28GB,  220MB/s  
+New Data Upload               :  96%|█████████▌| 8.45GB / 8.79GB,  220MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  87%|████████▋ | 5.39GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  91%|█████████▏| 8.49GB / 9.28GB,  220MB/s  
+New Data Upload               :  96%|█████████▋| 8.47GB / 8.79GB,  220MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  88%|████████▊ | 5.41GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  92%|█████████▏| 8.50GB / 9.28GB,  220MB/s  
+New Data Upload               :  96%|█████████▌| 8.49GB / 8.85GB,  220MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  88%|████████▊ | 5.43GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  92%|█████████▏| 8.53GB / 9.28GB,  220MB/s  
+New Data Upload               :  96%|█████████▌| 8.51GB / 8.85GB,  220MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  88%|████████▊ | 5.45GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  92%|█████████▏| 8.55GB / 9.28GB,  220MB/s  
+New Data Upload               :  96%|█████████▋| 8.53GB / 8.85GB,  220MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  89%|████████▊ | 5.47GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  92%|█████████▏| 8.57GB / 9.28GB,  220MB/s  
+New Data Upload               :  97%|█████████▋| 8.56GB / 8.85GB,  220MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  89%|████████▉ | 5.50GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  93%|█████████▎| 8.59GB / 9.28GB,  220MB/s  
+New Data Upload               :  97%|█████████▋| 8.58GB / 8.85GB,  220MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  89%|████████▉ | 5.51GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  93%|█████████▎| 8.61GB / 9.28GB,  219MB/s  
+New Data Upload               :  96%|█████████▋| 8.60GB / 8.92GB,  219MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  89%|████████▉ | 5.53GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  93%|█████████▎| 8.63GB / 9.28GB,  219MB/s  
+New Data Upload               :  97%|█████████▋| 8.61GB / 8.92GB,  219MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  90%|████████▉ | 5.54GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  93%|█████████▎| 8.64GB / 9.28GB,  218MB/s  
+New Data Upload               :  97%|█████████▋| 8.63GB / 8.92GB,  218MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  90%|█████████ | 5.56GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  93%|█████████▎| 8.66GB / 9.28GB,  218MB/s  
+New Data Upload               :  96%|█████████▌| 8.65GB / 8.99GB,  218MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  90%|█████████ | 5.58GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  94%|█████████▎| 8.68GB / 9.28GB,  217MB/s  
+New Data Upload               :  96%|█████████▋| 8.66GB / 8.99GB,  217MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  91%|█████████ | 5.59GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  94%|█████████▎| 8.69GB / 9.28GB,  217MB/s  
+New Data Upload               :  97%|█████████▋| 8.68GB / 8.99GB,  217MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  91%|█████████ | 5.61GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  94%|█████████▍| 8.71GB / 9.28GB,  216MB/s  
+New Data Upload               :  97%|█████████▋| 8.69GB / 8.99GB,  216MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  91%|█████████ | 5.62GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  94%|█████████▍| 8.72GB / 9.28GB,  216MB/s  
+New Data Upload               :  97%|█████████▋| 8.71GB / 8.99GB,  216MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  91%|█████████▏| 5.64GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  94%|█████████▍| 8.74GB / 9.28GB,  216MB/s  
+New Data Upload               :  96%|█████████▋| 8.72GB / 9.05GB,  215MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  92%|█████████▏| 5.65GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  94%|█████████▍| 8.75GB / 9.28GB,  215MB/s  
+New Data Upload               :  97%|█████████▋| 8.74GB / 9.05GB,  215MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  92%|█████████▏| 5.67GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  95%|█████████▍| 8.77GB / 9.28GB,  214MB/s  
+New Data Upload               :  97%|█████████▋| 8.75GB / 9.05GB,  214MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  92%|█████████▏| 5.69GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  95%|█████████▍| 8.78GB / 9.28GB,  214MB/s  
+New Data Upload               :  97%|█████████▋| 8.77GB / 9.05GB,  214MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  92%|█████████▏| 5.71GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  95%|█████████▍| 8.80GB / 9.28GB,  214MB/s  
+New Data Upload               :  96%|█████████▋| 8.79GB / 9.12GB,  214MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  93%|█████████▎| 5.72GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  95%|█████████▌| 8.82GB / 9.28GB,  213MB/s  
+New Data Upload               :  97%|█████████▋| 8.80GB / 9.12GB,  213MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  93%|█████████▎| 5.74GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  95%|█████████▌| 8.84GB / 9.28GB,  213MB/s  
+New Data Upload               :  97%|█████████▋| 8.82GB / 9.12GB,  213MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  93%|█████████▎| 5.75GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  95%|█████████▌| 8.85GB / 9.28GB,  213MB/s  
+New Data Upload               :  97%|█████████▋| 8.83GB / 9.12GB,  212MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  93%|█████████▎| 5.76GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  96%|█████████▌| 8.86GB / 9.28GB,  212MB/s  
+New Data Upload               :  96%|█████████▋| 8.85GB / 9.19GB,  212MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  94%|█████████▎| 5.79GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  96%|█████████▌| 8.89GB / 9.28GB,  212MB/s  
+New Data Upload               :  97%|█████████▋| 8.87GB / 9.19GB,  212MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  94%|█████████▍| 5.80GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  96%|█████████▌| 8.90GB / 9.28GB,  211MB/s  
+New Data Upload               :  97%|█████████▋| 8.88GB / 9.19GB,  211MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  94%|█████████▍| 5.82GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  96%|█████████▌| 8.92GB / 9.28GB,  211MB/s  
+New Data Upload               :  97%|█████████▋| 8.90GB / 9.19GB,  211MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  94%|█████████▍| 5.84GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  96%|█████████▋| 8.94GB / 9.28GB,  211MB/s  
+New Data Upload               :  97%|█████████▋| 8.92GB / 9.19GB,  211MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  95%|█████████▍| 5.86GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  97%|█████████▋| 8.96GB / 9.28GB,  211MB/s  
+New Data Upload               :  97%|█████████▋| 8.94GB / 9.25GB,  211MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  95%|█████████▌| 5.87GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  97%|█████████▋| 8.97GB / 9.28GB,  211MB/s  
+New Data Upload               :  97%|█████████▋| 8.96GB / 9.25GB,  211MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  95%|█████████▌| 5.89GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  97%|█████████▋| 8.99GB / 9.28GB,  211MB/s  
+New Data Upload               :  97%|█████████▋| 8.98GB / 9.26GB,  210MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  96%|█████████▌| 5.92GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  97%|█████████▋| 9.01GB / 9.28GB,  211MB/s  
+New Data Upload               :  97%|█████████▋| 9.00GB / 9.26GB,  210MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  96%|█████████▌| 5.94GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  97%|█████████▋| 9.04GB / 9.28GB,  211MB/s  
+New Data Upload               :  97%|█████████▋| 9.02GB / 9.26GB,  211MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  96%|█████████▋| 5.96GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  98%|█████████▊| 9.06GB / 9.28GB,  211MB/s  
+New Data Upload               :  98%|█████████▊| 9.04GB / 9.26GB,  210MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  97%|█████████▋| 5.97GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  98%|█████████▊| 9.07GB / 9.28GB,  210MB/s  
+New Data Upload               :  98%|█████████▊| 9.05GB / 9.26GB,  210MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  97%|█████████▋| 5.99GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  98%|█████████▊| 9.08GB / 9.28GB,  210MB/s  
+New Data Upload               :  98%|█████████▊| 9.07GB / 9.26GB,  209MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  97%|█████████▋| 6.00GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  98%|█████████▊| 9.10GB / 9.28GB,  209MB/s  
+New Data Upload               :  98%|█████████▊| 9.08GB / 9.26GB,  209MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  97%|█████████▋| 6.02GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  98%|█████████▊| 9.12GB / 9.28GB,  209MB/s  
+New Data Upload               :  98%|█████████▊| 9.10GB / 9.26GB,  209MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  98%|█████████▊| 6.03GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  98%|█████████▊| 9.12GB / 9.28GB,  208MB/s  
+New Data Upload               :  98%|█████████▊| 9.11GB / 9.26GB,  208MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  98%|█████████▊| 6.04GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  98%|█████████▊| 9.14GB / 9.28GB,  207MB/s  
+New Data Upload               :  98%|█████████▊| 9.12GB / 9.26GB,  207MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  98%|█████████▊| 6.05GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  99%|█████████▊| 9.15GB / 9.28GB,  207MB/s  
+New Data Upload               :  99%|█████████▊| 9.13GB / 9.26GB,  207MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  98%|█████████▊| 6.06GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  99%|█████████▊| 9.16GB / 9.28GB,  206MB/s  
+New Data Upload               :  99%|█████████▊| 9.15GB / 9.26GB,  206MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  98%|█████████▊| 6.07GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  99%|█████████▉| 9.17GB / 9.28GB,  205MB/s  
+New Data Upload               :  99%|█████████▉| 9.15GB / 9.26GB,  205MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  98%|█████████▊| 6.08GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  99%|█████████▉| 9.18GB / 9.28GB,  204MB/s  
+New Data Upload               :  99%|█████████▉| 9.16GB / 9.26GB,  204MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  99%|█████████▊| 6.09GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  99%|█████████▉| 9.19GB / 9.28GB,  203MB/s  
+New Data Upload               :  99%|█████████▉| 9.17GB / 9.26GB,  203MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  99%|█████████▊| 6.09GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  99%|█████████▉| 9.19GB / 9.28GB,  202MB/s  
+New Data Upload               :  99%|█████████▉| 9.18GB / 9.26GB,  202MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  99%|█████████▊| 6.10GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  99%|█████████▉| 9.19GB / 9.28GB,  201MB/s  
+New Data Upload               :  99%|█████████▉| 9.18GB / 9.26GB,  201MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  99%|█████████▉| 6.10GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|█████████▉| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (1 / 3)      :  99%|█████████▉| 9.20GB / 9.28GB,  200MB/s  
+New Data Upload               :  99%|█████████▉| 9.19GB / 9.26GB,  200MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  99%|█████████▉| 6.11GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (2 / 3)      :  99%|█████████▉| 9.21GB / 9.28GB,  199MB/s  
+New Data Upload               :  99%|█████████▉| 9.19GB / 9.26GB,  199MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  99%|█████████▉| 6.11GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (2 / 3)      :  99%|█████████▉| 9.21GB / 9.28GB,  198MB/s  
+New Data Upload               :  99%|█████████▉| 9.20GB / 9.26GB,  198MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  99%|█████████▉| 6.12GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (2 / 3)      :  99%|█████████▉| 9.22GB / 9.28GB,  197MB/s  
+New Data Upload               :  99%|█████████▉| 9.20GB / 9.26GB,  197MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  99%|█████████▉| 6.12GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (2 / 3)      :  99%|█████████▉| 9.22GB / 9.28GB,  196MB/s  
+New Data Upload               :  99%|█████████▉| 9.21GB / 9.26GB,  196MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  99%|█████████▉| 6.13GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (2 / 3)      :  99%|█████████▉| 9.23GB / 9.28GB,  195MB/s  
+New Data Upload               :  99%|█████████▉| 9.22GB / 9.26GB,  195MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  99%|█████████▉| 6.13GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (2 / 3)      : 100%|█████████▉| 9.23GB / 9.28GB,  194MB/s  
+New Data Upload               : 100%|█████████▉| 9.22GB / 9.26GB,  194MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  99%|█████████▉| 6.14GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (2 / 3)      : 100%|█████████▉| 9.24GB / 9.28GB,  193MB/s  
+New Data Upload               : 100%|█████████▉| 9.23GB / 9.26GB,  193MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt:  99%|█████████▉| 6.14GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (2 / 3)      : 100%|█████████▉| 9.24GB / 9.28GB,  191MB/s  
+New Data Upload               : 100%|█████████▉| 9.23GB / 9.26GB,  191MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|█████████▉| 6.15GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (2 / 3)      : 100%|█████████▉| 9.25GB / 9.28GB,  190MB/s  
+New Data Upload               : 100%|█████████▉| 9.23GB / 9.26GB,  190MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|█████████▉| 6.15GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (2 / 3)      : 100%|█████████▉| 9.25GB / 9.28GB,  189MB/s  
+New Data Upload               : 100%|█████████▉| 9.24GB / 9.26GB,  189MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|█████████▉| 6.16GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (2 / 3)      : 100%|█████████▉| 9.26GB / 9.28GB,  188MB/s  
+New Data Upload               : 100%|█████████▉| 9.24GB / 9.26GB,  188MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|█████████▉| 6.16GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (2 / 3)      : 100%|█████████▉| 9.26GB / 9.28GB,  187MB/s  
+New Data Upload               : 100%|█████████▉| 9.25GB / 9.26GB,  187MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|█████████▉| 6.16GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|█████████▉| 6.17GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (2 / 3)      : 100%|█████████▉| 9.27GB / 9.28GB,  185MB/s  
+New Data Upload               : 100%|█████████▉| 9.25GB / 9.26GB,  185MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|█████████▉| 6.17GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (2 / 3)      : 100%|█████████▉| 9.27GB / 9.28GB,  183MB/s  
+New Data Upload               : 100%|█████████▉| 9.25GB / 9.26GB,  183MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|█████████▉| 6.17GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (2 / 3)      : 100%|█████████▉| 9.27GB / 9.28GB,  182MB/s  
+New Data Upload               : 100%|█████████▉| 9.26GB / 9.26GB,  182MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|█████████▉| 6.17GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|█████████▉| 6.17GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (2 / 3)      : 100%|█████████▉| 9.27GB / 9.28GB,  180MB/s  
+New Data Upload               : 100%|█████████▉| 9.26GB / 9.26GB,  180MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|█████████▉| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (2 / 3)      : 100%|█████████▉| 9.28GB / 9.28GB,  179MB/s  
+New Data Upload               : 100%|█████████▉| 9.26GB / 9.26GB,  179MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|█████████▉| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (2 / 3)      : 100%|█████████▉| 9.28GB / 9.28GB,  177MB/s  
+New Data Upload               : 100%|█████████▉| 9.26GB / 9.26GB,  177MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|█████████▉| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|█████████▉| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (2 / 3)      : 100%|█████████▉| 9.28GB / 9.28GB,  175MB/s  
+New Data Upload               : 100%|█████████▉| 9.26GB / 9.26GB,  175MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|█████████▉| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|█████████▉| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|█████████▉| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|█████████▉| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|█████████▉| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|█████████▉| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|█████████▉| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|██████████| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[AProcessing Files (3 / 3)      : 100%|██████████| 9.28GB / 9.28GB,  165MB/s  
+New Data Upload               : 100%|██████████| 9.26GB / 9.26GB,  165MB/s  [A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|██████████| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+
+
+
+Validating                    :           |   0%            [A[A[A[A[A
+
+
+
+
+Validating                    :           |   0%            [A[A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|██████████| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+
+
+
+Validating                    :           |   0%            [A[A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|██████████| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+
+
+
+Validating                    :           |   0%            [A[A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|██████████| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+
+
+
+Validating                    :           |   0%            [A[A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|██████████| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+
+
+
+Validating                    :           |   0%            [A[A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|██████████| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+
+
+
+Validating                    :           |   0%            [A[A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|██████████| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+
+
+
+Validating                    :           |   0%            [A[A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|██████████| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+
+
+
+Validating                    :           |   0%            [A[A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|██████████| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+
+
+
+Validating                    :           |   0%            [A[A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|██████████| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+
+
+
+Validating                    :           |   0%            [A[A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|██████████| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+
+
+
+Validating                    :           |   0%            [A[A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|██████████| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+
+
+
+Validating                    :           |   0%            [A[A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|██████████| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+
+
+
+Validating                    :           |   0%            [A[A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|██████████| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+
+
+
+Validating                    : ██▋       |  27%            [A[A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|██████████| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+
+
+
+Validating                    : ██▋       |  27%            [A[A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|██████████| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+
+
+
+Validating                    : ██▋       |  27%            [A[A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|██████████| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+
+
+
+Validating                    : ██████████| 100%            [A[A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|██████████| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+
+
+
+Validating                    : ██████████| 100%            [A[A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|██████████| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+
+
+
+Validating                    : ██████████| 100%            [A[A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|██████████| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+
+
+
+Validating                    : ██████████| 100%            [A[A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|██████████| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+
+
+
+Validating                    : ██████████| 100%            [A[A[A[A[A
+
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            [A[A
+
+
+  ...mizer_and_stream_state.pt: 100%|██████████| 6.18GB / 6.18GB            [A[A[A
+
+
+
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            [A[A[A[A
+
+
+
+
+Validating                    : ██████████| 100%            [A[A[A[A[AProcessing Files (3 / 3)      : 100%|██████████| 9.28GB / 9.28GB,  142MB/s  
+New Data Upload               : 100%|██████████| 9.26GB / 9.26GB,  142MB/s  
+Validating                    : ██████████| 100%            
+  ...mega_final/tokenizer.json: 100%|██████████| 11.4MB / 11.4MB            
+  ...mizer_and_stream_state.pt: 100%|██████████| 6.18GB / 6.18GB            
+  ...a_final/model.safetensors: 100%|██████████| 3.09GB / 3.09GB            
+[backup] Commit complete in 50.19s: oid=1107c99136c20f1d56d6524aa9a8a63e225be426
+[backup] ALL 12 FILES VERIFIED REMOTE-EXACT -> /mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/ei3_mega_hf_backup_receipt.json

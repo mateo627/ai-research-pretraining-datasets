@@ -1,0 +1,55 @@
+{
+  "schema_version": "f01-wave18-extended-scorecard-v1",
+  "created_utc": "2026-12-10T08:33:04Z",
+  "models": {
+    "F01_EI3_MEGA": {
+      "mcq_logprob": {
+        "mmlu_pro_stem1000": {
+          "n": 1000,
+          "correct": 170,
+          "acc_pct": 17.0
+        },
+        "arc_challenge": {
+          "n": 1165,
+          "correct": 879,
+          "acc_pct": 75.45
+        },
+        "boolq_1000": {
+          "n": 1000,
+          "correct": 678,
+          "acc_pct": 67.8
+        },
+        "bbh_boolean": {
+          "n": 250,
+          "correct": 177,
+          "acc_pct": 70.8
+        },
+        "bbh_track5": {
+          "n": 250,
+          "correct": 50,
+          "acc_pct": 20.0
+        },
+        "bbh_deduct5": {
+          "n": 250,
+          "correct": 48,
+          "acc_pct": 19.2
+        }
+      },
+      "bbh_dyck": {
+        "n": 250,
+        "correct": 34,
+        "acc_pct": 13.6
+      },
+      "cruxeval_i": {
+        "n": 800,
+        "passed": 29,
+        "acc_pct": 3.62
+      },
+      "ds1000_300": {
+        "n": 300,
+        "passed": 2,
+        "acc_pct": 0.67
+      }
+    }
+  }
+}

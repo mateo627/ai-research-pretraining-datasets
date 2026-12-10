@@ -1,0 +1,74 @@
+{
+  "schema_version": "f01-wave17-extended-scorecard-v1",
+  "created_utc": "2026-12-10T08:17:28Z",
+  "models": {
+    "F01_EI3_MEGA": {
+      "mcq_logprob": {
+        "cti_mcq_1000": {
+          "n": 1000,
+          "correct": 610,
+          "acc_pct": 61.0
+        },
+        "mmlu_computer_security": {
+          "n": 100,
+          "correct": 74,
+          "acc_pct": 74.0
+        },
+        "mmlu_college_mathematics": {
+          "n": 100,
+          "correct": 36,
+          "acc_pct": 36.0
+        },
+        "mmlu_college_computer_science": {
+          "n": 100,
+          "correct": 43,
+          "acc_pct": 43.0
+        },
+        "mmlu_formal_logic": {
+          "n": 126,
+          "correct": 57,
+          "acc_pct": 45.24
+        }
+      },
+      "cti_vsp_500": {
+        "n": 500,
+        "valid_vector_pct": 98.8,
+        "cvss_base_mad": 2.515,
+        "per_metric_acc_pct": 66.62
+      },
+      "comp_math_100": {
+        "n": 100,
+        "correct": 4,
+        "acc_pct": 4.0,
+        "by_suite": {
+          "aime24": {
+            "n": 30,
+            "correct": 0,
+            "acc_pct": 0.0
+          },
+          "aime25": {
+            "n": 30,
+            "correct": 0,
+            "acc_pct": 0.0
+          },
+          "amc23": {
+            "n": 40,
+            "correct": 4,
+            "acc_pct": 10.0
+          }
+        }
+      },
+      "minerva_math_272": {
+        "n": 272,
+        "correct": 12,
+        "acc_pct": 4.41
+      },
+      "processbench_math_500": {
+        "n": 500,
+        "error_acc_pct": 24.8,
+        "abstain_acc_pct": 0.0,
+        "f1_pct": 0.0
+      }
+    }
+  }
+}
