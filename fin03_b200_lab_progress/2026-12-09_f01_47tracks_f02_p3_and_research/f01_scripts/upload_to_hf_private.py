@@ -5,7 +5,7 @@ import os
 import time
 from huggingface_hub import HfApi
 
-TOKEN_FILE = "/home/rsi/.t3/userdata/secrets/files/ff29df9cf767b428cf4ce0793bced0e8"
+TOKEN_FILE = os.environ.get("HF_TOKEN_FILE", "")
 REPO_ID = "Mateo627/f01-qwen25-1.5b-lean4-heavy"
 
 

@@ -32,7 +32,7 @@ from huggingface_hub import HfApi, snapshot_download
 sys.path.insert(0, "/mnt/rsi-lab/work/f01_heavy_train")
 import train_f01_heavy as tfh  # noqa: E402
 
-SECRET_TOKEN_PATH = "/home/rsi/.t3/userdata/secrets/files/ff29df9cf767b428cf4ce0793bced0e8"
+SECRET_TOKEN_PATH = os.environ.get("HF_TOKEN_FILE", "")
 REPO_ID = "Mateo627/f01-qwen25-1.5b-lean4-heavy"
 DATA_DIR = "/mnt/rsi-lab/work/f01_heavy_train/data"
 

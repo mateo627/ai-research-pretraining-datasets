@@ -24,7 +24,7 @@ from pathlib import Path
 from huggingface_hub import HfApi
 
 
-SECRET_TOKEN_PATH = "/home/rsi/.t3/userdata/secrets/files/ff29df9cf767b428cf4ce0793bced0e8"
+SECRET_TOKEN_PATH = os.environ.get("HF_TOKEN_FILE", "")
 REPO_ID = "Mateo627/f01-qwen25-1.5b-lean4-heavy"
 CODE_FILES = [
     "/mnt/rsi-lab/work/f01_heavy_train/train_f01_heavy.py",
