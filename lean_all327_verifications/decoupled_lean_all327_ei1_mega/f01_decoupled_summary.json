@@ -1,0 +1,49 @@
+{
+  "schema_version": "f01-decoupled-lean-summary-v1",
+  "updated_utc": "2026-12-10T03:51:18Z",
+  "models": {
+    "F01_EI1_MEGA": {
+      "model_dir": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/ei1_mega_final",
+      "model_safetensors_sha256": "d9774653d05265961cc5759cbf6d6f4bb30f1c02351d75d4a5441139c1152f6d",
+      "gen_sec": 407.09,
+      "verify_sec": 1042.93,
+      "full_panel": {
+        "targets_evaluated": 327,
+        "k_samples": 16,
+        "greedy_hit_at_1_count": 3,
+        "greedy_hit_at_1_pct": 0.92,
+        "sampled_hit_count": 9,
+        "sampled_hit_pct": 2.75,
+        "observed_mixed_hit_count": 9,
+        "observed_mixed_hit_pct": 2.75,
+        "solved_components_count": 7,
+        "solved_components": [
+          "251a46ccf81e4d1b64613e5e8100502a0dea3a4d45cb8da4a40dae68ff6147dd",
+          "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef",
+          "32744b46c9f36f3a20afbfecb93304b7013182c81a06bf75934fb1aec02be97e",
+          "33c250cc8fbaa1df59261df9bba73bca309960164a372dcb8e418d1a3387a757",
+          "4cda1aae8b155c4435f3e3de6395745790a2db05360bde0f969a35c6b122d295",
+          "511931c71aef650e27b90516b4b2a0852c07fd24d6f3393d4f7ae647f5ff3491",
+          "51e7171c966e65d65800c3f1c11477ac927d140d0e497389649c930ab292ab3d"
+        ]
+      },
+      "selected96_slice": {
+        "targets_evaluated": 96,
+        "k_samples": 16,
+        "greedy_hit_at_1_count": 1,
+        "greedy_hit_at_1_pct": 1.04,
+        "sampled_hit_count": 3,
+        "sampled_hit_pct": 3.12,
+        "observed_mixed_hit_count": 3,
+        "observed_mixed_hit_pct": 3.12,
+        "solved_components_count": 3,
+        "solved_components": [
+          "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef",
+          "33c250cc8fbaa1df59261df9bba73bca309960164a372dcb8e418d1a3387a757",
+          "4cda1aae8b155c4435f3e3de6395745790a2db05360bde0f969a35c6b122d295"
+        ]
+      },
+      "verified_json": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/decoupled_lean_all327_ei1_mega/F01_EI1_MEGA_all327_k16_verified.json"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "target_id": "train_b::ListHadwiger::OAI.LinearListHadwiger.main_theorem",
+  "stripped_imports": [
+    "Mathlib"
+  ],
+  "target_type_str": "OAI.LinearListHadwiger.MainStatement",
+  "proposed_premises": [
+    "Filter.lawfulMonad",
+    "ENNReal.instNoZeroDivisors",
+    "Rat.instIsTopologicalAddGroup",
+    "ENNReal.top_ne_one",
+    "ENNReal.one_ne_top",
+    "NNRat.instOrderTopology",
+    "Rat.instIsUniformAddGroup",
+    "Bool.instFinite",
+    "Rat.instOrderTopology",
+    "sup_idem",
+    "Rat.isDomain",
+    "One.instNonempty",
+    "instNontrivialProp",
+    "not_isTop",
+    "Rat.instNoncompactSpace"
+  ],
+  "challenge_lean_relpath": "ComparatorChallenges/ListHadwiger.lean",
+  "challenge_lean_sha256": "7c96af4085836bf5bd862695cf3e958c48e33c20ac93a72f2a21ef90810b594e",
+  "theorem_name": "OAI.LinearListHadwiger.main_theorem",
+  "allowed_challenge_defs": [
+    "OAI.LinearListHadwiger.Choosable",
+    "OAI.LinearListHadwiger.HasCliqueMinor",
+    "OAI.LinearListHadwiger.ListColorable",
+    "OAI.LinearListHadwiger.MainStatement",
+    "OAI.LinearListHadwiger.hadwigerNumber",
+    "OAI.LinearListHadwiger.listChromaticNumber",
+    "_private._stdin.0.g2FormatRawAndUnfolded"
+  ]
+}

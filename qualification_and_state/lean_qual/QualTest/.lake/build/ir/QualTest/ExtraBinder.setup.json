@@ -1,0 +1,7 @@
+{"plugins": [],
+ "package": "QualTest",
+ "options": {},
+ "name": "QualTest.ExtraBinder",
+ "isModule": false,
+ "importArts": {},
+ "dynlibs": []}

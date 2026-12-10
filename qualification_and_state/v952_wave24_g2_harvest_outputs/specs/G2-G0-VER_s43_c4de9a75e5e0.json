@@ -1,0 +1,50 @@
+{
+  "target_id": "train_b::CriticalZ3::OAI.CriticalZ3.critical_no_infinite",
+  "stripped_imports": [
+    "Mathlib"
+  ],
+  "target_type_str": "(\u2200\u1d50 (\u03c9 : OAI.CriticalZ3.BondConfig) \u2202OAI.CriticalZ3.bondLaw OAI.CriticalZ3.bondCritical, \u2200 (x : OAI.CriticalZ3.Vertex), (OAI.CriticalZ3.bondCluster \u03c9 x).Finite) \u2227 \u2200\u1d50 (\u03c9 : OAI.CriticalZ3.SiteConfig) \u2202OAI.CriticalZ3.siteLaw OAI.CriticalZ3.siteCritical, \u2200 (x : OAI.CriticalZ3.Vertex), (OAI.CriticalZ3.siteCluster \u03c9 x).Finite",
+  "proposed_premises": [
+    "NNRat.nndist_eq",
+    "NNReal.orderIsoIccZeroCoe_apply_coe_coe",
+    "ENNReal.holderConjugate_coe_iff",
+    "ENNReal.HolderConjugate.inv_one_sub_inv'",
+    "ENNReal.top_sub_coe",
+    "PUnit.compl_eq",
+    "PUnit.himp_eq",
+    "ENNReal.iUnion_Ioc_coe_nat",
+    "ENNReal.HolderConjugate.conjExponent",
+    "ENNReal.nhdsGT_coe_neBot",
+    "ENNReal.image_coe_uIoc",
+    "ENNReal.HolderConjugate.of_toNNReal",
+    "EReal.coe_ennreal_pos",
+    "ZMod.ringEquivCongr_refl",
+    "ENNReal.iUnion_Ioo_coe_nat"
+  ],
+  "challenge_lean_relpath": "ComparatorChallenges/CriticalZ3.lean",
+  "challenge_lean_sha256": "4e3a1a13cc3125a1c623d88be74bac4e5ab086790ec7bc38798046db0b2473b4",
+  "theorem_name": "OAI.CriticalZ3.critical_no_infinite",
+  "allowed_challenge_defs": [
+    "OAI.CriticalZ3.Bond",
+    "OAI.CriticalZ3.BondConfig",
+    "OAI.CriticalZ3.BondConnected",
+    "OAI.CriticalZ3.BondOpen",
+    "OAI.CriticalZ3.NearestNeighbor",
+    "OAI.CriticalZ3.SiteConfig",
+    "OAI.CriticalZ3.SiteConnected",
+    "OAI.CriticalZ3.SiteOpen",
+    "OAI.CriticalZ3.Vertex",
+    "OAI.CriticalZ3.bondCluster",
+    "OAI.CriticalZ3.bondCritical",
+    "OAI.CriticalZ3.bondInfiniteAt",
+    "OAI.CriticalZ3.bondLaw",
+    "OAI.CriticalZ3.parameter",
+    "OAI.CriticalZ3.parameter._proof_1",
+    "OAI.CriticalZ3.siteCluster",
+    "OAI.CriticalZ3.siteCritical",
+    "OAI.CriticalZ3.siteInfiniteAt",
+    "OAI.CriticalZ3.siteLaw",
+    "OAI.CriticalZ3.step",
+    "_private._stdin.0.g2FormatRawAndUnfolded"
+  ]
+}

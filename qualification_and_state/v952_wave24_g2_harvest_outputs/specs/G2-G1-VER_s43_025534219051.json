@@ -1,0 +1,35 @@
+{
+  "target_id": "train_b::PlanarUnitDistances::OAI.PlanarUnitDistances.main",
+  "stripped_imports": [
+    "Mathlib"
+  ],
+  "target_type_str": "\u2203 C \u03b2, 0 < C \u2227 1 \u2264 \u03b2 \u2227 \u03b2 < 4 / 3 \u2227 \u2200 (n : \u2115), \u2191(OAI.PlanarUnitDistances.u n) \u2264 C * \u2191n ^ \u03b2",
+  "proposed_premises": [
+    "Dist.ext",
+    "EDist.ext",
+    "Ne.isUnit",
+    "Group.isUnit",
+    "peirce",
+    "IsUnit.inv",
+    "IsUnit.div",
+    "abs_dist",
+    "dist_comm",
+    "Eq.trans_ne",
+    "Units.isUnit",
+    "AddUnits.ext",
+    "LE.le.ge",
+    "em",
+    "Function.mtr"
+  ],
+  "challenge_lean_relpath": "ComparatorChallenges/PlanarUnitDistances.lean",
+  "challenge_lean_sha256": "8c76d4107f6fe339b7864ef80f099eb2068a67a8b7ade7bcb3fc21e5dc2d3452",
+  "theorem_name": "OAI.PlanarUnitDistances.main",
+  "allowed_challenge_defs": [
+    "OAI.PlanarUnitDistances.IsUnitPair",
+    "OAI.PlanarUnitDistances.IsUnitPair._proof_1",
+    "OAI.PlanarUnitDistances.Plane",
+    "OAI.PlanarUnitDistances.u",
+    "OAI.PlanarUnitDistances.unitPairCount",
+    "_private._stdin.0.g2FormatRawAndUnfolded"
+  ]
+}

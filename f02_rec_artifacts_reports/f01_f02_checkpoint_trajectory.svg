@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #e6edf3; }
+  .title { font-size: 20px; font-weight: 700; }
+  .sub { font-size: 12.5px; fill: #8b949e; }
+  .ptitle { font-size: 14.5px; font-weight: 600; fill: #f0f6fc; }
+  .tick { font-size: 11px; fill: #8b949e; }
+  .lbl { font-size: 11.5px; font-weight: 600; }
+  .badge { font-size: 10.5px; font-weight: 600; }
+</style>
+<rect width="1280" height="820" fill="#0d1117" rx="12"/>
+<text x="40" y="38" class="title">F01-QWEN15B-LEAN4-HEAVY &amp; F02-REC — Measured Checkpoint Trajectory (0 → 2.83B Tokens)</text>
+<text x="40" y="58" class="sub">37 exact validation checkpoints across full 28-layer Qwen2.5-1.5B (BF16 on NVIDIA B200) · Zero forgetting verified · HF private paired backups verified</text>
+<rect x="95" y="92" width="1115" height="338" fill="#161b22" stroke="#30363d" rx="6"/>
+<text x="110" y="114" class="ptitle">Panel A — Formal Lean 4.34.1 Validation Loss (Lower is Better)</text>
+<line x1="95" y1="405.9" x2="1210" y2="405.9" stroke="#21262d" stroke-width="1"/>
+<text x="86" y="409.9" text-anchor="end" class="tick">0.9</text>
+<line x1="95" y1="375.2" x2="1210" y2="375.2" stroke="#21262d" stroke-width="1"/>
+<text x="86" y="379.2" text-anchor="end" class="tick">1.0</text>
+<line x1="95" y1="344.6" x2="1210" y2="344.6" stroke="#21262d" stroke-width="1"/>
+<text x="86" y="348.6" text-anchor="end" class="tick">1.1</text>
+<line x1="95" y1="314.0" x2="1210" y2="314.0" stroke="#21262d" stroke-width="1"/>
+<text x="86" y="318.0" text-anchor="end" class="tick">1.2</text>
+<line x1="95" y1="283.3" x2="1210" y2="283.3" stroke="#21262d" stroke-width="1"/>
+<text x="86" y="287.3" text-anchor="end" class="tick">1.3</text>
+<line x1="95" y1="252.7" x2="1210" y2="252.7" stroke="#21262d" stroke-width="1"/>
+<text x="86" y="256.7" text-anchor="end" class="tick">1.4</text>
+<line x1="95" y1="222.0" x2="1210" y2="222.0" stroke="#21262d" stroke-width="1"/>
+<text x="86" y="226.0" text-anchor="end" class="tick">1.5</text>
+<line x1="95" y1="191.4" x2="1210" y2="191.4" stroke="#21262d" stroke-width="1"/>
+<text x="86" y="195.4" text-anchor="end" class="tick">1.6</text>
+<line x1="95" y1="160.8" x2="1210" y2="160.8" stroke="#21262d" stroke-width="1"/>
+<text x="86" y="164.8" text-anchor="end" class="tick">1.7</text>
+<line x1="95" y1="130.1" x2="1210" y2="130.1" stroke="#21262d" stroke-width="1"/>
+<text x="86" y="134.1" text-anchor="end" class="tick">1.8</text>
+<rect x="95" y="485" width="1115" height="250" fill="#161b22" stroke="#30363d" rx="6"/>
+<text x="110" y="507" class="ptitle">Panel B — Anti-Forgetting Replay Streams (FineMath-4, InfiWebMath-4, FineWeb-Edu)</text>
+<line x1="95" y1="708.2" x2="1210" y2="708.2" stroke="#21262d" stroke-width="1"/>
+<text x="86" y="712.2" text-anchor="end" class="tick">1.3</text>
+<line x1="95" y1="672.8" x2="1210" y2="672.8" stroke="#21262d" stroke-width="1"/>
+<text x="86" y="676.8" text-anchor="end" class="tick">1.5</text>
+<line x1="95" y1="637.4" x2="1210" y2="637.4" stroke="#21262d" stroke-width="1"/>
+<text x="86" y="641.4" text-anchor="end" class="tick">1.7</text>
+<line x1="95" y1="602.0" x2="1210" y2="602.0" stroke="#21262d" stroke-width="1"/>
+<text x="86" y="606.0" text-anchor="end" class="tick">1.9</text>
+<line x1="95" y1="566.6" x2="1210" y2="566.6" stroke="#21262d" stroke-width="1"/>
+<text x="86" y="570.6" text-anchor="end" class="tick">2.1</text>
+<line x1="95" y1="531.2" x2="1210" y2="531.2" stroke="#21262d" stroke-width="1"/>
+<text x="86" y="535.2" text-anchor="end" class="tick">2.3</text>
+<line x1="643.8" y1="122" x2="643.8" y2="430" stroke="#58a6ff" stroke-dasharray="4,4" stroke-opacity="0.55"/>
+<line x1="643.8" y1="515" x2="643.8" y2="735" stroke="#58a6ff" stroke-dasharray="4,4" stroke-opacity="0.55"/>
+<line x1="968.6" y1="122" x2="968.6" y2="430" stroke="#a371f7" stroke-dasharray="4,4" stroke-opacity="0.55"/>
+<line x1="968.6" y1="515" x2="968.6" y2="735" stroke="#a371f7" stroke-dasharray="4,4" stroke-opacity="0.55"/>
+<line x1="1154.6" y1="122" x2="1154.6" y2="430" stroke="#3fb950" stroke-dasharray="4,4" stroke-opacity="0.55"/>
+<line x1="1154.6" y1="515" x2="1154.6" y2="735" stroke="#3fb950" stroke-dasharray="4,4" stroke-opacity="0.55"/>
+<line x1="1174.6" y1="122" x2="1174.6" y2="430" stroke="#f0883e" stroke-dasharray="4,4" stroke-opacity="0.55"/>
+<line x1="1174.6" y1="515" x2="1174.6" y2="735" stroke="#f0883e" stroke-dasharray="4,4" stroke-opacity="0.55"/>
+<text x="95.0" y="755" text-anchor="middle" class="tick">0.00B</text>
+<text x="285.9" y="755" text-anchor="middle" class="tick">0.50B</text>
+<text x="476.8" y="755" text-anchor="middle" class="tick">1.00B</text>
+<text x="667.8" y="755" text-anchor="middle" class="tick">1.50B</text>
+<text x="858.7" y="755" text-anchor="middle" class="tick">2.00B</text>
+<text x="1049.6" y="755" text-anchor="middle" class="tick">2.50B</text>
+<text x="1175.6" y="755" text-anchor="middle" class="tick">2.83B</text>
+<text x="652" y="777" text-anchor="middle" class="lbl" fill="#8b949e">Cumulative Training Tokens (Billions, Full 28-Layer Qwen2.5-1.5B)</text>
+<path d="M95.0,148.4 L125.3,260.3 L156.3,288.7 L187.1,301.5 L217.9,309.6 L248.9,315.4 L279.6,319.0 L310.4,321.6 L341.2,323.7 L372.0,325.2 L402.9,326.5 L433.8,327.1 L464.6,327.6 L495.5,327.7 L526.4,327.8 L557.2,328.0 L588.1,328.1 L619.0,328.2 L643.8,328.3 L674.6,346.8 L705.9,348.3 L737.1,349.4 L768.5,349.9 L799.8,350.5 L831.0,350.9 L862.4,351.0 L893.7,351.3 L924.9,351.3 L956.3,351.2 L968.6,351.1 L999.3,351.2 L1030.6,351.0 L1061.9,351.3 L1093.2,351.2 L1124.5,351.3 L1154.6,351.4 L1174.6,351.2" fill="none" stroke="#3fb950" stroke-width="3.0" stroke-linejoin="round"/>
+<circle cx="95.0" cy="148.4" r="4.5" fill="#3fb950" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="643.8" cy="328.3" r="4.5" fill="#3fb950" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="968.6" cy="351.1" r="4.5" fill="#3fb950" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="1154.6" cy="351.4" r="4.5" fill="#3fb950" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="1174.6" cy="351.2" r="4.5" fill="#3fb950" stroke="#0d1117" stroke-width="1.5"/>
+<path d="M95.0,155.5 L125.3,275.9 L156.3,307.0 L187.1,321.2 L217.9,330.1 L248.9,336.0 L279.6,340.0 L310.4,343.7 L341.2,345.8 L372.0,347.6 L402.9,349.0 L433.8,349.4 L464.6,350.3 L495.5,350.5 L526.4,350.5 L557.2,350.6 L588.1,350.8 L619.0,350.8 L643.8,350.8 L674.6,341.3 L705.9,341.2 L737.1,340.6 L768.5,340.4 L799.8,340.7 L831.0,340.7 L862.4,340.6 L893.7,340.7 L924.9,340.6 L956.3,340.5 L968.6,340.7 L999.3,340.7 L1030.6,340.6 L1061.9,340.6 L1093.2,340.5 L1124.5,340.6 L1154.6,340.7 L1174.6,340.5" fill="none" stroke="#58a6ff" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="95.0" cy="155.5" r="4.5" fill="#58a6ff" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="643.8" cy="350.8" r="4.5" fill="#58a6ff" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="968.6" cy="340.7" r="4.5" fill="#58a6ff" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="1154.6" cy="340.7" r="4.5" fill="#58a6ff" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="1174.6" cy="340.5" r="4.5" fill="#58a6ff" stroke="#0d1117" stroke-width="1.5"/>
+<path d="M95.0,297.3 L125.3,348.2 L156.3,365.7 L187.1,374.7 L217.9,380.5 L248.9,385.1 L279.6,387.6 L310.4,390.4 L341.2,391.9 L372.0,392.9 L402.9,394.0 L433.8,394.6 L464.6,394.7 L495.5,394.9 L526.4,395.1 L557.2,395.3 L588.1,395.3 L619.0,395.4 L643.8,395.4 L674.6,385.8 L705.9,384.9 L737.1,383.7 L768.5,383.1 L799.8,383.2 L831.0,383.3 L862.4,383.0 L893.7,383.1 L924.9,382.8 L956.3,382.9 L968.6,383.0 L999.3,383.0 L1030.6,382.9 L1061.9,383.0 L1093.2,382.8 L1124.5,382.9 L1154.6,383.0 L1174.6,382.9" fill="none" stroke="#d2a8ff" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="95.0" cy="297.3" r="4.5" fill="#d2a8ff" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="643.8" cy="395.4" r="4.5" fill="#d2a8ff" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="968.6" cy="383.0" r="4.5" fill="#d2a8ff" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="1154.6" cy="383.0" r="4.5" fill="#d2a8ff" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="1174.6" cy="382.9" r="4.5" fill="#d2a8ff" stroke="#0d1117" stroke-width="1.5"/>
+<text x="105.0" y="138.4" text-anchor="start" class="badge" fill="#3fb950">Base: 1.740 (0/96)</text>
+<text x="643.8" y="314.3" text-anchor="middle" class="badge" fill="#3fb950">CPT-6h: 1.153</text>
+<text x="968.6" y="335.1" text-anchor="middle" class="badge" fill="#3fb950">SFT-3.5h: 1.079</text>
+<text x="1140.6" y="329.4" text-anchor="end" class="badge" fill="#3fb950">SFT-5.5h: 1.078 (2/96 · F02 Parent)</text>
+<text x="1170.6" y="369.2" text-anchor="end" class="badge" fill="#3fb950">CTRL: 1.078</text>
+<line x1="560" y1="110" x2="582" y2="110" stroke="#3fb950" stroke-width="3.0"/>
+<text x="588" y="114" class="tick" fill="#c9d1d9">val_sft_proof (Held-Out Lean 4.34.1 Masked Proof Loss)</text>
+<line x1="560" y1="128" x2="582" y2="128" stroke="#58a6ff" stroke-width="2.2"/>
+<text x="588" y="132" class="tick" fill="#c9d1d9">val_lean_oai (Held-Out OpenAI-Math Lean Code)</text>
+<line x1="560" y1="146" x2="582" y2="146" stroke="#d2a8ff" stroke-width="2.2"/>
+<text x="588" y="150" class="tick" fill="#c9d1d9">val_lean_mathlib (Held-Out Mathlib 4.34.1)</text>
+<path d="M95.0,531.8 L125.3,535.3 L156.3,535.2 L187.1,535.5 L217.9,535.6 L248.9,535.5 L279.6,535.5 L310.4,535.5 L341.2,535.5 L372.0,535.5 L402.9,535.5 L433.8,535.5 L464.6,535.5 L495.5,535.5 L526.4,535.5 L557.2,535.5 L588.1,535.5 L619.0,535.5 L643.8,535.5 L674.6,535.5 L705.9,535.5 L737.1,535.5 L768.5,535.5 L799.8,535.5 L831.0,535.5 L862.4,535.5 L893.7,535.5 L924.9,535.5 L956.3,535.5 L968.6,535.5 L999.3,535.5 L1030.6,535.5 L1061.9,535.5 L1093.2,535.5 L1124.5,535.5 L1154.6,535.5 L1174.6,535.5" fill="none" stroke="#ffa657" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="95.0" cy="531.8" r="4.0" fill="#ffa657" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="643.8" cy="535.5" r="4.0" fill="#ffa657" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="968.6" cy="535.5" r="4.0" fill="#ffa657" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="1154.6" cy="535.5" r="4.0" fill="#ffa657" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="1174.6" cy="535.5" r="4.0" fill="#ffa657" stroke="#0d1117" stroke-width="1.3"/>
+<path d="M95.0,685.1 L125.3,691.9 L156.3,692.5 L187.1,692.7 L217.9,693.3 L248.9,693.4 L279.6,693.6 L310.4,693.7 L341.2,693.9 L372.0,694.0 L402.9,694.1 L433.8,694.1 L464.6,694.2 L495.5,694.2 L526.4,694.2 L557.2,694.2 L588.1,694.2 L619.0,694.2 L643.8,694.2 L674.6,694.1 L705.9,694.0 L737.1,694.0 L768.5,693.9 L799.8,693.9 L831.0,694.0 L862.4,694.0 L893.7,693.9 L924.9,693.9 L956.3,693.9 L968.6,694.0 L999.3,694.0 L1030.6,693.9 L1061.9,693.9 L1093.2,693.9 L1124.5,693.9 L1154.6,693.9 L1174.6,693.9" fill="none" stroke="#f778ba" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="95.0" cy="685.1" r="4.0" fill="#f778ba" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="643.8" cy="694.2" r="4.0" fill="#f778ba" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="968.6" cy="694.0" r="4.0" fill="#f778ba" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="1154.6" cy="693.9" r="4.0" fill="#f778ba" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="1174.6" cy="693.9" r="4.0" fill="#f778ba" stroke="#0d1117" stroke-width="1.3"/>
+<path d="M95.0,690.1 L125.3,697.1 L156.3,698.1 L187.1,698.4 L217.9,698.9 L248.9,699.1 L279.6,699.2 L310.4,699.2 L341.2,699.4 L372.0,699.5 L402.9,699.7 L433.8,699.7 L464.6,699.8 L495.5,699.8 L526.4,699.9 L557.2,699.8 L588.1,699.8 L619.0,699.9 L643.8,699.8 L674.6,699.8 L705.9,699.7 L737.1,699.8 L768.5,699.7 L799.8,699.7 L831.0,699.7 L862.4,699.7 L893.7,699.7 L924.9,699.7 L956.3,699.7 L968.6,699.7 L999.3,699.7 L1030.6,699.7 L1061.9,699.7 L1093.2,699.7 L1124.5,699.7 L1154.6,699.8 L1174.6,699.8" fill="none" stroke="#79c0ff" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="95.0" cy="690.1" r="4.0" fill="#79c0ff" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="643.8" cy="699.8" r="4.0" fill="#79c0ff" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="968.6" cy="699.7" r="4.0" fill="#79c0ff" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="1154.6" cy="699.8" r="4.0" fill="#79c0ff" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="1174.6" cy="699.8" r="4.0" fill="#79c0ff" stroke="#0d1117" stroke-width="1.3"/>
+<line x1="610" y1="556" x2="632" y2="556" stroke="#ffa657" stroke-width="2.5"/>
+<text x="638" y="560" class="tick" fill="#c9d1d9">val_finewebedu (2.296 → 2.276: ZERO forgetting!)</text>
+<line x1="610" y1="574" x2="632" y2="574" stroke="#f778ba" stroke-width="2.2"/>
+<text x="638" y="578" class="tick" fill="#c9d1d9">val_infiwebmath4 (1.430 → 1.381: improved)</text>
+<line x1="610" y1="592" x2="632" y2="592" stroke="#79c0ff" stroke-width="2.2"/>
+<text x="638" y="596" class="tick" fill="#c9d1d9">val_finemath4 (1.402 → 1.347: improved)</text>
+<text x="40" y="798" class="sub">Milestones: Base (0.00B) → CPT-6h (1.44B) → SFT-3.5h (2.29B, HF Pair ✓) → SFT-5.5h (2.78B, HF Pair ✓, F02-REC Parent) → SFT-CTRL (2.83B, HF Pair ✓) | Branching next: F01-EI1-v2 &amp; F02-REC P3</text>
+</svg>

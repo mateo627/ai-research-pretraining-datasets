@@ -1,0 +1,38 @@
+{
+  "target_id": "train_b::Kervaire::OAI.Kervaire.coefficient_injective",
+  "stripped_imports": [
+    "Mathlib"
+  ],
+  "target_type_str": "\u2200 (A : Type u) [inst : Group A] (w : OAI.Kervaire.WordGroup A), OAI.Kervaire.Unimodular w \u2192 Function.Injective \u21d1(OAI.Kervaire.coefficientMap w)",
+  "proposed_premises": [
+    "Function.Injective.sumMap",
+    "Matrix.map_injective",
+    "AlgHom.toLinearMap_injective",
+    "Subalgebra.map_injective",
+    "CStarMatrix.map_injective",
+    "Subtype.map_injective",
+    "Filter.map_injective",
+    "Function.update_comp_eq_of_injective",
+    "Function.update_apply_of_injective",
+    "Equiv.injective_comp",
+    "Equiv.comp_injective",
+    "Function.update_comp_eq_of_injective'",
+    "Sum.map_injective",
+    "Finset.map_injective",
+    "AddMonoidHom.toIntLinearMap_injective"
+  ],
+  "challenge_lean_relpath": "ComparatorChallenges/Kervaire.lean",
+  "challenge_lean_sha256": "6f78f1b4f94fcd5792cf2847b2278716c6b7e3d18db8685347ab567c7a64bae9",
+  "theorem_name": "OAI.Kervaire.coefficient_injective",
+  "allowed_challenge_defs": [
+    "OAI.Kervaire.RelatorQuotient",
+    "OAI.Kervaire.Unimodular",
+    "OAI.Kervaire.WordGroup",
+    "OAI.Kervaire.coefficientMap",
+    "OAI.Kervaire.exponentSum",
+    "OAI.Kervaire.instNormalWordGroupRelatorClosure",
+    "OAI.Kervaire.instNormalWordGroupRelatorClosure._proof_1",
+    "OAI.Kervaire.relatorClosure",
+    "_private._stdin.0.g2FormatRawAndUnfolded"
+  ]
+}

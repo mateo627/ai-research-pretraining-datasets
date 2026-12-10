@@ -1,0 +1,42 @@
+{
+  "target_id": "train_b::SmoothObstruction::OAI.SmoothObstruction.main",
+  "stripped_imports": [
+    "Mathlib"
+  ],
+  "target_type_str": "\u2203 X x \u03bc, \u2203 (_ : MeasureTheory.IsProbabilityMeasure \u03bc), \u2203 T, OAI.SmoothObstruction.StandardNonatomic \u03bc \u2227 Ergodic (\u21d1T) \u03bc \u2227 OAI.SmoothObstruction.FiniteKSEntropy \u03bc \u21d1T \u2227 \u00acOAI.SmoothObstruction.HasSmoothPositiveVolumeModel \u03bc \u21d1T",
+  "proposed_premises": [
+    "MeasureTheory.measure_congr",
+    "AEMeasurable.congr",
+    "Finite.toSecondCountableTopology",
+    "instCountableSigma",
+    "AEMeasurable.inv",
+    "TopologicalSpace.SecondCountableTopology.to_firstCountableTopology",
+    "IsOpen.nullMeasurableSet",
+    "atBot_isMeasurablyGenerated",
+    "Countable.LindelofSpace",
+    "AEMeasurable.max",
+    "ENat.instDiscreteMeasurableSpace",
+    "TopologicalSpace.instSecondCountableTopologyOfCountableOfFirstCountableTopology",
+    "Set.instMeasurableSingletonClass",
+    "AEMeasurable.eval",
+    "Filter.EventuallyEq.measure_eq"
+  ],
+  "challenge_lean_relpath": "ComparatorChallenges/SmoothObstruction.lean",
+  "challenge_lean_sha256": "1fb553275daf2f0d156df59d1a3cd4acc980d2296013e538a3e99b501415a8cf",
+  "theorem_name": "OAI.SmoothObstruction.main",
+  "allowed_challenge_defs": [
+    "OAI.SmoothObstruction.ConullConjugate",
+    "OAI.SmoothObstruction.ConullIsomorphic",
+    "OAI.SmoothObstruction.FiniteKSEntropy",
+    "OAI.SmoothObstruction.HasModelWith",
+    "OAI.SmoothObstruction.HasSmoothPositiveVolumeModel",
+    "OAI.SmoothObstruction.SmoothPositiveDensity",
+    "OAI.SmoothObstruction.SmoothPositiveDensity._proof_1",
+    "OAI.SmoothObstruction.SmoothPositiveDensity._proof_2",
+    "OAI.SmoothObstruction.StandardNonatomic",
+    "OAI.SmoothObstruction.blockEntropy",
+    "OAI.SmoothObstruction.entropyTerm",
+    "OAI.SmoothObstruction.entropyTerm._proof_1",
+    "_private._stdin.0.g2FormatRawAndUnfolded"
+  ]
+}

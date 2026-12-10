@@ -1,0 +1,50 @@
+{
+  "target_id": "train_b::MetricEntropyDuality::OAI.MetricEntropyDuality.exists_entropy_duality_counterexample_with_covers",
+  "stripped_imports": [
+    "Mathlib.Analysis.Convex.Topology",
+    "Mathlib.Analysis.Normed.Group.Constructions",
+    "Mathlib.Order.Lattice.Nat",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic"
+  ],
+  "target_type_str": "\u2200 (a b : \u211d), 1 \u2264 a \u2192 1 \u2264 b \u2192 \u2203 n, 0 < n \u2227 \u2203 K, OAI.MetricEntropyDuality.IsSymmetricConvexBody K \u2227 OAI.MetricEntropyDuality.Coverable K (OAI.MetricEntropyDuality.cube (Fin n)) \u2227 OAI.MetricEntropyDuality.Coverable (OAI.MetricEntropyDuality.polar (OAI.MetricEntropyDuality.cube (Fin n))) (a\u207b\u00b9 \u2022 OAI.MetricEntropyDuality.polar K) \u2227 b * Real.log \u2191(OAI.MetricEntropyDuality.coveringNumber (OAI.MetricEntropyDuality.polar (OAI.MetricEntropyDuality.cube (Fin n))) (a\u207b\u00b9 \u2022 OAI.MetricEntropyDuality.polar K)) < Real.log \u2191(OAI.MetricEntropyDuality.coveringNumber K (OAI.MetricEntropyDuality.cube (Fin n)))",
+  "proposed_premises": [
+    "Decidable.exists_ne",
+    "Mathlib.Meta.NormNum.ne_of_true_of_false",
+    "Finset.Nonempty.exists_mem",
+    "Mathlib.Tactic.Push.not_exists",
+    "Ne.ssubset_of_subset",
+    "le_of_inf_eq",
+    "Mathlib.Meta.NormNum.ne_of_false_of_true",
+    "Eq.subset",
+    "le_inf",
+    "Mathlib.Tactic.Push.not_forall_eq",
+    "Asymptotics.IsBigO.exists_nonneg",
+    "LE.le.ge",
+    "neg_eq_zero",
+    "Mathlib.Meta.NormNum.eq_of_true",
+    "Mathlib.Meta.NormNum.eq_of_false"
+  ],
+  "challenge_lean_relpath": "ComparatorChallenges/MetricEntropyDuality.lean",
+  "challenge_lean_sha256": "4bcb315948532ea5b79e21d721b0e1a8f52f8986c61de9a023afe69973ca702a",
+  "theorem_name": "OAI.MetricEntropyDuality.exists_entropy_duality_counterexample_with_covers",
+  "allowed_challenge_defs": [
+    "OAI.MetricEntropyDuality.Coverable",
+    "OAI.MetricEntropyDuality.Covers",
+    "OAI.MetricEntropyDuality.IsSymmetricConvexBody",
+    "OAI.MetricEntropyDuality.IsSymmetricConvexBody.casesOn",
+    "OAI.MetricEntropyDuality.IsSymmetricConvexBody.convex",
+    "OAI.MetricEntropyDuality.IsSymmetricConvexBody.interior_nonempty",
+    "OAI.MetricEntropyDuality.IsSymmetricConvexBody.isCompact",
+    "OAI.MetricEntropyDuality.IsSymmetricConvexBody.mk",
+    "OAI.MetricEntropyDuality.IsSymmetricConvexBody.mk._flat_ctor",
+    "OAI.MetricEntropyDuality.IsSymmetricConvexBody.rec",
+    "OAI.MetricEntropyDuality.IsSymmetricConvexBody.recOn",
+    "OAI.MetricEntropyDuality.IsSymmetricConvexBody.symmetric",
+    "OAI.MetricEntropyDuality.RealSpace",
+    "OAI.MetricEntropyDuality.coveringNumber",
+    "OAI.MetricEntropyDuality.cube",
+    "OAI.MetricEntropyDuality.pairing",
+    "OAI.MetricEntropyDuality.polar",
+    "_private._stdin.0.g2FormatRawAndUnfolded"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "f01-decoupled-lean-summary-v1",
+  "updated_utc": "2026-12-10T06:16:50Z",
+  "models": {
+    "F01_EI2_MEGA": {
+      "model_dir": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/ei2_mega_final",
+      "model_safetensors_sha256": "7039c8fca5759d8ba40b7636354a0d9676e4d9aaad26ad01ea44f675e84188c1",
+      "gen_sec": 342.57,
+      "verify_sec": 921.94,
+      "full_panel": {
+        "targets_evaluated": 327,
+        "k_samples": 16,
+        "greedy_hit_at_1_count": 3,
+        "greedy_hit_at_1_pct": 0.92,
+        "sampled_hit_count": 10,
+        "sampled_hit_pct": 3.06,
+        "observed_mixed_hit_count": 11,
+        "observed_mixed_hit_pct": 3.36,
+        "solved_components_count": 10,
+        "solved_components": [
+          "251a46ccf81e4d1b64613e5e8100502a0dea3a4d45cb8da4a40dae68ff6147dd",
+          "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef",
+          "32744b46c9f36f3a20afbfecb93304b7013182c81a06bf75934fb1aec02be97e",
+          "33c250cc8fbaa1df59261df9bba73bca309960164a372dcb8e418d1a3387a757",
+          "37c8e4f5059ac55707552a69894fda639003a157bca56da65baf82c5942905af",
+          "4ca3529b1896196d89e3b09e78fe04c502a19c1b0ef4442f3632ce4ec75217b7",
+          "4cda1aae8b155c4435f3e3de6395745790a2db05360bde0f969a35c6b122d295",
+          "511931c71aef650e27b90516b4b2a0852c07fd24d6f3393d4f7ae647f5ff3491",
+          "51e7171c966e65d65800c3f1c11477ac927d140d0e497389649c930ab292ab3d",
+          "5ac47da5402fedad4b274b0817d9aa7221f07ca804b3d7497a8f01ef92dc25e5"
+        ]
+      },
+      "selected96_slice": {
+        "targets_evaluated": 96,
+        "k_samples": 16,
+        "greedy_hit_at_1_count": 2,
+        "greedy_hit_at_1_pct": 2.08,
+        "sampled_hit_count": 3,
+        "sampled_hit_pct": 3.12,
+        "observed_mixed_hit_count": 4,
+        "observed_mixed_hit_pct": 4.17,
+        "solved_components_count": 4,
+        "solved_components": [
+          "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef",
+          "33c250cc8fbaa1df59261df9bba73bca309960164a372dcb8e418d1a3387a757",
+          "4ca3529b1896196d89e3b09e78fe04c502a19c1b0ef4442f3632ce4ec75217b7",
+          "4cda1aae8b155c4435f3e3de6395745790a2db05360bde0f969a35c6b122d295"
+        ]
+      },
+      "verified_json": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/decoupled_lean_all327_ei2_mega/F01_EI2_MEGA_all327_k16_verified.json"
+    }
+  }
+}

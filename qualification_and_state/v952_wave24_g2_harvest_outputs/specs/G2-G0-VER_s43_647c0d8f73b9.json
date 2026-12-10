@@ -1,0 +1,53 @@
+{
+  "target_id": "train_b::SidorenkoCounterexample::OAI.SidorenkoCounterexample.main",
+  "stripped_imports": [
+    "Mathlib"
+  ],
+  "target_type_str": "\u2203 size, 0 < size \u2227 \u2203 host, (\u2203 left right, host.Adj left right) \u2227 OAI.SidorenkoCounterexample.homDensity OAI.SidorenkoCounterexample.H host < OAI.SidorenkoCounterexample.edgeDensity host ^ 66",
+  "proposed_premises": [
+    "ZMod.nontrivial'",
+    "ENat.canLift",
+    "Real.surjOn_cos",
+    "Nat.minFac_two",
+    "EReal.canLift",
+    "Real.HolderConjugate.two_two",
+    "Cardinal.aleph0.eq_1",
+    "Rat.canLift",
+    "Rat.den_one",
+    "Computable.unpair",
+    "Real.continuous_log'",
+    "ProbabilityTheory.measurable_uncurry_gaussianPDF",
+    "ENat.coe_zero",
+    "Real.smoothTransition.one",
+    "ENNReal.nhdsGT_zero_neBot"
+  ],
+  "challenge_lean_relpath": "ComparatorChallenges/SidorenkoCounterexample.lean",
+  "challenge_lean_sha256": "3f2b1aba5bb6b6644562f19516eb32ceac9cccf9d07d8c9f002d4ea73e5b226b",
+  "theorem_name": "OAI.SidorenkoCounterexample.main",
+  "allowed_challenge_defs": [
+    "OAI.SidorenkoCounterexample.H",
+    "OAI.SidorenkoCounterexample.H._proof_1",
+    "OAI.SidorenkoCounterexample.H._proof_2",
+    "OAI.SidorenkoCounterexample.PatternVertex",
+    "OAI.SidorenkoCounterexample.edgeDensity",
+    "OAI.SidorenkoCounterexample.edgeDensity._proof_1",
+    "OAI.SidorenkoCounterexample.faces",
+    "OAI.SidorenkoCounterexample.faces._proof_1",
+    "OAI.SidorenkoCounterexample.homCount",
+    "OAI.SidorenkoCounterexample.homDensity",
+    "OAI.SidorenkoCounterexample.incidence",
+    "OAI.SidorenkoCounterexample.incidence._sparseCasesOn_1",
+    "OAI.SidorenkoCounterexample.incidence._sparseCasesOn_1.else_eq",
+    "OAI.SidorenkoCounterexample.incidence._sparseCasesOn_2",
+    "OAI.SidorenkoCounterexample.incidence._sparseCasesOn_2.else_eq",
+    "OAI.SidorenkoCounterexample.incidence.eq_1",
+    "OAI.SidorenkoCounterexample.incidence.eq_2",
+    "OAI.SidorenkoCounterexample.incidence.eq_3",
+    "OAI.SidorenkoCounterexample.incidence.match_1",
+    "_private._stdin.0.OAI.SidorenkoCounterexample.incidence.match_1.eq_1",
+    "_private._stdin.0.OAI.SidorenkoCounterexample.incidence.match_1.eq_2",
+    "_private._stdin.0.OAI.SidorenkoCounterexample.incidence.match_1.eq_3",
+    "_private._stdin.0.OAI.SidorenkoCounterexample.incidence.match_1.splitter",
+    "_private._stdin.0.g2FormatRawAndUnfolded"
+  ]
+}

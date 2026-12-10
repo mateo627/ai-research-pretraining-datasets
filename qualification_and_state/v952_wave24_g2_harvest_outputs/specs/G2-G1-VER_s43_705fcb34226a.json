@@ -1,0 +1,37 @@
+{
+  "target_id": "train_b::EvenBarker::OAI.CirculantHadamard.Barker.even_length_eq_two_or_four",
+  "stripped_imports": [
+    "Mathlib"
+  ],
+  "target_type_str": "\u2200 {n : \u2115} (h : Fin n \u2192 \u2124), 0 < n \u2192 Even n \u2192 OAI.CirculantHadamard.Barker.IsBarker h \u2192 n = 2 \u2228 n = 4",
+  "proposed_premises": [
+    "Nat.even_or_odd",
+    "Even.mod_even",
+    "Odd.add_even",
+    "Dvd.dvd.even",
+    "even_two",
+    "Nat.even_xor_odd",
+    "Even.add_odd",
+    "Odd.mod_even",
+    "Even.odd_add",
+    "even_add_two",
+    "Odd.sub_even",
+    "Nat.not_even_iff_odd",
+    "Even.pow_of_ne_zero",
+    "Odd.add_odd",
+    "even_iff_two_dvd"
+  ],
+  "challenge_lean_relpath": "ComparatorChallenges/EvenBarker.lean",
+  "challenge_lean_sha256": "8ba952ce352d202f2f9882513d716e45f11874dcd6ca9c125642e7a90520cc65",
+  "theorem_name": "OAI.CirculantHadamard.Barker.even_length_eq_two_or_four",
+  "allowed_challenge_defs": [
+    "OAI.CirculantHadamard.Barker.IsBarker",
+    "OAI.CirculantHadamard.Barker.aperiodic",
+    "OAI.CirculantHadamard.Barker.aperiodic._proof_1",
+    "OAI.CirculantHadamard.Barker.aperiodic._proof_2",
+    "OAI.CirculantHadamard.Barker.aperiodic._proof_3",
+    "OAI.CirculantHadamard.Barker.aperiodic._proof_4",
+    "OAI.CirculantHadamard.IsSign",
+    "_private._stdin.0.g2FormatRawAndUnfolded"
+  ]
+}

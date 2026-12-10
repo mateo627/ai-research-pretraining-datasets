@@ -1,0 +1,34 @@
+{
+  "target_id": "train_b::SecondKahnKalai::OAI.LeanBlast.SecondKahnKalai.secondKahnKalaiBounds",
+  "stripped_imports": [
+    "Mathlib.Data.Fintype.Powerset",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Combinatorics.SimpleGraph.Copy",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic"
+  ],
+  "target_type_str": "\u2200 (n : \u2115) (V : Type u) [inst : Fintype V] (H : SimpleGraph V), 2 \u2264 n \u2192 Fintype.card V \u2264 n \u2192 1 \u2264 OAI.LeanBlast.SecondKahnKalai.edgeCount H \u2192 OAI.LeanBlast.SecondKahnKalai.SecondKahnKalaiBounds n H",
+  "proposed_premises": [],
+  "challenge_lean_relpath": "ComparatorChallenges/SecondKahnKalai.lean",
+  "challenge_lean_sha256": "60ac9e1f2b965cac5dc2cff7d057bf366b29a990262936f08ec844700fbf9fc8",
+  "theorem_name": "OAI.LeanBlast.SecondKahnKalai.secondKahnKalaiBounds",
+  "allowed_challenge_defs": [
+    "OAI.LeanBlast.SecondKahnKalai.Edge",
+    "OAI.LeanBlast.SecondKahnKalai.SecondKahnKalaiBounds",
+    "OAI.LeanBlast.SecondKahnKalai.SecondKahnKalaiBounds._proof_1",
+    "OAI.LeanBlast.SecondKahnKalai.SecondKahnKalaiBounds._proof_2",
+    "OAI.LeanBlast.SecondKahnKalai.SecondKahnKalaiBounds._proof_3",
+    "OAI.LeanBlast.SecondKahnKalai.bernoulliExpectation",
+    "OAI.LeanBlast.SecondKahnKalai.bernoulliProbability",
+    "OAI.LeanBlast.SecondKahnKalai.bernoulliWeight",
+    "OAI.LeanBlast.SecondKahnKalai.containmentProbability",
+    "OAI.LeanBlast.SecondKahnKalai.criticalThreshold",
+    "OAI.LeanBlast.SecondKahnKalai.criticalThreshold._proof_1",
+    "OAI.LeanBlast.SecondKahnKalai.edgeCount",
+    "OAI.LeanBlast.SecondKahnKalai.expectationThreshold",
+    "OAI.LeanBlast.SecondKahnKalai.expectedCopies",
+    "OAI.LeanBlast.SecondKahnKalai.graphOfEdges",
+    "OAI.LeanBlast.SecondKahnKalai.logTwo",
+    "_private._stdin.0.g2FormatRawAndUnfolded"
+  ]
+}

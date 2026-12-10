@@ -1,0 +1,16 @@
+{
+  "schema_version": "f02-provisional-decoupled-lean-candidates-v1",
+  "status_label": "PROVISIONAL_DEV_DISCOVERY_NOT_OFFICIAL_SEC6",
+  "created_utc": "2026-12-09T23:46:59Z",
+  "label": "F02_P3_600s_s_ctrl_R1",
+  "model_dir": "/mnt/rsi-lab/work/f02_rec_artifacts/p3_pilot_v2/arm_s_ctrl_v2_600s/checkpoint",
+  "parent_dir": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_5p5h_final",
+  "R": 1,
+  "panel": "all327",
+  "n_targets": 327,
+  "k_samples": 16,
+  "gen_sec": 691.66,
+  "preflight_manifest_sha256": "d921b32ac5747accd8ec6bfde77f4133543e0573da2ddb230c42f6dfae9b674e",
+  "candidates_jsonl": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/decoupled_f02_lean_all327/F02_P3_600s_s_ctrl_R1_all327_k16_candidates.jsonl",
+  "candidates_jsonl_sha256": "faa0128b54758b0982d9e7e1879ffce9f787e82370f0041e5abb53a09410fdaa"
+}

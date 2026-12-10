@@ -1,0 +1,23 @@
+{
+  "target_id": "train_b::BoundedTreewidthL1::OAI.BoundedTreewidthL1.main_theorem",
+  "stripped_imports": [
+    "Mathlib"
+  ],
+  "target_type_str": "OAI.BoundedTreewidthL1.MainStatement",
+  "proposed_premises": [],
+  "challenge_lean_relpath": "ComparatorChallenges/BoundedTreewidthL1.lean",
+  "challenge_lean_sha256": "ed42b34776cff636afa911e99c0687b7027606d50e371fe765b0d4bbf1d43c45",
+  "theorem_name": "OAI.BoundedTreewidthL1.main_theorem",
+  "allowed_challenge_defs": [
+    "OAI.BoundedTreewidthL1.HasL1Embedding",
+    "OAI.BoundedTreewidthL1.HasTreeDecomposition",
+    "OAI.BoundedTreewidthL1.MainStatement",
+    "OAI.BoundedTreewidthL1.shortestPathDistance",
+    "OAI.BoundedTreewidthL1.walkLength",
+    "OAI.BoundedTreewidthL1.walkLength._f",
+    "OAI.BoundedTreewidthL1.walkLength._sunfold",
+    "OAI.BoundedTreewidthL1.walkLength._unsafe_rec",
+    "OAI.BoundedTreewidthL1.walkLength.match_1",
+    "_private._stdin.0.g2FormatRawAndUnfolded"
+  ]
+}

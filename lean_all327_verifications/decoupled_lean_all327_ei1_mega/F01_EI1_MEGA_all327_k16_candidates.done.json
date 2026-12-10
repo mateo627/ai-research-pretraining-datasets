@@ -1,0 +1,17 @@
+{
+  "schema_version": "f01-decoupled-lean-candidates-v1",
+  "created_utc": "2026-12-10T03:33:47Z",
+  "label": "F01_EI1_MEGA",
+  "model_dir": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/ei1_mega_final",
+  "model_safetensors_sha256": "d9774653d05265961cc5759cbf6d6f4bb30f1c02351d75d4a5441139c1152f6d",
+  "panel": "all327",
+  "n_targets": 327,
+  "k_samples": 16,
+  "batch_size": 128,
+  "max_new_tokens": 256,
+  "seed": 2026,
+  "gen_sec": 407.09,
+  "preflight_manifest_sha256": "d921b32ac5747accd8ec6bfde77f4133543e0573da2ddb230c42f6dfae9b674e",
+  "candidates_jsonl": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/decoupled_lean_all327_ei1_mega/F01_EI1_MEGA_all327_k16_candidates.jsonl",
+  "candidates_jsonl_sha256": "eed28751cbbc7c694a55c39705a28b2acab8186c0b750abd115dec2e29d5237d"
+}

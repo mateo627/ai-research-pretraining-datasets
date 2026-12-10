@@ -1,0 +1,40 @@
+{
+  "target_id": "train_b::SymmetricPolar::OAI.SymmetricPolar.symmetric_polar_main",
+  "stripped_imports": [
+    "Mathlib"
+  ],
+  "target_type_str": "\u2200 {n : \u2115}, 2 \u2264 n \u2192 \u2200 (K : Set (OAI.SymmetricPolar.Position n)), OAI.SymmetricPolar.IsSymmetricConvexBody K \u2192 OAI.SymmetricPolar.gromovWidth (OAI.SymmetricPolar.polarProduct K) = 4 \u2227 \u2200 (c : \u211d), 0 < c \u2192 c < 4 \u2192 OAI.SymmetricPolar.HasSymplecticEmbedding (OAI.SymmetricPolar.capacityBall n c) (OAI.SymmetricPolar.polarProduct K)",
+  "proposed_premises": [
+    "Submodule.starProjection_isSymmetric",
+    "LinearMap.IsSymmetricProjection.hasOrthogonalProjection_range",
+    "convex_RCLike_iff_convex_real",
+    "Submodule.isSymmetricProjection_starProjection",
+    "LinearMap.isSymmetricProjection_iff_eq_coe_starProjection",
+    "HasCompactSupport.intro'",
+    "HasCompactSupport.isCompact_preimage",
+    "Convex.lipschitzOnWith_of_nnnorm_hasDerivWithin_le",
+    "LinearMap.IsSymmetricProjection.le_iff_range_le_range",
+    "Submodule.starConvex",
+    "LinearMap.IsPositive.isSymmetric",
+    "HasCompactSupport.intro",
+    "HasProd.congr_cofinite\u2080",
+    "ContinuousLinearMap.IsPositive.isSymmetric",
+    "LinearMap.IsSymmetricProjection.isPositive"
+  ],
+  "challenge_lean_relpath": "ComparatorChallenges/SymmetricPolar.lean",
+  "challenge_lean_sha256": "3bfa11240744982486485e90ab5de13de0ba90daf2511d58c49b3f81863bb190",
+  "theorem_name": "OAI.SymmetricPolar.symmetric_polar_main",
+  "allowed_challenge_defs": [
+    "OAI.SymmetricPolar.HasSymplecticEmbedding",
+    "OAI.SymmetricPolar.IsSymmetricConvexBody",
+    "OAI.SymmetricPolar.Phase",
+    "OAI.SymmetricPolar.Position",
+    "OAI.SymmetricPolar.capacityBall",
+    "OAI.SymmetricPolar.gromovWidth",
+    "OAI.SymmetricPolar.omega0",
+    "OAI.SymmetricPolar.polar",
+    "OAI.SymmetricPolar.polar._proof_1",
+    "OAI.SymmetricPolar.polarProduct",
+    "_private._stdin.0.g2FormatRawAndUnfolded"
+  ]
+}

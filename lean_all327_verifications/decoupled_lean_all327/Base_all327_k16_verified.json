@@ -1,0 +1,50 @@
+{
+  "schema_version": "f01-decoupled-lean-verified-v1",
+  "created_utc": "2026-12-09T21:38:53Z",
+  "pinned_lean_bin_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "pinned_mathlib_olean_sha256": "3401cd026447514de8b674e9fde2d1f5d88e50a78ea7a763f398ad923f4bfbb2",
+  "preflight_manifest_sha256": "d921b32ac5747accd8ec6bfde77f4133543e0573da2ddb230c42f6dfae9b674e",
+  "dump_meta": {
+    "schema_version": "f01-decoupled-lean-candidates-v1",
+    "created_utc": "2026-12-09T21:21:42Z",
+    "label": "Base",
+    "model_dir": "/mnt/rsi-lab/models/Qwen2.5-1.5B",
+    "model_safetensors_sha256": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796",
+    "panel": "all327",
+    "n_targets": 327,
+    "k_samples": 16,
+    "batch_size": 128,
+    "max_new_tokens": 256,
+    "seed": 2026,
+    "gen_sec": 300.31,
+    "preflight_manifest_sha256": "d921b32ac5747accd8ec6bfde77f4133543e0573da2ddb230c42f6dfae9b674e",
+    "candidates_jsonl": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/decoupled_lean_all327/Base_all327_k16_candidates.jsonl",
+    "candidates_jsonl_sha256": "1bfa7df07f180df96d1ba4a9c5e48f689be3c791b24227f860385eada14a0215"
+  },
+  "verify_sec": 1028.24,
+  "full_panel": {
+    "targets_evaluated": 327,
+    "k_samples": 16,
+    "greedy_hit_at_1_count": 0,
+    "greedy_hit_at_1_pct": 0.0,
+    "sampled_hit_count": 0,
+    "sampled_hit_pct": 0.0,
+    "observed_mixed_hit_count": 0,
+    "observed_mixed_hit_pct": 0.0,
+    "solved_components_count": 0,
+    "solved_components": []
+  },
+  "selected96_slice": {
+    "targets_evaluated": 96,
+    "k_samples": 16,
+    "greedy_hit_at_1_count": 0,
+    "greedy_hit_at_1_pct": 0.0,
+    "sampled_hit_count": 0,
+    "sampled_hit_pct": 0.0,
+    "observed_mixed_hit_count": 0,
+    "observed_mixed_hit_pct": 0.0,
+    "solved_components_count": 0,
+    "solved_components": []
+  },
+  "solved_records": []
+}

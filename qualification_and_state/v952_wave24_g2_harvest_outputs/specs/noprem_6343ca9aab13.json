@@ -1,0 +1,23 @@
+{
+  "target_id": "train_b::HalvingLines::OAI.PlanarHalving.power_bounds",
+  "stripped_imports": [
+    "Mathlib"
+  ],
+  "target_type_str": "(\u2203 \u03b5, 0 < \u03b5 \u2227 \u2203 C n\u2080, \u2200 (n : \u2115), Even n \u2192 n\u2080 \u2264 n \u2192 \u2200 (P : Fin n \u2192 OAI.PlanarHalving.Point), OAI.PlanarHalving.GeneralPosition P \u2192 \u2191(OAI.PlanarHalving.halvingCount P) \u2264 C * \u2191n ^ (4 / 3 - \u03b5)) \u2227 \u2203 \u03b5, 0 < \u03b5 \u2227 \u2203 C, \u2200 (n : \u2115), 1 \u2264 n \u2192 \u2200 (P : Fin n \u2192 OAI.PlanarHalving.Point), OAI.PlanarHalving.Generic P \u2192 \u2200 k \u2264 n, \u2191(OAI.PlanarHalving.switchCount P k) \u2264 C * \u2191n ^ (4 / 3 - \u03b5)",
+  "proposed_premises": [],
+  "challenge_lean_relpath": "ComparatorChallenges/HalvingLines.lean",
+  "challenge_lean_sha256": "49d74eff3e6652abf5462b1dccb348f4e2c5065a2332e779a5512bcb6092cdc3",
+  "theorem_name": "OAI.PlanarHalving.power_bounds",
+  "allowed_challenge_defs": [
+    "OAI.PlanarHalving.GeneralPosition",
+    "OAI.PlanarHalving.Generic",
+    "OAI.PlanarHalving.Point",
+    "OAI.PlanarHalving.belowCount",
+    "OAI.PlanarHalving.halvingCount",
+    "OAI.PlanarHalving.orient",
+    "OAI.PlanarHalving.sideCount",
+    "OAI.PlanarHalving.slope",
+    "OAI.PlanarHalving.switchCount",
+    "_private._stdin.0.g2FormatRawAndUnfolded"
+  ]
+}

@@ -1,0 +1,2866 @@
+{
+  "schema_version": "f01-mega-lean4341-cache-v1",
+  "updated_utc": "2026-12-09T23:33:50Z",
+  "pinned_lean_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "pinned_olean_sha256": "3401cd026447514de8b674e9fde2d1f5d88e50a78ea7a763f398ad923f4bfbb2",
+  "n_targets": 317,
+  "counts_by_source": {
+    "LeanWorkbook.Train": 317
+  },
+  "vacuous_removed_total": 3,
+  "targets": [
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_544",
+      "header": "theorem lean_workbook_plus_544 (f : \u211d \u2192 \u211d) (h : \u2200 x, f x ^ 2 = 1) : Set.range f \u2286 {1, -1}   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d \u2192 \u211d) (h : \u2200 x, f x ^ 2 = 1) : Set.range f \u2286 {1, -1}"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1311",
+      "header": "theorem lean_workbook_plus_1311 (x y z : \u211d) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) : 3 \u2264 x / y + y / z + z / x   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) : 3 \u2264 x / y + y / z + z / x"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3566",
+      "header": "theorem lean_workbook_plus_3566 (T : \u2115 \u2192 \u211d) (h\u2081 : T 0 = 212) (h\u2082 : \u2200 n, T (n + 5) = (T n + 68) / 2) : T 15 = 86   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115 \u2192 \u211d) (h\u2081 : T 0 = 212) (h\u2082 : \u2200 n, T (n + 5) = (T n + 68) / 2) : T 15 = 86"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2868",
+      "header": "theorem lean_workbook_plus_2868 (a b : \u211d) (ha : 0 < a) (hb : 0 < b) : (a / b)^(1 / 3) + (b / a)^(1 / 3) \u2264 (2 * (a + b) * (1 / a + 1 / b))^(1 / 3)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) : (a / b)^(1 / 3) + (b / a)^(1 / 3) \u2264 (2 * (a + b) * (1 / a + 1 / b))^(1 / 3)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_942",
+      "header": "theorem lean_workbook_plus_942 (x y : \u211d) (h : x^2 + y^2 \u2264 2 * x + y) : 2 * x + y \u2264 5   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h : x^2 + y^2 \u2264 2 * x + y) : 2 * x + y \u2264 5"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2833",
+      "header": "theorem lean_workbook_plus_2833 (n : \u2115) (a : Fin n \u2192 \u211d) (ha : \u2200 i, a i \u2208 Set.Icc 0 1) :\n  \u2211 i, (\u220f j, if j \u2260 i then Real.sqrt (a j ^ n) * Real.sqrt (1 - a i) else 0) \u2264 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (a : Fin n \u2192 \u211d) (ha : \u2200 i, a i \u2208 Set.Icc 0 1) : \u2211 i, (\u220f j, if j \u2260 i then Real.sqrt (a j ^ n) * Real.sqrt (1 - a i) else 0) \u2264 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3174",
+      "header": "theorem lean_workbook_plus_3174 (a b c: \u211d) : a^2 + b^2 \u2265 2*a*b \u2227 b^2 + c^2 \u2265 2*b*c \u2227 a^2 + c^2 \u2265 2*a*c   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : a^2 + b^2 \u2265 2*a*b \u2227 b^2 + c^2 \u2265 2*b*c \u2227 a^2 + c^2 \u2265 2*a*c"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1190",
+      "header": "theorem lean_workbook_plus_1190 (a b : \u211d) : a ^ 2 + b ^ 2 \u2265 2 * a * b   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : a ^ 2 + b ^ 2 \u2265 2 * a * b"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2944",
+      "header": "theorem lean_workbook_plus_2944 (x y : \u211d) : x^4 + y^4 + (x^2 + 1) * (y^2 + 1) \u2265 x^3 * (1 + y) + y^3 * (1 + x) + x + y   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : x^4 + y^4 + (x^2 + 1) * (y^2 + 1) \u2265 x^3 * (1 + y) + y^3 * (1 + x) + x + y"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1984",
+      "header": "theorem lean_workbook_plus_1984 (a b c : \u2102) : (c - a) * (c - b) = c^2 - a*c - b*c + a*b   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2102) : (c - a) * (c - b) = c^2 - a*c - b*c + a*b"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3543",
+      "header": "theorem lean_workbook_plus_3543 (a b c : \u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (habc : a * b * c = 1) (h : a^2 + b^2 + c^2 = 1) : a / Real.sqrt (1 + b * c) + b / Real.sqrt (1 + a * c) + c / Real.sqrt (1 + a * b) \u2264 3 / 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (habc : a * b * c = 1) (h : a^2 + b^2 + c^2 = 1) : a / Real.sqrt (1 + b * c) + b / Real.sqrt (1 + a * c) + c / Real.sqrt (1 + a * b) \u2264 3 / 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3620",
+      "header": "theorem lean_workbook_plus_3620 : \u2200 a b c : \u211d, 8 * (a + b + c) ^ 3 \u2265 27 * (a + b) * (b + c) * (a + c)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, 8 * (a + b + c) ^ 3 \u2265 27 * (a + b) * (b + c) * (a + c)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3649",
+      "header": "theorem lean_workbook_plus_3649 (x y : \u2115) (hx: 4^x \u2261 1 [ZMOD 9]) (hy: 2^y \u2261 0 [ZMOD 7]) : x = 3 \u2227 y = 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (hx: 4^x \u2261 1 [ZMOD 9]) (hy: 2^y \u2261 0 [ZMOD 7]) : x = 3 \u2227 y = 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2854",
+      "header": "theorem lean_workbook_plus_2854 (a b c : \u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (habc : a * b * c = 1) (h : a / (1 + b) + b / (1 + c) + c / (1 + a) = 2) : a * b * c \u2264 8   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (habc : a * b * c = 1) (h : a / (1 + b) + b / (1 + c) + c / (1 + a) = 2) : a * b * c \u2264 8"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2353",
+      "header": "theorem lean_workbook_plus_2353 {s : \u2115} (h : s \u2261 0 [ZMOD 5]) (h' : s \u2261 0 [ZMOD 6]) : s \u2261 0 [ZMOD 30]   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115} (h : s \u2261 0 [ZMOD 5]) (h' : s \u2261 0 [ZMOD 6]) : s \u2261 0 [ZMOD 30]"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3370",
+      "header": "theorem lean_workbook_plus_3370 (p : \u2115) (hp : p.Prime) (h2 : p > 2) : 2 \u2223 p - 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (hp : p.Prime) (h2 : p > 2) : 2 \u2223 p - 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1305",
+      "header": "theorem lean_workbook_plus_1305 (x y z : \u211d) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) : (x / (y + z) + y / (z + x) + z / (x + y)) \u2265 3 / 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) : (x / (y + z) + y / (z + x) + z / (x + y)) \u2265 3 / 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3931",
+      "header": "theorem lean_workbook_plus_3931 (a b c d : \u211d) (habc : 0 < a \u2227 a < 1) (hbd : 0 < b \u2227 b < 1) (hcd : 0 < c \u2227 c < 1) (hded : 0 < d \u2227 d < 1): (1-a)*(1-b)*(1-c)*(1-d) > 1-a-b-c-d   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (habc : 0 < a \u2227 a < 1) (hbd : 0 < b \u2227 b < 1) (hcd : 0 < c \u2227 c < 1) (hded : 0 < d \u2227 d < 1): (1-a)*(1-b)*(1-c)*(1-d) > 1-a-b-c-d"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_172",
+      "header": "theorem lean_workbook_plus_172 : \u2200 a b c : \u211d, (2 * a ^ 2 - b * c) / (b ^ 2 - b * c + c ^ 2) + (2 * b ^ 2 - a * c) / (a ^ 2 - a * c + c ^ 2) + (2 * c ^ 2 - a * b) / (a ^ 2 - a * b + b ^ 2) \u2265 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, (2 * a ^ 2 - b * c) / (b ^ 2 - b * c + c ^ 2) + (2 * b ^ 2 - a * c) / (a ^ 2 - a * c + c ^ 2) + (2 * c ^ 2 - a * b) / (a ^ 2 - a * b + b ^ 2) \u2265 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1662",
+      "header": "theorem lean_workbook_plus_1662 {a b c d : \u211d} : (a + c) * (c + d) * (d + b) * (b + a) \u2265 (a + b + c + d) * (a * b * c + b * c * d + c * d * a + d * a * b) \u2227 (a + c) * (c + b) * (b + d) * (d + a) \u2265 (a + b + c + d) * (a * b * c + b * c * d + c * d * a + d * a * b)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d} : (a + c) * (c + d) * (d + b) * (b + a) \u2265 (a + b + c + d) * (a * b * c + b * c * d + c * d * a + d * a * b) \u2227 (a + c) * (c + b) * (b + d) * (d + a) \u2265 (a + b + c + d) * (a * b * c + b * c * d + c * d * a + d * a * b)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1896",
+      "header": "theorem lean_workbook_plus_1896 (f : \u2115 \u2192 \u2115) (hf: f 1 = 1) (hf1: \u2200 m n: \u2115, f (m + n) = f m + f n + m * n): \u2200 n:\u2115, f n = n * (n + 1) / 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115 \u2192 \u2115) (hf: f 1 = 1) (hf1: \u2200 m n: \u2115, f (m + n) = f m + f n + m * n): \u2200 n:\u2115, f n = n * (n + 1) / 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_355",
+      "header": "theorem lean_workbook_plus_355 (a b c : \u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : (a + b + c) * (1 / a + 1 / b + 1 / c) \u2265 9   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : (a + b + c) * (1 / a + 1 / b + 1 / c) \u2265 9"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1058",
+      "header": "theorem lean_workbook_plus_1058 (a b c : \u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : (c^2 / a / b)^(1 / 3) + (a^2 / b / c)^(1 / 3) + (b^2 / c / a)^(1 / 3) \u2265 (2 * c / (a + b))^(1 / 3) + (2 * a / (b + c))^(1 / 3) + (2 * b / (c + a))^(1 / 3)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : (c^2 / a / b)^(1 / 3) + (a^2 / b / c)^(1 / 3) + (b^2 / c / a)^(1 / 3) \u2265 (2 * c / (a + b))^(1 / 3) + (2 * a / (b + c))^(1 / 3) + (2 * b / (c + a))^(1 / 3)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1269",
+      "header": "theorem lean_workbook_plus_1269 : \u2200 a b c : \u211d, (Real.sqrt a * Real.sqrt b * Real.sqrt c) * (a + b + c - 2) \u2265 (2 * (1 - 3 * a * b * c - (Real.sqrt (b * c))^3 - (Real.sqrt (c * a))^3 - (Real.sqrt (a * b))^3)) / (Real.sqrt a + Real.sqrt b + Real.sqrt c)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, (Real.sqrt a * Real.sqrt b * Real.sqrt c) * (a + b + c - 2) \u2265 (2 * (1 - 3 * a * b * c - (Real.sqrt (b * c))^3 - (Real.sqrt (c * a))^3 - (Real.sqrt (a * b))^3)) / (Real.sqrt a + Real.sqrt b + Real.sqrt c)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3407",
+      "header": "theorem lean_workbook_plus_3407  (a b c p q : \u211d)\n  (h\u2080 : a + b + c = p)\n  (h\u2081 : a * b + b * c + c * a = q)\n  (h\u2082 : 8 * (p^2 - 2 * q) * q \u2264 p^4) :\n  16 * q^2 - 8 * p^2 * q + p^4 \u2265 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h\u2080 : a + b + c = p) (h\u2081 : a * b + b * c + c * a = q) (h\u2082 : 8 * (p^2 - 2 * q) * q \u2264 p^4) : 16 * q^2 - 8 * p^2 * q + p^4 \u2265 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3410",
+      "header": "theorem lean_workbook_plus_3410 (a b : \u211d) : 2 * a ^ 2 + b ^ 2 \u2265 2 * Real.sqrt 2 * a * b   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : 2 * a ^ 2 + b ^ 2 \u2265 2 * Real.sqrt 2 * a * b"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_75",
+      "header": "theorem lean_workbook_plus_75 {a b c : \u211d} (ha : a \u2265 0) (hb : b \u2265 0) (hc : c \u2265 0) : 2 * (a ^ 3 + b ^ 3 + c ^ 3) + 3 * a * b * c \u2265 (a * b + b * c + c * a) * (a + b + c)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d} (ha : a \u2265 0) (hb : b \u2265 0) (hc : c \u2265 0) : 2 * (a ^ 3 + b ^ 3 + c ^ 3) + 3 * a * b * c \u2265 (a * b + b * c + c * a) * (a + b + c)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_890",
+      "header": "theorem lean_workbook_plus_890 : \u2200 n : \u2115, Odd (9^(n-1) + 3^(n-1) + 1)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 n : \u2115, Odd (9^(n-1) + 3^(n-1) + 1)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3372",
+      "header": "theorem lean_workbook_plus_3372 (x : \u211d) (hx : 0 < x) : 1 + 2 * Real.log x \u2264 x^2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x) : 1 + 2 * Real.log x \u2264 x^2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2973",
+      "header": "theorem lean_workbook_plus_2973 (a b c: \u211d) (ha : a \u2265 0) (hb : b \u2265 0) (hc : c \u2265 0) : a^3 + b^3 + c^3 \u2265 a^2 * b + b^2 * c + c^2 * a   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : a \u2265 0) (hb : b \u2265 0) (hc : c \u2265 0) : a^3 + b^3 + c^3 \u2265 a^2 * b + b^2 * c + c^2 * a"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_222",
+      "header": "theorem lean_workbook_plus_222 :\n  IsLeast {n : \u2115 | \u2200 k : \u2115, 1 \u2264 k \u2227 k \u2264 1000 \u2192 \u2203 a b : \u2115, a^2 - b^2 = k \u2228 a^2 + b^2 = k \u2228 2 * a^2 = k \u2228 2 * b^2 = k} 252   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "IsLeast {n : \u2115 | \u2200 k : \u2115, 1 \u2264 k \u2227 k \u2264 1000 \u2192 \u2203 a b : \u2115, a^2 - b^2 = k \u2228 a^2 + b^2 = k \u2228 2 * a^2 = k \u2228 2 * b^2 = k} 252"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1120",
+      "header": "theorem lean_workbook_plus_1120 (a b c k : \u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hk : 0 \u2264 k) : (a + k) / (b + c + 2 * k) + (b + k) / (c + a + 2 * k) + (c + k) / (a + b + 2 * k) \u2265 3 / 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hk : 0 \u2264 k) : (a + k) / (b + c + 2 * k) + (b + k) / (c + a + 2 * k) + (c + k) / (a + b + 2 * k) \u2265 3 / 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1072",
+      "header": "theorem lean_workbook_plus_1072 : Real.cos 10 = Real.cos 10   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "Real.cos 10 = Real.cos 10"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2613",
+      "header": "theorem lean_workbook_plus_2613 (x : \u2115 \u2192 \u211d) (x0 : \u211d) (h : \u2200 n, x n = x0) : \u2203 l, \u2200 \u03b5 > 0, \u2203 N, \u2200 n \u2265 N, |x n - l| < \u03b5   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115 \u2192 \u211d) (x0 : \u211d) (h : \u2200 n, x n = x0) : \u2203 l, \u2200 \u03b5 > 0, \u2203 N, \u2200 n \u2265 N, |x n - l| < \u03b5"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1129",
+      "header": "theorem lean_workbook_plus_1129 (a b c : \u211d) (ha : 0 \u2264 a) (hb : 0 \u2264 b) (hc : 0 \u2264 c) (hab : a + b + c = 1) : (1 + a) * (1 + b^2) * (1 + c) \u2265 50 / 27 \u2227 (a = 0 \u2227 b = 1 / 3 \u2227 c = 2 / 3 \u2228 a = 2 / 3 \u2227 b = 1 / 3 \u2227 c = 0) \u2194 a = 0 \u2227 b = 1 / 3 \u2227 c = 2 / 3 \u2228 a = 2 / 3 \u2227 b = 1 / 3 \u2227 c = 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 \u2264 a) (hb : 0 \u2264 b) (hc : 0 \u2264 c) (hab : a + b + c = 1) : (1 + a) * (1 + b^2) * (1 + c) \u2265 50 / 27 \u2227 (a = 0 \u2227 b = 1 / 3 \u2227 c = 2 / 3 \u2228 a = 2 / 3 \u2227 b = 1 / 3 \u2227 c = 0) \u2194 a = 0 \u2227 b = 1 / 3 \u2227 c = 2 / 3 \u2228 a = 2 / 3 \u2227 b = 1 / 3 \u2227 c = 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2319",
+      "header": "theorem lean_workbook_plus_2319 (x y : \u211d) (hx : 1 < x) (hy : 1 < y) : (x^2 / (y - 1) + y^2 / (x - 1)) \u2265 8   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 1 < x) (hy : 1 < y) : (x^2 / (y - 1) + y^2 / (x - 1)) \u2265 8"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2192",
+      "header": "theorem lean_workbook_plus_2192 (a b : \u211d) : 2 * (a ^ 2 + b ^ 2) + a * b \u2265 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : 2 * (a ^ 2 + b ^ 2) + a * b \u2265 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3380",
+      "header": "theorem lean_workbook_plus_3380 : \u2200 a b c : \u211d, a^2 + b^2 + c^2 \u2265 3 * (a^2 * b^2 * c^2)^(1/3) \u2194 a^2 + b^2 + c^2 \u2265 3 * (a^2 * b^2 * c^2)^(1/3)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, a^2 + b^2 + c^2 \u2265 3 * (a^2 * b^2 * c^2)^(1/3) \u2194 a^2 + b^2 + c^2 \u2265 3 * (a^2 * b^2 * c^2)^(1/3)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3729",
+      "header": "theorem lean_workbook_plus_3729 : \u2200 a b c : \u211d, (a / (a + b) + b / (b + c) + c / (c + a)) < 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, (a / (a + b) + b / (b + c) + c / (c + a)) < 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_676",
+      "header": "theorem lean_workbook_plus_676 : \u00ac (0 : \u211d) / 0 = 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u00ac (0 : \u211d) / 0 = 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1453",
+      "header": "theorem lean_workbook_plus_1453 (a b c : \u211d) (ha : a \u2265 0) (hb : b \u2265 0) (hc : c \u2265 0) : a * b * c + (13/3) * (a + b + c) ^ 3 \u2265 (25/2) * (a + b) * (b + c) * (c + a)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : a \u2265 0) (hb : b \u2265 0) (hc : c \u2265 0) : a * b * c + (13/3) * (a + b + c) ^ 3 \u2265 (25/2) * (a + b) * (b + c) * (c + a)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_21",
+      "header": "theorem lean_workbook_plus_21 (n p q : \u2115) (hp : p \u2264 n) (hq : q \u2264 p) : (n - q).choose (p - q) * n.choose q = n.choose p * p.choose q   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (hp : p \u2264 n) (hq : q \u2264 p) : (n - q).choose (p - q) * n.choose q = n.choose p * p.choose q"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1964",
+      "header": "theorem lean_workbook_plus_1964 (x y z a b c t : \u211d) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hab : a \u2265 x) (hbc : b \u2265 y) (hca : c \u2265 z) (h : t \u2265 0) : (a + t) / (x + t) + (b + t) / (y + t) + (c + t) / (z + t) \u2264 a / x + b / y + c / z   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hab : a \u2265 x) (hbc : b \u2265 y) (hca : c \u2265 z) (h : t \u2265 0) : (a + t) / (x + t) + (b + t) / (y + t) + (c + t) / (z + t) \u2264 a / x + b / y + c / z"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2275",
+      "header": "theorem lean_workbook_plus_2275 :\n  (Real.tan (\u03c0 / 36)) \u2208 ({tan (\u03c0 / 36), tan (13 * \u03c0 / 36), tan (25 * \u03c0 / 36)} : Set \u211d)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "(Real.tan (\u03c0 / 36)) \u2208 ({tan (\u03c0 / 36), tan (13 * \u03c0 / 36), tan (25 * \u03c0 / 36)} : Set \u211d)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3995",
+      "header": "theorem lean_workbook_plus_3995 :\n  (10:\u211d)^30 < 2^100 \u2227 2^100 < (10:\u211d)^31   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "(10:\u211d)^30 < 2^100 \u2227 2^100 < (10:\u211d)^31"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3131",
+      "header": "theorem lean_workbook_plus_3131  (a b c : \u211d)\n  (h\u2080 : 0 \u2264 a \u2227 0 \u2264 b \u2227 0 \u2264 c)\n  (h\u2081 : a \u2265 b \u2227 b \u2265 c)\n  (h\u2082 : a + b \u2265 2) :\n  1 / (2 * a^2 + 3) + 1 / (2 * b^2 + 3) \u2265 4 / ((a + b)^2 + 6) \u2194 (a - b)^2 * ((a + b)^2 + 2 * a * b - 3) \u2265 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h\u2080 : 0 \u2264 a \u2227 0 \u2264 b \u2227 0 \u2264 c) (h\u2081 : a \u2265 b \u2227 b \u2265 c) (h\u2082 : a + b \u2265 2) : 1 / (2 * a^2 + 3) + 1 / (2 * b^2 + 3) \u2265 4 / ((a + b)^2 + 6) \u2194 (a - b)^2 * ((a + b)^2 + 2 * a * b - 3) \u2265 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3175",
+      "header": "theorem lean_workbook_plus_3175 (x y : \u211d) (n : \u2115) : (x^(2 * n + 2) - y^(2 * n + 2)) = (x^(2 * n) - y^(2 * n)) * x^2 + y^(2 * n) * (x^2 - y^2)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (n : \u2115) : (x^(2 * n + 2) - y^(2 * n + 2)) = (x^(2 * n) - y^(2 * n)) * x^2 + y^(2 * n) * (x^2 - y^2)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1576",
+      "header": "theorem lean_workbook_plus_1576 (a b c : \u211d) (h : a + b + c = 0) : a^3 + b^3 + c^3 - 3 * a * b * c = 1 / 2 * (a + b + c) * ((a - b)^2 + (b - c)^2 + (c - a)^2)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h : a + b + c = 0) : a^3 + b^3 + c^3 - 3 * a * b * c = 1 / 2 * (a + b + c) * ((a - b)^2 + (b - c)^2 + (c - a)^2)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3627",
+      "header": "theorem lean_workbook_plus_3627 (a b : \u211d) : (|a + b| / (1 + |a + b|)) \u2264 (|a| / (1 + |a|)) + (|b| / (1 + |b|))   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (|a + b| / (1 + |a + b|)) \u2264 (|a| / (1 + |a|)) + (|b| / (1 + |b|))"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_271",
+      "header": "theorem lean_workbook_plus_271 (x y : \u211d) : (1 - 8 * Real.sin x * Real.sin y * Real.cos (x + y)) = (2 * Real.cos (x + y) - Real.cos (x - y)) ^ 2 + Real.sin (x - y) ^ 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (1 - 8 * Real.sin x * Real.sin y * Real.cos (x + y)) = (2 * Real.cos (x + y) - Real.cos (x - y)) ^ 2 + Real.sin (x - y) ^ 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2278",
+      "header": "theorem lean_workbook_plus_2278 (p : \u2115) (hp : 5 \u2264 p) (hp' : Nat.Prime p) : \n  \u2203 q : \u2115, p < q \u2227 q < 2 * p - 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (hp : 5 \u2264 p) (hp' : Nat.Prime p) : \u2203 q : \u2115, p < q \u2227 q < 2 * p - 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2143",
+      "header": "theorem lean_workbook_plus_2143 : \u2200 a b c : \u211d, 4 * (a^2 - a * b + b^2) * (b^2 - b * c + c^2) * (c^2 - c * a + a^2) - ((a + b) * (b + c) * (c + a) - 6 * a * b * c)^2 = 3 * (a - b)^2 * (b - c)^2 * (c - a)^2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, 4 * (a^2 - a * b + b^2) * (b^2 - b * c + c^2) * (c^2 - c * a + a^2) - ((a + b) * (b + c) * (c + a) - 6 * a * b * c)^2 = 3 * (a - b)^2 * (b - c)^2 * (c - a)^2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3152",
+      "header": "theorem lean_workbook_plus_3152 (x y : \u211d) (hx : 0 < x) (hy : 0 < y) (hxy : x + y = 1) : x / (2 * x + y) + y / (x + 3 * y) \u2264 3 / 5   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x) (hy : 0 < y) (hxy : x + y = 1) : x / (2 * x + y) + y / (x + 3 * y) \u2264 3 / 5"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_138",
+      "header": "theorem lean_workbook_plus_138 (x : \u211d) : x ^ 2 \u2265 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : x ^ 2 \u2265 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2797",
+      "header": "theorem lean_workbook_plus_2797 (a b c : \u211d) : (5 / 3) * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 \u2265 2 * (a ^ 3 * b + b ^ 3 * c + c ^ 3 * a) + 3 * (a * b ^ 3 + b * c ^ 3 + c * a ^ 3)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (5 / 3) * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 \u2265 2 * (a ^ 3 * b + b ^ 3 * c + c ^ 3 * a) + 3 * (a * b ^ 3 + b * c ^ 3 + c * a ^ 3)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_941",
+      "header": "theorem lean_workbook_plus_941 (f : \u2124 \u2192 \u2124) (hf: f = fun n => 2 - n) : \u2200 n, f n = 2 - n   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2124 \u2192 \u2124) (hf: f = fun n => 2 - n) : \u2200 n, f n = 2 - n"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_29",
+      "header": "theorem lean_workbook_plus_29 :\n  \u2200 x : \u211d,\n    -(2 * Real.cos (2 * x) - 2 * Real.cos (4 * x) + 2 * Real.cos (6 * x) - 1) *\n      (1 / Real.sin ((\u03c0 / 4) - x))^2 * (1 / Real.sin (x + (\u03c0 / 4)))^2 = 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 x : \u211d, -(2 * Real.cos (2 * x) - 2 * Real.cos (4 * x) + 2 * Real.cos (6 * x) - 1) * (1 / Real.sin ((\u03c0 / 4) - x))^2 * (1 / Real.sin (x + (\u03c0 / 4)))^2 = 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_606",
+      "header": "theorem lean_workbook_plus_606 : \u2200 c : \u211d, c^3 \u2264 2 * c^2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 c : \u211d, c^3 \u2264 2 * c^2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_981",
+      "header": "theorem lean_workbook_plus_981 : 2 ^ 29 - 2 ^ 15 + 1 \u2261 0 [ZMOD 5]   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "2 ^ 29 - 2 ^ 15 + 1 \u2261 0 [ZMOD 5]"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1895",
+      "header": "theorem lean_workbook_plus_1895  (a b : \u211d)\n  (h\u2080 : 0 < a \u2227 0 < b)\n  (h\u2081 : a^2 + 2 * b \u2265 a^2 + 2 * a + 1) :\n  2 * b \u2265 2 * a + 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h\u2080 : 0 < a \u2227 0 < b) (h\u2081 : a^2 + 2 * b \u2265 a^2 + 2 * a + 1) : 2 * b \u2265 2 * a + 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1380",
+      "header": "theorem lean_workbook_plus_1380 (x : \u211d) : 2 * (Real.sin (150 * \u03c0 / 180) - Real.sin (80 * \u03c0 / 180)) = 1 - 2 * Real.sin (80 * \u03c0 / 180)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : 2 * (Real.sin (150 * \u03c0 / 180) - Real.sin (80 * \u03c0 / 180)) = 1 - 2 * Real.sin (80 * \u03c0 / 180)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_298",
+      "header": "theorem lean_workbook_plus_298 :\n  ((55 * 35) / (12^7) : \u211a) = (55 * 35) / (12^7)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "((55 * 35) / (12^7) : \u211a) = (55 * 35) / (12^7)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3721",
+      "header": "theorem lean_workbook_plus_3721 (X : Type*) [MetricSpace X]\n  (\u03b1 : \u211d) (h\u03b1 : 0 < \u03b1 \u2227 \u03b1 < 1) (f : X \u2192 X) (hf : \u2200 x y, dist (f x) (f y) \u2264 \u03b1 * dist x y) :\n  Continuous (\u03bb x => dist (f x) x)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "Type*) [MetricSpace X] (\u03b1 : \u211d) (h\u03b1 : 0 < \u03b1 \u2227 \u03b1 < 1) (f : X \u2192 X) (hf : \u2200 x y, dist (f x) (f y) \u2264 \u03b1 * dist x y) : Continuous (\u03bb x => dist (f x) x)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3586",
+      "header": "theorem lean_workbook_plus_3586 (x a : \u211d) : (3 - x) ^ 2 \u2265 4 * (x ^ 2 - 3 * x + a) \u2194 (x - 1) ^ 2 \u2264 4 - 4 * a / 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (3 - x) ^ 2 \u2265 4 * (x ^ 2 - 3 * x + a) \u2194 (x - 1) ^ 2 \u2264 4 - 4 * a / 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2847",
+      "header": "theorem lean_workbook_plus_2847 (a b : \u211d) (ha : 0 < a) (hb : 0 < b) (hab : (a + 2 * b + 2 / (a + 1)) * (b + 2 * a + 2 / (b + 1)) = 16) : a * b \u2264 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) (hab : (a + 2 * b + 2 / (a + 1)) * (b + 2 * a + 2 / (b + 1)) = 16) : a * b \u2264 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2845",
+      "header": "theorem lean_workbook_plus_2845 (a b c : \u211d) (ha : a > 0) (hb : b > 0) (hc : c > 0) : (a + b + c) ^ 2 \u2265 3 * (a * b + b * c + a * c)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : a > 0) (hb : b > 0) (hc : c > 0) : (a + b + c) ^ 2 \u2265 3 * (a * b + b * c + a * c)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2376",
+      "header": "theorem lean_workbook_plus_2376 (x d r t : \u211d) : d = r * t \u2227 d = 15 * (3 - x) \u2227 d = 3 * x \u2192 x = 2.5   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : d = r * t \u2227 d = 15 * (3 - x) \u2227 d = 3 * x \u2192 x = 2.5"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3098",
+      "header": "theorem lean_workbook_plus_3098 : \u2200 x y z : \u211d, (x^2 + y^2 + z^2) / (2 * x^3 + 2 * y^3 + 2 * z^3 + 3) \u2264 1 / 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 x y z : \u211d, (x^2 + y^2 + z^2) / (2 * x^3 + 2 * y^3 + 2 * z^3 + 3) \u2264 1 / 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_402",
+      "header": "theorem lean_workbook_plus_402  (p q r a b : \u211d)\n  (h\u2080 : p + q + r = 1 / a)\n  (h\u2081 : p * q + q * r + r * p = b / a) :\n  a * b = (p * q + q * r + r * p) / (p + q + r)^2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h\u2080 : p + q + r = 1 / a) (h\u2081 : p * q + q * r + r * p = b / a) : a * b = (p * q + q * r + r * p) / (p + q + r)^2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_356",
+      "header": "theorem lean_workbook_plus_356  (n x a : \u211d)\n  (h\u2080 : n = 2)\n  (h\u2081 : a = (9 - 2 * n) / (6 * n))\n  (h\u2082 : x = n + a) :\n  x = 29 / 12   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h\u2080 : n = 2) (h\u2081 : a = (9 - 2 * n) / (6 * n)) (h\u2082 : x = n + a) : x = 29 / 12"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_774",
+      "header": "theorem lean_workbook_plus_774 (x y : \u211d) (hx : 0 < x) (hy : 0 < y) : (x + y + 2)\u207b\u00b9 - (x + 1)\u207b\u00b9 * (y + 1)\u207b\u00b9 \u2264 16\u207b\u00b9   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x) (hy : 0 < y) : (x + y + 2)\u207b\u00b9 - (x + 1)\u207b\u00b9 * (y + 1)\u207b\u00b9 \u2264 16\u207b\u00b9"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1466",
+      "header": "theorem lean_workbook_plus_1466 : \u2200 m : \u2115, Odd m \u2192 5 ^ m + 6 ^ m \u2261 0 [ZMOD 11] \u2192 5 ^ m \u2261 -6 ^ m [ZMOD 11]   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 m : \u2115, Odd m \u2192 5 ^ m + 6 ^ m \u2261 0 [ZMOD 11] \u2192 5 ^ m \u2261 -6 ^ m [ZMOD 11]"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1986",
+      "header": "theorem lean_workbook_plus_1986 (x : \u211d) : (x \u2264 -5 \u2228 3 \u2264 x) \u2194 x \u2208 Set.Iic (-5) \u222a Set.Ici 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (x \u2264 -5 \u2228 3 \u2264 x) \u2194 x \u2208 Set.Iic (-5) \u222a Set.Ici 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1079",
+      "header": "theorem lean_workbook_plus_1079 : (6 * Real.sqrt 5)^(1/3) = (180)^(1/6)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "(6 * Real.sqrt 5)^(1/3) = (180)^(1/6)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1375",
+      "header": "theorem lean_workbook_plus_1375 (a b c : \u211d) (ha : a \u2265 0) (hb : b \u2265 0) (hc : c \u2265 0) : a^2 + b^2 + c^2 + 2 * a * b * c + 1 \u2265 a * b + b * c + c * a   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : a \u2265 0) (hb : b \u2265 0) (hc : c \u2265 0) : a^2 + b^2 + c^2 + 2 * a * b * c + 1 \u2265 a * b + b * c + c * a"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_50",
+      "header": "theorem lean_workbook_plus_50  (p : \u211d)\n  (h\u2080 : p = 0.5 / 5.5) :\n  p = 1 / 11   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h\u2080 : p = 0.5 / 5.5) : p = 1 / 11"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1939",
+      "header": "theorem lean_workbook_plus_1939 (k : \u2115) : (3^(3^k - k) % 3) = 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) : (3^(3^k - k) % 3) = 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3775",
+      "header": "theorem lean_workbook_plus_3775  (n : \u2115)\n  (a : \u2115 \u2192 \u2115)\n  (h\u2080 : 0 < n)\n  (h\u2081 : \u2200 i, 0 < i \u2192 a i \u2265 a (i + 1)) :\n  \u2200 i, 0 < i \u2192 a i - 1 \u2265 a (i + 1) - 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (a : \u2115 \u2192 \u2115) (h\u2080 : 0 < n) (h\u2081 : \u2200 i, 0 < i \u2192 a i \u2265 a (i + 1)) : \u2200 i, 0 < i \u2192 a i - 1 \u2265 a (i + 1) - 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1534",
+      "header": "theorem lean_workbook_plus_1534  (a b c : \u211d)\n  (h\u2080 : 0 < a \u2227 0 < b \u2227 0 < c)\n  (h\u2081 : a + b + c = 3)\n  (h\u2082 : a * b + b * c + c * a = 3) :\n  a * b * c \u2265 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h\u2080 : 0 < a \u2227 0 < b \u2227 0 < c) (h\u2081 : a + b + c = 3) (h\u2082 : a * b + b * c + c * a = 3) : a * b * c \u2265 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1718",
+      "header": "theorem lean_workbook_plus_1718 (r m o : \u211d) : (r + m + o) ^ 2 \u2265 3 * (r * m + m * o + o * r)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (r + m + o) ^ 2 \u2265 3 * (r * m + m * o + o * r)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_359",
+      "header": "theorem lean_workbook_plus_359 : \u2200 x : \u2115, (2^(3*x) + 2^x * 3^x - 3^(3*(x-1)) = 1)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 x : \u2115, (2^(3*x) + 2^x * 3^x - 3^(3*(x-1)) = 1)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3526",
+      "header": "theorem lean_workbook_plus_3526 : (6 : \u211d) \u2264 (9 * Real.sqrt 2) / 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "(6 : \u211d) \u2264 (9 * Real.sqrt 2) / 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3255",
+      "header": "theorem lean_workbook_plus_3255 (x : \u211d) (hx : 0 < x \u2227 x \u2264 1) :\n  (1 + x^30) / (1 + x^60) < 1 + x^30   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x \u2227 x \u2264 1) : (1 + x^30) / (1 + x^60) < 1 + x^30"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2618",
+      "header": "theorem lean_workbook_plus_2618 : \u2200 a b c : \u211d, (a^2 + b^2 + c^2)^2 \u2265 (a * (a - b + c) + b * (b - c + a) + c * (c - a + b))^2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, (a^2 + b^2 + c^2)^2 \u2265 (a * (a - b + c) + b * (b - c + a) + c * (c - a + b))^2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1255",
+      "header": "theorem lean_workbook_plus_1255 (a b c : \u211d) (ha : a > 0) (hb : b > 0) (hc : c > 0) (hab : a + b + c = 3) : (1 / a ^ 2 + 1 / b ^ 2 + 1 / c ^ 2) \u2265 (1 / (a * b) + 1 / (b * c) + 1 / (c * a))   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : a > 0) (hb : b > 0) (hc : c > 0) (hab : a + b + c = 3) : (1 / a ^ 2 + 1 / b ^ 2 + 1 / c ^ 2) \u2265 (1 / (a * b) + 1 / (b * c) + 1 / (c * a))"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3103",
+      "header": "theorem lean_workbook_plus_3103 : { (x, y) : \u211d \u00d7 \u211d | (x^2 + y^2 - 1)^2 + x + y \u2264 (x^2 + y^2) * (x + y - 1) + 1 \u2227 2 * x + 4 * y - Real.sqrt 10 - 3 \u2265 0} = {(x, y) : \u211d \u00d7 \u211d | (x^2 + y^2 - 1)^2 + x + y \u2264 (x^2 + y^2) * (x + y - 1) + 1 \u2227 (2 * x + 4 * y - Real.sqrt 10 - 3 >= 0 \u2228 2 * x + 4 * y - Real.sqrt 10 - 3 <= 0)}   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "{ (x, y) : \u211d \u00d7 \u211d | (x^2 + y^2 - 1)^2 + x + y \u2264 (x^2 + y^2) * (x + y - 1) + 1 \u2227 2 * x + 4 * y - Real.sqrt 10 - 3 \u2265 0} = {(x, y) : \u211d \u00d7 \u211d | (x^2 + y^2 - 1)^2 + x + y \u2264 (x^2 + y^2) * (x + y - 1) + 1 \u2227 (2 * x + 4 * y - Real.sqrt 10 - 3 >= 0 \u2228 2 * x + 4 * y - Real.sqrt 10 - 3 <= 0)}"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3428",
+      "header": "theorem lean_workbook_plus_3428 (a b c : \u211d) (ha : 1 \u2264 a) (hb : 1 \u2264 b) (hc : 1 \u2264 c) (habc : a + b + c = 2 * a * b * c) : (a + b + c)^(2 / 3) \u2265 (a * b - 1)^(1 / 3) + (a * c - 1)^(1 / 3) + (b * c - 1)^(1 / 3)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 1 \u2264 a) (hb : 1 \u2264 b) (hc : 1 \u2264 c) (habc : a + b + c = 2 * a * b * c) : (a + b + c)^(2 / 3) \u2265 (a * b - 1)^(1 / 3) + (a * c - 1)^(1 / 3) + (b * c - 1)^(1 / 3)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3696",
+      "header": "theorem lean_workbook_plus_3696 : \u2200 a b c : \u211d, a^2 + b^2 + c^2 = 3 \u2192 1 / (1 + 2 * a * b) + 1 / (1 + 2 * b * c) + 1 / (1 + 2 * c * a) \u2265 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, a^2 + b^2 + c^2 = 3 \u2192 1 / (1 + 2 * a * b) + 1 / (1 + 2 * b * c) + 1 / (1 + 2 * c * a) \u2265 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1299",
+      "header": "theorem lean_workbook_plus_1299 (x y : \u211d) (hx : 0 < x) (hy : 0 < y) : (1 / (x * (x + 3 * y)) + 1 / (y * (y + 3 * x)) = 1 \u2192 x * y \u2264 1 / 2)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x) (hy : 0 < y) : (1 / (x * (x + 3 * y)) + 1 / (y * (y + 3 * x)) = 1 \u2192 x * y \u2264 1 / 2)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_299",
+      "header": "theorem lean_workbook_plus_299  (n : \u2115)\n  (h\u2080 : n = 10 * 2^10 + 8 * 2^9 + 6 * 2^8 + 4 * 2^7 + 2 * 2^6 - 8 * 2^5 - 10 * 2^4 - 12 * 2^3 - 14 * 2^2 - 16 * 2^1 - 18 * 2^0) :\n  n % 1000 = 398   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (h\u2080 : n = 10 * 2^10 + 8 * 2^9 + 6 * 2^8 + 4 * 2^7 + 2 * 2^6 - 8 * 2^5 - 10 * 2^4 - 12 * 2^3 - 14 * 2^2 - 16 * 2^1 - 18 * 2^0) : n % 1000 = 398"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1247",
+      "header": "theorem lean_workbook_plus_1247 :\n  (7 : \u211d) = 10^Real.logb 10 7   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "(7 : \u211d) = 10^Real.logb 10 7"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_93",
+      "header": "theorem lean_workbook_plus_93 (a b : \u211d) (ha : 0 < a) (hb : 0 < b) : (a^2 / b^2 + b / (a + 3 * b)) \u2265 6 - 9 / (4:\u211d)^(1/3)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) : (a^2 / b^2 + b / (a + 3 * b)) \u2265 6 - 9 / (4:\u211d)^(1/3)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1867",
+      "header": "theorem lean_workbook_plus_1867 (p : \u2115) (hp : p.Prime) (h : \u2203 k : \u2115, (3 ^ (p - 1) - 1) / p = k ^ 2) : \u2203 k : \u2115, (3 ^ (p - 1) - 1) / p = k ^ 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (hp : p.Prime) (h : \u2203 k : \u2115, (3 ^ (p - 1) - 1) / p = k ^ 2) : \u2203 k : \u2115, (3 ^ (p - 1) - 1) / p = k ^ 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2214",
+      "header": "theorem lean_workbook_plus_2214 (x : \u2115 \u2192 \u211a) (k p w : \u211a) (h\u2081 : x 0 = 4/7) (h\u2082 : \u2200 n, n > 0 \u2192 x n = 7 * x (n - 1) - 3) (h\u2083 : \u2200 n, x n = (k^(n - 1) + p)/w) : k = 7 \u2227 p = -3 \u2227 w = 7   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115 \u2192 \u211a) (k p w : \u211a) (h\u2081 : x 0 = 4/7) (h\u2082 : \u2200 n, n > 0 \u2192 x n = 7 * x (n - 1) - 3) (h\u2083 : \u2200 n, x n = (k^(n - 1) + p)/w) : k = 7 \u2227 p = -3 \u2227 w = 7"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_966",
+      "header": "theorem lean_workbook_plus_966 (a b : \u211d) : (3 / 4) * (a + b) ^ 2 \u2265 3 * a * b   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (3 / 4) * (a + b) ^ 2 \u2265 3 * a * b"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1432",
+      "header": "theorem lean_workbook_plus_1432 (a b c : \u211d) : (2 * a ^ 2 - 2 * a * b - 2 * a * c + b ^ 2 + c ^ 2) ^ 2 \u2265 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (2 * a ^ 2 - 2 * a * b - 2 * a * c + b ^ 2 + c ^ 2) ^ 2 \u2265 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3727",
+      "header": "theorem lean_workbook_plus_3727 :\n  (3 : \u211a)/5 * (3 : \u211a)/20 = (9 : \u211a)/100   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "(3 : \u211a)/5 * (3 : \u211a)/20 = (9 : \u211a)/100"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_193",
+      "header": "theorem lean_workbook_plus_193 : \u2200 a b c : \u2124, (a^3 + b^3 + c^3) - (a + b + c) = a*(a - 1)*(a + 1) + b*(b - 1)*(b + 1) + c*(c - 1)*(c + 1)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u2124, (a^3 + b^3 + c^3) - (a + b + c) = a*(a - 1)*(a + 1) + b*(b - 1)*(b + 1) + c*(c - 1)*(c + 1)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_358",
+      "header": "theorem lean_workbook_plus_358 (x : \u2124) : 13 \u2264 |2*x - 7| + |2*x - 9| + |2*x - 11| + |2*x - 13| + |2*x - 15|   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2124) : 13 \u2264 |2*x - 7| + |2*x - 9| + |2*x - 11| + |2*x - 13| + |2*x - 15|"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3873",
+      "header": "theorem lean_workbook_plus_3873 : \u2200 a b c : \u211d, a > 0 \u2227 b > 0 \u2227 c > 0 \u2192 (a / (b + c) + b / (c + a)) * (b / (c + a) + c / (a + b)) * (c / (a + b) + a / (b + c)) >= 1 + 9 * (a - b / (a + b))^2 * (b - c / (b + c))^2 * (c - a / (c + a))^2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, a > 0 \u2227 b > 0 \u2227 c > 0 \u2192 (a / (b + c) + b / (c + a)) * (b / (c + a) + c / (a + b)) * (c / (a + b) + a / (b + c)) >= 1 + 9 * (a - b / (a + b))^2 * (b - c / (b + c))^2 * (c - a / (c + a))^2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1110",
+      "header": "theorem lean_workbook_plus_1110 : \u2200 a b c : \u211d, (a / b + b / c + c / a) \u2265 a ^ 2 + b ^ 2 + c ^ 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, (a / b + b / c + c / a) \u2265 a ^ 2 + b ^ 2 + c ^ 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2535",
+      "header": "theorem lean_workbook_plus_2535 : \u2200 x : \u211d, Real.cos (2 * x) = 2 * (Real.cos x)^2 - 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 x : \u211d, Real.cos (2 * x) = 2 * (Real.cos x)^2 - 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1881",
+      "header": "theorem lean_workbook_plus_1881 (a b : \u211d) (hab : a > 0 \u2227 b > 0) (h : a + b = a^2 + b^2) : a + b \u2264 a^2 + b^2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hab : a > 0 \u2227 b > 0) (h : a + b = a^2 + b^2) : a + b \u2264 a^2 + b^2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2465",
+      "header": "theorem lean_workbook_plus_2465 (x y z : \u211d) : (x + z) ^ 2 - 4 * y * (x + z) + 4 * y ^ 2 \u2265 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (x + z) ^ 2 - 4 * y * (x + z) + 4 * y ^ 2 \u2265 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_420",
+      "header": "theorem lean_workbook_plus_420 (x x1 x2 S P : \u2102) (hx : x \u2260 x1 \u2227 x \u2260 x2) (hS : S = x1 + x2) (hP : P = x1 * x2) : (x - x1) * (x - x2) = x^2 - S * x + P   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2102) (hx : x \u2260 x1 \u2227 x \u2260 x2) (hS : S = x1 + x2) (hP : P = x1 * x2) : (x - x1) * (x - x2) = x^2 - S * x + P"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3480",
+      "header": "theorem lean_workbook_plus_3480 : \u2200 n k : \u2115, (n - 2 * k) * n.choose k = n * ((n - 1).choose k - (n - 1).choose (k - 1))   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 n k : \u2115, (n - 2 * k) * n.choose k = n * ((n - 1).choose k - (n - 1).choose (k - 1))"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1215",
+      "header": "theorem lean_workbook_plus_1215 (a b c d : \u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) : (c + d) * (1 / (a + d) + 1 / (b + c)) \u2265 4 * (c + d) / (a + b + c + d)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) : (c + d) * (1 / (a + d) + 1 / (b + c)) \u2265 4 * (c + d) / (a + b + c + d)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1324",
+      "header": "theorem lean_workbook_plus_1324 (\u03b5 : \u211d) (a : \u2115 \u2192 \u211d) (N : \u2115) (hN : N > 1 + Real.log (1/\u03b5)) (ha : \u2200 n \u2265 N, |a n - Real.sqrt 2| \u2264 \u03b5) : \u2200 n \u2265 N, |a n - Real.sqrt 2| \u2264 \u03b5   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (a : \u2115 \u2192 \u211d) (N : \u2115) (hN : N > 1 + Real.log (1/\u03b5)) (ha : \u2200 n \u2265 N, |a n - Real.sqrt 2| \u2264 \u03b5) : \u2200 n \u2265 N, |a n - Real.sqrt 2| \u2264 \u03b5"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_523",
+      "header": "theorem lean_workbook_plus_523 : \u2200 x : \u211d, x \u2260 1 \u2192 (x^2 + x + 1) / (x - 1) ^ 2 \u2265 1 / 4   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 x : \u211d, x \u2260 1 \u2192 (x^2 + x + 1) / (x - 1) ^ 2 \u2265 1 / 4"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2796",
+      "header": "theorem lean_workbook_plus_2796 : \u2200 x y : \u211d, (Real.sqrt (sin x ^ 2 + 1 / sin x ^ 2) + Real.sqrt (sin y ^ 2 + 1 / sin y ^ 2) + Real.sqrt (cos x ^ 2 + 1 / cos x ^ 2) + Real.sqrt (cos y ^ 2 + 1 / cos y ^ 2)) \u2265 2 * Real.sqrt 10   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 x y : \u211d, (Real.sqrt (sin x ^ 2 + 1 / sin x ^ 2) + Real.sqrt (sin y ^ 2 + 1 / sin y ^ 2) + Real.sqrt (cos x ^ 2 + 1 / cos x ^ 2) + Real.sqrt (cos y ^ 2 + 1 / cos y ^ 2)) \u2265 2 * Real.sqrt 10"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3883",
+      "header": "theorem lean_workbook_plus_3883 (n : \u2115) : \u2203 F : \u2115 \u2192 \u2115, \u2200 k : \u2115, k \u2264 n - 1 \u2192 F (k + 1) - F k \u2265 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) : \u2203 F : \u2115 \u2192 \u2115, \u2200 k : \u2115, k \u2264 n - 1 \u2192 F (k + 1) - F k \u2265 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1003",
+      "header": "theorem lean_workbook_plus_1003  (a b c d e f : \u2115)\n  (h\u2080 : 0 < a \u2227 0 < b \u2227 0 < c \u2227 0 < d \u2227 0 < e \u2227 0 < f)\n  (h\u2081 : a * b * c - d * e * f = 1) :\n  (a * b * c - d * e * f : \u211a) \u2265 1 / 288   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (h\u2080 : 0 < a \u2227 0 < b \u2227 0 < c \u2227 0 < d \u2227 0 < e \u2227 0 < f) (h\u2081 : a * b * c - d * e * f = 1) : (a * b * c - d * e * f : \u211a) \u2265 1 / 288"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2915",
+      "header": "theorem lean_workbook_plus_2915 (n : \u2115) : (1 / (3 * n + 1) + 1 / (3 * n + 2) - 1 / (3 * n + 3) : \u211a) = (9 * n ^ 2 + 18 * n + 7) / ((3 * n + 3) * (3 * n + 2) * (3 * n + 1))   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) : (1 / (3 * n + 1) + 1 / (3 * n + 2) - 1 / (3 * n + 3) : \u211a) = (9 * n ^ 2 + 18 * n + 7) / ((3 * n + 3) * (3 * n + 2) * (3 * n + 1))"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1674",
+      "header": "theorem lean_workbook_plus_1674 (k : \u2115) : \u2203 a : \u2115, (2 * k + 2)! / ((2 : \u2115) ^ (k + 1) * (k + 1)!) = a   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) : \u2203 a : \u2115, (2 * k + 2)! / ((2 : \u2115) ^ (k + 1) * (k + 1)!) = a"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2893",
+      "header": "theorem lean_workbook_plus_2893 (x : \u211d) (hx : 0 \u2264 x \u2227 x < 1) :\n  \u2211' n : \u2115, x ^ n = 1 / (1 - x)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 \u2264 x \u2227 x < 1) : \u2211' n : \u2115, x ^ n = 1 / (1 - x)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1595",
+      "header": "theorem lean_workbook_plus_1595 (n : \u2115) (h : n > 1) : n + 2 = n + 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (h : n > 1) : n + 2 = n + 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1044",
+      "header": "theorem lean_workbook_plus_1044 : \u2200 A B C : \u211d, 1 - (64 / 27) * (cos A * cos B + cos C) * (cos B * cos C + cos A) * (cos A * cos C + cos B) \u2265 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 A B C : \u211d, 1 - (64 / 27) * (cos A * cos B + cos C) * (cos B * cos C + cos A) * (cos A * cos C + cos B) \u2265 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1400",
+      "header": "theorem lean_workbook_plus_1400 (a : \u211d) (ha : a \u2264 0) : \u2200 x : \u211d, \u2203 y : \u211d, y = a * x ^ 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : a \u2264 0) : \u2200 x : \u211d, \u2203 y : \u211d, y = a * x ^ 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2509",
+      "header": "theorem lean_workbook_plus_2509 {a b c : \u211d} (hx: a > 0 \u2227 b > 0 \u2227 c > 0) (hab : a + b > c) (hbc : b + c > a) (hca : a + c > b) : 12 * (a ^ 4 + b ^ 4 + c ^ 4) \u2265 12 * (b ^ 2 * c ^ 2 + c ^ 2 * a ^ 2 - a ^ 2 * b ^ 2)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d} (hx: a > 0 \u2227 b > 0 \u2227 c > 0) (hab : a + b > c) (hbc : b + c > a) (hca : a + c > b) : 12 * (a ^ 4 + b ^ 4 + c ^ 4) \u2265 12 * (b ^ 2 * c ^ 2 + c ^ 2 * a ^ 2 - a ^ 2 * b ^ 2)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2480",
+      "header": "theorem lean_workbook_plus_2480 : \u2200 \u03b5 : \u211d, \u03b5 > 0 \u2192 \u2203 N : \u2115, \u2200 h : \u211d, h > 0 \u2227 h < 1 / N \u2192 |1 / h * exp (-1 / h^2)| < \u03b5   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 \u03b5 : \u211d, \u03b5 > 0 \u2192 \u2203 N : \u2115, \u2200 h : \u211d, h > 0 \u2227 h < 1 / N \u2192 |1 / h * exp (-1 / h^2)| < \u03b5"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_687",
+      "header": "theorem lean_workbook_plus_687 (x : \u211d) (hx : x > 0) : Real.exp x > x + 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : x > 0) : Real.exp x > x + 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3188",
+      "header": "theorem lean_workbook_plus_3188    (x y z w : \u211d)\n    (h : x^3 + y^3 + z^3 + w^3 = 4) :\n    \u2203 \u03bc : \u211d, \u03bc^3 = 4 / (x^3 + y^3 + z^3 + w^3)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h : x^3 + y^3 + z^3 + w^3 = 4) : \u2203 \u03bc : \u211d, \u03bc^3 = 4 / (x^3 + y^3 + z^3 + w^3)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2614",
+      "header": "theorem lean_workbook_plus_2614 (p q \u03b1 \u03b2 \u03b8 : \u211d) (hp : cos (\u03b8 - \u03b1) = p) (hq : sin (\u03b8 + \u03b2) = q) : p^2 + q^2 - 2 * p * q * sin (\u03b1 + \u03b2) = cos (\u03b1 + \u03b2)^2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hp : cos (\u03b8 - \u03b1) = p) (hq : sin (\u03b8 + \u03b2) = q) : p^2 + q^2 - 2 * p * q * sin (\u03b1 + \u03b2) = cos (\u03b1 + \u03b2)^2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2165",
+      "header": "theorem lean_workbook_plus_2165 (a b c d w x y z : \u211d) : (a^2+b^2+c^2+d^2)*(w^2+x^2+y^2+z^2) = (a*w+b*x+c*y+d*z)^2+(a*x-b*w+c*z-d*y)^2+(a*y-b*z-c*w+d*x)^2+(a*z+b*y-c*x-d*w)^2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (a^2+b^2+c^2+d^2)*(w^2+x^2+y^2+z^2) = (a*w+b*x+c*y+d*z)^2+(a*x-b*w+c*z-d*y)^2+(a*y-b*z-c*w+d*x)^2+(a*z+b*y-c*x-d*w)^2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1832",
+      "header": "theorem lean_workbook_plus_1832 (x : \u211d) (hx : x^2 - 18*x + 65 = 0) : (x-13)*(x-5) = 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : x^2 - 18*x + 65 = 0) : (x-13)*(x-5) = 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1901",
+      "header": "theorem lean_workbook_plus_1901 (a b c : \u211d) : a^2 + b^2 + c^2 + 2*a*b*c + 1 - 2*(a*b + b*c + a*c) = (a-1)^2 + (b-1)^2 + (c-1)^2 + 2*(a-1)*(b-1)*(c-1)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : a^2 + b^2 + c^2 + 2*a*b*c + 1 - 2*(a*b + b*c + a*c) = (a-1)^2 + (b-1)^2 + (c-1)^2 + 2*(a-1)*(b-1)*(c-1)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1479",
+      "header": "theorem lean_workbook_plus_1479 (a b c : \u2124) (ha : a \u2260 0) (hb : b \u2260 0) (hc : c \u2260 0) (hab : a * b * c \u2260 0) : (a / b : \u211a) ^ 3 - (a / b + b / c + c / a) * (a / b) ^ 2 + (a / c + c / b + b / a) * (a / b) - 1 = 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2124) (ha : a \u2260 0) (hb : b \u2260 0) (hc : c \u2260 0) (hab : a * b * c \u2260 0) : (a / b : \u211a) ^ 3 - (a / b + b / c + c / a) * (a / b) ^ 2 + (a / c + c / b + b / a) * (a / b) - 1 = 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_56",
+      "header": "theorem lean_workbook_plus_56 : sin (\u03c0 / 4) = cos (\u03c0 / 4) \u2227 sin (\u03c0 / 4) = 1 / Real.sqrt 2 \u2227 cos (\u03c0 / 4) = 1 / Real.sqrt 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "sin (\u03c0 / 4) = cos (\u03c0 / 4) \u2227 sin (\u03c0 / 4) = 1 / Real.sqrt 2 \u2227 cos (\u03c0 / 4) = 1 / Real.sqrt 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1424",
+      "header": "theorem lean_workbook_plus_1424 (a b c d : \u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) (habc : a * b * c > 0) (hcd : c * d * b > 0) (habd : a * b * d > 0) : (a^2 + b^2 \u2265 c^2 + d^2) \u2192 b / (a + c) + a / (b + d) \u2265 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) (habc : a * b * c > 0) (hcd : c * d * b > 0) (habd : a * b * d > 0) : (a^2 + b^2 \u2265 c^2 + d^2) \u2192 b / (a + c) + a / (b + d) \u2265 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1905",
+      "header": "theorem lean_workbook_plus_1905 : \u2200 c : \u211d, (c / (c + 1) + 1 / (1 + c) ^ 2) \u2265 3 / 4   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 c : \u211d, (c / (c + 1) + 1 / (1 + c) ^ 2) \u2265 3 / 4"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3558",
+      "header": "theorem lean_workbook_plus_3558 (f : \u2124 \u2192 \u2124) (hf : f (-2008) = -1 / (f 0 + 1)) : f (-2008) = -1 / (f 0 + 1)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2124 \u2192 \u2124) (hf : f (-2008) = -1 / (f 0 + 1)) : f (-2008) = -1 / (f 0 + 1)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_128",
+      "header": "theorem lean_workbook_plus_128 : \u2200 n:\u2115, 6 * 4 ^ n \u2261 6 [ZMOD 9]   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 n:\u2115, 6 * 4 ^ n \u2261 6 [ZMOD 9]"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2076",
+      "header": "theorem lean_workbook_plus_2076 (a b : \u211d) (hab: a \u2208 Set.Icc 1 2 \u2227 b \u2208 Set.Icc 1 2): 4/3 \u2264 (a+1)/(b+2) + (b+1)/(a+2) \u2227 (a+1)/(b+2) + (b+1)/(a+2) \u2264 3/2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hab: a \u2208 Set.Icc 1 2 \u2227 b \u2208 Set.Icc 1 2): 4/3 \u2264 (a+1)/(b+2) + (b+1)/(a+2) \u2227 (a+1)/(b+2) + (b+1)/(a+2) \u2264 3/2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_317",
+      "header": "theorem lean_workbook_plus_317 (j : \u2115 \u2192 \u2124) (j_1 : j 0 = -2014) (h : \u2200 n, j (n + 1) = 2 * j n) : \u2200 n, j n = -1007 * 2 ^ n   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115 \u2192 \u2124) (j_1 : j 0 = -2014) (h : \u2200 n, j (n + 1) = 2 * j n) : \u2200 n, j n = -1007 * 2 ^ n"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2123",
+      "header": "theorem lean_workbook_plus_2123 (x : \u211d) (hx : 0 < x \u2227 x < 1) : x^3 < 1 \u2227 1 < x^4 + 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x \u2227 x < 1) : x^3 < 1 \u2227 1 < x^4 + 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2995",
+      "header": "theorem lean_workbook_plus_2995 (a b : \u211d) : 2 * (a ^ 2 - a + 1) * (b ^ 2 - b + 1) - (a + b - 1) ^ 2 - 1 \u2265 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : 2 * (a ^ 2 - a + 1) * (b ^ 2 - b + 1) - (a + b - 1) ^ 2 - 1 \u2265 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1478",
+      "header": "theorem lean_workbook_plus_1478 (a b c : \u211d) (ha : a = 2) (hb : b = 2) (hc : c = 2) : (a - 1) ^ 2 / (a ^ 2 + 2) + (b - 1) ^ 2 / (b ^ 2 + 2) + (c - 1) ^ 2 / (c ^ 2 + 2) = 1 / 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : a = 2) (hb : b = 2) (hc : c = 2) : (a - 1) ^ 2 / (a ^ 2 + 2) + (b - 1) ^ 2 / (b ^ 2 + 2) + (c - 1) ^ 2 / (c ^ 2 + 2) = 1 / 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_52",
+      "header": "theorem lean_workbook_plus_52 : \u2200 x : \u211d, Real.cos (2 * x) ^ 2 = (1 + Real.cos (4 * x)) / 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 x : \u211d, Real.cos (2 * x) ^ 2 = (1 + Real.cos (4 * x)) / 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1270",
+      "header": "theorem lean_workbook_plus_1270 : \u2203 f : \u211d \u2192 \u211d, \u2200 x, f x = 1 \u2228 f x = x^3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2203 f : \u211d \u2192 \u211d, \u2200 x, f x = 1 \u2228 f x = x^3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3306",
+      "header": "theorem lean_workbook_plus_3306 : 5 \u2223 1^99 + 2^99 + 3^99 + 4^99 + 5^99   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "5 \u2223 1^99 + 2^99 + 3^99 + 4^99 + 5^99"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3466",
+      "header": "theorem lean_workbook_plus_3466 : \u2200 a b c p q r : \u211d, a > 0 \u2227 b > 0 \u2227 c > 0 \u2227 a + b + c = 1 \u2227 p + q + r = 1 \u2192 c / a \u2264 (2 * (p * q + p * r + q * r) + p ^ 2 + q ^ 2 + r ^ 2) / 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c p q r : \u211d, a > 0 \u2227 b > 0 \u2227 c > 0 \u2227 a + b + c = 1 \u2227 p + q + r = 1 \u2192 c / a \u2264 (2 * (p * q + p * r + q * r) + p ^ 2 + q ^ 2 + r ^ 2) / 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2737",
+      "header": "theorem lean_workbook_plus_2737 : \u2200 x y z : \u211d, x ^ 4 + y ^ 4 + z ^ 4 + (x ^ 2 + y ^ 2 + z ^ 2) * (x * y + y * z + z * x) \u2265 4 * (x ^ 2 * y ^ 2 + y ^ 2 * z ^ 2 + z ^ 2 * x ^ 2)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 x y z : \u211d, x ^ 4 + y ^ 4 + z ^ 4 + (x ^ 2 + y ^ 2 + z ^ 2) * (x * y + y * z + z * x) \u2265 4 * (x ^ 2 * y ^ 2 + y ^ 2 * z ^ 2 + z ^ 2 * x ^ 2)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1402",
+      "header": "theorem lean_workbook_plus_1402 {a b c : \u211d} (ha : 1 \u2264 a \u2227 a \u2264 2) (hb : 1 \u2264 b \u2227 b \u2264 2) (hc : 1 \u2264 c \u2227 c \u2264 2) : 2 * (a * b + b * c + c * a) \u2265 a ^ 2 + b ^ 2 + c ^ 2 + a + b + c   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d} (ha : 1 \u2264 a \u2227 a \u2264 2) (hb : 1 \u2264 b \u2227 b \u2264 2) (hc : 1 \u2264 c \u2227 c \u2264 2) : 2 * (a * b + b * c + c * a) \u2265 a ^ 2 + b ^ 2 + c ^ 2 + a + b + c"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_170",
+      "header": "theorem lean_workbook_plus_170 {a b c s : \u211d} (hs : s = (a + b + c) / 2) : (a * b + b * c + c * a) / 4 \u2265 (s - b) * (s - c) + (s - a) * (s - b) + (s - c) * (s - a)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d} (hs : s = (a + b + c) / 2) : (a * b + b * c + c * a) / 4 \u2265 (s - b) * (s - c) + (s - a) * (s - b) + (s - c) * (s - a)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1727",
+      "header": "theorem lean_workbook_plus_1727 : \u2200 x : \u211d, (x^2 / (1 + x^2)) \u2264 3 / 4   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 x : \u211d, (x^2 / (1 + x^2)) \u2264 3 / 4"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2357",
+      "header": "theorem lean_workbook_plus_2357 (a b c : \u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : (a^2 + b^2 + c^2) / (a * b + b * c + a * c) + 1 / 2 \u2265 a / (b + c) + b / (c + a) + c / (a + b)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : (a^2 + b^2 + c^2) / (a * b + b * c + a * c) + 1 / 2 \u2265 a / (b + c) + b / (c + a) + c / (a + b)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1550",
+      "header": "theorem lean_workbook_plus_1550 (x : \u211d) :  x ^ 2 * Real.sin x + x * Real.cos x + x ^ 2 + 1 / 2 > 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : x ^ 2 * Real.sin x + x * Real.cos x + x ^ 2 + 1 / 2 > 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2300",
+      "header": "theorem lean_workbook_plus_2300 (x y : \u211d) (hx : x = 20 / 100 * 23) (hy : y = 23 / 100 * 20) : x * y = 21.16   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : x = 20 / 100 * 23) (hy : y = 23 / 100 * 20) : x * y = 21.16"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1175",
+      "header": "theorem lean_workbook_plus_1175 (x y : \u211d) (h\u2081 : x^3 + x*y^2 = 40*y) (h\u2082 : y^3 + x^2*y = 10*x) : x = 2 \u2227 y = 4   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h\u2081 : x^3 + x*y^2 = 40*y) (h\u2082 : y^3 + x^2*y = 10*x) : x = 2 \u2227 y = 4"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_194",
+      "header": "theorem lean_workbook_plus_194 (x : \u211d) (hx : x > 0) (h : x * (9 - x^2) = 10) : x^3 - 9 * x + 10 = 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : x > 0) (h : x * (9 - x^2) = 10) : x^3 - 9 * x + 10 = 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2490",
+      "header": "theorem lean_workbook_plus_2490 (p : \u2115) (hp : p.Prime) (n : \u2115) : \u2203 A : Matrix (Fin n) (Fin n) (ZMod p), A ^ (p ^ 2) = 1 \u2227 \u2200 k < p ^ 2, A ^ k \u2260 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (hp : p.Prime) (n : \u2115) : \u2203 A : Matrix (Fin n) (Fin n) (ZMod p), A ^ (p ^ 2) = 1 \u2227 \u2200 k < p ^ 2, A ^ k \u2260 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3522",
+      "header": "theorem lean_workbook_plus_3522 : \u2200 a b c : \u211d, a > 0 \u2227 b > 0 \u2227 c > 0 \u2227 a^2 + b^2 + c^2 = 3 \u2192 a * b + b * c + c * a \u2264 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, a > 0 \u2227 b > 0 \u2227 c > 0 \u2227 a^2 + b^2 + c^2 = 3 \u2192 a * b + b * c + c * a \u2264 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3110",
+      "header": "theorem lean_workbook_plus_3110 (x y : \u211d) (h1 : 0 < x \u2227 0 < y) (h2 : x^3 + y^3 = x - y) : x^2 + y^2 < 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h1 : 0 < x \u2227 0 < y) (h2 : x^3 + y^3 = x - y) : x^2 + y^2 < 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1672",
+      "header": "theorem lean_workbook_plus_1672 (\u03b8 : \u211d) : Real.cos (Real.pi / 2 + \u03b8) = - Real.sin \u03b8   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : Real.cos (Real.pi / 2 + \u03b8) = - Real.sin \u03b8"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_910",
+      "header": "theorem lean_workbook_plus_910 {a b c : \u211d} : (1 / 2) * ((a - b) ^ 2 * (a + b - c) ^ 2 + (b - c) ^ 2 * (b + c - a) ^ 2 + (c - a) ^ 2 * (c + a - b) ^ 2) \u2265 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d} : (1 / 2) * ((a - b) ^ 2 * (a + b - c) ^ 2 + (b - c) ^ 2 * (b + c - a) ^ 2 + (c - a) ^ 2 * (c + a - b) ^ 2) \u2265 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_861",
+      "header": "theorem lean_workbook_plus_861 (x y : \u211d) (hx : 0 < x) (hy : 0 < y) : 2*x^2*y + 2*x*y^2 + x^2 + y^2 + 2*x*y + 1 - x*y \u2265 3*(2*x*y + x + y)/2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x) (hy : 0 < y) : 2*x^2*y + 2*x*y^2 + x^2 + y^2 + 2*x*y + 1 - x*y \u2265 3*(2*x*y + x + y)/2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1042",
+      "header": "theorem lean_workbook_plus_1042 : \u00ac\u2203 f : \u2115 \u2192 \u2115, \u2200 n, f (f n) = f (n + 1) - f n   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u00ac\u2203 f : \u2115 \u2192 \u2115, \u2200 n, f (f n) = f (n + 1) - f n"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1824",
+      "header": "theorem lean_workbook_plus_1824 :  \u2200 x y z : \u211d, x^2 + y^2 + z^2 = 1 \u2192 (x + y + z) / (1 + y^2 * x^2) \u2265 9 / 2 * ((y * z + 1) ^ 2 * (z * x + 1) ^ 2) / ((y * z + 1) ^ 2 * (z * x + 1) ^ 2 + (z * x + 1) ^ 2 * (x * y + 1) ^ 2 + (x * y + 1) ^ 2 * (y * z + 1) ^ 2)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 x y z : \u211d, x^2 + y^2 + z^2 = 1 \u2192 (x + y + z) / (1 + y^2 * x^2) \u2265 9 / 2 * ((y * z + 1) ^ 2 * (z * x + 1) ^ 2) / ((y * z + 1) ^ 2 * (z * x + 1) ^ 2 + (z * x + 1) ^ 2 * (x * y + 1) ^ 2 + (x * y + 1) ^ 2 * (y * z + 1) ^ 2)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3423",
+      "header": "theorem lean_workbook_plus_3423 (a b : \u211d) (hab : a > 0 \u2227 b > 0) (h : a^3 + b^3 = a - b) : a^2 + b^2 < 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hab : a > 0 \u2227 b > 0) (h : a^3 + b^3 = a - b) : a^2 + b^2 < 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3299",
+      "header": "theorem lean_workbook_plus_3299 (a b c k : \u211d) : (k = (c - a) / (b - a) \u2227 k = -((c - a) / (a - b))) \u2192 1 / k = -(a - b) / (c - a)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (k = (c - a) / (b - a) \u2227 k = -((c - a) / (a - b))) \u2192 1 / k = -(a - b) / (c - a)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3153",
+      "header": "theorem lean_workbook_plus_3153 (x : \u211d) (hx : 0 < x) : (2 * x / (x ^ 2 + 4) + 1 / (3 * x ^ 2 + 2)) \u2264 3 / 5   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x) : (2 * x / (x ^ 2 + 4) + 1 / (3 * x ^ 2 + 2)) \u2264 3 / 5"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1789",
+      "header": "theorem lean_workbook_plus_1789 : Function.Injective exp   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "Function.Injective exp"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_370",
+      "header": "theorem lean_workbook_plus_370 {x y z : \u211d} : x ^ 3 + y ^ 3 + z ^ 3 - 3 * x * y * z = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - x * z)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d} : x ^ 3 + y ^ 3 + z ^ 3 - 3 * x * y * z = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - x * z)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_189",
+      "header": "theorem lean_workbook_plus_189 (f : \u211d \u2192 \u211d) (hf: \u2200 a v w : \u211d, f (a * v) = a * f v \u2227 f (v + w) = f v + f w) : \u2203 c :\u211d, \u2200 x : \u211d, f x = c * x   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d \u2192 \u211d) (hf: \u2200 a v w : \u211d, f (a * v) = a * f v \u2227 f (v + w) = f v + f w) : \u2203 c :\u211d, \u2200 x : \u211d, f x = c * x"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1166",
+      "header": "theorem lean_workbook_plus_1166 (a : \u211d) (ha : 0 < a) : (a + 2) ^ 3 / (27 * a) \u2265 1 / 4 + (a + 2) * (2 * a + 1) / (12 * a)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) : (a + 2) ^ 3 / (27 * a) \u2265 1 / 4 + (a + 2) * (2 * a + 1) / (12 * a)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_848",
+      "header": "theorem lean_workbook_plus_848 (n : \u2115) (x : Fin n \u2192 \u211d) : \n  |\u2211 i, x i| \u2264 \u2211 i, |x i|   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (x : Fin n \u2192 \u211d) : |\u2211 i, x i| \u2264 \u2211 i, |x i|"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2150",
+      "header": "theorem lean_workbook_plus_2150  (q : \u211d)\n  (f : \u211d \u2192 \u211d)\n  (h\u2080 : \u2200 x, f x = x^2 + 2 * x + q)\n  (h\u2081 : \u2203 x, f x = 0) :\n  q \u2264 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (f : \u211d \u2192 \u211d) (h\u2080 : \u2200 x, f x = x^2 + 2 * x + q) (h\u2081 : \u2203 x, f x = 0) : q \u2264 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1392",
+      "header": "theorem lean_workbook_plus_1392 (y : \u211d) (x : \u2115 \u2192 \u211d) : (\u2203 x\u2081 x\u2082 x\u2083 x\u2084 x\u2085 : \u211d, x\u2085 + x\u2082 = y * x\u2081 \u2227 x\u2081 + x\u2083 = y * x\u2082 \u2227 x\u2082 + x\u2084 = y * x\u2083 \u2227 x\u2083 + x\u2085 = y * x\u2084 \u2227 x\u2084 + x\u2081 = y * x\u2085) \u2194 (\u2203 x : \u211d, 2 * x = y)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (x : \u2115 \u2192 \u211d) : (\u2203 x\u2081 x\u2082 x\u2083 x\u2084 x\u2085 : \u211d, x\u2085 + x\u2082 = y * x\u2081 \u2227 x\u2081 + x\u2083 = y * x\u2082 \u2227 x\u2082 + x\u2084 = y * x\u2083 \u2227 x\u2083 + x\u2085 = y * x\u2084 \u2227 x\u2084 + x\u2081 = y * x\u2085) \u2194 (\u2203 x : \u211d, 2 * x = y)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2785",
+      "header": "theorem lean_workbook_plus_2785 {a b c : \u211d} : (a + b + c) ^ 2 * (a * b + b * c + c * a) \u2265 6 * a * b * c * (a + b + c) + (a ^ 2 + b ^ 2 + c ^ 2) * (a * b + b * c + c * a)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d} : (a + b + c) ^ 2 * (a * b + b * c + c * a) \u2265 6 * a * b * c * (a + b + c) + (a ^ 2 + b ^ 2 + c ^ 2) * (a * b + b * c + c * a)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1427",
+      "header": "theorem lean_workbook_plus_1427 (x y : \u211d) (hx : 0 < x) (hy : 0 < y) (h : 2 * (x + y) \u2265 x * y + 1) : x ^ 2 + y ^ 2 \u2265 1 / 7 * (x ^ 2 * y ^ 2 + 1)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x) (hy : 0 < y) (h : 2 * (x + y) \u2265 x * y + 1) : x ^ 2 + y ^ 2 \u2265 1 / 7 * (x ^ 2 * y ^ 2 + 1)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_510",
+      "header": "theorem lean_workbook_plus_510 : { (x,y) : \u2124 \u00d7 \u2124 | x / (y + 7) + y / (x + 7) = 1 }  =  { (-8,7), (-7,8), (-6,13), (-5,14), (-4,17), (-3,18), (-2,21), (-1,22), (0,25), (1,26), (2,29), (3,30), (4,33), (5,34), (6,37) }   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "{ (x,y) : \u2124 \u00d7 \u2124 | x / (y + 7) + y / (x + 7) = 1 } = { (-8,7), (-7,8), (-6,13), (-5,14), (-4,17), (-3,18), (-2,21), (-1,22), (0,25), (1,26), (2,29), (3,30), (4,33), (5,34), (6,37) }"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1266",
+      "header": "theorem lean_workbook_plus_1266 : \u2200 x y z : \u211d, (x ^ 2 / (x ^ 2 + y ^ 2 + y * z) + y ^ 2 / (y ^ 2 + z ^ 2 + z * x) + z ^ 2 / (z ^ 2 + x ^ 2 + x * y) \u2265 1)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 x y z : \u211d, (x ^ 2 / (x ^ 2 + y ^ 2 + y * z) + y ^ 2 / (y ^ 2 + z ^ 2 + z * x) + z ^ 2 / (z ^ 2 + x ^ 2 + x * y) \u2265 1)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_162",
+      "header": "theorem lean_workbook_plus_162  (a b c : \u211d) :\n  Real.cos (a + b) * Real.sin b - Real.cos (a + c) * Real.sin c\n    = Real.sin (a + b) * Real.cos b - Real.sin (a + c) * Real.cos c   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : Real.cos (a + b) * Real.sin b - Real.cos (a + c) * Real.sin c = Real.sin (a + b) * Real.cos b - Real.sin (a + c) * Real.cos c"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1852",
+      "header": "theorem lean_workbook_plus_1852 (a : \u211d) (f : \u211d \u2192 \u211d) (hf: f = fun x \u21a6 x^2 + a) : (\u2200 x, f x = x^2 + a)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (f : \u211d \u2192 \u211d) (hf: f = fun x \u21a6 x^2 + a) : (\u2200 x, f x = x^2 + a)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_4028",
+      "header": "theorem lean_workbook_plus_4028 : 10^(Nat.totient 729) \u2261 1 [ZMOD 729]   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "10^(Nat.totient 729) \u2261 1 [ZMOD 729]"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2259",
+      "header": "theorem lean_workbook_plus_2259 : \u2200 x y z : \u211d, x \u2265 0 \u2227 y \u2265 0 \u2227 z \u2265 0 \u2192 (x / (x + 2 * y)) ^ 2 + (y / (y + 2 * z)) ^ 2 + (z / (z + 2 * x)) ^ 2 \u2265 1 / 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 x y z : \u211d, x \u2265 0 \u2227 y \u2265 0 \u2227 z \u2265 0 \u2192 (x / (x + 2 * y)) ^ 2 + (y / (y + 2 * z)) ^ 2 + (z / (z + 2 * x)) ^ 2 \u2265 1 / 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2638",
+      "header": "theorem lean_workbook_plus_2638 (a b c : \u211a) (h\u2081 : a = 19/9) (h\u2082 : b = 13/9) (h\u2083 : c = 4/3) : a + b + c = 19/9 + 13/9 + 4/3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211a) (h\u2081 : a = 19/9) (h\u2082 : b = 13/9) (h\u2083 : c = 4/3) : a + b + c = 19/9 + 13/9 + 4/3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1842",
+      "header": "theorem lean_workbook_plus_1842 (a b x y : \u211d) (h1 : a * x + b * y = 3) (h2 : a * x^2 + b * y^2 = 7) (h3 : a * x^3 + b * y^3 = 16) (h4 : a * x^4 + b * y^4 = 42) : a * x^5 + b * y^5 = 20   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h1 : a * x + b * y = 3) (h2 : a * x^2 + b * y^2 = 7) (h3 : a * x^3 + b * y^3 = 16) (h4 : a * x^4 + b * y^4 = 42) : a * x^5 + b * y^5 = 20"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_909",
+      "header": "theorem lean_workbook_plus_909 (x : \u211d) (hx : x = (cos (2 * \u03c0 / 7))^(1/3) + (cos (4 * \u03c0 / 7))^(1/3) + (cos (8 * \u03c0 / 7))^(1/3)) : x = -0.71752   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : x = (cos (2 * \u03c0 / 7))^(1/3) + (cos (4 * \u03c0 / 7))^(1/3) + (cos (8 * \u03c0 / 7))^(1/3)) : x = -0.71752"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2743",
+      "header": "theorem lean_workbook_plus_2743 (a b c : \u211d) : 3 * (a ^ 4 * (b ^ 2 + c ^ 2) + b ^ 4 * (c ^ 2 + a ^ 2) + c ^ 4 * (a ^ 2 + b ^ 2)) + 6 * a ^ 2 * b ^ 2 * c ^ 2 \u2265 4 * a * b * c * (a ^ 2 * (b + c) + b ^ 2 * (c + a) + c ^ 2 * (a + b))   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : 3 * (a ^ 4 * (b ^ 2 + c ^ 2) + b ^ 4 * (c ^ 2 + a ^ 2) + c ^ 4 * (a ^ 2 + b ^ 2)) + 6 * a ^ 2 * b ^ 2 * c ^ 2 \u2265 4 * a * b * c * (a ^ 2 * (b + c) + b ^ 2 * (c + a) + c ^ 2 * (a + b))"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_489",
+      "header": "theorem lean_workbook_plus_489 : \u2200 a b c d : \u211d, (8 / 3 : \u211d) \u2265 (a + b) * (c + d) / (b + c + d) * (a + c + d) + (b + c) * (d + a) / (a + c + d) * (d + a + b) + (a + b) * (c + d) / (d + a + b) * (a + b + c) + (b + c) * (d + a) / (a + b + c) * (b + c + d) + (c + a) * (b + d) / (b + c + d) * (d + a + b) + (c + a) * (b + d) / (a + c + d) * (a + b + c)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c d : \u211d, (8 / 3 : \u211d) \u2265 (a + b) * (c + d) / (b + c + d) * (a + c + d) + (b + c) * (d + a) / (a + c + d) * (d + a + b) + (a + b) * (c + d) / (d + a + b) * (a + b + c) + (b + c) * (d + a) / (a + b + c) * (b + c + d) + (c + a) * (b + d) / (b + c + d) * (d + a + b) + (c + a) * (b + d) / (a + c + d) * (a + b + c)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2913",
+      "header": "theorem lean_workbook_plus_2913 (n : \u2115) : (n + 1) * (n + 3) < (n + 2) ^ 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) : (n + 1) * (n + 3) < (n + 2) ^ 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1592",
+      "header": "theorem lean_workbook_plus_1592 : \u2200 t > 0, (1 / (t^(1 / 3) * (1 + t^2 + (1 - t)^2))) \u2265 (Real.sqrt 3 / (2^(5 / 6) * (t + 1)))   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 t > 0, (1 / (t^(1 / 3) * (1 + t^2 + (1 - t)^2))) \u2265 (Real.sqrt 3 / (2^(5 / 6) * (t + 1)))"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3836",
+      "header": "theorem lean_workbook_plus_3836 (x y : \u2124) : x^4 + 4*y^4 = (x^2 + 2*y^2 + 2*x*y) * (x^2 + 2*y^2 - 2*x*y)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2124) : x^4 + 4*y^4 = (x^2 + 2*y^2 + 2*x*y) * (x^2 + 2*y^2 - 2*x*y)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2166",
+      "header": "theorem lean_workbook_plus_2166 (x y : \u211d) : 4*x = -3*y + 8 \u2194 y = -4/3*x + 8/3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : 4*x = -3*y + 8 \u2194 y = -4/3*x + 8/3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1007",
+      "header": "theorem lean_workbook_plus_1007 :\n  100 + 99 + 98 + 97 + 96 + 95 = 585   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "100 + 99 + 98 + 97 + 96 + 95 = 585"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_289",
+      "header": "theorem lean_workbook_plus_289 (a b c : \u211d) :\n  a^4 * b^2 + b^4 * c^2 \u2265 2 * b^3 * a^2 * c \u2227\n  a^4 * b^2 + c^4 * a^2 \u2265 2 * a^3 * c^2 * b \u2227\n  b^4 * c^2 + c^4 * a^2 \u2265 2 * c^3 * b^2 * a   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : a^4 * b^2 + b^4 * c^2 \u2265 2 * b^3 * a^2 * c \u2227 a^4 * b^2 + c^4 * a^2 \u2265 2 * a^3 * c^2 * b \u2227 b^4 * c^2 + c^4 * a^2 \u2265 2 * c^3 * b^2 * a"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_729",
+      "header": "theorem lean_workbook_plus_729  (n : \u2115) :\n  2 * Real.sqrt n + 1 / Real.sqrt (n + 1) \u2264 2 * Real.sqrt (n + 1)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) : 2 * Real.sqrt n + 1 / Real.sqrt (n + 1) \u2264 2 * Real.sqrt (n + 1)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_24",
+      "header": "theorem lean_workbook_plus_24 (a b c : \u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : 1 / a + 1 / b + 1 / c \u2265 2 * (1 / (b + c) + 1 / (c + a) + 1 / (a + b))   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : 1 / a + 1 / b + 1 / c \u2265 2 * (1 / (b + c) + 1 / (c + a) + 1 / (a + b))"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3625",
+      "header": "theorem lean_workbook_plus_3625 (r : \u211d) : (1 - 2 * r \u2265 0 \u2227 r \u2264 1 / 2) \u2194 r \u2264 1 / 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (1 - 2 * r \u2265 0 \u2227 r \u2264 1 / 2) \u2194 r \u2264 1 / 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1677",
+      "header": "theorem lean_workbook_plus_1677 (a b c : \u211d) (ha : a = (2 - Real.sqrt 5)^(1/3)) (hb : b = (2 + Real.sqrt 5)^(1/3)) (hc : c = -1) : a + b + c = 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : a = (2 - Real.sqrt 5)^(1/3)) (hb : b = (2 + Real.sqrt 5)^(1/3)) (hc : c = -1) : a + b + c = 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3213",
+      "header": "theorem lean_workbook_plus_3213 (n : \u2124) : n ^ 2 \u2261 1 [ZMOD 5] \u2194 n \u2261 1 [ZMOD 5] \u2228 n \u2261 -1 [ZMOD 5]   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2124) : n ^ 2 \u2261 1 [ZMOD 5] \u2194 n \u2261 1 [ZMOD 5] \u2228 n \u2261 -1 [ZMOD 5]"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2221",
+      "header": "theorem lean_workbook_plus_2221 (x y u v : \u211d) (hx : x \u2260 u) (hy : y \u2260 v) (hxy : x \u2260 y) (huv : u \u2260 v) (h : x^2 + y^2 = u^2 + v^2) (h' : x^3 + y^3 = u^3 + v^3) : False   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : x \u2260 u) (hy : y \u2260 v) (hxy : x \u2260 y) (huv : u \u2260 v) (h : x^2 + y^2 = u^2 + v^2) (h' : x^3 + y^3 = u^3 + v^3) : False"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3379",
+      "header": "theorem lean_workbook_plus_3379 (a : \u211d) : 3 * (1 + a^2 + a^4) \u2265 (1 + a + a^2)^2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : 3 * (1 + a^2 + a^4) \u2265 (1 + a + a^2)^2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2679",
+      "header": "theorem lean_workbook_plus_2679 : \u2211' n : \u2115, (1 / (n + 1)! ) < 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2211' n : \u2115, (1 / (n + 1)! ) < 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2555",
+      "header": "theorem lean_workbook_plus_2555 (\u03b1 \u03b2 \u03b3 : \u211d) :\n  sin \u03b1 * sin \u03b2 * sin \u03b3 * sin (\u03b1 + \u03b2 + \u03b3) =\n  sin \u03b1 * sin \u03b3 * sin (\u03b1 + \u03b2) * sin (\u03b2 + \u03b3) -\n  sin \u03b1 ^ 2 * sin \u03b3 ^ 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : sin \u03b1 * sin \u03b2 * sin \u03b3 * sin (\u03b1 + \u03b2 + \u03b3) = sin \u03b1 * sin \u03b3 * sin (\u03b1 + \u03b2) * sin (\u03b2 + \u03b3) - sin \u03b1 ^ 2 * sin \u03b3 ^ 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_384",
+      "header": "theorem lean_workbook_plus_384 {a b c : \u211d} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : 2 * (a ^ 4 + b ^ 4 + c ^ 4) + 4 * (a ^ 2 * b ^ 2 + b ^ 2 * c ^ 2 + c ^ 2 * a ^ 2) \u2265 3 * (a ^ 3 * c + b ^ 3 * a + c ^ 3 * b) + 3 * a * b * c * (a + b + c)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : 2 * (a ^ 4 + b ^ 4 + c ^ 4) + 4 * (a ^ 2 * b ^ 2 + b ^ 2 * c ^ 2 + c ^ 2 * a ^ 2) \u2265 3 * (a ^ 3 * c + b ^ 3 * a + c ^ 3 * b) + 3 * a * b * c * (a + b + c)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_86",
+      "header": "theorem lean_workbook_plus_86 (a b c : \u211d) (h : a > 0 \u2227 b > 0 \u2227 c > 0) (habc : a * b * c = 1) (h : (1 - a * b) / (1 + b) + (1 - b * c) / (1 + c) + (1 - c * a) / (1 + a) = 0) : a * b * c \u2264 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h : a > 0 \u2227 b > 0 \u2227 c > 0) (habc : a * b * c = 1) (h : (1 - a * b) / (1 + b) + (1 - b * c) / (1 + c) + (1 - c * a) / (1 + a) = 0) : a * b * c \u2264 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1434",
+      "header": "theorem lean_workbook_plus_1434 (a b c : \u211d) (ha : a \u2265 0 \u2227 b \u2265 0 \u2227 c \u2265 0) (hab : a + b + c = a^3 + b^3 + c^3) : a^2 + b^2 + c^2 \u2264 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : a \u2265 0 \u2227 b \u2265 0 \u2227 c \u2265 0) (hab : a + b + c = a^3 + b^3 + c^3) : a^2 + b^2 + c^2 \u2264 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1623",
+      "header": "theorem lean_workbook_plus_1623 (x : \u211d) : x^2 - 9*x + 20 = 0 \u2194 x = 4 \u2228 x = 5   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : x^2 - 9*x + 20 = 0 \u2194 x = 4 \u2228 x = 5"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3399",
+      "header": "theorem lean_workbook_plus_3399 : 7^7 * 7^7 > (3^3 * 4^4)^3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "7^7 * 7^7 > (3^3 * 4^4)^3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2102",
+      "header": "theorem lean_workbook_plus_2102 (\u03b8 : \u211d) : sin (2 * \u03b8) = 2 * tan \u03b8 / (1 + tan \u03b8 ^ 2)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : sin (2 * \u03b8) = 2 * tan \u03b8 / (1 + tan \u03b8 ^ 2)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2394",
+      "header": "theorem lean_workbook_plus_2394 (b : \u2115) (h\u2081 : b > 3) : 2^b + 1 > 3 * b   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (h\u2081 : b > 3) : 2^b + 1 > 3 * b"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2528",
+      "header": "theorem lean_workbook_plus_2528 (x : \u211d) (hx : 0 \u2264 x \u2227 x \u2264 2) : (3 / (1 + x) \u2264 3 - 1 / 2 * x ^ 2)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 \u2264 x \u2227 x \u2264 2) : (3 / (1 + x) \u2264 3 - 1 / 2 * x ^ 2)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_6",
+      "header": "theorem lean_workbook_plus_6  (x y z : \u2124) :\n  (x^2 + 1) * (y^2 + 1) * (z^2 + 1) =\n  (x + y + z)^2 - 2 * (x * y + y * z + z * x) + (x * y + y * z + z * x)^2 - 2 * x * y * z * (x + y + z) + x^2 * y^2 * z^2 + 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2124) : (x^2 + 1) * (y^2 + 1) * (z^2 + 1) = (x + y + z)^2 - 2 * (x * y + y * z + z * x) + (x * y + y * z + z * x)^2 - 2 * x * y * z * (x + y + z) + x^2 * y^2 * z^2 + 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3193",
+      "header": "theorem lean_workbook_plus_3193 (a b c d : \u211d) (h1 : 0 < a \u2227 0 < b \u2227 0 < c \u2227 0 < d) (h2 : a \u2264 b \u2227 b \u2264 c \u2227 c \u2264 d) : 7 * a ^ 2 + 5 * b ^ 2 + 3 * c ^ 2 + d ^ 2 \u2264 (a + b + c + d) ^ 2 \u2227 (a + b + c + d) ^ 2 \u2264 a ^ 2 + 3 * b ^ 2 + 5 * c ^ 2 + 7 * d ^ 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h1 : 0 < a \u2227 0 < b \u2227 0 < c \u2227 0 < d) (h2 : a \u2264 b \u2227 b \u2264 c \u2227 c \u2264 d) : 7 * a ^ 2 + 5 * b ^ 2 + 3 * c ^ 2 + d ^ 2 \u2264 (a + b + c + d) ^ 2 \u2227 (a + b + c + d) ^ 2 \u2264 a ^ 2 + 3 * b ^ 2 + 5 * c ^ 2 + 7 * d ^ 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1523",
+      "header": "theorem lean_workbook_plus_1523 (a b c : \u211d) : 13 * a ^ 2 + 10 * b ^ 2 + 5 * c ^ 2 = 4 * a * b + 12 * b * c + 6 * a * c \u2194 (2 * a - b) ^ 2 + (3 * b - 2 * c) ^ 2 + (3 * a - c) ^ 2 = 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : 13 * a ^ 2 + 10 * b ^ 2 + 5 * c ^ 2 = 4 * a * b + 12 * b * c + 6 * a * c \u2194 (2 * a - b) ^ 2 + (3 * b - 2 * c) ^ 2 + (3 * a - c) ^ 2 = 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_176",
+      "header": "theorem lean_workbook_plus_176 (s : \u211d) (hs : 9 / 4 \u2264 s \u2227 s \u2264 3) : 4 * s ^ 2 - 21 * s + 27 \u2264 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hs : 9 / 4 \u2264 s \u2227 s \u2264 3) : 4 * s ^ 2 - 21 * s + 27 \u2264 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3614",
+      "header": "theorem lean_workbook_plus_3614  (a b : \u2124) :\n  (6 * a + 2 * b) - 2 * b = 6 * a   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2124) : (6 * a + 2 * b) - 2 * b = 6 * a"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2131",
+      "header": "theorem lean_workbook_plus_2131 (a b c : \u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : a^2 * b^2 + b^2 * c^2 + c^2 * a^2 \u2264 (a^2 + b^2 + c^2)^2 / 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : a^2 * b^2 + b^2 * c^2 + c^2 * a^2 \u2264 (a^2 + b^2 + c^2)^2 / 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3143",
+      "header": "theorem lean_workbook_plus_3143 (x y z : \u211d) : |x - 2*y + z| \u2264 |x-y| + |z-y|   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : |x - 2*y + z| \u2264 |x-y| + |z-y|"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2031",
+      "header": "theorem lean_workbook_plus_2031 (a b c : \u211d) (hx: a > 0 \u2227 b > 0 \u2227 c > 0) (hab : a + b > c) (hbc : b + c > a) (hca : a + c > b) : (a / (b + c - a))^(1/3) + (b / (c + a - b))^(1/3) + (c / (a + b - c))^(1/3) \u2265 ((b + c - a) / a)^(1/3) + ((c + a - b) / b)^(1/3) + ((a + b - c) / c)^(1/3) \u2227 ((b + c - a) / a)^(1/3) + ((c + a - b) / b)^(1/3) + ((a + b - c) / c)^(1/3) \u2265 2 * (2)^(1/3)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx: a > 0 \u2227 b > 0 \u2227 c > 0) (hab : a + b > c) (hbc : b + c > a) (hca : a + c > b) : (a / (b + c - a))^(1/3) + (b / (c + a - b))^(1/3) + (c / (a + b - c))^(1/3) \u2265 ((b + c - a) / a)^(1/3) + ((c + a - b) / b)^(1/3) + ((a + b - c) / c)^(1/3) \u2227 ((b + c - a) / a)^(1/3) + ((c + a - b) / b)^(1/3) + ((a + b - c) / c)^(1/3) \u2265 2 * (2)^(1/3)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_391",
+      "header": "theorem lean_workbook_plus_391 (a b c : \u211d) (ha : 0 \u2264 a) (hb : 0 \u2264 b) (hc : 0 \u2264 c) (hab : a + b + c = 1) : (90:\u211d)^(1/3) \u2265 (7 * a + 1)^(1/3) + (7 * b + 1)^(1/3) + (7 * c + 1)^(1/3) \u2227 (7 * a + 1)^(1/3) + (7 * b + 1)^(1/3) + (7 * c + 1)^(1/3) \u2265 4   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 \u2264 a) (hb : 0 \u2264 b) (hc : 0 \u2264 c) (hab : a + b + c = 1) : (90:\u211d)^(1/3) \u2265 (7 * a + 1)^(1/3) + (7 * b + 1)^(1/3) + (7 * c + 1)^(1/3) \u2227 (7 * a + 1)^(1/3) + (7 * b + 1)^(1/3) + (7 * c + 1)^(1/3) \u2265 4"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2804",
+      "header": "theorem lean_workbook_plus_2804 (x y z : \u211d) (h\u2080 : 2 \u2264 x \u2227 x \u2264 3) (h\u2081 : y = 4 - x) (h\u2082 : z = -1) : x^2 + y^2 + z^2 \u2264 11   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h\u2080 : 2 \u2264 x \u2227 x \u2264 3) (h\u2081 : y = 4 - x) (h\u2082 : z = -1) : x^2 + y^2 + z^2 \u2264 11"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3182",
+      "header": "theorem lean_workbook_plus_3182 (a b c : \u2124) (h\u2081 : a \u2260 b) (h\u2082 : a \u2260 c) (h\u2083 : b \u2260 c) : \u2203 a b, 30 \u2223 a^3 * b - a * b^3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2124) (h\u2081 : a \u2260 b) (h\u2082 : a \u2260 c) (h\u2083 : b \u2260 c) : \u2203 a b, 30 \u2223 a^3 * b - a * b^3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3117",
+      "header": "theorem lean_workbook_plus_3117 (x y : \u2124) (k_1 k_2 : \u2124) : (x^2 + y - (k_1^2)) - (y^2 + x - k_2^2) = (x - y) * (x + y - 1) - (k_1 - k_2) * (k_1 + k_2)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2124) (k_1 k_2 : \u2124) : (x^2 + y - (k_1^2)) - (y^2 + x - k_2^2) = (x - y) * (x + y - 1) - (k_1 - k_2) * (k_1 + k_2)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_4042",
+      "header": "theorem lean_workbook_plus_4042 :\n  (3 / 4)^3 * (1 / 4)^2 / (2^5 / 4^5 + 3 / 4 * (1 / 4)^2 * (3 / 4)^3) = 27 / 59   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "(3 / 4)^3 * (1 / 4)^2 / (2^5 / 4^5 + 3 / 4 * (1 / 4)^2 * (3 / 4)^3) = 27 / 59"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3518",
+      "header": "theorem lean_workbook_plus_3518 : \u2200 a b c : \u211d, (c / (a + c))^3 + (a / (a + b))^3 + (b / (b + c))^3 \u2264 9 / 8   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, (c / (a + c))^3 + (a / (a + b))^3 + (b / (b + c))^3 \u2264 9 / 8"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2446",
+      "header": "theorem lean_workbook_plus_2446 (n : \u2115) : \u2203 m, (m % 2 ^ n = 0 \u2227 (\u2200 i \u2208 Nat.digits 10 m, i = 1 \u2228 i = 2))   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) : \u2203 m, (m % 2 ^ n = 0 \u2227 (\u2200 i \u2208 Nat.digits 10 m, i = 1 \u2228 i = 2))"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1441",
+      "header": "theorem lean_workbook_plus_1441 : \u2200 a : \u211d, (\u2191\u230aa - 1 / 2\u230b + \u2191\u230aa + 1 / 2\u230b) % 2 = 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a : \u211d, (\u2191\u230aa - 1 / 2\u230b + \u2191\u230aa + 1 / 2\u230b) % 2 = 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3413",
+      "header": "theorem lean_workbook_plus_3413 : \u2200 x : \u2115, choose x 2 = (x^2 - x) / 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 x : \u2115, choose x 2 = (x^2 - x) / 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_631",
+      "header": "theorem lean_workbook_plus_631 (b A : \u211d) : b^2 - b^2 * Real.sin A * Real.sin A = b^2 * (Real.cos A)^2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : b^2 - b^2 * Real.sin A * Real.sin A = b^2 * (Real.cos A)^2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2318",
+      "header": "theorem lean_workbook_plus_2318 (x : \u211a) (hx : x = 82 / 125) : x = 0.656   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211a) (hx : x = 82 / 125) : x = 0.656"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2619",
+      "header": "theorem lean_workbook_plus_2619 (x : \u211d) : x^2 * abs (x - 1) \u2264 x^4 + x^2 + 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : x^2 * abs (x - 1) \u2264 x^4 + x^2 + 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2024",
+      "header": "theorem lean_workbook_plus_2024 (a : \u211d) : a^2 + 1 / 9 \u2265 2 / 3 * a   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : a^2 + 1 / 9 \u2265 2 / 3 * a"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1577",
+      "header": "theorem lean_workbook_plus_1577 (z : \u211d) (hz : -1/3 \u2264 z) : z / (z^2 + 1) \u2264 1/2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hz : -1/3 \u2264 z) : z / (z^2 + 1) \u2264 1/2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2952",
+      "header": "theorem lean_workbook_plus_2952 (a b c : \u2115) (h\u2081 : a = a) (h\u2082 : b = a + 2) (h\u2083 : c = a + 1) : a + b + c = a + a + 2 + a + 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (h\u2081 : a = a) (h\u2082 : b = a + 2) (h\u2083 : c = a + 1) : a + b + c = a + a + 2 + a + 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1031",
+      "header": "theorem lean_workbook_plus_1031 (x : \u211d) (hx : x > 0) : x + 1 / x \u2265 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : x > 0) : x + 1 / x \u2265 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3467",
+      "header": "theorem lean_workbook_plus_3467 (a b : \u211d) : a / b + (a - b) / (a / b) = a / b + b * (a - b) / a   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : a / b + (a - b) / (a / b) = a / b + b * (a - b) / a"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_386",
+      "header": "theorem lean_workbook_plus_386 (x t : \u2102) : (1 + 2 * x - t ^ 2) * t - x ^ 2 + x + x * (2 * x - t ^ 2) = 0 \u2194 x = t ^ 2 - t \u2228 x = -t - 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2102) : (1 + 2 * x - t ^ 2) * t - x ^ 2 + x + x * (2 * x - t ^ 2) = 0 \u2194 x = t ^ 2 - t \u2228 x = -t - 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1476",
+      "header": "theorem lean_workbook_plus_1476 (x y z: \u211d) : (x + y + z) ^ 2 \u2264 3 * (x ^ 2 + y ^ 2 + z ^ 2)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (x + y + z) ^ 2 \u2264 3 * (x ^ 2 + y ^ 2 + z ^ 2)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3911",
+      "header": "theorem lean_workbook_plus_3911 : \u2200 a b c : \u211d, a^3 + b^3 + c^3 - 3*a*b*c = (a + b + c)*(a^2 + b^2 + c^2) - (a^2*b + b^2*a + a^2*c + c^2*a + b^2*c + c^2*b) - 3*a*b*c   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, a^3 + b^3 + c^3 - 3*a*b*c = (a + b + c)*(a^2 + b^2 + c^2) - (a^2*b + b^2*a + a^2*c + c^2*a + b^2*c + c^2*b) - 3*a*b*c"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3707",
+      "header": "theorem lean_workbook_plus_3707  (x y : \u211d)\n  (h\u2080 : 0 < x \u2227 0 < y)\n  (h\u2081 : x + y = 7)\n  (h\u2082 : (x^2 + y^2) / (x * y) = 25 / 12) :\n  x * y = 12   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h\u2080 : 0 < x \u2227 0 < y) (h\u2081 : x + y = 7) (h\u2082 : (x^2 + y^2) / (x * y) = 25 / 12) : x * y = 12"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1384",
+      "header": "theorem lean_workbook_plus_1384 (a b c : \u211d) : a ^ 2 + b ^ 2 + c ^ 2 \u2265 a * b + b * c + a * c   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : a ^ 2 + b ^ 2 + c ^ 2 \u2265 a * b + b * c + a * c"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3034",
+      "header": "theorem lean_workbook_plus_3034 (x : \u211d) (hx : 0 < x \u2227 x < 1) : (2 * (1 - x)) / (x * (2 - x)) \u2265 (1 / 25) * (138 - 234 * x)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x \u2227 x < 1) : (2 * (1 - x)) / (x * (2 - x)) \u2265 (1 / 25) * (138 - 234 * x)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3220",
+      "header": "theorem lean_workbook_plus_3220 (a : \u211d) (h : 0 < a \u2227 a < 2) : a < Real.sqrt (2 * a) \u2227 Real.sqrt (2 * a) < 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h : 0 < a \u2227 a < 2) : a < Real.sqrt (2 * a) \u2227 Real.sqrt (2 * a) < 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2311",
+      "header": "theorem lean_workbook_plus_2311 : \u2200 n \u2265 3, Real.sqrt (2 * n) \u2265 Real.sqrt (n + Real.sqrt (2 * n + 1))   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 n \u2265 3, Real.sqrt (2 * n) \u2265 Real.sqrt (n + Real.sqrt (2 * n + 1))"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_905",
+      "header": "theorem lean_workbook_plus_905 : (2 + Real.sqrt 3) + (2 - Real.sqrt 3) = 4   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "(2 + Real.sqrt 3) + (2 - Real.sqrt 3) = 4"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3463",
+      "header": "theorem lean_workbook_plus_3463 :\n  (3^33 + 77) % 100 = 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "(3^33 + 77) % 100 = 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_4033",
+      "header": "theorem lean_workbook_plus_4033 (x y : \u211d) (hxy : x > y) (hy : y > 0) : x^4 + 3*y^4 > 4*x*y^3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hxy : x > y) (hy : y > 0) : x^4 + 3*y^4 > 4*x*y^3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2378",
+      "header": "theorem lean_workbook_plus_2378 : \u2200 n : \u2124, n ^ 2 \u2261 0 [ZMOD 4] \u2228 n ^ 2 \u2261 1 [ZMOD 4]   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 n : \u2124, n ^ 2 \u2261 0 [ZMOD 4] \u2228 n ^ 2 \u2261 1 [ZMOD 4]"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1487",
+      "header": "theorem lean_workbook_plus_1487 (a b : \u211d) : (a^2 * b + a * b^2 - 2 * b^3)^2 + (a^3 - 2 * b^3 + a * b^2)^2 \u2265 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (a^2 * b + a * b^2 - 2 * b^3)^2 + (a^3 - 2 * b^3 + a * b^2)^2 \u2265 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1741",
+      "header": "theorem lean_workbook_plus_1741 (a b c : \u211d) : a^2 + b^2 + c^2 - a * b - b * c - c * a \u2265 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : a^2 + b^2 + c^2 - a * b - b * c - c * a \u2265 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_4026",
+      "header": "theorem lean_workbook_plus_4026 (x y z t : \u211d) :\n  2 * (x - y) * (y - z) * (z - t) * (t - x) + (x - z) ^ 2 * (y - t) ^ 2 \u2265 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : 2 * (x - y) * (y - z) * (z - t) * (t - x) + (x - z) ^ 2 * (y - t) ^ 2 \u2265 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3460",
+      "header": "theorem lean_workbook_plus_3460 (x y z : \u211d) (hx : x = Real.sqrt 2) (hy : y = 3^(1/3)) (hz : z = 5^(1/5)) : x < y \u2227 y < z   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : x = Real.sqrt 2) (hy : y = 3^(1/3)) (hz : z = 5^(1/5)) : x < y \u2227 y < z"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2212",
+      "header": "theorem lean_workbook_plus_2212 (x : \u211d) (k : \u2124) : (x < \u230ax\u230b + 1) \u2227 (\u2308x\u2309 < x + 1) \u2227 (\u230ak + x\u230b = k + \u230ax\u230b) \u2227 (\u230ax\u230b = -\u2308-x\u2309) \u2227 (\u2308x\u2309 = -\u230a-x\u230b)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (k : \u2124) : (x < \u230ax\u230b + 1) \u2227 (\u2308x\u2309 < x + 1) \u2227 (\u230ak + x\u230b = k + \u230ax\u230b) \u2227 (\u230ax\u230b = -\u2308-x\u2309) \u2227 (\u2308x\u2309 = -\u230a-x\u230b)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1830",
+      "header": "theorem lean_workbook_plus_1830 : \u2200 a b c : \u211d, a > 0 \u2227 b > 0 \u2227 c > 0 \u2192 a / (2 * a + b + c) + b / (a + 2 * b + c) + c / (a + b + 2 * c) \u2264 3 / 4   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, a > 0 \u2227 b > 0 \u2227 c > 0 \u2192 a / (2 * a + b + c) + b / (a + 2 * b + c) + c / (a + b + 2 * c) \u2264 3 / 4"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3918",
+      "header": "theorem lean_workbook_plus_3918 : (Real.sqrt 3) * (3 * Real.sqrt 3) = 9   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "(Real.sqrt 3) * (3 * Real.sqrt 3) = 9"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2745",
+      "header": "theorem lean_workbook_plus_2745 (x y z : \u211d) : x^6 + y^6 + z^6 \u2265 x^4*y*z + y^4*z*x + z^4*x*y   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : x^6 + y^6 + z^6 \u2265 x^4*y*z + y^4*z*x + z^4*x*y"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3340",
+      "header": "theorem lean_workbook_plus_3340 (p : \u2115) (hp : p.Prime) (a b : \u2115) (h : p \u2223 a * b) : p \u2223 a \u2228 p \u2223 b   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (hp : p.Prime) (a b : \u2115) (h : p \u2223 a * b) : p \u2223 a \u2228 p \u2223 b"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_35",
+      "header": "theorem lean_workbook_plus_35 (a b c : \u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hab : a + b + c = 3) : b^(2/3) * c^(2/3) + c^(2/3) * a^(2/3) + a^(2/3) * b^(2/3) \u2264 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hab : a + b + c = 3) : b^(2/3) * c^(2/3) + c^(2/3) * a^(2/3) + a^(2/3) * b^(2/3) \u2264 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2037",
+      "header": "theorem lean_workbook_plus_2037 (f g : \u211d \u2192 \u211d) (hf : \u2200 x y, x < y \u2192 f x > f y) (hg : \u2200 x y, x < y \u2192 g x > g y) : \u2200 x y, x < y \u2192 (g \u2218 f) x > (g \u2218 f) y   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d \u2192 \u211d) (hf : \u2200 x y, x < y \u2192 f x > f y) (hg : \u2200 x y, x < y \u2192 g x > g y) : \u2200 x y, x < y \u2192 (g \u2218 f) x > (g \u2218 f) y"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_608",
+      "header": "theorem lean_workbook_plus_608 : \u2200 k n : \u2115, k^n = (k - 1)^n + (k^n - (k - 1)^n) * 1^n   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 k n : \u2115, k^n = (k - 1)^n + (k^n - (k - 1)^n) * 1^n"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3104",
+      "header": "theorem lean_workbook_plus_3104 {a b c : \u211d} : (a - b) ^ 2 * (a ^ 2 + b ^ 2 - c ^ 2) + (b - c) ^ 2 * (b ^ 2 + c ^ 2 - a ^ 2) + (c - a) ^ 2 * (c ^ 2 + a ^ 2 - b ^ 2) \u2265 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d} : (a - b) ^ 2 * (a ^ 2 + b ^ 2 - c ^ 2) + (b - c) ^ 2 * (b ^ 2 + c ^ 2 - a ^ 2) + (c - a) ^ 2 * (c ^ 2 + a ^ 2 - b ^ 2) \u2265 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_702",
+      "header": "theorem lean_workbook_plus_702 (A B C : \u2115) (hA : A \u2260 0) (hB : B \u2260 0) (hC : C \u2260 0) (hABC : Nat.Coprime A B) (hABC' : Nat.Coprime A C) (hABC'' : Nat.Coprime B C) : \u2203 x y z : \u2115, x^A + y^B = z^C   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (hA : A \u2260 0) (hB : B \u2260 0) (hC : C \u2260 0) (hABC : Nat.Coprime A B) (hABC' : Nat.Coprime A C) (hABC'' : Nat.Coprime B C) : \u2203 x y z : \u2115, x^A + y^B = z^C"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3940",
+      "header": "theorem lean_workbook_plus_3940 (x y z : \u211d) (h : x + y + z = x*y*z) :\n  x * (1 - y ^ 2) * (1 - z ^ 2) + y * (1 - z ^ 2) * (1 - x ^ 2) + z * (1 - x ^ 2) * (1 - y ^ 2) = 4*x*y*z   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h : x + y + z = x*y*z) : x * (1 - y ^ 2) * (1 - z ^ 2) + y * (1 - z ^ 2) * (1 - x ^ 2) + z * (1 - x ^ 2) * (1 - y ^ 2) = 4*x*y*z"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2227",
+      "header": "theorem lean_workbook_plus_2227 (f : \u211d \u2192 \u211d) (hf: f = fun x => -Real.exp (x / 2018)) : (\u2200 x, f x = -Real.exp (x / 2018))   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d \u2192 \u211d) (hf: f = fun x => -Real.exp (x / 2018)) : (\u2200 x, f x = -Real.exp (x / 2018))"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2320",
+      "header": "theorem lean_workbook_plus_2320 :\n  (2^14 - 2^10) = 15360   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "(2^14 - 2^10) = 15360"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2967",
+      "header": "theorem lean_workbook_plus_2967  (s v : \u211d)\n  (h\u2080 : 0 < s \u2227 0 < v)\n  (h\u2081 : v * (114 / 100) = s * (94 / 100)) :\n  s / v = 57 / 47   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h\u2080 : 0 < s \u2227 0 < v) (h\u2081 : v * (114 / 100) = s * (94 / 100)) : s / v = 57 / 47"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3902",
+      "header": "theorem lean_workbook_plus_3902 (x y : \u211d) (hx: x > 2 \u2227 y > 2) : x^2 + x*y + y^2 - 3*x - 3*y > 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx: x > 2 \u2227 y > 2) : x^2 + x*y + y^2 - 3*x - 3*y > 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2372",
+      "header": "theorem lean_workbook_plus_2372 (a b c : \u211d) : 3 * (a ^ 2 + b ^ 2 + c ^ 2) \u2265 (a + b + c) ^ 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : 3 * (a ^ 2 + b ^ 2 + c ^ 2) \u2265 (a + b + c) ^ 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1680",
+      "header": "theorem lean_workbook_plus_1680 (a r : \u211d) (h : |r| < 1) : \u2211' i : \u2115, a * r ^ i = a / (1 - r)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h : |r| < 1) : \u2211' i : \u2115, a * r ^ i = a / (1 - r)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_592",
+      "header": "theorem lean_workbook_plus_592 (x y z : \u211d) (h\u2081 : x + y + z = 5) (h\u2082 : x*y + y*z + z*x = 3): x + y + z \u2264 5 \u2227 x*y + y*z + z*x = 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h\u2081 : x + y + z = 5) (h\u2082 : x*y + y*z + z*x = 3): x + y + z \u2264 5 \u2227 x*y + y*z + z*x = 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3891",
+      "header": "theorem lean_workbook_plus_3891 (hx: 2^32+1 = 641*6700417): 2^32+1 = 641*6700417   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "2^32+1 = 641*6700417): 2^32+1 = 641*6700417"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_662",
+      "header": "theorem lean_workbook_plus_662 : \u2200 a b : \u2124, Odd a \u2227 Odd b \u2192 Even (a^2 + b^2 + 26) \u2227 Odd (5 * a * b)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b : \u2124, Odd a \u2227 Odd b \u2192 Even (a^2 + b^2 + 26) \u2227 Odd (5 * a * b)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1080",
+      "header": "theorem lean_workbook_plus_1080 : Nat.choose 9 4 = 126   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "Nat.choose 9 4 = 126"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2621",
+      "header": "theorem lean_workbook_plus_2621 : \u2200 x y z : \u211d, (2 / (1 + x ^ 2) - 2 / (1 + y ^ 2) + 3 / (1 + z ^ 2) : \u211d) \u2264 10 / 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 x y z : \u211d, (2 / (1 + x ^ 2) - 2 / (1 + y ^ 2) + 3 / (1 + z ^ 2) : \u211d) \u2264 10 / 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2046",
+      "header": "theorem lean_workbook_plus_2046 (a b c : \u211d) : 2 * a ^ 4 + b ^ 4 + c ^ 4 - 4 * a ^ 2 * b * c \u2265 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : 2 * a ^ 4 + b ^ 4 + c ^ 4 - 4 * a ^ 2 * b * c \u2265 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1861",
+      "header": "theorem lean_workbook_plus_1861 : \u2200 a b : \u211d, a * b \u2265 4 * a ^ 2 * b ^ 2 / (a + b) ^ 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b : \u211d, a * b \u2265 4 * a ^ 2 * b ^ 2 / (a + b) ^ 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1943",
+      "header": "theorem lean_workbook_plus_1943 : \u2200 \u03b1 \u03b2 \u03b3 : \u211d, (1 / (1 - sin \u03b1 ^ 2) + 1 / (1 - sin \u03b2 ^ 2) + 1 / (1 - sin \u03b3 ^ 2)) \u2265 9 / (3 - (sin \u03b1 ^ 2 + sin \u03b2 ^ 2 + sin \u03b3 ^ 2))   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 \u03b1 \u03b2 \u03b3 : \u211d, (1 / (1 - sin \u03b1 ^ 2) + 1 / (1 - sin \u03b2 ^ 2) + 1 / (1 - sin \u03b3 ^ 2)) \u2265 9 / (3 - (sin \u03b1 ^ 2 + sin \u03b2 ^ 2 + sin \u03b3 ^ 2))"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1670",
+      "header": "theorem lean_workbook_plus_1670 (x y : \u211d) (h\u2081 : x \u2260 0 \u2227 y \u2260 0) (h\u2082 : x * y = 3) (h\u2083 : x / y + y / x = 4) : x * y * (x + y) ^ 2 - 2 * x ^ 2 * y ^ 2 = 36   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h\u2081 : x \u2260 0 \u2227 y \u2260 0) (h\u2082 : x * y = 3) (h\u2083 : x / y + y / x = 4) : x * y * (x + y) ^ 2 - 2 * x ^ 2 * y ^ 2 = 36"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2677",
+      "header": "theorem lean_workbook_plus_2677 (x : \u211d) (hx: x + 2*x > 6 - 3*x) : x > 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx: x + 2*x > 6 - 3*x) : x > 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3469",
+      "header": "theorem lean_workbook_plus_3469 (a b : \u211d) (ha : 0 \u2264 a) (hb : 0 \u2264 b) : (3 * a + b) * (3 * b + a) \u2265 2 * (a + b) * (Real.sqrt a + Real.sqrt b) ^ 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 \u2264 a) (hb : 0 \u2264 b) : (3 * a + b) * (3 * b + a) \u2265 2 * (a + b) * (Real.sqrt a + Real.sqrt b) ^ 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_854",
+      "header": "theorem lean_workbook_plus_854 (x k z : \u211d) : \u2203 x1 k1 z1 : \u211d, x1 = x / 3 \u2227 k1 = k / 3 \u2227 z1 = z / 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : \u2203 x1 k1 z1 : \u211d, x1 = x / 3 \u2227 k1 = k / 3 \u2227 z1 = z / 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1696",
+      "header": "theorem lean_workbook_plus_1696 (a b c : \u211d) (ha : 0 < a \u2227 a < 1) (hb : 0 < b \u2227 b < 1) (hc : 0 < c \u2227 c < 1) : (1 + a) * (1 + b) * (1 + c) \u2265 2 * (1 + a + b + c)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a \u2227 a < 1) (hb : 0 < b \u2227 b < 1) (hc : 0 < c \u2227 c < 1) : (1 + a) * (1 + b) * (1 + c) \u2265 2 * (1 + a + b + c)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1018",
+      "header": "theorem lean_workbook_plus_1018 : \u2200 a b c : \u211d, (a * b + b * c + c * a) ^ 2 \u2265 3 * a * b * c * (a + b + c)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, (a * b + b * c + c * a) ^ 2 \u2265 3 * a * b * c * (a + b + c)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1519",
+      "header": "theorem lean_workbook_plus_1519 (x : \u211d) (n : \u2124) : \u230ax + n\u230b = \u230ax\u230b + n   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (n : \u2124) : \u230ax + n\u230b = \u230ax\u230b + n"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_322",
+      "header": "theorem lean_workbook_plus_322 (a b c : \u211d) : a = 5 \u2227 b = 3 \u2227 c = 7 \u2192 (a + b) / (a + b + c) + (b + c) / (b + c + 4 * a) + (c + a) / (c + a + 16 * b) = 16 / 15   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : a = 5 \u2227 b = 3 \u2227 c = 7 \u2192 (a + b) / (a + b + c) + (b + c) / (b + c + 4 * a) + (c + a) / (c + a + 16 * b) = 16 / 15"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3826",
+      "header": "theorem lean_workbook_plus_3826 : \u2200 u v w : \u211d, (2 * u - v - w) ^ 2 / 4 + 3 * (v - w) ^ 2 / 4 \u2265 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 u v w : \u211d, (2 * u - v - w) ^ 2 / 4 + 3 * (v - w) ^ 2 / 4 \u2265 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_301",
+      "header": "theorem lean_workbook_plus_301 (a b c : \u211d) : (a^2 + 5 * b^2) / c^2 \u2265 (5:\u211d) / 24 * (3 * (5:\u211d)^(1 / 3) - 21 * (25:\u211d)^(1 / 3) - 1)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (a^2 + 5 * b^2) / c^2 \u2265 (5:\u211d) / 24 * (3 * (5:\u211d)^(1 / 3) - 21 * (25:\u211d)^(1 / 3) - 1)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_4035",
+      "header": "theorem lean_workbook_plus_4035 {x y z : \u211d} (h : x + y + z = 0) :\n  4 * (1 + x ^ 2) * (1 + y ^ 2) * (1 + z ^ 2) \u2265 (2 + x ^ 2 + y ^ 2 + z ^ 2) ^ 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d} (h : x + y + z = 0) : 4 * (1 + x ^ 2) * (1 + y ^ 2) * (1 + z ^ 2) \u2265 (2 + x ^ 2 + y ^ 2 + z ^ 2) ^ 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_415",
+      "header": "theorem lean_workbook_plus_415 (x y z : \u211d) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) (h : x * y * z = 1) : (x ^ 2 + y ^ 2 + z ^ 2) * (x ^ 4 + y ^ 4 + z ^ 4) \u2264 3 * (x ^ 6 + y ^ 6 + z ^ 6)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) (h : x * y * z = 1) : (x ^ 2 + y ^ 2 + z ^ 2) * (x ^ 4 + y ^ 4 + z ^ 4) \u2264 3 * (x ^ 6 + y ^ 6 + z ^ 6)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_296",
+      "header": "theorem lean_workbook_plus_296 : \u2200 n \u2265 2, (5 ^ n + 9 < 6 ^ n)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 n \u2265 2, (5 ^ n + 9 < 6 ^ n)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_130",
+      "header": "theorem lean_workbook_plus_130 (x : \u211d) (f : \u211d \u2192 \u211d) (hf: f x = if x \u2208 Set.Icc 0 (1/3) then 0 else x - 1/3) : f x = if x \u2208 Set.Icc 0 (1/3) then 0 else x - 1/3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (f : \u211d \u2192 \u211d) (hf: f x = if x \u2208 Set.Icc 0 (1/3) then 0 else x - 1/3) : f x = if x \u2208 Set.Icc 0 (1/3) then 0 else x - 1/3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2022",
+      "header": "theorem lean_workbook_plus_2022 (a b c u v w : \u211d) (h : a + b + c \u2265 a * b * c) : (u + v + w) ^ 2 \u2265 3 * (u * v + v * w + w * u)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h : a + b + c \u2265 a * b * c) : (u + v + w) ^ 2 \u2265 3 * (u * v + v * w + w * u)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_520",
+      "header": "theorem lean_workbook_plus_520 : (10 : \u211d)\u207b\u00b9 = 0.1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "(10 : \u211d)\u207b\u00b9 = 0.1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3573",
+      "header": "theorem lean_workbook_plus_3573  (a r : \u211d)\n  (n : \u2115)\n  (h\u2080 : a = -1)\n  (h\u2081 : r = 1)\n  (h\u2082 : n = 0)\n  (h\u2083 : \u2211' n : \u2115, (a * r^n + 1) = 0) :\n  \u2211' n : \u2115, (a * r^n + 1) = 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (n : \u2115) (h\u2080 : a = -1) (h\u2081 : r = 1) (h\u2082 : n = 0) (h\u2083 : \u2211' n : \u2115, (a * r^n + 1) = 0) : \u2211' n : \u2115, (a * r^n + 1) = 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3781",
+      "header": "theorem lean_workbook_plus_3781 : (5/6)^(1/3) + (6/5)^(1/3) > 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "(5/6)^(1/3) + (6/5)^(1/3) > 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3161",
+      "header": "theorem lean_workbook_plus_3161 (p q r s t : \u211d) : 0 > (p - q) ^ 2 + (p - r) ^ 2 + (p - s) ^ 2 + (p - t) ^ 2 + (q - r) ^ 2 + (q - s) ^ 2 + (q - t) ^ 2 + (r - s) ^ 2 + (r - t) ^ 2 + (s - t) ^ 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : 0 > (p - q) ^ 2 + (p - r) ^ 2 + (p - s) ^ 2 + (p - t) ^ 2 + (q - r) ^ 2 + (q - s) ^ 2 + (q - t) ^ 2 + (r - s) ^ 2 + (r - t) ^ 2 + (s - t) ^ 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1246",
+      "header": "theorem lean_workbook_plus_1246 : \u2200 x y : \u211d, (sin (x - y) / sin (x + y)) = (tan x - tan y) / (tan x + tan y)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 x y : \u211d, (sin (x - y) / sin (x + y)) = (tan x - tan y) / (tan x + tan y)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3121",
+      "header": "theorem lean_workbook_plus_3121 (n : \u2115) : n * (n - 1) = 2 * choose n 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) : n * (n - 1) = 2 * choose n 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_835",
+      "header": "theorem lean_workbook_plus_835 : \u2200 a b c : \u211d, a \u2265 b \u2227 b \u2265 c \u2227 c \u2265 0 \u2192 a * b / (c * c + c * a) + b * c / (a * a + a * b) + c * a / (b * b + b * c) \u2265 a / (a + c) + b / (b + a) + c / (c + b)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, a \u2265 b \u2227 b \u2265 c \u2227 c \u2265 0 \u2192 a * b / (c * c + c * a) + b * c / (a * a + a * b) + c * a / (b * b + b * c) \u2265 a / (a + c) + b / (b + a) + c / (c + b)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3163",
+      "header": "theorem lean_workbook_plus_3163 : \u00ac Countable (Set.Ioo 0 1)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u00ac Countable (Set.Ioo 0 1)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3776",
+      "header": "theorem lean_workbook_plus_3776 (w z : \u2102) (hw : w + z = 1) (hz : w * z = -3) : w^2 - w - 3 = 0 \u2227 z^2 - z - 3 = 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2102) (hw : w + z = 1) (hz : w * z = -3) : w^2 - w - 3 = 0 \u2227 z^2 - z - 3 = 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_46",
+      "header": "theorem lean_workbook_plus_46 :\n  ((4 * 6 + 1) : \u211a) / (6^2 - 1) = 5/7   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "((4 * 6 + 1) : \u211a) / (6^2 - 1) = 5/7"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2204",
+      "header": "theorem lean_workbook_plus_2204 (a b c : \u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hab : a * (1 - b) = 1 / 4) (hbc : b * (1 - c) = 1 / 4) (hca : c * (1 - a) = 1 / 4) : a = b \u2227 b = c \u2227 c = a   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hab : a * (1 - b) = 1 / 4) (hbc : b * (1 - c) = 1 / 4) (hca : c * (1 - a) = 1 / 4) : a = b \u2227 b = c \u2227 c = a"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3254",
+      "header": "theorem lean_workbook_plus_3254 (x y : \u211a) (h\u2081 : x + y = 7 / 14) (h\u2082 : x - y = 1 / 14) : y = 3 / 14 \u2227 x = 3 / 7   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211a) (h\u2081 : x + y = 7 / 14) (h\u2082 : x - y = 1 / 14) : y = 3 / 14 \u2227 x = 3 / 7"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2164",
+      "header": "theorem lean_workbook_plus_2164 (p : \u2115) (hp : p.Prime) (hp2 : p \u2260 2) : \u2203 n : \u2115, p \u2223 2 ^ n - 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (hp : p.Prime) (hp2 : p \u2260 2) : \u2203 n : \u2115, p \u2223 2 ^ n - 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2110",
+      "header": "theorem lean_workbook_plus_2110 (\u03b1 \u03b2 \u03b3 : \u211d) (h : \u03b1 + \u03b2 + \u03b3 \u2265 6) (habc : \u03b1 * \u03b2 * \u03b3 = \u03b1 + \u03b2 + \u03b3 + 2) : \u03b1 * \u03b2 * \u03b3 \u2265 8   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h : \u03b1 + \u03b2 + \u03b3 \u2265 6) (habc : \u03b1 * \u03b2 * \u03b3 = \u03b1 + \u03b2 + \u03b3 + 2) : \u03b1 * \u03b2 * \u03b3 \u2265 8"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2680",
+      "header": "theorem lean_workbook_plus_2680 (b c : \u211d) (h\u2081 : 0 < b \u2227 0 < c) (h\u2082 : b \u2264 1 \u2227 c \u2264 1) : 2 * b * c + 1 \u2265 b + c   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h\u2081 : 0 < b \u2227 0 < c) (h\u2082 : b \u2264 1 \u2227 c \u2264 1) : 2 * b * c + 1 \u2265 b + c"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_690",
+      "header": "theorem lean_workbook_plus_690 (x y z : \u211d) (hx : x > 0) (hy : y > 0) (hz : z > 0) : x^3*y + y^3*z + z^3*x + x*y^3 + y*z^3 + z*x^3 >= 2 * (x^2*y^2 + y^2*z^2 + z^2*x^2)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : x > 0) (hy : y > 0) (hz : z > 0) : x^3*y + y^3*z + z^3*x + x*y^3 + y*z^3 + z*x^3 >= 2 * (x^2*y^2 + y^2*z^2 + z^2*x^2)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1461",
+      "header": "theorem lean_workbook_plus_1461 (x y z : \u211d) : x^4 + y^4 + z^4 + x*y^3 + y*z^3 + z*x^3 \u2265 2*(x*y^3 + y*z^3 + z*x^3)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : x^4 + y^4 + z^4 + x*y^3 + y*z^3 + z*x^3 \u2265 2*(x*y^3 + y*z^3 + z*x^3)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2484",
+      "header": "theorem lean_workbook_plus_2484 (a b c : \u2124) (h\u2081 : a + b + c = 96) (h\u2082 : a = 6 * c) (h\u2083 : c = b - 40) : |a - b| = 5   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2124) (h\u2081 : a + b + c = 96) (h\u2082 : a = 6 * c) (h\u2083 : c = b - 40) : |a - b| = 5"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1263",
+      "header": "theorem lean_workbook_plus_1263 (x y z : \u211d) :\n  Real.sqrt ((x ^ 2 + y ^ 2 + z ^ 2) / 3) \u2265 (x + y + z) / 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : Real.sqrt ((x ^ 2 + y ^ 2 + z ^ 2) / 3) \u2265 (x + y + z) / 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1689",
+      "header": "theorem lean_workbook_plus_1689 : \u2200 a b c : \u211d, a^2 + b^2 + c^2 = 1 \u2192 (a - b)^2 + (b - c)^2 + (c - a)^2 \u2264 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, a^2 + b^2 + c^2 = 1 \u2192 (a - b)^2 + (b - c)^2 + (c - a)^2 \u2264 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2317",
+      "header": "theorem lean_workbook_plus_2317 (s : \u211d) : s = (402.5 - 250) / 402.5 \u2227 s * 100 = 37.89   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : s = (402.5 - 250) / 402.5 \u2227 s * 100 = 37.89"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1993",
+      "header": "theorem lean_workbook_plus_1993 (\u03b1 \u03b2 : \u211d) (h\u2081 : \u03b2 = Real.sqrt ((Real.exp \u03b1 + \u03c0) / (Real.exp \u03b1 - \u03c0))) : \u03b2 = Real.sqrt ((Real.exp \u03b1 + \u03c0) / (Real.exp \u03b1 - \u03c0))   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h\u2081 : \u03b2 = Real.sqrt ((Real.exp \u03b1 + \u03c0) / (Real.exp \u03b1 - \u03c0))) : \u03b2 = Real.sqrt ((Real.exp \u03b1 + \u03c0) / (Real.exp \u03b1 - \u03c0))"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1198",
+      "header": "theorem lean_workbook_plus_1198  (a : \u211d)\n  (h\u2080 : 0 < a)\n  (h\u2081 : a < 1)\n  (h\u2082 : Real.tanh a = (1 + a) / (1 - a)) :\n  a = 1 / 2 * Real.log ((1 + a) / (1 - a))   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h\u2080 : 0 < a) (h\u2081 : a < 1) (h\u2082 : Real.tanh a = (1 + a) / (1 - a)) : a = 1 / 2 * Real.log ((1 + a) / (1 - a))"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_62",
+      "header": "theorem lean_workbook_plus_62 : \u2200 a b c : \u211d, 3 * (a ^ 2 * b + b ^ 2 * c + c ^ 2 * a) \u2264 (a * b + b * c + c * a) ^ 2 \u2227 (a * b + b * c + c * a) ^ 2 \u2264 9   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, 3 * (a ^ 2 * b + b ^ 2 * c + c ^ 2 * a) \u2264 (a * b + b * c + c * a) ^ 2 \u2227 (a * b + b * c + c * a) ^ 2 \u2264 9"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3068",
+      "header": "theorem lean_workbook_plus_3068  (x y : \u211d) :\n  (x - y)^2 \u2265 0 \u2192 x * y \u2264 (x^2 + y^2) / 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (x - y)^2 \u2265 0 \u2192 x * y \u2264 (x^2 + y^2) / 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3218",
+      "header": "theorem lean_workbook_plus_3218 : \u2200 \u03b5 : \u211d, \u03b5 > 0 \u2192 \u2203 \u03b4 : \u211d, \u03b4 > 0 \u2227 \u2200 x : \u211d, x \u2208 Set.Ioo (-\u03b4) \u03b4 \u2192 |arcsin x / x - 1| < \u03b5   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 \u03b5 : \u211d, \u03b5 > 0 \u2192 \u2203 \u03b4 : \u211d, \u03b4 > 0 \u2227 \u2200 x : \u211d, x \u2208 Set.Ioo (-\u03b4) \u03b4 \u2192 |arcsin x / x - 1| < \u03b5"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3062",
+      "header": "theorem lean_workbook_plus_3062 {p : \u211d} (hp : p \u2265 3) : 2 * (4 / 5 - 3 * (p ^ 2 - 6) / (5 * p ^ 2)) \u2265 3 - 3 * p / 5   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d} (hp : p \u2265 3) : 2 * (4 / 5 - 3 * (p ^ 2 - 6) / (5 * p ^ 2)) \u2265 3 - 3 * p / 5"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1355",
+      "header": "theorem lean_workbook_plus_1355 (x y z : \u211d) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) : (y / (x * y + y + 1) + z / (y * z + z + 1) + x / (z * x + x + 1)) \u2264 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) : (y / (x * y + y + 1) + z / (y * z + z + 1) + x / (z * x + x + 1)) \u2264 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2108",
+      "header": "theorem lean_workbook_plus_2108 : \u2200 {x y z t : \u211d}, x + y = y + z \u2227 y + z = z + t \u2227 z + t = t + x \u2194 x = z \u2227 y = t   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 {x y z t : \u211d}, x + y = y + z \u2227 y + z = z + t \u2227 z + t = t + x \u2194 x = z \u2227 y = t"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1011",
+      "header": "theorem lean_workbook_plus_1011 (a : \u2115 \u2192 \u211d) (c x : \u211d) (hc : 0 < c) (hx : |x| < c) : \u2203 y : \u211d, y = \u2211' k : \u2115, a k * x ^ k   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115 \u2192 \u211d) (c x : \u211d) (hc : 0 < c) (hx : |x| < c) : \u2203 y : \u211d, y = \u2211' k : \u2115, a k * x ^ k"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1666",
+      "header": "theorem lean_workbook_plus_1666 (n : \u2115) (f : \u2115 \u2192 \u2115) (h\u2080 : f 0 = 3) (h\u2081 : f 1 = 3) (h\u2082 : \u2200 n, f (n + 2) = 2 * f (n + 1) - f n + n) : \u2203 g : \u2115 \u2192 \u2115, \u2200 n, f n = g n   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (f : \u2115 \u2192 \u2115) (h\u2080 : f 0 = 3) (h\u2081 : f 1 = 3) (h\u2082 : \u2200 n, f (n + 2) = 2 * f (n + 1) - f n + n) : \u2203 g : \u2115 \u2192 \u2115, \u2200 n, f n = g n"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3642",
+      "header": "theorem lean_workbook_plus_3642 (f : \u2124 \u2192 \u211d) (hf: \u2200 k > 0, f k + 4 / (f (k + 1))^2 = 3) : \u2203 k, 0 < k \u2227 \u2200 k > 0, f k + 4 / (f (k + 1))^2 = 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2124 \u2192 \u211d) (hf: \u2200 k > 0, f k + 4 / (f (k + 1))^2 = 3) : \u2203 k, 0 < k \u2227 \u2200 k > 0, f k + 4 / (f (k + 1))^2 = 3"
+    }
+  ]
+}

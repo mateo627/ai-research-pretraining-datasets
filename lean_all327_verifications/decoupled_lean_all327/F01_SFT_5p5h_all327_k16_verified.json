@@ -1,0 +1,151 @@
+{
+  "schema_version": "f01-decoupled-lean-verified-v1",
+  "created_utc": "2026-12-09T22:31:35Z",
+  "pinned_lean_bin_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "pinned_mathlib_olean_sha256": "3401cd026447514de8b674e9fde2d1f5d88e50a78ea7a763f398ad923f4bfbb2",
+  "preflight_manifest_sha256": "d921b32ac5747accd8ec6bfde77f4133543e0573da2ddb230c42f6dfae9b674e",
+  "dump_meta": {
+    "schema_version": "f01-decoupled-lean-candidates-v1",
+    "created_utc": "2026-12-09T21:37:52Z",
+    "label": "F01_SFT_5p5h",
+    "model_dir": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_5p5h_final",
+    "model_safetensors_sha256": "8194c6541ff1a161a661b1e776e0a152d07caeb23ae2f4a1c8dc476f70828930",
+    "panel": "all327",
+    "n_targets": 327,
+    "k_samples": 16,
+    "batch_size": 128,
+    "max_new_tokens": 256,
+    "seed": 2026,
+    "gen_sec": 318.09,
+    "preflight_manifest_sha256": "d921b32ac5747accd8ec6bfde77f4133543e0573da2ddb230c42f6dfae9b674e",
+    "candidates_jsonl": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/decoupled_lean_all327/F01_SFT_5p5h_all327_k16_candidates.jsonl",
+    "candidates_jsonl_sha256": "b2bc188c1b6e545f9496978276009fc6df58c9d62688057aaebf47ce83ef73ff"
+  },
+  "verify_sec": 1048.33,
+  "full_panel": {
+    "targets_evaluated": 327,
+    "k_samples": 16,
+    "greedy_hit_at_1_count": 0,
+    "greedy_hit_at_1_pct": 0.0,
+    "sampled_hit_count": 4,
+    "sampled_hit_pct": 1.22,
+    "observed_mixed_hit_count": 4,
+    "observed_mixed_hit_pct": 1.22,
+    "solved_components_count": 4,
+    "solved_components": [
+      "251a46ccf81e4d1b64613e5e8100502a0dea3a4d45cb8da4a40dae68ff6147dd",
+      "33c250cc8fbaa1df59261df9bba73bca309960164a372dcb8e418d1a3387a757",
+      "511931c71aef650e27b90516b4b2a0852c07fd24d6f3393d4f7ae647f5ff3491",
+      "5722fa278e094763889a48d6a65417f519ae82b9f730b3b9f638a465a3d90339"
+    ]
+  },
+  "selected96_slice": {
+    "targets_evaluated": 96,
+    "k_samples": 16,
+    "greedy_hit_at_1_count": 0,
+    "greedy_hit_at_1_pct": 0.0,
+    "sampled_hit_count": 2,
+    "sampled_hit_pct": 2.08,
+    "observed_mixed_hit_count": 2,
+    "observed_mixed_hit_pct": 2.08,
+    "solved_components_count": 2,
+    "solved_components": [
+      "33c250cc8fbaa1df59261df9bba73bca309960164a372dcb8e418d1a3387a757",
+      "5722fa278e094763889a48d6a65417f519ae82b9f730b3b9f638a465a3d90339"
+    ]
+  },
+  "solved_records": [
+    {
+      "target_id": "p2v3::TorsionFreeZeroDivisors::ratio_le_exp::879ff94a",
+      "component_id": "251a46ccf81e4d1b64613e5e8100502a0dea3a4d45cb8da4a40dae68ff6147dd",
+      "challenge_id": "TorsionFreeZeroDivisors",
+      "source_module": "OAI.Algebra.GroupRing.WordEstimate",
+      "theorem_name": "ratio_le_exp",
+      "target_type_str": "149 / 150 \u2264 Real.exp (-1 / 150)",
+      "canonical_type_sha256": "879ff94a5e5c54704abd94f599f71a9d7d9275ec016be1afa04b97f34326ca9d",
+      "greedy_solved": false,
+      "sampled_solved": true,
+      "solved": true,
+      "candidates_tried": 15,
+      "winning_candidate_idx": 14,
+      "winning_mode": "sampled",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "double_fresh_replay_passed": true,
+      "proof_body": "  have := Real.add_one_le_exp (-1 / 150)\n  have := Real.add_one_le_exp (-1 / 100)\n  linarith",
+      "proof_sha256": "5ace9620c607062db17431334629e406012d1f69ab27fd7dc739a7d592cc0b41"
+    },
+    {
+      "target_id": "p2v3::BernoulliNonflatInSeven::norm_positivePart::4ad79902",
+      "component_id": "33c250cc8fbaa1df59261df9bba73bca309960164a372dcb8e418d1a3387a757",
+      "challenge_id": "BernoulliNonflatInSeven",
+      "source_module": "OAI.Analysis.BernoulliCone.SobolevCalculus",
+      "theorem_name": "norm_positivePart",
+      "target_type_str": "\u2200 (t : \u211d), \u2016max t 0\u2016 \u2264 \u2016t\u2016",
+      "canonical_type_sha256": "4ad79902d4c65dbbefbce847c4845cf60e5a96949b366058ac49931f5b378d03",
+      "greedy_solved": false,
+      "sampled_solved": true,
+      "solved": true,
+      "candidates_tried": 11,
+      "winning_candidate_idx": 11,
+      "winning_mode": "sampled",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "double_fresh_replay_passed": true,
+      "proof_body": "  intro t\n  by_cases ht : 0 \u2264 t\n  \u00b7 simp [max_eq_left ht]\n  \u00b7 simp [max_eq_right (le_of_not_ge ht)]",
+      "proof_sha256": "aac6193cd697036d17c5f63f334442ef6226051a3f95b94a145debc201cc6ded"
+    },
+    {
+      "target_id": "p2v3::FourierLLogL::orliczDensity_nonneg::d5acd9ab",
+      "component_id": "511931c71aef650e27b90516b4b2a0852c07fd24d6f3393d4f7ae647f5ff3491",
+      "challenge_id": "FourierLLogL",
+      "source_module": "OAI.Analysis.Fourier.HeightLayers",
+      "theorem_name": "orliczDensity_nonneg",
+      "target_type_str": "\u2200 (z : \u2102), 0 \u2264 \u2016z\u2016 * Real.log (2 + \u2016z\u2016)",
+      "canonical_type_sha256": "d5acd9ab50aac63070d110394bd96bb16ff88b1fbc4455c7ad2c8f73518d7fe6",
+      "greedy_solved": false,
+      "sampled_solved": true,
+      "solved": true,
+      "candidates_tried": 5,
+      "winning_candidate_idx": 4,
+      "winning_mode": "sampled",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "double_fresh_replay_passed": true,
+      "proof_body": "  intro z\n  by_cases hz : z = 0\n  \u00b7 simp [hz]\n  \u00b7 exact mul_nonneg (norm_nonneg _) (Real.log_nonneg (by linarith [norm_nonneg z]))",
+      "proof_sha256": "de25f8a33b45e24987d8345793e9744cfa74f6079865721ed463c1f83a178f23"
+    },
+    {
+      "target_id": "p2v3::Conductivity::complex_linear_axis_smooth::ed19fc1b",
+      "component_id": "5722fa278e094763889a48d6a65417f519ae82b9f730b3b9f638a465a3d90339",
+      "challenge_id": "Conductivity",
+      "source_module": "OAI.Analysis.Conductivity.Flux.CylinderSlopeGreen",
+      "theorem_name": "complex_linear_axis_smooth",
+      "target_type_str": "\u2200 (r : \u211d), ContDiff \u211d \u2191\u22a4 fun t => \u2191r * \u2191t",
+      "canonical_type_sha256": "ed19fc1b54e5c71c55a4541aaef4263ffb6094d2531ec207ef082a187f0260b6",
+      "greedy_solved": false,
+      "sampled_solved": true,
+      "solved": true,
+      "candidates_tried": 15,
+      "winning_candidate_idx": 14,
+      "winning_mode": "sampled",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "double_fresh_replay_passed": true,
+      "proof_body": "  intro r\n  have h : (fun t : \u211d => \u2191r * \u2191t) = fun t => t \u2022 r := by funext t; ring\n  simpa only [h, contDiff_smul_const] using contDiff_smul_const r",
+      "proof_sha256": "00db2b61afbe68dd0d53a2618fe6d6b99b187b6313007fcd96614dadefd7385b"
+    }
+  ]
+}

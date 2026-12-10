@@ -1,0 +1,175 @@
+{
+  "schema_version": "f01-decoupled-lean-verified-v1",
+  "created_utc": "2026-12-09T22:14:07Z",
+  "pinned_lean_bin_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "pinned_mathlib_olean_sha256": "3401cd026447514de8b674e9fde2d1f5d88e50a78ea7a763f398ad923f4bfbb2",
+  "preflight_manifest_sha256": "d921b32ac5747accd8ec6bfde77f4133543e0573da2ddb230c42f6dfae9b674e",
+  "dump_meta": {
+    "schema_version": "f01-decoupled-lean-candidates-v1",
+    "created_utc": "2026-12-09T21:32:34Z",
+    "label": "F01_SFT_3p5h",
+    "model_dir": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_final",
+    "model_safetensors_sha256": "961de59fbb840b2ac822090d8263cd10e8079e5d1caa0a4947e864bfb177c919",
+    "panel": "all327",
+    "n_targets": 327,
+    "k_samples": 16,
+    "batch_size": 128,
+    "max_new_tokens": 256,
+    "seed": 2026,
+    "gen_sec": 326.77,
+    "preflight_manifest_sha256": "d921b32ac5747accd8ec6bfde77f4133543e0573da2ddb230c42f6dfae9b674e",
+    "candidates_jsonl": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/decoupled_lean_all327/F01_SFT_3p5h_all327_k16_candidates.jsonl",
+    "candidates_jsonl_sha256": "1c387c8a4a694abbec01bd88157c06a516dd467366d9a098af3fd4748f26a84e"
+  },
+  "verify_sec": 1046.26,
+  "full_panel": {
+    "targets_evaluated": 327,
+    "k_samples": 16,
+    "greedy_hit_at_1_count": 1,
+    "greedy_hit_at_1_pct": 0.31,
+    "sampled_hit_count": 4,
+    "sampled_hit_pct": 1.22,
+    "observed_mixed_hit_count": 5,
+    "observed_mixed_hit_pct": 1.53,
+    "solved_components_count": 5,
+    "solved_components": [
+      "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef",
+      "32744b46c9f36f3a20afbfecb93304b7013182c81a06bf75934fb1aec02be97e",
+      "33c250cc8fbaa1df59261df9bba73bca309960164a372dcb8e418d1a3387a757",
+      "37c8e4f5059ac55707552a69894fda639003a157bca56da65baf82c5942905af",
+      "4cda1aae8b155c4435f3e3de6395745790a2db05360bde0f969a35c6b122d295"
+    ]
+  },
+  "selected96_slice": {
+    "targets_evaluated": 96,
+    "k_samples": 16,
+    "greedy_hit_at_1_count": 0,
+    "greedy_hit_at_1_pct": 0.0,
+    "sampled_hit_count": 2,
+    "sampled_hit_pct": 2.08,
+    "observed_mixed_hit_count": 2,
+    "observed_mixed_hit_pct": 2.08,
+    "solved_components_count": 2,
+    "solved_components": [
+      "33c250cc8fbaa1df59261df9bba73bca309960164a372dcb8e418d1a3387a757",
+      "4cda1aae8b155c4435f3e3de6395745790a2db05360bde0f969a35c6b122d295"
+    ]
+  },
+  "solved_records": [
+    {
+      "target_id": "p2v3::AtomicGaussian::phase_norm::8785c782",
+      "component_id": "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef",
+      "challenge_id": "AtomicGaussian",
+      "source_module": "OAI.Analysis.PlanarPacking.Cardinal",
+      "theorem_name": "phase_norm",
+      "target_type_str": "\u2200 (n : \u2115) (t : \u211d), \u2016Complex.exp (-Complex.I * \u2191Real.pi * \u2191t * \u2191n)\u2016 = 1",
+      "canonical_type_sha256": "8785c78227b563a8df8acaa07cf511f33e77c5b8f114cc45f912374edefa3464",
+      "greedy_solved": true,
+      "sampled_solved": false,
+      "solved": true,
+      "candidates_tried": 16,
+      "winning_candidate_idx": 0,
+      "winning_mode": "greedy",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "double_fresh_replay_passed": true,
+      "proof_body": "  simp [Complex.norm_exp, Real.norm_eq_abs, abs_of_pos (Real.pi_pos)]",
+      "proof_sha256": "57f38f5e98588f7929b313e0a5b49f956a6c79f4f094d73c2d60f640105a2ca6"
+    },
+    {
+      "target_id": "p2v3::Brenier::threshold_bounds::4f23cd84",
+      "component_id": "32744b46c9f36f3a20afbfecb93304b7013182c81a06bf75934fb1aec02be97e",
+      "challenge_id": "Brenier",
+      "source_module": "OAI.Analysis.Brenier.SharpMaps",
+      "theorem_name": "threshold_bounds",
+      "target_type_str": "\u2200 (a t : \u211d), 0 \u2264 a \u2192 |t| \u2264 1 \u2192 a / 2 \u2264 a + a / 2 * t \u2227 a + a / 2 * t \u2264 3 * a / 2",
+      "canonical_type_sha256": "4f23cd84d557518281e8da511d40f9fccbb5e9088ad884768f22cf87e530b582",
+      "greedy_solved": false,
+      "sampled_solved": true,
+      "solved": true,
+      "candidates_tried": 8,
+      "winning_candidate_idx": 7,
+      "winning_mode": "sampled",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "double_fresh_replay_passed": true,
+      "proof_body": "  intro a t ha ht\n  constructor\n  \u00b7 have h := mul_le_mul_of_nonneg_left (abs_le.mp ht).1 ha\n    nlinarith only [h]\n  \u00b7 have h := mul_le_mul_of_nonneg_left (abs_le.mp ht).2 ha\n    nlinarith only [h]",
+      "proof_sha256": "96200ade9ad433f22be8a4b6469521e0bf7712bc8f4872ce1ed4260f166e6354"
+    },
+    {
+      "target_id": "p2v3::BernoulliNonflatInSeven::norm_positivePart::4ad79902",
+      "component_id": "33c250cc8fbaa1df59261df9bba73bca309960164a372dcb8e418d1a3387a757",
+      "challenge_id": "BernoulliNonflatInSeven",
+      "source_module": "OAI.Analysis.BernoulliCone.SobolevCalculus",
+      "theorem_name": "norm_positivePart",
+      "target_type_str": "\u2200 (t : \u211d), \u2016max t 0\u2016 \u2264 \u2016t\u2016",
+      "canonical_type_sha256": "4ad79902d4c65dbbefbce847c4845cf60e5a96949b366058ac49931f5b378d03",
+      "greedy_solved": false,
+      "sampled_solved": true,
+      "solved": true,
+      "candidates_tried": 12,
+      "winning_candidate_idx": 11,
+      "winning_mode": "sampled",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "double_fresh_replay_passed": true,
+      "proof_body": "  intro t\n  by_cases ht : 0 \u2264 t\n  \u00b7 simp [max_eq_left ht]\n  \u00b7 simp [max_eq_right (le_of_not_ge ht)]",
+      "proof_sha256": "aac6193cd697036d17c5f63f334442ef6226051a3f95b94a145debc201cc6ded"
+    },
+    {
+      "target_id": "p2v3::SwitchChain::fin_eq_zero_value_of_adjacent_eq::7b4adf3f",
+      "component_id": "37c8e4f5059ac55707552a69894fda639003a157bca56da65baf82c5942905af",
+      "challenge_id": "SwitchChain",
+      "source_module": "OAI.Probability.SwitchChain.CountEigenvalue",
+      "theorem_name": "fin_eq_zero_value_of_adjacent_eq",
+      "target_type_str": "\u2200 {m : \u2115} (b : Fin (m + 1) \u2192 \u211d), (\u2200 (t : Fin m), b t.succ = b t.castSucc) \u2192 \u2200 (t : Fin (m + 1)), b t = b 0",
+      "canonical_type_sha256": "7b4adf3f99f4d9d4b61a8cc5fb040a0cd5f15a558fb77a72f87bb873401e9950",
+      "greedy_solved": false,
+      "sampled_solved": true,
+      "solved": true,
+      "candidates_tried": 6,
+      "winning_candidate_idx": 5,
+      "winning_mode": "sampled",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "double_fresh_replay_passed": true,
+      "proof_body": "  intro m b hb t\n  induction t using Fin.induction with\n  | zero => simp\n  | succ t ih =>\n    change b t.succ = b 0\n    rw [hb, ih]",
+      "proof_sha256": "3205130c13b32e52e54e640b235d4e78b7bffa56b8dd1999b691882e2f860d9b"
+    },
+    {
+      "target_id": "p2v3::CubicTorus::abs_planar_second_flux::0dca3f26",
+      "component_id": "4cda1aae8b155c4435f3e3de6395745790a2db05360bde0f969a35c6b122d295",
+      "challenge_id": "CubicTorus",
+      "source_module": "OAI.Geometry.CubicTorus.Estimates.BVTriangleRegion",
+      "theorem_name": "abs_planar_second_flux",
+      "target_type_str": "\u2200 {x y : \u211d}, x ^ 2 + y ^ 2 \u2264 1 \u2192 |y| \u2264 1",
+      "canonical_type_sha256": "0dca3f26b76f5ceff97c12224c4ef0479f828ddfb5da2516187d8bfef3da0f3c",
+      "greedy_solved": false,
+      "sampled_solved": true,
+      "solved": true,
+      "candidates_tried": 16,
+      "winning_candidate_idx": 15,
+      "winning_mode": "sampled",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "double_fresh_replay_passed": true,
+      "proof_body": "  intro x y hx\n  have hx' := mul_le_mul_of_nonneg_left hx (sq_nonneg y)\n  nlinarith [sq_abs y, sq_abs x, abs_nonneg y]",
+      "proof_sha256": "083a34a908974114dc17cad77079cec95b3dbdc69e49dd527ec9f3243729c9e8"
+    }
+  ]
+}

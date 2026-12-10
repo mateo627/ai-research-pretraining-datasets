@@ -1,0 +1,169 @@
+{
+  "schema_version": "f01-decoupled-lean-summary-v1",
+  "updated_utc": "2026-12-10T01:11:00Z",
+  "models": {
+    "F02_P3_600s_infiloop_R1": {
+      "model_dir": "/mnt/rsi-lab/work/f02_rec_artifacts/p3_pilot_v2/arm_rec_infiloop_v2_600s/checkpoint",
+      "model_safetensors_sha256": null,
+      "gen_sec": 909.25,
+      "verify_sec": 1330.85,
+      "full_panel": {
+        "targets_evaluated": 327,
+        "k_samples": 16,
+        "greedy_hit_at_1_count": 1,
+        "greedy_hit_at_1_pct": 0.31,
+        "sampled_hit_count": 7,
+        "sampled_hit_pct": 2.14,
+        "observed_mixed_hit_count": 7,
+        "observed_mixed_hit_pct": 2.14,
+        "solved_components_count": 6,
+        "solved_components": [
+          "251a46ccf81e4d1b64613e5e8100502a0dea3a4d45cb8da4a40dae68ff6147dd",
+          "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef",
+          "37c8e4f5059ac55707552a69894fda639003a157bca56da65baf82c5942905af",
+          "3ddea7707e0833c2c449ec8fc4f3caa60565f3f78065bc5331c8189cad9e8696",
+          "4cda1aae8b155c4435f3e3de6395745790a2db05360bde0f969a35c6b122d295",
+          "511931c71aef650e27b90516b4b2a0852c07fd24d6f3393d4f7ae647f5ff3491"
+        ]
+      },
+      "selected96_slice": {
+        "targets_evaluated": 96,
+        "k_samples": 16,
+        "greedy_hit_at_1_count": 0,
+        "greedy_hit_at_1_pct": 0.0,
+        "sampled_hit_count": 2,
+        "sampled_hit_pct": 2.08,
+        "observed_mixed_hit_count": 2,
+        "observed_mixed_hit_pct": 2.08,
+        "solved_components_count": 2,
+        "solved_components": [
+          "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef",
+          "3ddea7707e0833c2c449ec8fc4f3caa60565f3f78065bc5331c8189cad9e8696"
+        ]
+      },
+      "verified_json": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/decoupled_f02_lean_all327/F02_P3_600s_infiloop_R1_all327_k16_verified.json"
+    },
+    "F02_P3_600s_infiloop_R2": {
+      "model_dir": "/mnt/rsi-lab/work/f02_rec_artifacts/p3_pilot_v2/arm_rec_infiloop_v2_600s/checkpoint",
+      "model_safetensors_sha256": null,
+      "gen_sec": 1023.37,
+      "verify_sec": 1283.79,
+      "full_panel": {
+        "targets_evaluated": 327,
+        "k_samples": 16,
+        "greedy_hit_at_1_count": 1,
+        "greedy_hit_at_1_pct": 0.31,
+        "sampled_hit_count": 6,
+        "sampled_hit_pct": 1.83,
+        "observed_mixed_hit_count": 7,
+        "observed_mixed_hit_pct": 2.14,
+        "solved_components_count": 5,
+        "solved_components": [
+          "251a46ccf81e4d1b64613e5e8100502a0dea3a4d45cb8da4a40dae68ff6147dd",
+          "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef",
+          "32744b46c9f36f3a20afbfecb93304b7013182c81a06bf75934fb1aec02be97e",
+          "33c250cc8fbaa1df59261df9bba73bca309960164a372dcb8e418d1a3387a757",
+          "511931c71aef650e27b90516b4b2a0852c07fd24d6f3393d4f7ae647f5ff3491"
+        ]
+      },
+      "selected96_slice": {
+        "targets_evaluated": 96,
+        "k_samples": 16,
+        "greedy_hit_at_1_count": 0,
+        "greedy_hit_at_1_pct": 0.0,
+        "sampled_hit_count": 2,
+        "sampled_hit_pct": 2.08,
+        "observed_mixed_hit_count": 2,
+        "observed_mixed_hit_pct": 2.08,
+        "solved_components_count": 2,
+        "solved_components": [
+          "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef",
+          "33c250cc8fbaa1df59261df9bba73bca309960164a372dcb8e418d1a3387a757"
+        ]
+      },
+      "verified_json": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/decoupled_f02_lean_all327/F02_P3_600s_infiloop_R2_all327_k16_verified.json"
+    },
+    "F02_P3_600s_infiloop_R4": {
+      "model_dir": "/mnt/rsi-lab/work/f02_rec_artifacts/p3_pilot_v2/arm_rec_infiloop_v2_600s/checkpoint",
+      "model_safetensors_sha256": null,
+      "gen_sec": 1306.22,
+      "verify_sec": 1076.85,
+      "full_panel": {
+        "targets_evaluated": 327,
+        "k_samples": 16,
+        "greedy_hit_at_1_count": 1,
+        "greedy_hit_at_1_pct": 0.31,
+        "sampled_hit_count": 6,
+        "sampled_hit_pct": 1.83,
+        "observed_mixed_hit_count": 6,
+        "observed_mixed_hit_pct": 1.83,
+        "solved_components_count": 4,
+        "solved_components": [
+          "251a46ccf81e4d1b64613e5e8100502a0dea3a4d45cb8da4a40dae68ff6147dd",
+          "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef",
+          "33c250cc8fbaa1df59261df9bba73bca309960164a372dcb8e418d1a3387a757",
+          "511931c71aef650e27b90516b4b2a0852c07fd24d6f3393d4f7ae647f5ff3491"
+        ]
+      },
+      "selected96_slice": {
+        "targets_evaluated": 96,
+        "k_samples": 16,
+        "greedy_hit_at_1_count": 0,
+        "greedy_hit_at_1_pct": 0.0,
+        "sampled_hit_count": 2,
+        "sampled_hit_pct": 2.08,
+        "observed_mixed_hit_count": 2,
+        "observed_mixed_hit_pct": 2.08,
+        "solved_components_count": 2,
+        "solved_components": [
+          "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef",
+          "33c250cc8fbaa1df59261df9bba73bca309960164a372dcb8e418d1a3387a757"
+        ]
+      },
+      "verified_json": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/decoupled_f02_lean_all327/F02_P3_600s_infiloop_R4_all327_k16_verified.json"
+    },
+    "F02_P3_600s_s_ctrl_R1": {
+      "model_dir": "/mnt/rsi-lab/work/f02_rec_artifacts/p3_pilot_v2/arm_s_ctrl_v2_600s/checkpoint",
+      "model_safetensors_sha256": null,
+      "gen_sec": 691.66,
+      "verify_sec": 1345.09,
+      "full_panel": {
+        "targets_evaluated": 327,
+        "k_samples": 16,
+        "greedy_hit_at_1_count": 1,
+        "greedy_hit_at_1_pct": 0.31,
+        "sampled_hit_count": 8,
+        "sampled_hit_pct": 2.45,
+        "observed_mixed_hit_count": 9,
+        "observed_mixed_hit_pct": 2.75,
+        "solved_components_count": 7,
+        "solved_components": [
+          "251a46ccf81e4d1b64613e5e8100502a0dea3a4d45cb8da4a40dae68ff6147dd",
+          "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef",
+          "32744b46c9f36f3a20afbfecb93304b7013182c81a06bf75934fb1aec02be97e",
+          "33c250cc8fbaa1df59261df9bba73bca309960164a372dcb8e418d1a3387a757",
+          "39eb86ef9ef45ff96e9d33cb1c6a1cf3f84295c0326ecc86a7819ed5bf496d32",
+          "4ca3529b1896196d89e3b09e78fe04c502a19c1b0ef4442f3632ce4ec75217b7",
+          "511931c71aef650e27b90516b4b2a0852c07fd24d6f3393d4f7ae647f5ff3491"
+        ]
+      },
+      "selected96_slice": {
+        "targets_evaluated": 96,
+        "k_samples": 16,
+        "greedy_hit_at_1_count": 0,
+        "greedy_hit_at_1_pct": 0.0,
+        "sampled_hit_count": 3,
+        "sampled_hit_pct": 3.12,
+        "observed_mixed_hit_count": 3,
+        "observed_mixed_hit_pct": 3.12,
+        "solved_components_count": 3,
+        "solved_components": [
+          "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef",
+          "33c250cc8fbaa1df59261df9bba73bca309960164a372dcb8e418d1a3387a757",
+          "4ca3529b1896196d89e3b09e78fe04c502a19c1b0ef4442f3632ce4ec75217b7"
+        ]
+      },
+      "verified_json": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/decoupled_f02_lean_all327/F02_P3_600s_s_ctrl_R1_all327_k16_verified.json"
+    }
+  }
+}

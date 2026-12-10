@@ -1,0 +1,44 @@
+{
+  "target_id": "train_b::Superstring::OAI.Superstring.main",
+  "stripped_imports": [
+    "Mathlib"
+  ],
+  "target_type_str": "\u2203 f, OAI.Superstring.HasPolynomialImplementation f \u2227 \u2200 (S : OAI.Superstring.Instance), OAI.Superstring.IsCommonSuperstring S (f S) \u2227 List.length (f S) \u2264 2 * OAI.Superstring.opt S",
+  "proposed_premises": [
+    "IsManifold.instLEInftySomeENat",
+    "ZMod.instIsDomainOfNatNat",
+    "IsManifold.instLEInftyCastWithTopENat",
+    "ENNReal.HolderConjugate.eq_1",
+    "NNReal.holderConjugate_comm",
+    "IsManifold.instLEInftyOfNatWithTopENat_2",
+    "NNReal.HolderConjugate.coe",
+    "ENat.coe_sub",
+    "ZMod.charP",
+    "Complex.isCauSeq_re",
+    "IsManifold.instLEInftyOfNatWithTopENat_1",
+    "Real.surjOn_cos",
+    "IsStarNormal.instContinuousFunctionalCalculus",
+    "ZMod.nontrivial",
+    "NNReal.HolderTriple.symm"
+  ],
+  "challenge_lean_relpath": "ComparatorChallenges/Superstring.lean",
+  "challenge_lean_sha256": "cbddb922571cc40cb1084ed1f36fe99f21310e251806bad267db7631b8bbbf04",
+  "theorem_name": "OAI.Superstring.main",
+  "allowed_challenge_defs": [
+    "OAI.Superstring.HasPolynomialImplementation",
+    "OAI.Superstring.Instance",
+    "OAI.Superstring.IsCommonSuperstring",
+    "OAI.Superstring.Symbol",
+    "OAI.Superstring.Word",
+    "OAI.Superstring.encodeInstance",
+    "OAI.Superstring.encodeList",
+    "OAI.Superstring.encodeList._f",
+    "OAI.Superstring.encodeList._sunfold",
+    "OAI.Superstring.encodeList._unsafe_rec",
+    "OAI.Superstring.encodeList.match_1",
+    "OAI.Superstring.encodeSymbol",
+    "OAI.Superstring.encodeWord",
+    "OAI.Superstring.opt",
+    "_private._stdin.0.g2FormatRawAndUnfolded"
+  ]
+}

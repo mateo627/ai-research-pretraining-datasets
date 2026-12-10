@@ -1,0 +1,37 @@
+{
+  "target_id": "train_b::C0Absorption::OAI.C0Absorption.main_result",
+  "stripped_imports": [
+    "Mathlib"
+  ],
+  "target_type_str": "OAI.C0Absorption.MainConclusion",
+  "proposed_premises": [
+    "Mathlib.Meta.NormNum.Result'.isBool.inj",
+    "Mathlib.Meta.NormNum.Result'.isBool.injEq",
+    "Mathlib.Meta.NormNum.Result'.isNNRat.sizeOf_spec",
+    "Mathlib.Meta.NormNum.Result'.isNegNNRat.sizeOf_spec",
+    "Mathlib.Meta.NormNum.Result'.isBool.sizeOf_spec",
+    "Mathlib.Meta.NormNum.Result'.isNat.sizeOf_spec",
+    "Mathlib.Meta.NormNum.Result'.isNNRat.injEq",
+    "Mathlib.Meta.NormNum.Result'.isNegNat.injEq",
+    "Mathlib.Meta.NormNum.Result'.isNegNat.inj",
+    "Mathlib.Meta.NormNum.Result'.isNat.injEq",
+    "Mathlib.Meta.NormNum.Result'.isNNRat.inj",
+    "Mathlib.Meta.NormNum.Result'.isNegNNRat.inj",
+    "Mathlib.Meta.NormNum.Result'.isNat.inj",
+    "Mathlib.Meta.NormNum.Result'.isNegNNRat.injEq",
+    "Mathlib.Meta.NormNum.Result'.isNegNat.sizeOf_spec"
+  ],
+  "challenge_lean_relpath": "ComparatorChallenges/C0Absorption.lean",
+  "challenge_lean_sha256": "3713edd5f2edf62ae3bdfd0e29dd106bc62d0d130f713fed83c3b2c0c587964f",
+  "theorem_name": "OAI.C0Absorption.main_result",
+  "allowed_challenge_defs": [
+    "OAI.C0Absorption.BiLip",
+    "OAI.C0Absorption.C0",
+    "OAI.C0Absorption.MainConclusion",
+    "OAI.C0Absorption.MetricUniversal",
+    "OAI.C0Absorption.NoLinearC0",
+    "OAI.C0Absorption.NoLinearC0._proof_1",
+    "OAI.C0Absorption.NoLinearC0._proof_2",
+    "_private._stdin.0.g2FormatRawAndUnfolded"
+  ]
+}

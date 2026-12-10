@@ -1,0 +1,220 @@
+{
+  "schema_version": "f01-decoupled-lean-verified-v1",
+  "created_utc": "2026-12-10T03:16:05Z",
+  "pinned_lean_bin_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "pinned_mathlib_olean_sha256": "3401cd026447514de8b674e9fde2d1f5d88e50a78ea7a763f398ad923f4bfbb2",
+  "preflight_manifest_sha256": "d921b32ac5747accd8ec6bfde77f4133543e0573da2ddb230c42f6dfae9b674e",
+  "dump_meta": {
+    "schema_version": "f02-provisional-decoupled-lean-candidates-v1",
+    "status_label": "PROVISIONAL_DEV_DISCOVERY_NOT_OFFICIAL_SEC6",
+    "created_utc": "2026-12-10T02:43:52Z",
+    "label": "F02_r32_1200s_infiloop_channel_stars_R4",
+    "model_dir": "/mnt/rsi-lab/work/f02_rec_artifacts/p3_pilot_v2/arm_rec_infiloop_channel_stars_r32_1200s/checkpoint",
+    "parent_dir": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/sft_5p5h_final",
+    "R": 4,
+    "panel": "all327",
+    "n_targets": 327,
+    "k_samples": 16,
+    "gen_sec": 1175.38,
+    "preflight_manifest_sha256": "d921b32ac5747accd8ec6bfde77f4133543e0573da2ddb230c42f6dfae9b674e",
+    "candidates_jsonl": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/decoupled_f02_r32_1200s_all327/F02_r32_1200s_infiloop_channel_stars_R4_all327_k16_candidates.jsonl",
+    "candidates_jsonl_sha256": "526ffcf6fcdd9df57da279ca1fb2a0223e2d04b0aa8238ac99a0222fd7c7dd62"
+  },
+  "verify_sec": 966.36,
+  "full_panel": {
+    "targets_evaluated": 327,
+    "k_samples": 16,
+    "greedy_hit_at_1_count": 1,
+    "greedy_hit_at_1_pct": 0.31,
+    "sampled_hit_count": 6,
+    "sampled_hit_pct": 1.83,
+    "observed_mixed_hit_count": 7,
+    "observed_mixed_hit_pct": 2.14,
+    "solved_components_count": 5,
+    "solved_components": [
+      "251a46ccf81e4d1b64613e5e8100502a0dea3a4d45cb8da4a40dae68ff6147dd",
+      "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef",
+      "32744b46c9f36f3a20afbfecb93304b7013182c81a06bf75934fb1aec02be97e",
+      "4ca3529b1896196d89e3b09e78fe04c502a19c1b0ef4442f3632ce4ec75217b7",
+      "511931c71aef650e27b90516b4b2a0852c07fd24d6f3393d4f7ae647f5ff3491"
+    ]
+  },
+  "selected96_slice": {
+    "targets_evaluated": 96,
+    "k_samples": 16,
+    "greedy_hit_at_1_count": 0,
+    "greedy_hit_at_1_pct": 0.0,
+    "sampled_hit_count": 2,
+    "sampled_hit_pct": 2.08,
+    "observed_mixed_hit_count": 2,
+    "observed_mixed_hit_pct": 2.08,
+    "solved_components_count": 2,
+    "solved_components": [
+      "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef",
+      "4ca3529b1896196d89e3b09e78fe04c502a19c1b0ef4442f3632ce4ec75217b7"
+    ]
+  },
+  "solved_records": [
+    {
+      "target_id": "p2v3::TorsionFreeZeroDivisors::ratio_le_exp::879ff94a",
+      "component_id": "251a46ccf81e4d1b64613e5e8100502a0dea3a4d45cb8da4a40dae68ff6147dd",
+      "challenge_id": "TorsionFreeZeroDivisors",
+      "source_module": "OAI.Algebra.GroupRing.WordEstimate",
+      "theorem_name": "ratio_le_exp",
+      "target_type_str": "149 / 150 \u2264 Real.exp (-1 / 150)",
+      "canonical_type_sha256": "879ff94a5e5c54704abd94f599f71a9d7d9275ec016be1afa04b97f34326ca9d",
+      "greedy_solved": false,
+      "sampled_solved": true,
+      "solved": true,
+      "candidates_tried": 3,
+      "winning_candidate_idx": 2,
+      "winning_mode": "sampled",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "double_fresh_replay_passed": true,
+      "proof_body": "  have h := Real.add_one_le_exp (-1 / 150)\n  linarith",
+      "proof_sha256": "4fb029ec04baeea17ccc44b3d47e7dcc8cd923a5150c3612327e52b233eb7447"
+    },
+    {
+      "target_id": "p2v3::AtomicGaussian::atom_phase_norm::6043fff3",
+      "component_id": "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef",
+      "challenge_id": "AtomicGaussian",
+      "source_module": "OAI.Analysis.PlanarPacking.Cardinal",
+      "theorem_name": "atom_phase_norm",
+      "target_type_str": "\u2200 (n l : \u2115), \u2016Complex.exp (Complex.I * \u2191Real.pi * \u2191l / 6 * \u2191n)\u2016 = 1",
+      "canonical_type_sha256": "6043fff3e97529487be5f15248f5b12605ec0f15801d603e0265840dc4e6769d",
+      "greedy_solved": false,
+      "sampled_solved": true,
+      "solved": true,
+      "candidates_tried": 11,
+      "winning_candidate_idx": 10,
+      "winning_mode": "sampled",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "double_fresh_replay_passed": true,
+      "proof_body": "  intro n l\n  simp [Complex.norm_exp, div_eq_mul_inv]",
+      "proof_sha256": "00c07c6a8d7ba75753c14fc87cc7f2f3292f24d29bdcbcdcad7637657fb45648"
+    },
+    {
+      "target_id": "p2v3::AtomicGaussian::phase_norm::8785c782",
+      "component_id": "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef",
+      "challenge_id": "AtomicGaussian",
+      "source_module": "OAI.Analysis.PlanarPacking.Cardinal",
+      "theorem_name": "phase_norm",
+      "target_type_str": "\u2200 (n : \u2115) (t : \u211d), \u2016Complex.exp (-Complex.I * \u2191Real.pi * \u2191t * \u2191n)\u2016 = 1",
+      "canonical_type_sha256": "8785c78227b563a8df8acaa07cf511f33e77c5b8f114cc45f912374edefa3464",
+      "greedy_solved": false,
+      "sampled_solved": true,
+      "solved": true,
+      "candidates_tried": 9,
+      "winning_candidate_idx": 8,
+      "winning_mode": "sampled",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "double_fresh_replay_passed": true,
+      "proof_body": "  simp [Complex.norm_exp, Complex.norm_I]",
+      "proof_sha256": "e3e8e9115fddbc813cba38f225bc04849772e1ec99edf42f0802a82e12741be9"
+    },
+    {
+      "target_id": "p2v3::AtomicGaussian::real_Q_ge::ed673b1e",
+      "component_id": "306ee23ad7144824dd8752978d47a4a75d4101b57c88b5cc57fbe9e5234c15ef",
+      "challenge_id": "AtomicGaussian",
+      "source_module": "OAI.Analysis.Triangular.Energy.Theta",
+      "theorem_name": "real_Q_ge",
+      "target_type_str": "\u2200 (m n : \u211d), (m ^ 2 + n ^ 2) / 2 \u2264 m ^ 2 + m * n + n ^ 2",
+      "canonical_type_sha256": "ed673b1ee47ac2bfc17614867d936d1191caa6a54b841a148ea7b4a3dfe32304",
+      "greedy_solved": false,
+      "sampled_solved": true,
+      "solved": true,
+      "candidates_tried": 5,
+      "winning_candidate_idx": 4,
+      "winning_mode": "sampled",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "double_fresh_replay_passed": true,
+      "proof_body": "  intro m n\n  nlinarith [sq_nonneg (m ^ 2 - n ^ 2)]",
+      "proof_sha256": "0637f3ec431454496bcffc36c22b710006be121eaec73f672eddfeccb6b9ded3"
+    },
+    {
+      "target_id": "p2v3::Brenier::threshold_bounds::4f23cd84",
+      "component_id": "32744b46c9f36f3a20afbfecb93304b7013182c81a06bf75934fb1aec02be97e",
+      "challenge_id": "Brenier",
+      "source_module": "OAI.Analysis.Brenier.SharpMaps",
+      "theorem_name": "threshold_bounds",
+      "target_type_str": "\u2200 (a t : \u211d), 0 \u2264 a \u2192 |t| \u2264 1 \u2192 a / 2 \u2264 a + a / 2 * t \u2227 a + a / 2 * t \u2264 3 * a / 2",
+      "canonical_type_sha256": "4f23cd84d557518281e8da511d40f9fccbb5e9088ad884768f22cf87e530b582",
+      "greedy_solved": false,
+      "sampled_solved": true,
+      "solved": true,
+      "candidates_tried": 13,
+      "winning_candidate_idx": 12,
+      "winning_mode": "sampled",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "double_fresh_replay_passed": true,
+      "proof_body": "  intro a t ha ht\n  have h := abs_le.mp ht\n  constructor\n  \u00b7 nlinarith [mul_nonneg ha (sub_nonneg.mpr h.1)]\n  \u00b7 linarith [mul_le_mul_of_nonneg_left h.2 ha]",
+      "proof_sha256": "3ce311f760eb10bac2f5ec3546a9dd5440fe4ce65cdfad64e23fe6239814f76c"
+    },
+    {
+      "target_id": "p2v3::TriangleRemoval::cube_ge_self::ae307f67",
+      "component_id": "4ca3529b1896196d89e3b09e78fe04c502a19c1b0ef4442f3632ce4ec75217b7",
+      "challenge_id": "TriangleRemoval",
+      "source_module": "OAI.Combinatorics.TriangleRemoval.Process.DivergentArms",
+      "theorem_name": "cube_ge_self",
+      "target_type_str": "\u2200 {C : \u211d}, 1 \u2264 C \u2192 C \u2264 C ^ 3",
+      "canonical_type_sha256": "ae307f67c52dd9430fead31e7df57e805c8b56a656e18f75cc0b6e84bb34b50e",
+      "greedy_solved": false,
+      "sampled_solved": true,
+      "solved": true,
+      "candidates_tried": 3,
+      "winning_candidate_idx": 2,
+      "winning_mode": "sampled",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "double_fresh_replay_passed": true,
+      "proof_body": "  intro C hC\n  have hC1 : 1 \u2264 C := hC\n  have hC3 : C \u2264 C ^ 3 := by\n    have h := Real.rpow_le_rpow_of_exponent_le hC1 (by norm_num : (1 : \u211d) \u2264 3)\n    norm_num at h \u22a2\n    exact_mod_cast h\n  exact hC3",
+      "proof_sha256": "c30e3cceb7dbc6642ee0160c2474106745a32e3fb08515f625015100a27f81f7"
+    },
+    {
+      "target_id": "p2v3::FourierLLogL::orliczDensity_nonneg::d5acd9ab",
+      "component_id": "511931c71aef650e27b90516b4b2a0852c07fd24d6f3393d4f7ae647f5ff3491",
+      "challenge_id": "FourierLLogL",
+      "source_module": "OAI.Analysis.Fourier.HeightLayers",
+      "theorem_name": "orliczDensity_nonneg",
+      "target_type_str": "\u2200 (z : \u2102), 0 \u2264 \u2016z\u2016 * Real.log (2 + \u2016z\u2016)",
+      "canonical_type_sha256": "d5acd9ab50aac63070d110394bd96bb16ff88b1fbc4455c7ad2c8f73518d7fe6",
+      "greedy_solved": true,
+      "sampled_solved": false,
+      "solved": true,
+      "candidates_tried": 16,
+      "winning_candidate_idx": 0,
+      "winning_mode": "greedy",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "double_fresh_replay_passed": true,
+      "proof_body": "  intro z\n  have hz : 0 \u2264 \u2016z\u2016 := norm_nonneg z\n  have hlog : 0 \u2264 Real.log (2 + \u2016z\u2016) := Real.log_nonneg (by linarith)\n  nlinarith [mul_nonneg hz hlog]",
+      "proof_sha256": "76269e9149190fe8560bed3059ef34acb089e22996ddfac6dc2543d2f2bb7993"
+    }
+  ]
+}

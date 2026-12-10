@@ -1,0 +1,270 @@
+{
+  "schema_version": "f02-rec-p0-integrity-report-v1",
+  "created_utc": "2026-12-09T18:26:28Z",
+  "p0_status": "HOLD_PREREQUISITES_PENDING",
+  "execution_mode": "CPU_READ_ONLY_ZERO_GPU",
+  "host": {
+    "hostname": "loud-tree-closes-fin-03",
+    "uid": 1001,
+    "python": "3.12.16",
+    "torch": "2.14.1+cu130",
+    "torch_cuda_build": "13.0",
+    "transformers": "5.27.0"
+  },
+  "revisions_and_directive": {
+    "f02_worktree_path": "/mnt/rsi-lab/work/f02-rec-worktree",
+    "f02_branch": "f02-rec-p0-prep",
+    "f02_pinned_commit": "9ad59d7529be2bcd1d1dd4700bfed8d7dce9f042",
+    "f02_head_matches_pin": true,
+    "directive_sha256": "d21d39b79e06b96d02d68a0fd1c999c3d2123e2a941038c16a53ffa3d2739b8b",
+    "repo_main_commit": "21b0c26d138cd039526dba8fd5fcc85cd454efe2",
+    "repo_main_matches_baseline": true,
+    "openai_math_commit": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+    "protocol_v17_sha256": "3797ca91730488ef4f681ea577320e77c9b9780e6916cf2930987907e39cb9a4",
+    "protocol_v17_matches_audit24": true
+  },
+  "toolchain": {
+    "lean_version": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "lean_binary": "/home/rsi/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+    "lean_binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "mathlib_basic_olean_sha256": "3401cd026447514de8b674e9fde2d1f5d88e50a78ea7a763f398ad923f4bfbb2",
+    "mathlib_basic_olean_matches_pin": true
+  },
+  "agent_capability_mapping_verified": {
+    "master_orchestrator": {
+      "provider": "antigravity",
+      "model": "gemini-4-neon",
+      "options": {
+        "thought_level": "high"
+      }
+    },
+    "lead_ml_and_formal_auditor": {
+      "provider": "codex",
+      "model": "gpt-6.2-astra",
+      "options": {
+        "reasoningEffort": "xhigh",
+        "serviceTier": "default"
+      },
+      "separate_design_and_audit_sessions": true
+    },
+    "implementation_and_testing": {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      }
+    },
+    "claude_policy": "NOT_USED_FOR_CORE_ML_KERNEL_OR_FORMAL_AUDIT"
+  },
+  "models_and_parent": {
+    "base_qwen_arch": {
+      "architectures": [
+        "Qwen2ForCausalLM"
+      ],
+      "num_hidden_layers": 28,
+      "hidden_size": 1536,
+      "intermediate_size": 8960,
+      "num_attention_heads": 12,
+      "num_key_value_heads": 2,
+      "vocab_size": 151936,
+      "tie_word_embeddings": true,
+      "reported_original_parameters": 1543714304
+    },
+    "base_qwen_hashes": {
+      "config.json": {
+        "bytes": 684,
+        "sha256": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77"
+      },
+      "generation_config.json": {
+        "bytes": 138,
+        "sha256": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8"
+      },
+      "merges.txt": {
+        "bytes": 1671839,
+        "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+      },
+      "model.safetensors": {
+        "bytes": 3087467144,
+        "sha256": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+      },
+      "tokenizer.json": {
+        "bytes": 7031645,
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      "tokenizer_config.json": {
+        "bytes": 7228,
+        "sha256": "c91efca15ceff6e9ee9424db58a6f59cd41294e550a86cbd07e3c1fb500b34f9"
+      },
+      "vocab.json": {
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "f01_cpt_6h_hashes": {
+      "config.json": {
+        "bytes": 1397,
+        "sha256": "41a4cac95a2870a2af8456431fe5094ff28c5181f15eec195cb564102eade485"
+      },
+      "f01_checkpoint_meta.json": {
+        "bytes": 14536,
+        "sha256": "ac76238834815ca83cd39e67034a4973ee120696e38158a0d62447f3b142d620"
+      },
+      "generation_config.json": {
+        "bytes": 139,
+        "sha256": "8a2171a4f539ac50f25aaff3f487e5a41cac09f1459da93db307c0be7bc68e55"
+      },
+      "model.safetensors": {
+        "bytes": 3087467144,
+        "sha256": "97b210ab95d4427a0a3cd8f3dfcb54372c18ff46e8c06194889af28431abf796"
+      },
+      "tokenizer.json": {
+        "bytes": 11421892,
+        "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8"
+      },
+      "tokenizer_config.json": {
+        "bytes": 696,
+        "sha256": "5f007d04324afa93876e2a484190e868136c69dfe0e1a29a1063eae583df9d32"
+      }
+    },
+    "f01_sft_3p5h_hashes": {
+      "config.json": {
+        "bytes": 1397,
+        "sha256": "41a4cac95a2870a2af8456431fe5094ff28c5181f15eec195cb564102eade485"
+      },
+      "f01_checkpoint_meta.json": {
+        "bytes": 10207,
+        "sha256": "403b530c805e1ec37ffd8dacadba7270a2d3168acb1a16bd61ef6aefe0ae695f"
+      },
+      "generation_config.json": {
+        "bytes": 139,
+        "sha256": "8a2171a4f539ac50f25aaff3f487e5a41cac09f1459da93db307c0be7bc68e55"
+      },
+      "model.safetensors": {
+        "bytes": 3087467144,
+        "sha256": "961de59fbb840b2ac822090d8263cd10e8079e5d1caa0a4947e864bfb177c919"
+      },
+      "tokenizer.json": {
+        "bytes": 11421892,
+        "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8"
+      },
+      "tokenizer_config.json": {
+        "bytes": 696,
+        "sha256": "5f007d04324afa93876e2a484190e868136c69dfe0e1a29a1063eae583df9d32"
+      }
+    },
+    "planned_parent_f01_sft_5p5h_ready": false,
+    "planned_parent_f01_sft_5p5h_hashes": null,
+    "no_g1_or_external_retriever_dependency": true
+  },
+  "data_provenance": {
+    "dataset_manifest_sha256": "216fd54e14a9b419d5f69032be3804d192f7454cbaa7b998933adf3a7d46b7e4",
+    "hf_mixture_manifest_sha256": "0d131a99cc9ce8ce9352a17329a80a1279ba0f0176e6c1ec730b0acacc73b4f1",
+    "clean_oai_allowlist_sha256": "9bf92ffd7ef49481309151e367a35144280dd3f41a7957f4fa4d653ae68cb2d0",
+    "sft_pair_accounting_clarification": {
+      "unique_oai_train_pairs": 531208,
+      "unique_mathlib_train_pairs": 83555,
+      "raw_non_duplicated_pairs": 614763,
+      "packed_pairs_with_2x_mathlib_upweight": 698318,
+      "note": "698,318 packed pairs include 2x Mathlib duplication; do NOT label as distinct problems."
+    },
+    "packed_stream_integrity": {
+      "cpt.cpt_train": {
+        "matched": true,
+        "bytes": 1369116836,
+        "sha256": "9e7b8c63b41bfcc80f2279fe8697d051cbc8446a563ff5c46b94bf9fb131c299"
+      },
+      "cpt.cpt_val_oai": {
+        "matched": true,
+        "bytes": 2410716,
+        "sha256": "77f3051b6a774aafd9da2b68a8c740bdc1b80ed613e3f0135fdb095a184dcaf2"
+      },
+      "cpt.cpt_val_mathlib": {
+        "matched": true,
+        "bytes": 876216,
+        "sha256": "6ac3f4b7e5d9ecf945b41dac7a178e17084c1c4181bc4bc8a80fdad37322da88"
+      },
+      "sft.sft_train_tokens": {
+        "matched": true,
+        "bytes": 2134793444,
+        "sha256": "87dcbf2802771f19fc9551f99287868dbdfc68af1900d8412ea9d5975a1199e4"
+      },
+      "sft.sft_train_mask": {
+        "matched": true,
+        "bytes": 533698361,
+        "sha256": "f50d6e0a98da98366fd1a0f9e1e9114eb3613d839d677043efd2b2f4f7291c8c"
+      },
+      "sft.sft_val_tokens": {
+        "matched": true,
+        "bytes": 4571528,
+        "sha256": "d4b6eb648985d5590b81fbf31f6f975317db64bd3781165308d04e9a0f97d958"
+      },
+      "sft.sft_val_mask": {
+        "matched": true,
+        "bytes": 1142882,
+        "sha256": "1c59380193e4e9e6550ab2023d7c52173bdcede7a951c5c1310a91793fcdb275"
+      },
+      "hf.finemath4.train": {
+        "matched": true,
+        "bytes": 2600000000,
+        "sha256": "49e62ab4140d0b2572e7305561611d81973200621ba806c8c84f3999a2941513"
+      },
+      "hf.finemath4.val": {
+        "matched": true,
+        "bytes": 16000000,
+        "sha256": "5cf03d044ac96d811b664477ff1e08c490ff601e559ebceab73e16ce03691f9e"
+      },
+      "hf.infiwebmath4.train": {
+        "matched": true,
+        "bytes": 1400000000,
+        "sha256": "6068a7204d6e5f2f950279e536b7e8f9d8abcbee64211845f765f78a5bdea4f4"
+      },
+      "hf.infiwebmath4.val": {
+        "matched": true,
+        "bytes": 8000000,
+        "sha256": "ecf24687ca12411893aaffb97b9255d1378b82cbe6989eaa5070deb1c91f873f"
+      },
+      "hf.finewebedu.train": {
+        "matched": true,
+        "bytes": 1000000000,
+        "sha256": "0f2f6c9c8725c90e74e44bb16d5773e00fb1c5ff10f6d6fa9cdc5e709d44aa5b"
+      },
+      "hf.finewebedu.val": {
+        "matched": true,
+        "bytes": 8000000,
+        "sha256": "8517985c4979dbc95c83137ee534e30e789e2275e4ba1ee1fd31e1f0d566e4d3"
+      }
+    },
+    "all_13_packed_streams_matched": true
+  },
+  "protected_boundaries_and_eval_artifacts": {
+    "frozen_dm_c04_boundary": {
+      "/mnt/rsi-lab/frozen-eval/dm_c04_v2": "EACCES_DENIED_OK",
+      "/mnt/e/AI_RESEARCH_DATA/runs/v952_wave22_b01_cross_lab_deepmind_2026": "EACCES_DENIED_OK"
+    },
+    "p2_v3_roster_sha256": "bbbf8569a8e1f0c5ecc840b105678176b6e29b5bd151d830b0c4619077173af2",
+    "p2_v3_allowlist_sha256": "65a60b4dbd94479d261f16b58e1959d6dd50f868b4dc28ed79e677dd60d96a6b",
+    "pristine_confirm_components_untouched": 23,
+    "archived_f01_evaluator_sha256": "b3b9c640a5b9c80a1dc8c44df72c5c6b4ccc59490c94bb7a532d2c521883c355"
+  },
+  "blockers": [
+    {
+      "id": "P0-BLOCKER-01",
+      "severity": "HARD_HOLD",
+      "item": "Planned parent checkpoint F01-SFT-5.5h not yet complete",
+      "detail": "F01-SFT-5.5h (task-1367) is actively training on B200 GPU 0 (ETA ~20:09 UTC). Per Section 3, F02 MUST NOT substitute another parent or interrupt F01."
+    },
+    {
+      "id": "P0-BLOCKER-02",
+      "severity": "HARD_HOLD",
+      "item": "Archived F01 evaluator (eval_f01_lean_pass16.py) requires Section 6 hardening before any F02 claim",
+      "detail": "Must add: (1) definitional-equality theorem-type check against original pinned canonical declaration, (2) full Lean env & roster authentication with fail-closed baseline/infra checks, (3) recheck proposition equivalence beyond the 18 excluded items, (4) isolated sandboxed Lean execution with no secrets/network/untrusted extensions, (5) full per-attempt failure taxonomy/hashes/seeds, (6) separate greedy hit@1 / mixed hit@k vs homogeneous pass@k reporting."
+    },
+    {
+      "id": "P0-BLOCKER-03",
+      "severity": "HARD_HOLD",
+      "item": "Independent Astra xhigh P0 audit, architecture specification, and separate Director GPU resource authorization pending",
+      "detail": "Per Sections 1, 5, 7, 8: no GPU launch, confirmation access, model upload, or merge until P0 audit passes, P1 parity spec & Codex tests pass, and Director authorizes measured GPU budget."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "target_id": "train_b::C0Absorption::OAI.C0Absorption.main_result",
+  "stripped_imports": [
+    "Mathlib"
+  ],
+  "target_type_str": "OAI.C0Absorption.MainConclusion",
+  "proposed_premises": [
+    "NNRat.instContinuousSub",
+    "continuous_top",
+    "ENat.instCountable",
+    "Rat.instIsTopologicalAddGroup",
+    "ENat.one_ne_top",
+    "instCharZeroENat",
+    "Rat.isDomain",
+    "Rat.instIsUniformAddGroup",
+    "IsTop.isMax",
+    "Option.instCountable",
+    "NNRat.instOrderTopology",
+    "Field.isDomain",
+    "instOrderedSubENat",
+    "instZeroLEOneClassENat",
+    "AddGroup.isAddUnit"
+  ],
+  "challenge_lean_relpath": "ComparatorChallenges/C0Absorption.lean",
+  "challenge_lean_sha256": "3713edd5f2edf62ae3bdfd0e29dd106bc62d0d130f713fed83c3b2c0c587964f",
+  "theorem_name": "OAI.C0Absorption.main_result",
+  "allowed_challenge_defs": [
+    "OAI.C0Absorption.BiLip",
+    "OAI.C0Absorption.C0",
+    "OAI.C0Absorption.MainConclusion",
+    "OAI.C0Absorption.MetricUniversal",
+    "OAI.C0Absorption.NoLinearC0",
+    "OAI.C0Absorption.NoLinearC0._proof_1",
+    "OAI.C0Absorption.NoLinearC0._proof_2",
+    "_private._stdin.0.g2FormatRawAndUnfolded"
+  ]
+}

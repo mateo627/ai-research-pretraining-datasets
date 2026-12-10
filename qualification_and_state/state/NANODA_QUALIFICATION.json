@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "timestamp_utc": "2026-12-08T22:45:09Z",
+  "binary": "/mnt/rsi-lab/toolchains/elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin",
+  "binary_sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8",
+  "version": "0.4.17",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": false,
+  "statement_comparator_method": "structural_ndjson_3_1_0_alpha_invariant_type_ast_sha256",
+  "frozen_target_type_ast_sha256": "f6059f81a1a49aa55ade7711cec7f447147f76b203edd1ecbc21b857f7d4a3ce",
+  "tests": {
+    "positive_valid_proof": {
+      "passed": true,
+      "rc": 0,
+      "type_matched": true
+    },
+    "positive_harmless_binder_rename": {
+      "passed": true,
+      "rc": 0,
+      "type_matched": true
+    },
+    "control_unused_axiom_allowed": {
+      "passed": true,
+      "rc": 0,
+      "type_matched": true
+    },
+    "negative_1_transitive_forbidden_axiom_rejected": {
+      "passed": true,
+      "rc": 101,
+      "expected_diagnostic_matched": true,
+      "error_excerpt": "thread 'main' (18912) panicked at src/tc.rs:230:13:\ndeclaration not found in infer_const, QualTest.forbidden_oracle\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    "negative_2_ill_typed_proof_term_rejected": {
+      "passed": true,
+      "rc": 101,
+      "expected_diagnostic_matched": true,
+      "error_excerpt": "thread 'main' (18913) panicked at src/tc.rs:955:71:\nassertion failed: self.def_eq(u, v)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    "negative_3a_substituted_conclusion_rejected": {
+      "passed": true,
+      "nanoda_rc": 0,
+      "type_matched": false,
+      "candidate_type_ast_sha256": "dc5ed10f8c3e3a115a9ee268003a52430ec41e3e2017a5cb3a3530e414c52810"
+    },
+    "negative_3b_extra_binder_rejected": {
+      "passed": true,
+      "nanoda_rc": 0,
+      "type_matched": false,
+      "candidate_type_ast_sha256": "e1a2baea58a63ca2c19a41b73207c38d96bfde7c4cb7dcd1837fdafd34d2e97d"
+    },
+    "negative_3c_changed_premise_rejected": {
+      "passed": true,
+      "nanoda_rc": 0,
+      "type_matched": false,
+      "candidate_type_ast_sha256": "17e7e1f2faabe0e42999819a68a309b11849e405ed18f456a159b76a98f6b2b3"
+    }
+  }
+}

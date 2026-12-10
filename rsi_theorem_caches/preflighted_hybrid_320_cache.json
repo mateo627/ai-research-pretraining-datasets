@@ -1,0 +1,2962 @@
+{
+  "created_utc": "2026-12-09T23:31:53Z",
+  "source": "160 Lean-Workbook (non-vacuous) + 160 Nemotron-Math-Proofs-Lean-v4.34.1 mathstack (all locally Lean 4.34.1 preflighted, 0 dev/miniF2F/ProofNet overlap)",
+  "n_targets": 320,
+  "n_workbook": 160,
+  "n_mathstack": 160,
+  "targets": [
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_544",
+      "header": "theorem lean_workbook_plus_544 (f : \u211d \u2192 \u211d) (h : \u2200 x, f x ^ 2 = 1) : Set.range f \u2286 {1, -1}   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d \u2192 \u211d) (h : \u2200 x, f x ^ 2 = 1) : Set.range f \u2286 {1, -1}"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1311",
+      "header": "theorem lean_workbook_plus_1311 (x y z : \u211d) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) : 3 \u2264 x / y + y / z + z / x   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) : 3 \u2264 x / y + y / z + z / x"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3566",
+      "header": "theorem lean_workbook_plus_3566 (T : \u2115 \u2192 \u211d) (h\u2081 : T 0 = 212) (h\u2082 : \u2200 n, T (n + 5) = (T n + 68) / 2) : T 15 = 86   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115 \u2192 \u211d) (h\u2081 : T 0 = 212) (h\u2082 : \u2200 n, T (n + 5) = (T n + 68) / 2) : T 15 = 86"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2868",
+      "header": "theorem lean_workbook_plus_2868 (a b : \u211d) (ha : 0 < a) (hb : 0 < b) : (a / b)^(1 / 3) + (b / a)^(1 / 3) \u2264 (2 * (a + b) * (1 / a + 1 / b))^(1 / 3)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) : (a / b)^(1 / 3) + (b / a)^(1 / 3) \u2264 (2 * (a + b) * (1 / a + 1 / b))^(1 / 3)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_942",
+      "header": "theorem lean_workbook_plus_942 (x y : \u211d) (h : x^2 + y^2 \u2264 2 * x + y) : 2 * x + y \u2264 5   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h : x^2 + y^2 \u2264 2 * x + y) : 2 * x + y \u2264 5"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2833",
+      "header": "theorem lean_workbook_plus_2833 (n : \u2115) (a : Fin n \u2192 \u211d) (ha : \u2200 i, a i \u2208 Set.Icc 0 1) :\n  \u2211 i, (\u220f j, if j \u2260 i then Real.sqrt (a j ^ n) * Real.sqrt (1 - a i) else 0) \u2264 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (a : Fin n \u2192 \u211d) (ha : \u2200 i, a i \u2208 Set.Icc 0 1) : \u2211 i, (\u220f j, if j \u2260 i then Real.sqrt (a j ^ n) * Real.sqrt (1 - a i) else 0) \u2264 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3174",
+      "header": "theorem lean_workbook_plus_3174 (a b c: \u211d) : a^2 + b^2 \u2265 2*a*b \u2227 b^2 + c^2 \u2265 2*b*c \u2227 a^2 + c^2 \u2265 2*a*c   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : a^2 + b^2 \u2265 2*a*b \u2227 b^2 + c^2 \u2265 2*b*c \u2227 a^2 + c^2 \u2265 2*a*c"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1190",
+      "header": "theorem lean_workbook_plus_1190 (a b : \u211d) : a ^ 2 + b ^ 2 \u2265 2 * a * b   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : a ^ 2 + b ^ 2 \u2265 2 * a * b"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2944",
+      "header": "theorem lean_workbook_plus_2944 (x y : \u211d) : x^4 + y^4 + (x^2 + 1) * (y^2 + 1) \u2265 x^3 * (1 + y) + y^3 * (1 + x) + x + y   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : x^4 + y^4 + (x^2 + 1) * (y^2 + 1) \u2265 x^3 * (1 + y) + y^3 * (1 + x) + x + y"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1984",
+      "header": "theorem lean_workbook_plus_1984 (a b c : \u2102) : (c - a) * (c - b) = c^2 - a*c - b*c + a*b   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2102) : (c - a) * (c - b) = c^2 - a*c - b*c + a*b"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3543",
+      "header": "theorem lean_workbook_plus_3543 (a b c : \u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (habc : a * b * c = 1) (h : a^2 + b^2 + c^2 = 1) : a / Real.sqrt (1 + b * c) + b / Real.sqrt (1 + a * c) + c / Real.sqrt (1 + a * b) \u2264 3 / 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (habc : a * b * c = 1) (h : a^2 + b^2 + c^2 = 1) : a / Real.sqrt (1 + b * c) + b / Real.sqrt (1 + a * c) + c / Real.sqrt (1 + a * b) \u2264 3 / 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3620",
+      "header": "theorem lean_workbook_plus_3620 : \u2200 a b c : \u211d, 8 * (a + b + c) ^ 3 \u2265 27 * (a + b) * (b + c) * (a + c)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, 8 * (a + b + c) ^ 3 \u2265 27 * (a + b) * (b + c) * (a + c)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3649",
+      "header": "theorem lean_workbook_plus_3649 (x y : \u2115) (hx: 4^x \u2261 1 [ZMOD 9]) (hy: 2^y \u2261 0 [ZMOD 7]) : x = 3 \u2227 y = 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (hx: 4^x \u2261 1 [ZMOD 9]) (hy: 2^y \u2261 0 [ZMOD 7]) : x = 3 \u2227 y = 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2854",
+      "header": "theorem lean_workbook_plus_2854 (a b c : \u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (habc : a * b * c = 1) (h : a / (1 + b) + b / (1 + c) + c / (1 + a) = 2) : a * b * c \u2264 8   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (habc : a * b * c = 1) (h : a / (1 + b) + b / (1 + c) + c / (1 + a) = 2) : a * b * c \u2264 8"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2353",
+      "header": "theorem lean_workbook_plus_2353 {s : \u2115} (h : s \u2261 0 [ZMOD 5]) (h' : s \u2261 0 [ZMOD 6]) : s \u2261 0 [ZMOD 30]   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115} (h : s \u2261 0 [ZMOD 5]) (h' : s \u2261 0 [ZMOD 6]) : s \u2261 0 [ZMOD 30]"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3370",
+      "header": "theorem lean_workbook_plus_3370 (p : \u2115) (hp : p.Prime) (h2 : p > 2) : 2 \u2223 p - 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (hp : p.Prime) (h2 : p > 2) : 2 \u2223 p - 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1305",
+      "header": "theorem lean_workbook_plus_1305 (x y z : \u211d) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) : (x / (y + z) + y / (z + x) + z / (x + y)) \u2265 3 / 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) : (x / (y + z) + y / (z + x) + z / (x + y)) \u2265 3 / 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3931",
+      "header": "theorem lean_workbook_plus_3931 (a b c d : \u211d) (habc : 0 < a \u2227 a < 1) (hbd : 0 < b \u2227 b < 1) (hcd : 0 < c \u2227 c < 1) (hded : 0 < d \u2227 d < 1): (1-a)*(1-b)*(1-c)*(1-d) > 1-a-b-c-d   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (habc : 0 < a \u2227 a < 1) (hbd : 0 < b \u2227 b < 1) (hcd : 0 < c \u2227 c < 1) (hded : 0 < d \u2227 d < 1): (1-a)*(1-b)*(1-c)*(1-d) > 1-a-b-c-d"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_172",
+      "header": "theorem lean_workbook_plus_172 : \u2200 a b c : \u211d, (2 * a ^ 2 - b * c) / (b ^ 2 - b * c + c ^ 2) + (2 * b ^ 2 - a * c) / (a ^ 2 - a * c + c ^ 2) + (2 * c ^ 2 - a * b) / (a ^ 2 - a * b + b ^ 2) \u2265 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, (2 * a ^ 2 - b * c) / (b ^ 2 - b * c + c ^ 2) + (2 * b ^ 2 - a * c) / (a ^ 2 - a * c + c ^ 2) + (2 * c ^ 2 - a * b) / (a ^ 2 - a * b + b ^ 2) \u2265 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1662",
+      "header": "theorem lean_workbook_plus_1662 {a b c d : \u211d} : (a + c) * (c + d) * (d + b) * (b + a) \u2265 (a + b + c + d) * (a * b * c + b * c * d + c * d * a + d * a * b) \u2227 (a + c) * (c + b) * (b + d) * (d + a) \u2265 (a + b + c + d) * (a * b * c + b * c * d + c * d * a + d * a * b)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d} : (a + c) * (c + d) * (d + b) * (b + a) \u2265 (a + b + c + d) * (a * b * c + b * c * d + c * d * a + d * a * b) \u2227 (a + c) * (c + b) * (b + d) * (d + a) \u2265 (a + b + c + d) * (a * b * c + b * c * d + c * d * a + d * a * b)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1896",
+      "header": "theorem lean_workbook_plus_1896 (f : \u2115 \u2192 \u2115) (hf: f 1 = 1) (hf1: \u2200 m n: \u2115, f (m + n) = f m + f n + m * n): \u2200 n:\u2115, f n = n * (n + 1) / 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115 \u2192 \u2115) (hf: f 1 = 1) (hf1: \u2200 m n: \u2115, f (m + n) = f m + f n + m * n): \u2200 n:\u2115, f n = n * (n + 1) / 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_355",
+      "header": "theorem lean_workbook_plus_355 (a b c : \u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : (a + b + c) * (1 / a + 1 / b + 1 / c) \u2265 9   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : (a + b + c) * (1 / a + 1 / b + 1 / c) \u2265 9"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1058",
+      "header": "theorem lean_workbook_plus_1058 (a b c : \u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : (c^2 / a / b)^(1 / 3) + (a^2 / b / c)^(1 / 3) + (b^2 / c / a)^(1 / 3) \u2265 (2 * c / (a + b))^(1 / 3) + (2 * a / (b + c))^(1 / 3) + (2 * b / (c + a))^(1 / 3)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : (c^2 / a / b)^(1 / 3) + (a^2 / b / c)^(1 / 3) + (b^2 / c / a)^(1 / 3) \u2265 (2 * c / (a + b))^(1 / 3) + (2 * a / (b + c))^(1 / 3) + (2 * b / (c + a))^(1 / 3)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1269",
+      "header": "theorem lean_workbook_plus_1269 : \u2200 a b c : \u211d, (Real.sqrt a * Real.sqrt b * Real.sqrt c) * (a + b + c - 2) \u2265 (2 * (1 - 3 * a * b * c - (Real.sqrt (b * c))^3 - (Real.sqrt (c * a))^3 - (Real.sqrt (a * b))^3)) / (Real.sqrt a + Real.sqrt b + Real.sqrt c)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, (Real.sqrt a * Real.sqrt b * Real.sqrt c) * (a + b + c - 2) \u2265 (2 * (1 - 3 * a * b * c - (Real.sqrt (b * c))^3 - (Real.sqrt (c * a))^3 - (Real.sqrt (a * b))^3)) / (Real.sqrt a + Real.sqrt b + Real.sqrt c)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3407",
+      "header": "theorem lean_workbook_plus_3407  (a b c p q : \u211d)\n  (h\u2080 : a + b + c = p)\n  (h\u2081 : a * b + b * c + c * a = q)\n  (h\u2082 : 8 * (p^2 - 2 * q) * q \u2264 p^4) :\n  16 * q^2 - 8 * p^2 * q + p^4 \u2265 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h\u2080 : a + b + c = p) (h\u2081 : a * b + b * c + c * a = q) (h\u2082 : 8 * (p^2 - 2 * q) * q \u2264 p^4) : 16 * q^2 - 8 * p^2 * q + p^4 \u2265 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3410",
+      "header": "theorem lean_workbook_plus_3410 (a b : \u211d) : 2 * a ^ 2 + b ^ 2 \u2265 2 * Real.sqrt 2 * a * b   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : 2 * a ^ 2 + b ^ 2 \u2265 2 * Real.sqrt 2 * a * b"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_75",
+      "header": "theorem lean_workbook_plus_75 {a b c : \u211d} (ha : a \u2265 0) (hb : b \u2265 0) (hc : c \u2265 0) : 2 * (a ^ 3 + b ^ 3 + c ^ 3) + 3 * a * b * c \u2265 (a * b + b * c + c * a) * (a + b + c)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d} (ha : a \u2265 0) (hb : b \u2265 0) (hc : c \u2265 0) : 2 * (a ^ 3 + b ^ 3 + c ^ 3) + 3 * a * b * c \u2265 (a * b + b * c + c * a) * (a + b + c)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_890",
+      "header": "theorem lean_workbook_plus_890 : \u2200 n : \u2115, Odd (9^(n-1) + 3^(n-1) + 1)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 n : \u2115, Odd (9^(n-1) + 3^(n-1) + 1)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3372",
+      "header": "theorem lean_workbook_plus_3372 (x : \u211d) (hx : 0 < x) : 1 + 2 * Real.log x \u2264 x^2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x) : 1 + 2 * Real.log x \u2264 x^2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2973",
+      "header": "theorem lean_workbook_plus_2973 (a b c: \u211d) (ha : a \u2265 0) (hb : b \u2265 0) (hc : c \u2265 0) : a^3 + b^3 + c^3 \u2265 a^2 * b + b^2 * c + c^2 * a   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : a \u2265 0) (hb : b \u2265 0) (hc : c \u2265 0) : a^3 + b^3 + c^3 \u2265 a^2 * b + b^2 * c + c^2 * a"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_222",
+      "header": "theorem lean_workbook_plus_222 :\n  IsLeast {n : \u2115 | \u2200 k : \u2115, 1 \u2264 k \u2227 k \u2264 1000 \u2192 \u2203 a b : \u2115, a^2 - b^2 = k \u2228 a^2 + b^2 = k \u2228 2 * a^2 = k \u2228 2 * b^2 = k} 252   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "IsLeast {n : \u2115 | \u2200 k : \u2115, 1 \u2264 k \u2227 k \u2264 1000 \u2192 \u2203 a b : \u2115, a^2 - b^2 = k \u2228 a^2 + b^2 = k \u2228 2 * a^2 = k \u2228 2 * b^2 = k} 252"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1120",
+      "header": "theorem lean_workbook_plus_1120 (a b c k : \u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hk : 0 \u2264 k) : (a + k) / (b + c + 2 * k) + (b + k) / (c + a + 2 * k) + (c + k) / (a + b + 2 * k) \u2265 3 / 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hk : 0 \u2264 k) : (a + k) / (b + c + 2 * k) + (b + k) / (c + a + 2 * k) + (c + k) / (a + b + 2 * k) \u2265 3 / 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1072",
+      "header": "theorem lean_workbook_plus_1072 : Real.cos 10 = Real.cos 10   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "Real.cos 10 = Real.cos 10"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2613",
+      "header": "theorem lean_workbook_plus_2613 (x : \u2115 \u2192 \u211d) (x0 : \u211d) (h : \u2200 n, x n = x0) : \u2203 l, \u2200 \u03b5 > 0, \u2203 N, \u2200 n \u2265 N, |x n - l| < \u03b5   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115 \u2192 \u211d) (x0 : \u211d) (h : \u2200 n, x n = x0) : \u2203 l, \u2200 \u03b5 > 0, \u2203 N, \u2200 n \u2265 N, |x n - l| < \u03b5"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1129",
+      "header": "theorem lean_workbook_plus_1129 (a b c : \u211d) (ha : 0 \u2264 a) (hb : 0 \u2264 b) (hc : 0 \u2264 c) (hab : a + b + c = 1) : (1 + a) * (1 + b^2) * (1 + c) \u2265 50 / 27 \u2227 (a = 0 \u2227 b = 1 / 3 \u2227 c = 2 / 3 \u2228 a = 2 / 3 \u2227 b = 1 / 3 \u2227 c = 0) \u2194 a = 0 \u2227 b = 1 / 3 \u2227 c = 2 / 3 \u2228 a = 2 / 3 \u2227 b = 1 / 3 \u2227 c = 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 \u2264 a) (hb : 0 \u2264 b) (hc : 0 \u2264 c) (hab : a + b + c = 1) : (1 + a) * (1 + b^2) * (1 + c) \u2265 50 / 27 \u2227 (a = 0 \u2227 b = 1 / 3 \u2227 c = 2 / 3 \u2228 a = 2 / 3 \u2227 b = 1 / 3 \u2227 c = 0) \u2194 a = 0 \u2227 b = 1 / 3 \u2227 c = 2 / 3 \u2228 a = 2 / 3 \u2227 b = 1 / 3 \u2227 c = 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2319",
+      "header": "theorem lean_workbook_plus_2319 (x y : \u211d) (hx : 1 < x) (hy : 1 < y) : (x^2 / (y - 1) + y^2 / (x - 1)) \u2265 8   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 1 < x) (hy : 1 < y) : (x^2 / (y - 1) + y^2 / (x - 1)) \u2265 8"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2192",
+      "header": "theorem lean_workbook_plus_2192 (a b : \u211d) : 2 * (a ^ 2 + b ^ 2) + a * b \u2265 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : 2 * (a ^ 2 + b ^ 2) + a * b \u2265 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3380",
+      "header": "theorem lean_workbook_plus_3380 : \u2200 a b c : \u211d, a^2 + b^2 + c^2 \u2265 3 * (a^2 * b^2 * c^2)^(1/3) \u2194 a^2 + b^2 + c^2 \u2265 3 * (a^2 * b^2 * c^2)^(1/3)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, a^2 + b^2 + c^2 \u2265 3 * (a^2 * b^2 * c^2)^(1/3) \u2194 a^2 + b^2 + c^2 \u2265 3 * (a^2 * b^2 * c^2)^(1/3)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3729",
+      "header": "theorem lean_workbook_plus_3729 : \u2200 a b c : \u211d, (a / (a + b) + b / (b + c) + c / (c + a)) < 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, (a / (a + b) + b / (b + c) + c / (c + a)) < 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_676",
+      "header": "theorem lean_workbook_plus_676 : \u00ac (0 : \u211d) / 0 = 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u00ac (0 : \u211d) / 0 = 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1453",
+      "header": "theorem lean_workbook_plus_1453 (a b c : \u211d) (ha : a \u2265 0) (hb : b \u2265 0) (hc : c \u2265 0) : a * b * c + (13/3) * (a + b + c) ^ 3 \u2265 (25/2) * (a + b) * (b + c) * (c + a)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : a \u2265 0) (hb : b \u2265 0) (hc : c \u2265 0) : a * b * c + (13/3) * (a + b + c) ^ 3 \u2265 (25/2) * (a + b) * (b + c) * (c + a)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_21",
+      "header": "theorem lean_workbook_plus_21 (n p q : \u2115) (hp : p \u2264 n) (hq : q \u2264 p) : (n - q).choose (p - q) * n.choose q = n.choose p * p.choose q   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (hp : p \u2264 n) (hq : q \u2264 p) : (n - q).choose (p - q) * n.choose q = n.choose p * p.choose q"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1964",
+      "header": "theorem lean_workbook_plus_1964 (x y z a b c t : \u211d) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hab : a \u2265 x) (hbc : b \u2265 y) (hca : c \u2265 z) (h : t \u2265 0) : (a + t) / (x + t) + (b + t) / (y + t) + (c + t) / (z + t) \u2264 a / x + b / y + c / z   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hab : a \u2265 x) (hbc : b \u2265 y) (hca : c \u2265 z) (h : t \u2265 0) : (a + t) / (x + t) + (b + t) / (y + t) + (c + t) / (z + t) \u2264 a / x + b / y + c / z"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2275",
+      "header": "theorem lean_workbook_plus_2275 :\n  (Real.tan (\u03c0 / 36)) \u2208 ({tan (\u03c0 / 36), tan (13 * \u03c0 / 36), tan (25 * \u03c0 / 36)} : Set \u211d)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "(Real.tan (\u03c0 / 36)) \u2208 ({tan (\u03c0 / 36), tan (13 * \u03c0 / 36), tan (25 * \u03c0 / 36)} : Set \u211d)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3995",
+      "header": "theorem lean_workbook_plus_3995 :\n  (10:\u211d)^30 < 2^100 \u2227 2^100 < (10:\u211d)^31   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "(10:\u211d)^30 < 2^100 \u2227 2^100 < (10:\u211d)^31"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3131",
+      "header": "theorem lean_workbook_plus_3131  (a b c : \u211d)\n  (h\u2080 : 0 \u2264 a \u2227 0 \u2264 b \u2227 0 \u2264 c)\n  (h\u2081 : a \u2265 b \u2227 b \u2265 c)\n  (h\u2082 : a + b \u2265 2) :\n  1 / (2 * a^2 + 3) + 1 / (2 * b^2 + 3) \u2265 4 / ((a + b)^2 + 6) \u2194 (a - b)^2 * ((a + b)^2 + 2 * a * b - 3) \u2265 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h\u2080 : 0 \u2264 a \u2227 0 \u2264 b \u2227 0 \u2264 c) (h\u2081 : a \u2265 b \u2227 b \u2265 c) (h\u2082 : a + b \u2265 2) : 1 / (2 * a^2 + 3) + 1 / (2 * b^2 + 3) \u2265 4 / ((a + b)^2 + 6) \u2194 (a - b)^2 * ((a + b)^2 + 2 * a * b - 3) \u2265 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3175",
+      "header": "theorem lean_workbook_plus_3175 (x y : \u211d) (n : \u2115) : (x^(2 * n + 2) - y^(2 * n + 2)) = (x^(2 * n) - y^(2 * n)) * x^2 + y^(2 * n) * (x^2 - y^2)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (n : \u2115) : (x^(2 * n + 2) - y^(2 * n + 2)) = (x^(2 * n) - y^(2 * n)) * x^2 + y^(2 * n) * (x^2 - y^2)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1576",
+      "header": "theorem lean_workbook_plus_1576 (a b c : \u211d) (h : a + b + c = 0) : a^3 + b^3 + c^3 - 3 * a * b * c = 1 / 2 * (a + b + c) * ((a - b)^2 + (b - c)^2 + (c - a)^2)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h : a + b + c = 0) : a^3 + b^3 + c^3 - 3 * a * b * c = 1 / 2 * (a + b + c) * ((a - b)^2 + (b - c)^2 + (c - a)^2)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3627",
+      "header": "theorem lean_workbook_plus_3627 (a b : \u211d) : (|a + b| / (1 + |a + b|)) \u2264 (|a| / (1 + |a|)) + (|b| / (1 + |b|))   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (|a + b| / (1 + |a + b|)) \u2264 (|a| / (1 + |a|)) + (|b| / (1 + |b|))"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_271",
+      "header": "theorem lean_workbook_plus_271 (x y : \u211d) : (1 - 8 * Real.sin x * Real.sin y * Real.cos (x + y)) = (2 * Real.cos (x + y) - Real.cos (x - y)) ^ 2 + Real.sin (x - y) ^ 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (1 - 8 * Real.sin x * Real.sin y * Real.cos (x + y)) = (2 * Real.cos (x + y) - Real.cos (x - y)) ^ 2 + Real.sin (x - y) ^ 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2278",
+      "header": "theorem lean_workbook_plus_2278 (p : \u2115) (hp : 5 \u2264 p) (hp' : Nat.Prime p) : \n  \u2203 q : \u2115, p < q \u2227 q < 2 * p - 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (hp : 5 \u2264 p) (hp' : Nat.Prime p) : \u2203 q : \u2115, p < q \u2227 q < 2 * p - 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2143",
+      "header": "theorem lean_workbook_plus_2143 : \u2200 a b c : \u211d, 4 * (a^2 - a * b + b^2) * (b^2 - b * c + c^2) * (c^2 - c * a + a^2) - ((a + b) * (b + c) * (c + a) - 6 * a * b * c)^2 = 3 * (a - b)^2 * (b - c)^2 * (c - a)^2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, 4 * (a^2 - a * b + b^2) * (b^2 - b * c + c^2) * (c^2 - c * a + a^2) - ((a + b) * (b + c) * (c + a) - 6 * a * b * c)^2 = 3 * (a - b)^2 * (b - c)^2 * (c - a)^2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3152",
+      "header": "theorem lean_workbook_plus_3152 (x y : \u211d) (hx : 0 < x) (hy : 0 < y) (hxy : x + y = 1) : x / (2 * x + y) + y / (x + 3 * y) \u2264 3 / 5   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x) (hy : 0 < y) (hxy : x + y = 1) : x / (2 * x + y) + y / (x + 3 * y) \u2264 3 / 5"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_138",
+      "header": "theorem lean_workbook_plus_138 (x : \u211d) : x ^ 2 \u2265 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : x ^ 2 \u2265 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2797",
+      "header": "theorem lean_workbook_plus_2797 (a b c : \u211d) : (5 / 3) * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 \u2265 2 * (a ^ 3 * b + b ^ 3 * c + c ^ 3 * a) + 3 * (a * b ^ 3 + b * c ^ 3 + c * a ^ 3)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (5 / 3) * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 \u2265 2 * (a ^ 3 * b + b ^ 3 * c + c ^ 3 * a) + 3 * (a * b ^ 3 + b * c ^ 3 + c * a ^ 3)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_941",
+      "header": "theorem lean_workbook_plus_941 (f : \u2124 \u2192 \u2124) (hf: f = fun n => 2 - n) : \u2200 n, f n = 2 - n   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2124 \u2192 \u2124) (hf: f = fun n => 2 - n) : \u2200 n, f n = 2 - n"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_29",
+      "header": "theorem lean_workbook_plus_29 :\n  \u2200 x : \u211d,\n    -(2 * Real.cos (2 * x) - 2 * Real.cos (4 * x) + 2 * Real.cos (6 * x) - 1) *\n      (1 / Real.sin ((\u03c0 / 4) - x))^2 * (1 / Real.sin (x + (\u03c0 / 4)))^2 = 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 x : \u211d, -(2 * Real.cos (2 * x) - 2 * Real.cos (4 * x) + 2 * Real.cos (6 * x) - 1) * (1 / Real.sin ((\u03c0 / 4) - x))^2 * (1 / Real.sin (x + (\u03c0 / 4)))^2 = 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_606",
+      "header": "theorem lean_workbook_plus_606 : \u2200 c : \u211d, c^3 \u2264 2 * c^2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 c : \u211d, c^3 \u2264 2 * c^2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_981",
+      "header": "theorem lean_workbook_plus_981 : 2 ^ 29 - 2 ^ 15 + 1 \u2261 0 [ZMOD 5]   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "2 ^ 29 - 2 ^ 15 + 1 \u2261 0 [ZMOD 5]"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1895",
+      "header": "theorem lean_workbook_plus_1895  (a b : \u211d)\n  (h\u2080 : 0 < a \u2227 0 < b)\n  (h\u2081 : a^2 + 2 * b \u2265 a^2 + 2 * a + 1) :\n  2 * b \u2265 2 * a + 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h\u2080 : 0 < a \u2227 0 < b) (h\u2081 : a^2 + 2 * b \u2265 a^2 + 2 * a + 1) : 2 * b \u2265 2 * a + 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1380",
+      "header": "theorem lean_workbook_plus_1380 (x : \u211d) : 2 * (Real.sin (150 * \u03c0 / 180) - Real.sin (80 * \u03c0 / 180)) = 1 - 2 * Real.sin (80 * \u03c0 / 180)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : 2 * (Real.sin (150 * \u03c0 / 180) - Real.sin (80 * \u03c0 / 180)) = 1 - 2 * Real.sin (80 * \u03c0 / 180)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_298",
+      "header": "theorem lean_workbook_plus_298 :\n  ((55 * 35) / (12^7) : \u211a) = (55 * 35) / (12^7)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "((55 * 35) / (12^7) : \u211a) = (55 * 35) / (12^7)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3721",
+      "header": "theorem lean_workbook_plus_3721 (X : Type*) [MetricSpace X]\n  (\u03b1 : \u211d) (h\u03b1 : 0 < \u03b1 \u2227 \u03b1 < 1) (f : X \u2192 X) (hf : \u2200 x y, dist (f x) (f y) \u2264 \u03b1 * dist x y) :\n  Continuous (\u03bb x => dist (f x) x)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "Type*) [MetricSpace X] (\u03b1 : \u211d) (h\u03b1 : 0 < \u03b1 \u2227 \u03b1 < 1) (f : X \u2192 X) (hf : \u2200 x y, dist (f x) (f y) \u2264 \u03b1 * dist x y) : Continuous (\u03bb x => dist (f x) x)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3586",
+      "header": "theorem lean_workbook_plus_3586 (x a : \u211d) : (3 - x) ^ 2 \u2265 4 * (x ^ 2 - 3 * x + a) \u2194 (x - 1) ^ 2 \u2264 4 - 4 * a / 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (3 - x) ^ 2 \u2265 4 * (x ^ 2 - 3 * x + a) \u2194 (x - 1) ^ 2 \u2264 4 - 4 * a / 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2847",
+      "header": "theorem lean_workbook_plus_2847 (a b : \u211d) (ha : 0 < a) (hb : 0 < b) (hab : (a + 2 * b + 2 / (a + 1)) * (b + 2 * a + 2 / (b + 1)) = 16) : a * b \u2264 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) (hab : (a + 2 * b + 2 / (a + 1)) * (b + 2 * a + 2 / (b + 1)) = 16) : a * b \u2264 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2845",
+      "header": "theorem lean_workbook_plus_2845 (a b c : \u211d) (ha : a > 0) (hb : b > 0) (hc : c > 0) : (a + b + c) ^ 2 \u2265 3 * (a * b + b * c + a * c)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : a > 0) (hb : b > 0) (hc : c > 0) : (a + b + c) ^ 2 \u2265 3 * (a * b + b * c + a * c)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2376",
+      "header": "theorem lean_workbook_plus_2376 (x d r t : \u211d) : d = r * t \u2227 d = 15 * (3 - x) \u2227 d = 3 * x \u2192 x = 2.5   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : d = r * t \u2227 d = 15 * (3 - x) \u2227 d = 3 * x \u2192 x = 2.5"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3098",
+      "header": "theorem lean_workbook_plus_3098 : \u2200 x y z : \u211d, (x^2 + y^2 + z^2) / (2 * x^3 + 2 * y^3 + 2 * z^3 + 3) \u2264 1 / 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 x y z : \u211d, (x^2 + y^2 + z^2) / (2 * x^3 + 2 * y^3 + 2 * z^3 + 3) \u2264 1 / 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_402",
+      "header": "theorem lean_workbook_plus_402  (p q r a b : \u211d)\n  (h\u2080 : p + q + r = 1 / a)\n  (h\u2081 : p * q + q * r + r * p = b / a) :\n  a * b = (p * q + q * r + r * p) / (p + q + r)^2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h\u2080 : p + q + r = 1 / a) (h\u2081 : p * q + q * r + r * p = b / a) : a * b = (p * q + q * r + r * p) / (p + q + r)^2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_356",
+      "header": "theorem lean_workbook_plus_356  (n x a : \u211d)\n  (h\u2080 : n = 2)\n  (h\u2081 : a = (9 - 2 * n) / (6 * n))\n  (h\u2082 : x = n + a) :\n  x = 29 / 12   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h\u2080 : n = 2) (h\u2081 : a = (9 - 2 * n) / (6 * n)) (h\u2082 : x = n + a) : x = 29 / 12"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_774",
+      "header": "theorem lean_workbook_plus_774 (x y : \u211d) (hx : 0 < x) (hy : 0 < y) : (x + y + 2)\u207b\u00b9 - (x + 1)\u207b\u00b9 * (y + 1)\u207b\u00b9 \u2264 16\u207b\u00b9   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x) (hy : 0 < y) : (x + y + 2)\u207b\u00b9 - (x + 1)\u207b\u00b9 * (y + 1)\u207b\u00b9 \u2264 16\u207b\u00b9"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1466",
+      "header": "theorem lean_workbook_plus_1466 : \u2200 m : \u2115, Odd m \u2192 5 ^ m + 6 ^ m \u2261 0 [ZMOD 11] \u2192 5 ^ m \u2261 -6 ^ m [ZMOD 11]   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 m : \u2115, Odd m \u2192 5 ^ m + 6 ^ m \u2261 0 [ZMOD 11] \u2192 5 ^ m \u2261 -6 ^ m [ZMOD 11]"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1986",
+      "header": "theorem lean_workbook_plus_1986 (x : \u211d) : (x \u2264 -5 \u2228 3 \u2264 x) \u2194 x \u2208 Set.Iic (-5) \u222a Set.Ici 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (x \u2264 -5 \u2228 3 \u2264 x) \u2194 x \u2208 Set.Iic (-5) \u222a Set.Ici 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1079",
+      "header": "theorem lean_workbook_plus_1079 : (6 * Real.sqrt 5)^(1/3) = (180)^(1/6)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "(6 * Real.sqrt 5)^(1/3) = (180)^(1/6)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1375",
+      "header": "theorem lean_workbook_plus_1375 (a b c : \u211d) (ha : a \u2265 0) (hb : b \u2265 0) (hc : c \u2265 0) : a^2 + b^2 + c^2 + 2 * a * b * c + 1 \u2265 a * b + b * c + c * a   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : a \u2265 0) (hb : b \u2265 0) (hc : c \u2265 0) : a^2 + b^2 + c^2 + 2 * a * b * c + 1 \u2265 a * b + b * c + c * a"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_50",
+      "header": "theorem lean_workbook_plus_50  (p : \u211d)\n  (h\u2080 : p = 0.5 / 5.5) :\n  p = 1 / 11   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h\u2080 : p = 0.5 / 5.5) : p = 1 / 11"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1939",
+      "header": "theorem lean_workbook_plus_1939 (k : \u2115) : (3^(3^k - k) % 3) = 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) : (3^(3^k - k) % 3) = 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3775",
+      "header": "theorem lean_workbook_plus_3775  (n : \u2115)\n  (a : \u2115 \u2192 \u2115)\n  (h\u2080 : 0 < n)\n  (h\u2081 : \u2200 i, 0 < i \u2192 a i \u2265 a (i + 1)) :\n  \u2200 i, 0 < i \u2192 a i - 1 \u2265 a (i + 1) - 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (a : \u2115 \u2192 \u2115) (h\u2080 : 0 < n) (h\u2081 : \u2200 i, 0 < i \u2192 a i \u2265 a (i + 1)) : \u2200 i, 0 < i \u2192 a i - 1 \u2265 a (i + 1) - 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1534",
+      "header": "theorem lean_workbook_plus_1534  (a b c : \u211d)\n  (h\u2080 : 0 < a \u2227 0 < b \u2227 0 < c)\n  (h\u2081 : a + b + c = 3)\n  (h\u2082 : a * b + b * c + c * a = 3) :\n  a * b * c \u2265 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h\u2080 : 0 < a \u2227 0 < b \u2227 0 < c) (h\u2081 : a + b + c = 3) (h\u2082 : a * b + b * c + c * a = 3) : a * b * c \u2265 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1718",
+      "header": "theorem lean_workbook_plus_1718 (r m o : \u211d) : (r + m + o) ^ 2 \u2265 3 * (r * m + m * o + o * r)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (r + m + o) ^ 2 \u2265 3 * (r * m + m * o + o * r)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_359",
+      "header": "theorem lean_workbook_plus_359 : \u2200 x : \u2115, (2^(3*x) + 2^x * 3^x - 3^(3*(x-1)) = 1)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 x : \u2115, (2^(3*x) + 2^x * 3^x - 3^(3*(x-1)) = 1)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3526",
+      "header": "theorem lean_workbook_plus_3526 : (6 : \u211d) \u2264 (9 * Real.sqrt 2) / 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "(6 : \u211d) \u2264 (9 * Real.sqrt 2) / 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3255",
+      "header": "theorem lean_workbook_plus_3255 (x : \u211d) (hx : 0 < x \u2227 x \u2264 1) :\n  (1 + x^30) / (1 + x^60) < 1 + x^30   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x \u2227 x \u2264 1) : (1 + x^30) / (1 + x^60) < 1 + x^30"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2618",
+      "header": "theorem lean_workbook_plus_2618 : \u2200 a b c : \u211d, (a^2 + b^2 + c^2)^2 \u2265 (a * (a - b + c) + b * (b - c + a) + c * (c - a + b))^2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, (a^2 + b^2 + c^2)^2 \u2265 (a * (a - b + c) + b * (b - c + a) + c * (c - a + b))^2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1255",
+      "header": "theorem lean_workbook_plus_1255 (a b c : \u211d) (ha : a > 0) (hb : b > 0) (hc : c > 0) (hab : a + b + c = 3) : (1 / a ^ 2 + 1 / b ^ 2 + 1 / c ^ 2) \u2265 (1 / (a * b) + 1 / (b * c) + 1 / (c * a))   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : a > 0) (hb : b > 0) (hc : c > 0) (hab : a + b + c = 3) : (1 / a ^ 2 + 1 / b ^ 2 + 1 / c ^ 2) \u2265 (1 / (a * b) + 1 / (b * c) + 1 / (c * a))"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3103",
+      "header": "theorem lean_workbook_plus_3103 : { (x, y) : \u211d \u00d7 \u211d | (x^2 + y^2 - 1)^2 + x + y \u2264 (x^2 + y^2) * (x + y - 1) + 1 \u2227 2 * x + 4 * y - Real.sqrt 10 - 3 \u2265 0} = {(x, y) : \u211d \u00d7 \u211d | (x^2 + y^2 - 1)^2 + x + y \u2264 (x^2 + y^2) * (x + y - 1) + 1 \u2227 (2 * x + 4 * y - Real.sqrt 10 - 3 >= 0 \u2228 2 * x + 4 * y - Real.sqrt 10 - 3 <= 0)}   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "{ (x, y) : \u211d \u00d7 \u211d | (x^2 + y^2 - 1)^2 + x + y \u2264 (x^2 + y^2) * (x + y - 1) + 1 \u2227 2 * x + 4 * y - Real.sqrt 10 - 3 \u2265 0} = {(x, y) : \u211d \u00d7 \u211d | (x^2 + y^2 - 1)^2 + x + y \u2264 (x^2 + y^2) * (x + y - 1) + 1 \u2227 (2 * x + 4 * y - Real.sqrt 10 - 3 >= 0 \u2228 2 * x + 4 * y - Real.sqrt 10 - 3 <= 0)}"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3428",
+      "header": "theorem lean_workbook_plus_3428 (a b c : \u211d) (ha : 1 \u2264 a) (hb : 1 \u2264 b) (hc : 1 \u2264 c) (habc : a + b + c = 2 * a * b * c) : (a + b + c)^(2 / 3) \u2265 (a * b - 1)^(1 / 3) + (a * c - 1)^(1 / 3) + (b * c - 1)^(1 / 3)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 1 \u2264 a) (hb : 1 \u2264 b) (hc : 1 \u2264 c) (habc : a + b + c = 2 * a * b * c) : (a + b + c)^(2 / 3) \u2265 (a * b - 1)^(1 / 3) + (a * c - 1)^(1 / 3) + (b * c - 1)^(1 / 3)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3696",
+      "header": "theorem lean_workbook_plus_3696 : \u2200 a b c : \u211d, a^2 + b^2 + c^2 = 3 \u2192 1 / (1 + 2 * a * b) + 1 / (1 + 2 * b * c) + 1 / (1 + 2 * c * a) \u2265 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, a^2 + b^2 + c^2 = 3 \u2192 1 / (1 + 2 * a * b) + 1 / (1 + 2 * b * c) + 1 / (1 + 2 * c * a) \u2265 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1299",
+      "header": "theorem lean_workbook_plus_1299 (x y : \u211d) (hx : 0 < x) (hy : 0 < y) : (1 / (x * (x + 3 * y)) + 1 / (y * (y + 3 * x)) = 1 \u2192 x * y \u2264 1 / 2)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x) (hy : 0 < y) : (1 / (x * (x + 3 * y)) + 1 / (y * (y + 3 * x)) = 1 \u2192 x * y \u2264 1 / 2)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_299",
+      "header": "theorem lean_workbook_plus_299  (n : \u2115)\n  (h\u2080 : n = 10 * 2^10 + 8 * 2^9 + 6 * 2^8 + 4 * 2^7 + 2 * 2^6 - 8 * 2^5 - 10 * 2^4 - 12 * 2^3 - 14 * 2^2 - 16 * 2^1 - 18 * 2^0) :\n  n % 1000 = 398   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (h\u2080 : n = 10 * 2^10 + 8 * 2^9 + 6 * 2^8 + 4 * 2^7 + 2 * 2^6 - 8 * 2^5 - 10 * 2^4 - 12 * 2^3 - 14 * 2^2 - 16 * 2^1 - 18 * 2^0) : n % 1000 = 398"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1247",
+      "header": "theorem lean_workbook_plus_1247 :\n  (7 : \u211d) = 10^Real.logb 10 7   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "(7 : \u211d) = 10^Real.logb 10 7"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_93",
+      "header": "theorem lean_workbook_plus_93 (a b : \u211d) (ha : 0 < a) (hb : 0 < b) : (a^2 / b^2 + b / (a + 3 * b)) \u2265 6 - 9 / (4:\u211d)^(1/3)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) : (a^2 / b^2 + b / (a + 3 * b)) \u2265 6 - 9 / (4:\u211d)^(1/3)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1867",
+      "header": "theorem lean_workbook_plus_1867 (p : \u2115) (hp : p.Prime) (h : \u2203 k : \u2115, (3 ^ (p - 1) - 1) / p = k ^ 2) : \u2203 k : \u2115, (3 ^ (p - 1) - 1) / p = k ^ 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (hp : p.Prime) (h : \u2203 k : \u2115, (3 ^ (p - 1) - 1) / p = k ^ 2) : \u2203 k : \u2115, (3 ^ (p - 1) - 1) / p = k ^ 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2214",
+      "header": "theorem lean_workbook_plus_2214 (x : \u2115 \u2192 \u211a) (k p w : \u211a) (h\u2081 : x 0 = 4/7) (h\u2082 : \u2200 n, n > 0 \u2192 x n = 7 * x (n - 1) - 3) (h\u2083 : \u2200 n, x n = (k^(n - 1) + p)/w) : k = 7 \u2227 p = -3 \u2227 w = 7   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115 \u2192 \u211a) (k p w : \u211a) (h\u2081 : x 0 = 4/7) (h\u2082 : \u2200 n, n > 0 \u2192 x n = 7 * x (n - 1) - 3) (h\u2083 : \u2200 n, x n = (k^(n - 1) + p)/w) : k = 7 \u2227 p = -3 \u2227 w = 7"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_966",
+      "header": "theorem lean_workbook_plus_966 (a b : \u211d) : (3 / 4) * (a + b) ^ 2 \u2265 3 * a * b   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (3 / 4) * (a + b) ^ 2 \u2265 3 * a * b"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1432",
+      "header": "theorem lean_workbook_plus_1432 (a b c : \u211d) : (2 * a ^ 2 - 2 * a * b - 2 * a * c + b ^ 2 + c ^ 2) ^ 2 \u2265 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (2 * a ^ 2 - 2 * a * b - 2 * a * c + b ^ 2 + c ^ 2) ^ 2 \u2265 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3727",
+      "header": "theorem lean_workbook_plus_3727 :\n  (3 : \u211a)/5 * (3 : \u211a)/20 = (9 : \u211a)/100   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "(3 : \u211a)/5 * (3 : \u211a)/20 = (9 : \u211a)/100"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_193",
+      "header": "theorem lean_workbook_plus_193 : \u2200 a b c : \u2124, (a^3 + b^3 + c^3) - (a + b + c) = a*(a - 1)*(a + 1) + b*(b - 1)*(b + 1) + c*(c - 1)*(c + 1)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u2124, (a^3 + b^3 + c^3) - (a + b + c) = a*(a - 1)*(a + 1) + b*(b - 1)*(b + 1) + c*(c - 1)*(c + 1)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_358",
+      "header": "theorem lean_workbook_plus_358 (x : \u2124) : 13 \u2264 |2*x - 7| + |2*x - 9| + |2*x - 11| + |2*x - 13| + |2*x - 15|   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2124) : 13 \u2264 |2*x - 7| + |2*x - 9| + |2*x - 11| + |2*x - 13| + |2*x - 15|"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3873",
+      "header": "theorem lean_workbook_plus_3873 : \u2200 a b c : \u211d, a > 0 \u2227 b > 0 \u2227 c > 0 \u2192 (a / (b + c) + b / (c + a)) * (b / (c + a) + c / (a + b)) * (c / (a + b) + a / (b + c)) >= 1 + 9 * (a - b / (a + b))^2 * (b - c / (b + c))^2 * (c - a / (c + a))^2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, a > 0 \u2227 b > 0 \u2227 c > 0 \u2192 (a / (b + c) + b / (c + a)) * (b / (c + a) + c / (a + b)) * (c / (a + b) + a / (b + c)) >= 1 + 9 * (a - b / (a + b))^2 * (b - c / (b + c))^2 * (c - a / (c + a))^2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1110",
+      "header": "theorem lean_workbook_plus_1110 : \u2200 a b c : \u211d, (a / b + b / c + c / a) \u2265 a ^ 2 + b ^ 2 + c ^ 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, (a / b + b / c + c / a) \u2265 a ^ 2 + b ^ 2 + c ^ 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2535",
+      "header": "theorem lean_workbook_plus_2535 : \u2200 x : \u211d, Real.cos (2 * x) = 2 * (Real.cos x)^2 - 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 x : \u211d, Real.cos (2 * x) = 2 * (Real.cos x)^2 - 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1881",
+      "header": "theorem lean_workbook_plus_1881 (a b : \u211d) (hab : a > 0 \u2227 b > 0) (h : a + b = a^2 + b^2) : a + b \u2264 a^2 + b^2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hab : a > 0 \u2227 b > 0) (h : a + b = a^2 + b^2) : a + b \u2264 a^2 + b^2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2465",
+      "header": "theorem lean_workbook_plus_2465 (x y z : \u211d) : (x + z) ^ 2 - 4 * y * (x + z) + 4 * y ^ 2 \u2265 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (x + z) ^ 2 - 4 * y * (x + z) + 4 * y ^ 2 \u2265 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_420",
+      "header": "theorem lean_workbook_plus_420 (x x1 x2 S P : \u2102) (hx : x \u2260 x1 \u2227 x \u2260 x2) (hS : S = x1 + x2) (hP : P = x1 * x2) : (x - x1) * (x - x2) = x^2 - S * x + P   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2102) (hx : x \u2260 x1 \u2227 x \u2260 x2) (hS : S = x1 + x2) (hP : P = x1 * x2) : (x - x1) * (x - x2) = x^2 - S * x + P"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3480",
+      "header": "theorem lean_workbook_plus_3480 : \u2200 n k : \u2115, (n - 2 * k) * n.choose k = n * ((n - 1).choose k - (n - 1).choose (k - 1))   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 n k : \u2115, (n - 2 * k) * n.choose k = n * ((n - 1).choose k - (n - 1).choose (k - 1))"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1215",
+      "header": "theorem lean_workbook_plus_1215 (a b c d : \u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) : (c + d) * (1 / (a + d) + 1 / (b + c)) \u2265 4 * (c + d) / (a + b + c + d)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) : (c + d) * (1 / (a + d) + 1 / (b + c)) \u2265 4 * (c + d) / (a + b + c + d)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1324",
+      "header": "theorem lean_workbook_plus_1324 (\u03b5 : \u211d) (a : \u2115 \u2192 \u211d) (N : \u2115) (hN : N > 1 + Real.log (1/\u03b5)) (ha : \u2200 n \u2265 N, |a n - Real.sqrt 2| \u2264 \u03b5) : \u2200 n \u2265 N, |a n - Real.sqrt 2| \u2264 \u03b5   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (a : \u2115 \u2192 \u211d) (N : \u2115) (hN : N > 1 + Real.log (1/\u03b5)) (ha : \u2200 n \u2265 N, |a n - Real.sqrt 2| \u2264 \u03b5) : \u2200 n \u2265 N, |a n - Real.sqrt 2| \u2264 \u03b5"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_523",
+      "header": "theorem lean_workbook_plus_523 : \u2200 x : \u211d, x \u2260 1 \u2192 (x^2 + x + 1) / (x - 1) ^ 2 \u2265 1 / 4   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 x : \u211d, x \u2260 1 \u2192 (x^2 + x + 1) / (x - 1) ^ 2 \u2265 1 / 4"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2796",
+      "header": "theorem lean_workbook_plus_2796 : \u2200 x y : \u211d, (Real.sqrt (sin x ^ 2 + 1 / sin x ^ 2) + Real.sqrt (sin y ^ 2 + 1 / sin y ^ 2) + Real.sqrt (cos x ^ 2 + 1 / cos x ^ 2) + Real.sqrt (cos y ^ 2 + 1 / cos y ^ 2)) \u2265 2 * Real.sqrt 10   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 x y : \u211d, (Real.sqrt (sin x ^ 2 + 1 / sin x ^ 2) + Real.sqrt (sin y ^ 2 + 1 / sin y ^ 2) + Real.sqrt (cos x ^ 2 + 1 / cos x ^ 2) + Real.sqrt (cos y ^ 2 + 1 / cos y ^ 2)) \u2265 2 * Real.sqrt 10"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3883",
+      "header": "theorem lean_workbook_plus_3883 (n : \u2115) : \u2203 F : \u2115 \u2192 \u2115, \u2200 k : \u2115, k \u2264 n - 1 \u2192 F (k + 1) - F k \u2265 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) : \u2203 F : \u2115 \u2192 \u2115, \u2200 k : \u2115, k \u2264 n - 1 \u2192 F (k + 1) - F k \u2265 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1003",
+      "header": "theorem lean_workbook_plus_1003  (a b c d e f : \u2115)\n  (h\u2080 : 0 < a \u2227 0 < b \u2227 0 < c \u2227 0 < d \u2227 0 < e \u2227 0 < f)\n  (h\u2081 : a * b * c - d * e * f = 1) :\n  (a * b * c - d * e * f : \u211a) \u2265 1 / 288   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (h\u2080 : 0 < a \u2227 0 < b \u2227 0 < c \u2227 0 < d \u2227 0 < e \u2227 0 < f) (h\u2081 : a * b * c - d * e * f = 1) : (a * b * c - d * e * f : \u211a) \u2265 1 / 288"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2915",
+      "header": "theorem lean_workbook_plus_2915 (n : \u2115) : (1 / (3 * n + 1) + 1 / (3 * n + 2) - 1 / (3 * n + 3) : \u211a) = (9 * n ^ 2 + 18 * n + 7) / ((3 * n + 3) * (3 * n + 2) * (3 * n + 1))   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) : (1 / (3 * n + 1) + 1 / (3 * n + 2) - 1 / (3 * n + 3) : \u211a) = (9 * n ^ 2 + 18 * n + 7) / ((3 * n + 3) * (3 * n + 2) * (3 * n + 1))"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1674",
+      "header": "theorem lean_workbook_plus_1674 (k : \u2115) : \u2203 a : \u2115, (2 * k + 2)! / ((2 : \u2115) ^ (k + 1) * (k + 1)!) = a   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) : \u2203 a : \u2115, (2 * k + 2)! / ((2 : \u2115) ^ (k + 1) * (k + 1)!) = a"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2893",
+      "header": "theorem lean_workbook_plus_2893 (x : \u211d) (hx : 0 \u2264 x \u2227 x < 1) :\n  \u2211' n : \u2115, x ^ n = 1 / (1 - x)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 \u2264 x \u2227 x < 1) : \u2211' n : \u2115, x ^ n = 1 / (1 - x)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1595",
+      "header": "theorem lean_workbook_plus_1595 (n : \u2115) (h : n > 1) : n + 2 = n + 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (h : n > 1) : n + 2 = n + 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1044",
+      "header": "theorem lean_workbook_plus_1044 : \u2200 A B C : \u211d, 1 - (64 / 27) * (cos A * cos B + cos C) * (cos B * cos C + cos A) * (cos A * cos C + cos B) \u2265 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 A B C : \u211d, 1 - (64 / 27) * (cos A * cos B + cos C) * (cos B * cos C + cos A) * (cos A * cos C + cos B) \u2265 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1400",
+      "header": "theorem lean_workbook_plus_1400 (a : \u211d) (ha : a \u2264 0) : \u2200 x : \u211d, \u2203 y : \u211d, y = a * x ^ 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : a \u2264 0) : \u2200 x : \u211d, \u2203 y : \u211d, y = a * x ^ 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2509",
+      "header": "theorem lean_workbook_plus_2509 {a b c : \u211d} (hx: a > 0 \u2227 b > 0 \u2227 c > 0) (hab : a + b > c) (hbc : b + c > a) (hca : a + c > b) : 12 * (a ^ 4 + b ^ 4 + c ^ 4) \u2265 12 * (b ^ 2 * c ^ 2 + c ^ 2 * a ^ 2 - a ^ 2 * b ^ 2)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d} (hx: a > 0 \u2227 b > 0 \u2227 c > 0) (hab : a + b > c) (hbc : b + c > a) (hca : a + c > b) : 12 * (a ^ 4 + b ^ 4 + c ^ 4) \u2265 12 * (b ^ 2 * c ^ 2 + c ^ 2 * a ^ 2 - a ^ 2 * b ^ 2)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2480",
+      "header": "theorem lean_workbook_plus_2480 : \u2200 \u03b5 : \u211d, \u03b5 > 0 \u2192 \u2203 N : \u2115, \u2200 h : \u211d, h > 0 \u2227 h < 1 / N \u2192 |1 / h * exp (-1 / h^2)| < \u03b5   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 \u03b5 : \u211d, \u03b5 > 0 \u2192 \u2203 N : \u2115, \u2200 h : \u211d, h > 0 \u2227 h < 1 / N \u2192 |1 / h * exp (-1 / h^2)| < \u03b5"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_687",
+      "header": "theorem lean_workbook_plus_687 (x : \u211d) (hx : x > 0) : Real.exp x > x + 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : x > 0) : Real.exp x > x + 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3188",
+      "header": "theorem lean_workbook_plus_3188    (x y z w : \u211d)\n    (h : x^3 + y^3 + z^3 + w^3 = 4) :\n    \u2203 \u03bc : \u211d, \u03bc^3 = 4 / (x^3 + y^3 + z^3 + w^3)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h : x^3 + y^3 + z^3 + w^3 = 4) : \u2203 \u03bc : \u211d, \u03bc^3 = 4 / (x^3 + y^3 + z^3 + w^3)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2614",
+      "header": "theorem lean_workbook_plus_2614 (p q \u03b1 \u03b2 \u03b8 : \u211d) (hp : cos (\u03b8 - \u03b1) = p) (hq : sin (\u03b8 + \u03b2) = q) : p^2 + q^2 - 2 * p * q * sin (\u03b1 + \u03b2) = cos (\u03b1 + \u03b2)^2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hp : cos (\u03b8 - \u03b1) = p) (hq : sin (\u03b8 + \u03b2) = q) : p^2 + q^2 - 2 * p * q * sin (\u03b1 + \u03b2) = cos (\u03b1 + \u03b2)^2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2165",
+      "header": "theorem lean_workbook_plus_2165 (a b c d w x y z : \u211d) : (a^2+b^2+c^2+d^2)*(w^2+x^2+y^2+z^2) = (a*w+b*x+c*y+d*z)^2+(a*x-b*w+c*z-d*y)^2+(a*y-b*z-c*w+d*x)^2+(a*z+b*y-c*x-d*w)^2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (a^2+b^2+c^2+d^2)*(w^2+x^2+y^2+z^2) = (a*w+b*x+c*y+d*z)^2+(a*x-b*w+c*z-d*y)^2+(a*y-b*z-c*w+d*x)^2+(a*z+b*y-c*x-d*w)^2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1832",
+      "header": "theorem lean_workbook_plus_1832 (x : \u211d) (hx : x^2 - 18*x + 65 = 0) : (x-13)*(x-5) = 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : x^2 - 18*x + 65 = 0) : (x-13)*(x-5) = 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1901",
+      "header": "theorem lean_workbook_plus_1901 (a b c : \u211d) : a^2 + b^2 + c^2 + 2*a*b*c + 1 - 2*(a*b + b*c + a*c) = (a-1)^2 + (b-1)^2 + (c-1)^2 + 2*(a-1)*(b-1)*(c-1)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : a^2 + b^2 + c^2 + 2*a*b*c + 1 - 2*(a*b + b*c + a*c) = (a-1)^2 + (b-1)^2 + (c-1)^2 + 2*(a-1)*(b-1)*(c-1)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1479",
+      "header": "theorem lean_workbook_plus_1479 (a b c : \u2124) (ha : a \u2260 0) (hb : b \u2260 0) (hc : c \u2260 0) (hab : a * b * c \u2260 0) : (a / b : \u211a) ^ 3 - (a / b + b / c + c / a) * (a / b) ^ 2 + (a / c + c / b + b / a) * (a / b) - 1 = 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2124) (ha : a \u2260 0) (hb : b \u2260 0) (hc : c \u2260 0) (hab : a * b * c \u2260 0) : (a / b : \u211a) ^ 3 - (a / b + b / c + c / a) * (a / b) ^ 2 + (a / c + c / b + b / a) * (a / b) - 1 = 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_56",
+      "header": "theorem lean_workbook_plus_56 : sin (\u03c0 / 4) = cos (\u03c0 / 4) \u2227 sin (\u03c0 / 4) = 1 / Real.sqrt 2 \u2227 cos (\u03c0 / 4) = 1 / Real.sqrt 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "sin (\u03c0 / 4) = cos (\u03c0 / 4) \u2227 sin (\u03c0 / 4) = 1 / Real.sqrt 2 \u2227 cos (\u03c0 / 4) = 1 / Real.sqrt 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1424",
+      "header": "theorem lean_workbook_plus_1424 (a b c d : \u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) (habc : a * b * c > 0) (hcd : c * d * b > 0) (habd : a * b * d > 0) : (a^2 + b^2 \u2265 c^2 + d^2) \u2192 b / (a + c) + a / (b + d) \u2265 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) (habc : a * b * c > 0) (hcd : c * d * b > 0) (habd : a * b * d > 0) : (a^2 + b^2 \u2265 c^2 + d^2) \u2192 b / (a + c) + a / (b + d) \u2265 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1905",
+      "header": "theorem lean_workbook_plus_1905 : \u2200 c : \u211d, (c / (c + 1) + 1 / (1 + c) ^ 2) \u2265 3 / 4   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 c : \u211d, (c / (c + 1) + 1 / (1 + c) ^ 2) \u2265 3 / 4"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3558",
+      "header": "theorem lean_workbook_plus_3558 (f : \u2124 \u2192 \u2124) (hf : f (-2008) = -1 / (f 0 + 1)) : f (-2008) = -1 / (f 0 + 1)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2124 \u2192 \u2124) (hf : f (-2008) = -1 / (f 0 + 1)) : f (-2008) = -1 / (f 0 + 1)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_128",
+      "header": "theorem lean_workbook_plus_128 : \u2200 n:\u2115, 6 * 4 ^ n \u2261 6 [ZMOD 9]   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 n:\u2115, 6 * 4 ^ n \u2261 6 [ZMOD 9]"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2076",
+      "header": "theorem lean_workbook_plus_2076 (a b : \u211d) (hab: a \u2208 Set.Icc 1 2 \u2227 b \u2208 Set.Icc 1 2): 4/3 \u2264 (a+1)/(b+2) + (b+1)/(a+2) \u2227 (a+1)/(b+2) + (b+1)/(a+2) \u2264 3/2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hab: a \u2208 Set.Icc 1 2 \u2227 b \u2208 Set.Icc 1 2): 4/3 \u2264 (a+1)/(b+2) + (b+1)/(a+2) \u2227 (a+1)/(b+2) + (b+1)/(a+2) \u2264 3/2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_317",
+      "header": "theorem lean_workbook_plus_317 (j : \u2115 \u2192 \u2124) (j_1 : j 0 = -2014) (h : \u2200 n, j (n + 1) = 2 * j n) : \u2200 n, j n = -1007 * 2 ^ n   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115 \u2192 \u2124) (j_1 : j 0 = -2014) (h : \u2200 n, j (n + 1) = 2 * j n) : \u2200 n, j n = -1007 * 2 ^ n"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2123",
+      "header": "theorem lean_workbook_plus_2123 (x : \u211d) (hx : 0 < x \u2227 x < 1) : x^3 < 1 \u2227 1 < x^4 + 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x \u2227 x < 1) : x^3 < 1 \u2227 1 < x^4 + 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2995",
+      "header": "theorem lean_workbook_plus_2995 (a b : \u211d) : 2 * (a ^ 2 - a + 1) * (b ^ 2 - b + 1) - (a + b - 1) ^ 2 - 1 \u2265 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : 2 * (a ^ 2 - a + 1) * (b ^ 2 - b + 1) - (a + b - 1) ^ 2 - 1 \u2265 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1478",
+      "header": "theorem lean_workbook_plus_1478 (a b c : \u211d) (ha : a = 2) (hb : b = 2) (hc : c = 2) : (a - 1) ^ 2 / (a ^ 2 + 2) + (b - 1) ^ 2 / (b ^ 2 + 2) + (c - 1) ^ 2 / (c ^ 2 + 2) = 1 / 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : a = 2) (hb : b = 2) (hc : c = 2) : (a - 1) ^ 2 / (a ^ 2 + 2) + (b - 1) ^ 2 / (b ^ 2 + 2) + (c - 1) ^ 2 / (c ^ 2 + 2) = 1 / 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_52",
+      "header": "theorem lean_workbook_plus_52 : \u2200 x : \u211d, Real.cos (2 * x) ^ 2 = (1 + Real.cos (4 * x)) / 2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 x : \u211d, Real.cos (2 * x) ^ 2 = (1 + Real.cos (4 * x)) / 2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1270",
+      "header": "theorem lean_workbook_plus_1270 : \u2203 f : \u211d \u2192 \u211d, \u2200 x, f x = 1 \u2228 f x = x^3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2203 f : \u211d \u2192 \u211d, \u2200 x, f x = 1 \u2228 f x = x^3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3306",
+      "header": "theorem lean_workbook_plus_3306 : 5 \u2223 1^99 + 2^99 + 3^99 + 4^99 + 5^99   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "5 \u2223 1^99 + 2^99 + 3^99 + 4^99 + 5^99"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3466",
+      "header": "theorem lean_workbook_plus_3466 : \u2200 a b c p q r : \u211d, a > 0 \u2227 b > 0 \u2227 c > 0 \u2227 a + b + c = 1 \u2227 p + q + r = 1 \u2192 c / a \u2264 (2 * (p * q + p * r + q * r) + p ^ 2 + q ^ 2 + r ^ 2) / 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c p q r : \u211d, a > 0 \u2227 b > 0 \u2227 c > 0 \u2227 a + b + c = 1 \u2227 p + q + r = 1 \u2192 c / a \u2264 (2 * (p * q + p * r + q * r) + p ^ 2 + q ^ 2 + r ^ 2) / 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2737",
+      "header": "theorem lean_workbook_plus_2737 : \u2200 x y z : \u211d, x ^ 4 + y ^ 4 + z ^ 4 + (x ^ 2 + y ^ 2 + z ^ 2) * (x * y + y * z + z * x) \u2265 4 * (x ^ 2 * y ^ 2 + y ^ 2 * z ^ 2 + z ^ 2 * x ^ 2)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 x y z : \u211d, x ^ 4 + y ^ 4 + z ^ 4 + (x ^ 2 + y ^ 2 + z ^ 2) * (x * y + y * z + z * x) \u2265 4 * (x ^ 2 * y ^ 2 + y ^ 2 * z ^ 2 + z ^ 2 * x ^ 2)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1402",
+      "header": "theorem lean_workbook_plus_1402 {a b c : \u211d} (ha : 1 \u2264 a \u2227 a \u2264 2) (hb : 1 \u2264 b \u2227 b \u2264 2) (hc : 1 \u2264 c \u2227 c \u2264 2) : 2 * (a * b + b * c + c * a) \u2265 a ^ 2 + b ^ 2 + c ^ 2 + a + b + c   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d} (ha : 1 \u2264 a \u2227 a \u2264 2) (hb : 1 \u2264 b \u2227 b \u2264 2) (hc : 1 \u2264 c \u2227 c \u2264 2) : 2 * (a * b + b * c + c * a) \u2265 a ^ 2 + b ^ 2 + c ^ 2 + a + b + c"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_170",
+      "header": "theorem lean_workbook_plus_170 {a b c s : \u211d} (hs : s = (a + b + c) / 2) : (a * b + b * c + c * a) / 4 \u2265 (s - b) * (s - c) + (s - a) * (s - b) + (s - c) * (s - a)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d} (hs : s = (a + b + c) / 2) : (a * b + b * c + c * a) / 4 \u2265 (s - b) * (s - c) + (s - a) * (s - b) + (s - c) * (s - a)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1727",
+      "header": "theorem lean_workbook_plus_1727 : \u2200 x : \u211d, (x^2 / (1 + x^2)) \u2264 3 / 4   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 x : \u211d, (x^2 / (1 + x^2)) \u2264 3 / 4"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2357",
+      "header": "theorem lean_workbook_plus_2357 (a b c : \u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : (a^2 + b^2 + c^2) / (a * b + b * c + a * c) + 1 / 2 \u2265 a / (b + c) + b / (c + a) + c / (a + b)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : (a^2 + b^2 + c^2) / (a * b + b * c + a * c) + 1 / 2 \u2265 a / (b + c) + b / (c + a) + c / (a + b)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1550",
+      "header": "theorem lean_workbook_plus_1550 (x : \u211d) :  x ^ 2 * Real.sin x + x * Real.cos x + x ^ 2 + 1 / 2 > 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : x ^ 2 * Real.sin x + x * Real.cos x + x ^ 2 + 1 / 2 > 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2300",
+      "header": "theorem lean_workbook_plus_2300 (x y : \u211d) (hx : x = 20 / 100 * 23) (hy : y = 23 / 100 * 20) : x * y = 21.16   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : x = 20 / 100 * 23) (hy : y = 23 / 100 * 20) : x * y = 21.16"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1175",
+      "header": "theorem lean_workbook_plus_1175 (x y : \u211d) (h\u2081 : x^3 + x*y^2 = 40*y) (h\u2082 : y^3 + x^2*y = 10*x) : x = 2 \u2227 y = 4   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h\u2081 : x^3 + x*y^2 = 40*y) (h\u2082 : y^3 + x^2*y = 10*x) : x = 2 \u2227 y = 4"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_194",
+      "header": "theorem lean_workbook_plus_194 (x : \u211d) (hx : x > 0) (h : x * (9 - x^2) = 10) : x^3 - 9 * x + 10 = 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : x > 0) (h : x * (9 - x^2) = 10) : x^3 - 9 * x + 10 = 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_2490",
+      "header": "theorem lean_workbook_plus_2490 (p : \u2115) (hp : p.Prime) (n : \u2115) : \u2203 A : Matrix (Fin n) (Fin n) (ZMod p), A ^ (p ^ 2) = 1 \u2227 \u2200 k < p ^ 2, A ^ k \u2260 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2115) (hp : p.Prime) (n : \u2115) : \u2203 A : Matrix (Fin n) (Fin n) (ZMod p), A ^ (p ^ 2) = 1 \u2227 \u2200 k < p ^ 2, A ^ k \u2260 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3522",
+      "header": "theorem lean_workbook_plus_3522 : \u2200 a b c : \u211d, a > 0 \u2227 b > 0 \u2227 c > 0 \u2227 a^2 + b^2 + c^2 = 3 \u2192 a * b + b * c + c * a \u2264 3   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 a b c : \u211d, a > 0 \u2227 b > 0 \u2227 c > 0 \u2227 a^2 + b^2 + c^2 = 3 \u2192 a * b + b * c + c * a \u2264 3"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3110",
+      "header": "theorem lean_workbook_plus_3110 (x y : \u211d) (h1 : 0 < x \u2227 0 < y) (h2 : x^3 + y^3 = x - y) : x^2 + y^2 < 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (h1 : 0 < x \u2227 0 < y) (h2 : x^3 + y^3 = x - y) : x^2 + y^2 < 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1672",
+      "header": "theorem lean_workbook_plus_1672 (\u03b8 : \u211d) : Real.cos (Real.pi / 2 + \u03b8) = - Real.sin \u03b8   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : Real.cos (Real.pi / 2 + \u03b8) = - Real.sin \u03b8"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_910",
+      "header": "theorem lean_workbook_plus_910 {a b c : \u211d} : (1 / 2) * ((a - b) ^ 2 * (a + b - c) ^ 2 + (b - c) ^ 2 * (b + c - a) ^ 2 + (c - a) ^ 2 * (c + a - b) ^ 2) \u2265 0   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d} : (1 / 2) * ((a - b) ^ 2 * (a + b - c) ^ 2 + (b - c) ^ 2 * (b + c - a) ^ 2 + (c - a) ^ 2 * (c + a - b) ^ 2) \u2265 0"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_861",
+      "header": "theorem lean_workbook_plus_861 (x y : \u211d) (hx : 0 < x) (hy : 0 < y) : 2*x^2*y + 2*x*y^2 + x^2 + y^2 + 2*x*y + 1 - x*y \u2265 3*(2*x*y + x + y)/2   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x) (hy : 0 < y) : 2*x^2*y + 2*x*y^2 + x^2 + y^2 + 2*x*y + 1 - x*y \u2265 3*(2*x*y + x + y)/2"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1042",
+      "header": "theorem lean_workbook_plus_1042 : \u00ac\u2203 f : \u2115 \u2192 \u2115, \u2200 n, f (f n) = f (n + 1) - f n   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u00ac\u2203 f : \u2115 \u2192 \u2115, \u2200 n, f (f n) = f (n + 1) - f n"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_1824",
+      "header": "theorem lean_workbook_plus_1824 :  \u2200 x y z : \u211d, x^2 + y^2 + z^2 = 1 \u2192 (x + y + z) / (1 + y^2 * x^2) \u2265 9 / 2 * ((y * z + 1) ^ 2 * (z * x + 1) ^ 2) / ((y * z + 1) ^ 2 * (z * x + 1) ^ 2 + (z * x + 1) ^ 2 * (x * y + 1) ^ 2 + (x * y + 1) ^ 2 * (y * z + 1) ^ 2)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u2200 x y z : \u211d, x^2 + y^2 + z^2 = 1 \u2192 (x + y + z) / (1 + y^2 * x^2) \u2265 9 / 2 * ((y * z + 1) ^ 2 * (z * x + 1) ^ 2) / ((y * z + 1) ^ 2 * (z * x + 1) ^ 2 + (z * x + 1) ^ 2 * (x * y + 1) ^ 2 + (x * y + 1) ^ 2 * (y * z + 1) ^ 2)"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3423",
+      "header": "theorem lean_workbook_plus_3423 (a b : \u211d) (hab : a > 0 \u2227 b > 0) (h : a^3 + b^3 = a - b) : a^2 + b^2 < 1   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) (hab : a > 0 \u2227 b > 0) (h : a^3 + b^3 = a - b) : a^2 + b^2 < 1"
+    },
+    {
+      "source_module": "LeanWorkbook.Train",
+      "theorem_name": "lean_workbook_plus_3299",
+      "header": "theorem lean_workbook_plus_3299 (a b c k : \u211d) : (k = (c - a) / (b - a) \u2227 k = -((c - a) / (a - b))) \u2192 1 / k = -(a - b) / (c - a)   := by",
+      "open_lines": [
+        "open Real Nat BigOperators"
+      ],
+      "type_norm": "\u211d) : (k = (c - a) / (b - a) \u2227 k = -((c - a) / (a - b))) \u2192 1 / k = -(a - b) / (c - a)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_459675",
+      "header": "theorem problem_459675\n  {N G \u03b9 : Type*} [Group N] [Group G] [Fintype \u03b9]\n  (y : \u03b9 \u2192 G) (f : G \u2192* MulAut N) :\n  (\u2200 i : \u03b9, \u2200 a b : N, (f (y i)) (a * b) = (f (y i)) a * (f (y i)) b) \u2227\n  (\u2200 i j : \u03b9, (f (y i) * f (y j)) = f (y i * y j)) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*} [Group N] [Group G] [Fintype \u03b9] (y : \u03b9 \u2192 G) (f : G \u2192* MulAut N) : (\u2200 i : \u03b9, \u2200 a b : N, (f (y i)) (a * b) = (f (y i)) a * (f (y i)) b) \u2227 (\u2200 i j : \u03b9, (f (y i) * f (y j)) = f (y i * y j))"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_350318",
+      "header": "theorem problem_350318 {K : Type*} [TopologicalSpace K]\n    {\u03b2 : Type*}\n    (U : (\u03b2 \u2192 \u211d) \u2192 K \u2192 \u211d) (f : \u03b2 \u2192 \u211d)\n    (hU : Continuous (U f)) :\n    Continuous (fun t : K => |(U f) t|) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Topology"
+      ],
+      "type_norm": "Type*} [TopologicalSpace K] {\u03b2 : Type*} (U : (\u03b2 \u2192 \u211d) \u2192 K \u2192 \u211d) (f : \u03b2 \u2192 \u211d) (hU : Continuous (U f)) : Continuous (fun t : K => |(U f) t|)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_370386",
+      "header": "theorem problem_370386 : ContinuousOn (fun x : \u211d => x ^ 4) (Ici 0) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Set"
+      ],
+      "type_norm": "ContinuousOn (fun x : \u211d => x ^ 4) (Ici 0)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_572384",
+      "header": "theorem problem_572384 {\u03b1 \u03b2 \u03b3 : Type*}\n    [PseudoMetricSpace \u03b1] [PseudoMetricSpace \u03b2] [PseudoMetricSpace \u03b3]\n    {f : \u03b2 \u2192 \u03b3} {g : \u03b1 \u2192 \u03b2}\n    (hf : Isometry f) (hg : Isometry g) :\n    Isometry (f \u2218 g) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Function"
+      ],
+      "type_norm": "Type*} [PseudoMetricSpace \u03b1] [PseudoMetricSpace \u03b2] [PseudoMetricSpace \u03b3] {f : \u03b2 \u2192 \u03b3} {g : \u03b1 \u2192 \u03b2} (hf : Isometry f) (hg : Isometry g) : Isometry (f \u2218 g)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_499344",
+      "header": "theorem problem_499344 {\u03b1 : Type*} [MetricSpace \u03b1] (x y : \u03b1) : dist x y = dist y x := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*} [MetricSpace \u03b1] (x y : \u03b1) : dist x y = dist y x"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_66699",
+      "header": "theorem problem_66699 {n : \u2115} {j : \u2115} (h : j.succ < n) :\n  \u2203 \u03c3 : Equiv.Perm (Fin n), \n    \u03c3 = Equiv.swap (Fin.mk j (Nat.lt_of_succ_lt h))\n                   (Fin.mk (j + 1) h) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Equiv"
+      ],
+      "type_norm": "\u2115} {j : \u2115} (h : j.succ < n) : \u2203 \u03c3 : Equiv.Perm (Fin n), \u03c3 = Equiv.swap (Fin.mk j (Nat.lt_of_succ_lt h)) (Fin.mk (j + 1) h)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_136714",
+      "header": "theorem problem_136714 : \u00ac \u2203 x : \u211d, x = 1 + x := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u00ac \u2203 x : \u211d, x = 1 + x"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_242793",
+      "header": "theorem problem_242793 :\n    \u2200 X : Set \u2115, \u2203 Y : Set \u2115, X \u2229 Y = \u2205 \u2227 X \u222a Y = Set.univ := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Set"
+      ],
+      "type_norm": "\u2200 X : Set \u2115, \u2203 Y : Set \u2115, X \u2229 Y = \u2205 \u2227 X \u222a Y = Set.univ"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_235624",
+      "header": "theorem problem_235624 {x : \u2115 \u2192 \u211d} (h : \u2200 n, x (n + 1) \u2264 x n) (n : \u2115) :\n  0 \u2264 x n - x (n + 1) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u2115 \u2192 \u211d} (h : \u2200 n, x (n + 1) \u2264 x n) (n : \u2115) : 0 \u2264 x n - x (n + 1)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_266938",
+      "header": "theorem problem_266938 :\n    ContinuousAt (fun x : \u211d => (x - 2) / (x - 1)) (2 : \u211d) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Topology"
+      ],
+      "type_norm": "ContinuousAt (fun x : \u211d => (x - 2) / (x - 1)) (2 : \u211d)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_543533",
+      "header": "theorem problem_543533 (n : \u2115) :\n    Tendsto (fun x : \u211d => Real.exp (-x) * x ^ n) atTop (\ud835\udcdd 0) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Filter"
+      ],
+      "type_norm": "\u2115) : Tendsto (fun x : \u211d => Real.exp (-x) * x ^ n) atTop (\ud835\udcdd 0)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_39249",
+      "header": "theorem problem_39249 {p q r s : Prop} :\n  ((p \u2192 q) \u2227 (r \u2192 s)) \u2192 ((p \u2227 r) \u2192 (q \u2227 s)) \u2227 ((p \u2228 r) \u2192 (q \u2228 s)) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Prop} : ((p \u2192 q) \u2227 (r \u2192 s)) \u2192 ((p \u2227 r) \u2192 (q \u2227 s)) \u2227 ((p \u2228 r) \u2192 (q \u2228 s))"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_542892",
+      "header": "theorem problem_542892 {\u03b1 : Type*} {P : \u03b1 \u2192 Prop} {Q : \u03b1 \u2192 \u03b1 \u2192 Prop}\n  (h : \u2200 x y, P x \u2227 P y \u2192 Q x y) :\n  \u2200 y, \u2203 x, (P x \u2227 \u00ac Q x y) \u2192 \u00ac P y := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*} {P : \u03b1 \u2192 Prop} {Q : \u03b1 \u2192 \u03b1 \u2192 Prop} (h : \u2200 x y, P x \u2227 P y \u2192 Q x y) : \u2200 y, \u2203 x, (P x \u2227 \u00ac Q x y) \u2192 \u00ac P y"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_204403",
+      "header": "theorem problem_204403\n  {f g : \u211d \u2192 \u211d}\n  (hf_nonzero : \u2200 x : \u211d, f x \u2260 0)      \n  (hg_nonzero : \u2200 x : \u211d, g x \u2260 0)      \n  (h_eq : \u2200 x y : \u211d, f (x - y) = f x * g y - f y * g x) :\n  \u2200 x : \u211d, f (-x) = - f x := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u211d \u2192 \u211d} (hf_nonzero : \u2200 x : \u211d, f x \u2260 0) (hg_nonzero : \u2200 x : \u211d, g x \u2260 0) (h_eq : \u2200 x y : \u211d, f (x - y) = f x * g y - f y * g x) : \u2200 x : \u211d, f (-x) = - f x"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_441535",
+      "header": "theorem problem_441535 {V : Type*} [NormedAddCommGroup V] [InnerProductSpace \u211d V]\n    (phi s : V) (h_ortho : inner \u211d s (phi - s) = (0 : \u211d)) :\n    (\u2016phi\u2016 ^ 2 = \u2016s\u2016 ^ 2 + \u2016phi - s\u2016 ^ 2) \u2227 (\u2016phi\u2016 ^ 2 \u2265 \u2016s\u2016 ^ 2) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open scoped RealInnerProductSpace"
+      ],
+      "type_norm": "Type*} [NormedAddCommGroup V] [InnerProductSpace \u211d V] (phi s : V) (h_ortho : inner \u211d s (phi - s) = (0 : \u211d)) : (\u2016phi\u2016 ^ 2 = \u2016s\u2016 ^ 2 + \u2016phi - s\u2016 ^ 2) \u2227 (\u2016phi\u2016 ^ 2 \u2265 \u2016s\u2016 ^ 2)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_462714",
+      "header": "theorem problem_462714 (a1 a2 b1 b2 : \u211d) :\n  \u2016Complex.exp (a1 + b1 * I) - Complex.exp (a2 + b2 * I)\u2016 \u2265 Real.exp a1 - Real.exp a2 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Complex"
+      ],
+      "type_norm": "\u211d) : \u2016Complex.exp (a1 + b1 * I) - Complex.exp (a2 + b2 * I)\u2016 \u2265 Real.exp a1 - Real.exp a2"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_438091",
+      "header": "theorem problem_438091 :\n  \u2200 (a : Int) (b : Nat), b \u2260 0 \u2192\n    \u2203 n : Nat, 0 < n \u2227 \u2203 z : Int, (n : Int) * a = z * (b : Int) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u2200 (a : Int) (b : Nat), b \u2260 0 \u2192 \u2203 n : Nat, 0 < n \u2227 \u2203 z : Int, (n : Int) * a = z * (b : Int)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_47703",
+      "header": "theorem problem_47703 :\n  \u00ac (\u2200 x : \u211d, ((x - 3) * (x + 2) = 0) \u2192 (x - 3 = 0 \u2227 x + 2 = 0)) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u00ac (\u2200 x : \u211d, ((x - 3) * (x + 2) = 0) \u2192 (x - 3 = 0 \u2227 x + 2 = 0))"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_574921",
+      "header": "theorem problem_574921 {\u03b1 : Type*} {A B : Set \u03b1} (h : A \u222a B = B\u1d9c) :\n    B = \u2205 \u2227 A = Set.univ := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Set"
+      ],
+      "type_norm": "Type*} {A B : Set \u03b1} (h : A \u222a B = B\u1d9c) : B = \u2205 \u2227 A = Set.univ"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_378738",
+      "header": "theorem problem_378738 (n : \u2115) : -((-1 : \u2124) ^ n) = (-1 : \u2124) ^ (n + 1) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u2115) : -((-1 : \u2124) ^ n) = (-1 : \u2124) ^ (n + 1)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_457908",
+      "header": "theorem problem_457908 : \u2200 x : \u211d, x ^ 4 + 1 > x ^ 9 + x \u2192 x < 1 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Real"
+      ],
+      "type_norm": "\u2200 x : \u211d, x ^ 4 + 1 > x ^ 9 + x \u2192 x < 1"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_97605",
+      "header": "theorem problem_97605 {\u03b2 \u03b3 \u03b4 : Ordinal} (h : \u03b3 \u2264 \u03b4) : \u03b2 + \u03b3 \u2264 \u03b2 + \u03b4 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Ordinal} (h : \u03b3 \u2264 \u03b4) : \u03b2 + \u03b3 \u2264 \u03b2 + \u03b4"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_112286",
+      "header": "theorem problem_112286 {\u03b1 : Type*} (phi : \u03b1 \u2192 \u211d) (I : \u2124) :\n  \u2200 x : \u03b1, (\u230aphi x\u230b \u2265 I) \u2192 phi x \u2265 (I : \u211d) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*} (phi : \u03b1 \u2192 \u211d) (I : \u2124) : \u2200 x : \u03b1, (\u230aphi x\u230b \u2265 I) \u2192 phi x \u2265 (I : \u211d)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_408011",
+      "header": "theorem problem_408011 {\u03b1 : Type*} (R : Set (\u03b1 \u00d7 \u03b1)) :\n    \u2203 A : Set \u03b1, R \u2286 A \u00d7\u02e2 A := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*} (R : Set (\u03b1 \u00d7 \u03b1)) : \u2203 A : Set \u03b1, R \u2286 A \u00d7\u02e2 A"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_409693",
+      "header": "theorem problem_409693 {x y z : \u2124} (hxy : x < y) (hz : 0 < z) : x * z < y * z := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u2124} (hxy : x < y) (hz : 0 < z) : x * z < y * z"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_520740",
+      "header": "theorem problem_520740 :\n  Tendsto (fun n : \u2115 => ((3 : \u211d) ^ n) / ((7 : \u211d) ^ n)) atTop (\ud835\udcdd 0) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Filter"
+      ],
+      "type_norm": "Tendsto (fun n : \u2115 => ((3 : \u211d) ^ n) / ((7 : \u211d) ^ n)) atTop (\ud835\udcdd 0)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_320646",
+      "header": "theorem problem_320646 (a b c : \u211d)\n    (ha0 : 0 \u2264 a) (ha1 : a \u2264 1)\n    (hb0 : 0 \u2264 b) (hb1 : b \u2264 1)\n    (hc0 : 0 \u2264 c) (hc1 : c \u2264 1) :\n    min a b \u2264 c * a + (1 - c) * b := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u211d) (ha0 : 0 \u2264 a) (ha1 : a \u2264 1) (hb0 : 0 \u2264 b) (hb1 : b \u2264 1) (hc0 : 0 \u2264 c) (hc1 : c \u2264 1) : min a b \u2264 c * a + (1 - c) * b"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_364452",
+      "header": "theorem problem_364452 (P Q R : Prop) :\n    ((P \u2227 Q) \u2192 \u00ac R) \u2194 \u00ac (P \u2227 Q \u2227 R) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Prop) : ((P \u2227 Q) \u2192 \u00ac R) \u2194 \u00ac (P \u2227 Q \u2227 R)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_257354",
+      "header": "theorem problem_257354 (m n p : Nat) : n \u2264 m \u2194 n + p \u2264 m + p := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Nat) : n \u2264 m \u2194 n + p \u2264 m + p"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_319324",
+      "header": "theorem problem_319324 : \u2203 (A B C : Set \u2115), A \u222a B = A \u222a C \u2227 B \u2260 C := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Set"
+      ],
+      "type_norm": "\u2203 (A B C : Set \u2115), A \u222a B = A \u222a C \u2227 B \u2260 C"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_196709",
+      "header": "theorem problem_196709 {\u03b1 : Type*} (P : \u03b1 \u2192 Prop) :\n  (\u2203 x, P x \u2227 \u2200 y, (P y \u2192 y = x)) \u2194 (\u2203 x, \u2200 y, (P x \u2227 (P y \u2192 y = x))) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*} (P : \u03b1 \u2192 Prop) : (\u2203 x, P x \u2227 \u2200 y, (P y \u2192 y = x)) \u2194 (\u2203 x, \u2200 y, (P x \u2227 (P y \u2192 y = x)))"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_354744",
+      "header": "theorem problem_354744\n  (h : \u2200 n : Nat,\n        (\u2203 k : Nat, n = 2 * k + 1) \u2192 \u2203 k l : Nat, n = k ^ 2 - l ^ 2)\n  (m : Nat) :\n  (\u2203 k : Nat, m = 2 * k + 1) \u2192 \u2203 k l : Nat, m = k ^ 2 - l ^ 2 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u2200 n : Nat, (\u2203 k : Nat, n = 2 * k + 1) \u2192 \u2203 k l : Nat, n = k ^ 2 - l ^ 2) (m : Nat) : (\u2203 k : Nat, m = 2 * k + 1) \u2192 \u2203 k l : Nat, m = k ^ 2 - l ^ 2"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_225832",
+      "header": "theorem problem_225832 :\n  \u2203 (f : \u2115 \u2192 \u2124 \u00d7 \u2124 \u00d7 \u2124),\n    (\u2200 n, (f n).1 ^ 2 = 1 + (f n).2.1 ^ 2 + (f n).2.2 ^ 2) \u2227\n    Function.Injective f := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u2203 (f : \u2115 \u2192 \u2124 \u00d7 \u2124 \u00d7 \u2124), (\u2200 n, (f n).1 ^ 2 = 1 + (f n).2.1 ^ 2 + (f n).2.2 ^ 2) \u2227 Function.Injective f"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_36947",
+      "header": "theorem problem_36947 {\u03b1 : Type*} [TopologicalSpace \u03b1] (A : Set \u03b1) :\n  closure A \\ A \u2286 frontier A := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Set"
+      ],
+      "type_norm": "Type*} [TopologicalSpace \u03b1] (A : Set \u03b1) : closure A \\ A \u2286 frontier A"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_92415",
+      "header": "theorem problem_92415 (a b : \u2124) :\n    ((a : \u2102) + (b : \u2102) * I) ^ 2\n      - ((2 : \u2102) * (a : \u2102)) * ((a : \u2102) + (b : \u2102) * I)\n      + ((a ^ 2 + b ^ 2 : \u2124) : \u2102) = 0 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Complex"
+      ],
+      "type_norm": "\u2124) : ((a : \u2102) + (b : \u2102) * I) ^ 2 - ((2 : \u2102) * (a : \u2102)) * ((a : \u2102) + (b : \u2102) * I) + ((a ^ 2 + b ^ 2 : \u2124) : \u2102) = 0"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_474881",
+      "header": "theorem problem_474881 {f g : \u211d \u00d7 \u211d \u2192 \u211d} {R : Set (\u211d \u00d7 \u211d)}\n  (hR_closed : IsClosed R)               \n  (hf : IntegrableOn f R volume)\n  (hg : IntegrableOn g R volume)\n  (hfg : \u2200 x \u2208 R, f x \u2265 g x) :\n  (\u222b x in R, f x \u2202volume) \u2265 (\u222b x in R, g x \u2202volume) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open MeasureTheory"
+      ],
+      "type_norm": "\u211d \u00d7 \u211d \u2192 \u211d} {R : Set (\u211d \u00d7 \u211d)} (hR_closed : IsClosed R) (hf : IntegrableOn f R volume) (hg : IntegrableOn g R volume) (hfg : \u2200 x \u2208 R, f x \u2265 g x) : (\u222b x in R, f x \u2202volume) \u2265 (\u222b x in R, g x \u2202volume)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_328709",
+      "header": "theorem problem_328709 {A B C : Prop} (hAB : A \u2228 B) (hNotAorC : \u00ac A \u2228 C) : B \u2228 C := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Prop} (hAB : A \u2228 B) (hNotAorC : \u00ac A \u2228 C) : B \u2228 C"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_430229",
+      "header": "theorem problem_430229 (z1 z2 z3 : \u2102) (hz3 : z3 ^ 2 = z1 / z2) :\n  \u2016z3\u2016 = Real.sqrt (\u2016z1\u2016 / \u2016z2\u2016) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Complex"
+      ],
+      "type_norm": "\u2102) (hz3 : z3 ^ 2 = z1 / z2) : \u2016z3\u2016 = Real.sqrt (\u2016z1\u2016 / \u2016z2\u2016)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_136203",
+      "header": "theorem problem_136203 {a : \u2124} (h : (2 : \u2124) \u2223 a ^ 3) : (2 : \u2124) \u2223 a := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u2124} (h : (2 : \u2124) \u2223 a ^ 3) : (2 : \u2124) \u2223 a"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_422577",
+      "header": "theorem problem_422577 {\u03b1 : Type*} (A B : Set \u03b1) : A = (A \\ B) \u222a (A \u2229 B) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Set"
+      ],
+      "type_norm": "Type*} (A B : Set \u03b1) : A = (A \\ B) \u222a (A \u2229 B)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_102083",
+      "header": "theorem problem_102083 {\u03b1 : Type*} : \u2203 s : Set \u03b1, \u2200 x, x \u2209 s := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*} : \u2203 s : Set \u03b1, \u2200 x, x \u2209 s"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_502245",
+      "header": "theorem problem_502245 {X : Type*} [TopologicalSpace X] {F G : Set X}\n  (hG_sub_F : G \u2286 F) (hG_closed : IsClosed G) :\n  \u2203 U : Set X, IsClosed U \u2227 G = U \u2229 F := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Set"
+      ],
+      "type_norm": "Type*} [TopologicalSpace X] {F G : Set X} (hG_sub_F : G \u2286 F) (hG_closed : IsClosed G) : \u2203 U : Set X, IsClosed U \u2227 G = U \u2229 F"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_496563",
+      "header": "theorem problem_496563 {a : \u211d} (ha : a > 0) : (a + 4) ^ 2 > a ^ 2 + 16 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u211d} (ha : a > 0) : (a + 4) ^ 2 > a ^ 2 + 16"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_149465",
+      "header": "theorem problem_149465 :\n  \u2200 {m n : \u2115}, 0 < m \u2192 0 < n \u2192 \u00ac (4 \u2223 m * n) \u2192 (\u00ac (2 \u2223 m) \u2228 \u00ac (2 \u2223 n)) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u2200 {m n : \u2115}, 0 < m \u2192 0 < n \u2192 \u00ac (4 \u2223 m * n) \u2192 (\u00ac (2 \u2223 m) \u2228 \u00ac (2 \u2223 n))"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_345239",
+      "header": "theorem problem_345239 {a b c : Prop} (h\u2081 : b \u2192 a) (h\u2082 : \u00ac c \u2192 \u00ac a) : \u00ac (b \u2227 \u00ac c) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Prop} (h\u2081 : b \u2192 a) (h\u2082 : \u00ac c \u2192 \u00ac a) : \u00ac (b \u2227 \u00ac c)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_158502",
+      "header": "theorem problem_158502 : Irrational (2 * Real.sqrt 5) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Real"
+      ],
+      "type_norm": "Irrational (2 * Real.sqrt 5)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_240519",
+      "header": "theorem problem_240519 {\u03b1 : Type*} (R S T : Set \u03b1) :\n  (R \\ S) \\ T \u2286 R \\ (S \\ T) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Set"
+      ],
+      "type_norm": "Type*} (R S T : Set \u03b1) : (R \\ S) \\ T \u2286 R \\ (S \\ T)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_525518",
+      "header": "theorem problem_525518 {\u03b1 : Type*} [MetricSpace \u03b1] (f g : \u03b1) : dist f g = dist g f := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*} [MetricSpace \u03b1] (f g : \u03b1) : dist f g = dist g f"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_474670",
+      "header": "theorem problem_474670 {X : Type*} {A : Set X} {f : X \u2192 X} :\n  (f '' A \u2286 A \u2227 f \u207b\u00b9' A \u2286 A) \u2192 f \u207b\u00b9' A = A := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Set"
+      ],
+      "type_norm": "Type*} {A : Set X} {f : X \u2192 X} : (f '' A \u2286 A \u2227 f \u207b\u00b9' A \u2286 A) \u2192 f \u207b\u00b9' A = A"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_36046",
+      "header": "theorem problem_36046 {X Y : Type*} [AddCommGroup X] [AddCommGroup Y] :\n  Nonempty (X \u2297[\u2124] Y \u2243\u2097[\u2124] Y \u2297[\u2124] X) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open TensorProduct"
+      ],
+      "type_norm": "Type*} [AddCommGroup X] [AddCommGroup Y] : Nonempty (X \u2297[\u2124] Y \u2243\u2097[\u2124] Y \u2297[\u2124] X)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_174486",
+      "header": "theorem problem_174486 (H G : Prop) : ((H \u2192 H) \u2192 G) \u2192 G := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Prop) : ((H \u2192 H) \u2192 G) \u2192 G"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_165377",
+      "header": "theorem problem_165377 {\u03b1 : Type*} (P : \u03b1 \u2192 Prop) :\n  \u2200 x y, ((x = y) \u2227 P x) \u2192 P y := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*} (P : \u03b1 \u2192 Prop) : \u2200 x y, ((x = y) \u2227 P x) \u2192 P y"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_406149",
+      "header": "theorem problem_406149 :\n  \u2203 f : \u2124 \u2192 \u2124 \u00d7 \u2124,\n    Function.Injective f \u2227\n    \u2200 a : \u2124, (f a).1 + (f a).2 = ((f a).1 - (f a).2) ^ 2 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u2203 f : \u2124 \u2192 \u2124 \u00d7 \u2124, Function.Injective f \u2227 \u2200 a : \u2124, (f a).1 + (f a).2 = ((f a).1 - (f a).2) ^ 2"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_566526",
+      "header": "theorem problem_566526 {A a t T : \u211d}\n  (hA : A \u2260 a) (ha : a \u2260 0) (hT : T = (1 / a)) :\n  A * Real.exp (a * t) = A * Real.exp (t / T) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u211d} (hA : A \u2260 a) (ha : a \u2260 0) (hT : T = (1 / a)) : A * Real.exp (a * t) = A * Real.exp (t / T)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_94380",
+      "header": "theorem problem_94380 (P Q R S : Prop) :\n  ((P \u2192 (Q \u2227 R)) \u2227 (Q \u2192 \u00ac P) \u2227 (S \u2192 \u00ac R) \u2227 P) \u2192 (P \u2192 \u00ac S) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Prop) : ((P \u2192 (Q \u2227 R)) \u2227 (Q \u2192 \u00ac P) \u2227 (S \u2192 \u00ac R) \u2227 P) \u2192 (P \u2192 \u00ac S)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_181548",
+      "header": "theorem problem_181548 : \u2200 x : \u211d, x > 0 \u2192 1 + 2 * Real.log x \u2264 x ^ 2 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u2200 x : \u211d, x > 0 \u2192 1 + 2 * Real.log x \u2264 x ^ 2"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_484588",
+      "header": "theorem problem_484588 {\u03b1 : Type*} {A B : Set \u03b1}\n  (hAB : A \u2286 B) (f : Subtype A \u2192 Subtype B) (hf : Function.Bijective f) :\n  \u2203 e : Subtype A \u2243 Subtype B, True := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*} {A B : Set \u03b1} (hAB : A \u2286 B) (f : Subtype A \u2192 Subtype B) (hf : Function.Bijective f) : \u2203 e : Subtype A \u2243 Subtype B, True"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_114473",
+      "header": "theorem problem_114473 {n : \u2115} {K : Set (Fin n \u2192 \u211d)} {a : Fin n \u2192 \u211d}\n  (hK : Convex \u211d K) (ha : a \u2209 K) :\n  \u2203 f : (Fin n \u2192 \u211d) \u2192\u2097[\u211d] \u211d, \u2200 x \u2208 K, f a \u2265 f x := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Set"
+      ],
+      "type_norm": "\u2115} {K : Set (Fin n \u2192 \u211d)} {a : Fin n \u2192 \u211d} (hK : Convex \u211d K) (ha : a \u2209 K) : \u2203 f : (Fin n \u2192 \u211d) \u2192\u2097[\u211d] \u211d, \u2200 x \u2208 K, f a \u2265 f x"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_168911",
+      "header": "theorem problem_168911 {\u03b1 : Type*} : \u00ac \u2203 x : \u03b1, x \u2208 (\u2205 : Set \u03b1) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*} : \u00ac \u2203 x : \u03b1, x \u2208 (\u2205 : Set \u03b1)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_337440",
+      "header": "theorem problem_337440 {F : Type*} [Field F] {V : Type*} [AddCommGroup V] [Module F V]\n  (a : F) (x y : V) : a \u2022 (x - y) = a \u2022 x - a \u2022 y := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*} [Field F] {V : Type*} [AddCommGroup V] [Module F V] (a : F) (x y : V) : a \u2022 (x - y) = a \u2022 x - a \u2022 y"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_538119",
+      "header": "theorem problem_538119 {X : Type*} [MetricSpace X] (A : Set X) :\n  frontier A = closure A \\ interior A := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Set"
+      ],
+      "type_norm": "Type*} [MetricSpace X] (A : Set X) : frontier A = closure A \\ interior A"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_328901",
+      "header": "theorem problem_328901 {\u03b1 : Type*} [DivisionRing \u03b1] (a x : \u03b1) (h : x \u2260 a) :\n  (a - x) / (x - a) = -1 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*} [DivisionRing \u03b1] (a x : \u03b1) (h : x \u2260 a) : (a - x) / (x - a) = -1"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_478141",
+      "header": "theorem problem_478141 {a : \u2115 \u2192 \u2115 \u2192 \u211d} (n : \u2115) :\n  Measurable (fun i : \u2115 => (Finset.range (n + 1)).sum (fun j => a i j)) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open MeasureTheory"
+      ],
+      "type_norm": "\u2115 \u2192 \u2115 \u2192 \u211d} (n : \u2115) : Measurable (fun i : \u2115 => (Finset.range (n + 1)).sum (fun j => a i j))"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_484578",
+      "header": "theorem problem_484578 {\u03b1 : Type*} [Field \u03b1] : (1 : \u03b1) - 1 = (0 : \u03b1) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*} [Field \u03b1] : (1 : \u03b1) - 1 = (0 : \u03b1)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_27977",
+      "header": "theorem problem_27977 {\ud835\udd5c : Type*} [NontriviallyNormedField \ud835\udd5c]\n  {E F G : Type*}\n  [NormedAddCommGroup E] [NormedSpace \ud835\udd5c E]\n  [NormedAddCommGroup F] [NormedSpace \ud835\udd5c F]\n  [NormedAddCommGroup G] [NormedSpace \ud835\udd5c G]\n  (T : E \u2192L[\ud835\udd5c] F) (S : F \u2192L[\ud835\udd5c] G) :\n  \u2203 L : E \u2192L[\ud835\udd5c] G, L = S.comp T := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open ContinuousLinearMap"
+      ],
+      "type_norm": "Type*} [NontriviallyNormedField \ud835\udd5c] {E F G : Type*} [NormedAddCommGroup E] [NormedSpace \ud835\udd5c E] [NormedAddCommGroup F] [NormedSpace \ud835\udd5c F] [NormedAddCommGroup G] [NormedSpace \ud835\udd5c G] (T : E \u2192L[\ud835\udd5c] F) (S : F \u2192L[\ud835\udd5c] G) : \u2203 L : E \u2192L[\ud835\udd5c] G, L = S.comp T"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_518547",
+      "header": "theorem problem_518547 {\u03b1 : Type*} (A B : Set \u03b1) : A \u222a (A \u2229 B) = A := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Set"
+      ],
+      "type_norm": "Type*} (A B : Set \u03b1) : A \u222a (A \u2229 B) = A"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_43069",
+      "header": "theorem problem_43069 (r s : \u211a) : \u2203 t : \u211a, t = (r + s) / 2 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u211a) : \u2203 t : \u211a, t = (r + s) / 2"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_481391",
+      "header": "theorem problem_481391 {m n p q : \u2124}\n  (hm_pos : 0 < m) (hmn : m < n) (hp_pos : 0 < p) (hpq : p < q) :\n  m * p < n * q := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u2124} (hm_pos : 0 < m) (hmn : m < n) (hp_pos : 0 < p) (hpq : p < q) : m * p < n * q"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_50804",
+      "header": "theorem problem_50804 {s r : \u211a} (h : \u2200 \u03b5 : \u211a, 0 < \u03b5 \u2192 |s - r| < \u03b5) : s = r := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u211a} (h : \u2200 \u03b5 : \u211a, 0 < \u03b5 \u2192 |s - r| < \u03b5) : s = r"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_40974",
+      "header": "theorem problem_40974 :\n  \u2200 (n : \u2115) (g : Equiv.Perm (Fin n)), g ^ orderOf g = (1 : Equiv.Perm (Fin n)) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u2200 (n : \u2115) (g : Equiv.Perm (Fin n)), g ^ orderOf g = (1 : Equiv.Perm (Fin n))"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_364743",
+      "header": "theorem problem_364743 : IsOpen (Set.Ioo (0 : \u211d) 1) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "IsOpen (Set.Ioo (0 : \u211d) 1)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_386478",
+      "header": "theorem problem_386478 {\u03b1 : Type*} (A B C : Set \u03b1) :\n    A \u2229 (B \\ C) \u2286 A \\ (B \u2229 C) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Set"
+      ],
+      "type_norm": "Type*} (A B C : Set \u03b1) : A \u2229 (B \\ C) \u2286 A \\ (B \u2229 C)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_139963",
+      "header": "theorem problem_139963 {\u03b1 : Sort*} (phi : \u03b1 \u2192 Prop) :\n    (\u2203 x, phi x) \u2194 \u00ac \u2200 x, \u00ac phi x := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Sort*} (phi : \u03b1 \u2192 Prop) : (\u2203 x, phi x) \u2194 \u00ac \u2200 x, \u00ac phi x"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_59764",
+      "header": "theorem problem_59764 {x : \u211d} (hx : 0 < x) :\n    (1 / 2 : \u211d) * Real.log x = Real.log (Real.sqrt x) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u211d} (hx : 0 < x) : (1 / 2 : \u211d) * Real.log x = Real.log (Real.sqrt x)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_175520",
+      "header": "theorem problem_175520 (p q : Prop) : (p \u2227 q) \u2192 (p \u2192 q) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Prop) : (p \u2227 q) \u2192 (p \u2192 q)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_402795",
+      "header": "theorem problem_402795 {\u03b1 : Type*} [LinearOrder \u03b1] :\n  ((\u2200 a b : \u03b1, \u2203 c : \u03b1, a < b \u2192 a < c \u2227 c < b) \u2194\n   (\u2200 a b : \u03b1, \u2203 c : \u03b1, a \u2265 b \u2228 (a < c \u2227 c < b))) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*} [LinearOrder \u03b1] : ((\u2200 a b : \u03b1, \u2203 c : \u03b1, a < b \u2192 a < c \u2227 c < b) \u2194 (\u2200 a b : \u03b1, \u2203 c : \u03b1, a \u2265 b \u2228 (a < c \u2227 c < b)))"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_209578",
+      "header": "theorem problem_209578 {x : \u2115 \u2192 EReal} (hx : Monotone x) :\n  Tendsto x atTop (\ud835\udcdd (\u2a06 n, x n)) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Filter"
+      ],
+      "type_norm": "\u2115 \u2192 EReal} (hx : Monotone x) : Tendsto x atTop (\ud835\udcdd (\u2a06 n, x n))"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_310990",
+      "header": "theorem problem_310990 {\u03b1 : Type*} {A B : Set \u03b1} : A \u2229 B\u1d9c \u2286 (A \u2229 B)\u1d9c := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Set"
+      ],
+      "type_norm": "Type*} {A B : Set \u03b1} : A \u2229 B\u1d9c \u2286 (A \u2229 B)\u1d9c"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_438128",
+      "header": "theorem problem_438128 {I : Type*} [Add I] (a\u2081 a\u2082 b\u2081 b\u2082 : I) :\n  \u2203 c\u2081 c\u2082 : I, (a\u2081, a\u2082) + (b\u2081, b\u2082) = (c\u2081, c\u2082) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*} [Add I] (a\u2081 a\u2082 b\u2081 b\u2082 : I) : \u2203 c\u2081 c\u2082 : I, (a\u2081, a\u2082) + (b\u2081, b\u2082) = (c\u2081, c\u2082)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_169014",
+      "header": "theorem problem_169014 (n m k : \u2115) (hkmul : k \u2223 n * m) (hcop : Nat.Coprime n k) :\n    k \u2223 m := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Nat"
+      ],
+      "type_norm": "\u2115) (hkmul : k \u2223 n * m) (hcop : Nat.Coprime n k) : k \u2223 m"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_283956",
+      "header": "theorem problem_283956\n  {\u03b1 : Type*} [TopologicalSpace \u03b1]\n  {T : \u03b1 \u2192 \u211d} (hT : Continuous T)\n  {f : \u2115 \u2192 \u03b1} {g : \u03b1}\n  (h : Tendsto f atTop (\ud835\udcdd g)) :\n  Tendsto (fun n => T (f n)) atTop (\ud835\udcdd (T g)) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Filter"
+      ],
+      "type_norm": "Type*} [TopologicalSpace \u03b1] {T : \u03b1 \u2192 \u211d} (hT : Continuous T) {f : \u2115 \u2192 \u03b1} {g : \u03b1} (h : Tendsto f atTop (\ud835\udcdd g)) : Tendsto (fun n => T (f n)) atTop (\ud835\udcdd (T g))"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_31498",
+      "header": "theorem problem_31498 : \u2200 (p q : Prop), ((\u00ac p \u2227 (p \u2228 q)) \u2192 q) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u2200 (p q : Prop), ((\u00ac p \u2227 (p \u2228 q)) \u2192 q)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_232423",
+      "header": "theorem problem_232423 {x : \u211d} (hx : Irrational x) {a b : \u2124}\n  (ha : (a : \u211d) < x) (hb : x < (b : \u211d)) :\n  \u2203 (m n : \u2124), n = m + 1 \u2227 (m : \u211d) < x \u2227 x < (n : \u211d) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u211d} (hx : Irrational x) {a b : \u2124} (ha : (a : \u211d) < x) (hb : x < (b : \u211d)) : \u2203 (m n : \u2124), n = m + 1 \u2227 (m : \u211d) < x \u2227 x < (n : \u211d)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_376721",
+      "header": "theorem problem_376721 (z : \u2102) :\n    Summable (fun k : \u2115 => (z ^ k) / (Nat.factorial k)) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Complex"
+      ],
+      "type_norm": "\u2102) : Summable (fun k : \u2115 => (z ^ k) / (Nat.factorial k))"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_350485",
+      "header": "theorem problem_350485 {P Q R S : Prop}\n    (h\u2081 : P \u2228 (Q \u2227 R))\n    (h\u2082 : (\u00ac Q \u2228 \u00ac R) \u2228 S) : P \u2228 S := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Prop} (h\u2081 : P \u2228 (Q \u2227 R)) (h\u2082 : (\u00ac Q \u2228 \u00ac R) \u2228 S) : P \u2228 S"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_341576",
+      "header": "theorem problem_341576 (x z : \u211d) : \u2016x\u2016 * \u2016z\u2016 = \u2016x * z\u2016 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u211d) : \u2016x\u2016 * \u2016z\u2016 = \u2016x * z\u2016"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_12074",
+      "header": "theorem problem_12074 {\u03b1 : Type*} (f : \u03b1 \u2192 \u2102) (x : \u03b1) :\n  star (star (f x)) = f x := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*} (f : \u03b1 \u2192 \u2102) (x : \u03b1) : star (star (f x)) = f x"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_399012",
+      "header": "theorem problem_399012 {x y : \u211d} (h : \u2200 c > (0 : \u211d), x \u2264 y + c) : x \u2264 y := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u211d} (h : \u2200 c > (0 : \u211d), x \u2264 y + c) : x \u2264 y"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_167316",
+      "header": "theorem problem_167316 (x : \u211d) (n : \u2115) :\n  ((|x - 1|) ^ 3) ^ n = |x - 1| ^ (3 * n) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u211d) (n : \u2115) : ((|x - 1|) ^ 3) ^ n = |x - 1| ^ (3 * n)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_259262",
+      "header": "theorem problem_259262\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace \u211d E]\n    {F : Type*} [NormedAddCommGroup F] [NormedSpace \u211d F]\n    (f : E \u2192 F) (x : E) (a b : E)\n    (hf : DifferentiableAt \u211d f x) :\n    (fderiv \u211d f x) (a + b) = (fderiv \u211d f x) a + (fderiv \u211d f x) b := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*} [NormedAddCommGroup E] [NormedSpace \u211d E] {F : Type*} [NormedAddCommGroup F] [NormedSpace \u211d F] (f : E \u2192 F) (x : E) (a b : E) (hf : DifferentiableAt \u211d f x) : (fderiv \u211d f x) (a + b) = (fderiv \u211d f x) a + (fderiv \u211d f x) b"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_277771",
+      "header": "theorem problem_277771 : Complex.arg (-2 : \u2102) = Real.pi := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Complex"
+      ],
+      "type_norm": "Complex.arg (-2 : \u2102) = Real.pi"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_541769",
+      "header": "theorem problem_541769 {a b : \u211d} (hab : a \u2264 b) {f : \u211d \u2192 \u211d}\n    (hf : ContinuousOn f {x | a \u2264 x \u2227 x \u2264 b}) :\n    \u2203 F : \u211d \u2192 \u211d, \u2200 x, a \u2264 x \u2192 x \u2264 b \u2192 F x = \u222b t in a..x, f t := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open scoped Interval"
+      ],
+      "type_norm": "\u211d} (hab : a \u2264 b) {f : \u211d \u2192 \u211d} (hf : ContinuousOn f {x | a \u2264 x \u2227 x \u2264 b}) : \u2203 F : \u211d \u2192 \u211d, \u2200 x, a \u2264 x \u2192 x \u2264 b \u2192 F x = \u222b t in a..x, f t"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_72010",
+      "header": "theorem problem_72010 :\n  \u2200 \u03b5 > (0 : \u211d), \u2203 N : \u2115, \u2200 n \u2265 N, \u2200 x, 0 \u2264 x \u2192 x \u2264 2 \u2192 |x / (n : \u211d)| < \u03b5 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Set"
+      ],
+      "type_norm": "\u2200 \u03b5 > (0 : \u211d), \u2203 N : \u2115, \u2200 n \u2265 N, \u2200 x, 0 \u2264 x \u2192 x \u2264 2 \u2192 |x / (n : \u211d)| < \u03b5"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_239464",
+      "header": "theorem problem_239464 :\n  \u00ac \u2203 z : \u2102, (\u2016z\u2016 : \u2102) - z = I := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Complex"
+      ],
+      "type_norm": "\u00ac \u2203 z : \u2102, (\u2016z\u2016 : \u2102) - z = I"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_406806",
+      "header": "theorem problem_406806 :\n  \u2200 v : \u211d \u00d7 \u211d, \u2203 a b : \u211d, a \u2022 (1, 2) + b \u2022 (0, 3) = v := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u2200 v : \u211d \u00d7 \u211d, \u2203 a b : \u211d, a \u2022 (1, 2) + b \u2022 (0, 3) = v"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_433105",
+      "header": "theorem problem_433105 {\u03b1 : Type*} [MetricSpace \u03b1] [Subsingleton \u03b1]\n    (f : \u03b1 \u2192 \u03b1) (hf : Isometry f) : f = id := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*} [MetricSpace \u03b1] [Subsingleton \u03b1] (f : \u03b1 \u2192 \u03b1) (hf : Isometry f) : f = id"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_287159",
+      "header": "theorem problem_287159 (v : Fin 3 \u2192 \u211d) (hz : v 2 = 0) :\n  dotProduct v (![0, 0, (1 : \u211d)] : Fin 3 \u2192 \u211d) = 0 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open scoped BigOperators",
+        "open Matrix"
+      ],
+      "type_norm": "Fin 3 \u2192 \u211d) (hz : v 2 = 0) : dotProduct v (![0, 0, (1 : \u211d)] : Fin 3 \u2192 \u211d) = 0"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_456805",
+      "header": "theorem problem_456805 {\u03b1 : Sort*} (P : \u03b1 \u2192 Prop) :\n  (\u2203 x, P x) \u2194 (\u2203 z, P z) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Sort*} (P : \u03b1 \u2192 Prop) : (\u2203 x, P x) \u2194 (\u2203 z, P z)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_568902",
+      "header": "theorem problem_568902 {a b : \u2115 \u2192 \u211d}\n  (h_abs : \u2200 i, |a i| \u2264 b i)\n  (hb : Summable b) : Summable a := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Real"
+      ],
+      "type_norm": "\u2115 \u2192 \u211d} (h_abs : \u2200 i, |a i| \u2264 b i) (hb : Summable b) : Summable a"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_521031",
+      "header": "theorem problem_521031 : Continuous (fun x : \u211d => x ^ 2 + 1) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Continuous (fun x : \u211d => x ^ 2 + 1)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_470721",
+      "header": "theorem problem_470721 {S : Set \u2102} {f : \u2102 \u2192 \u2102} {z w : \u2102}\n  (hz : z \u2208 S) (hw : w \u2260 0) (h : \u2016f z - w\u2016 < \u2016w\u2016 / 2) :\n  \u2016f z\u2016 > \u2016w\u2016 / 2 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Complex"
+      ],
+      "type_norm": "Set \u2102} {f : \u2102 \u2192 \u2102} {z w : \u2102} (hz : z \u2208 S) (hw : w \u2260 0) (h : \u2016f z - w\u2016 < \u2016w\u2016 / 2) : \u2016f z\u2016 > \u2016w\u2016 / 2"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_145387",
+      "header": "theorem problem_145387 :\n  \u2200 n m p : \u2115, n \u2264 m \u2192 m \u2264 p \u2192 n \u2264 p := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u2200 n m p : \u2115, n \u2264 m \u2192 m \u2264 p \u2192 n \u2264 p"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_62104",
+      "header": "theorem problem_62104 :\n  \u2203 (B : Set \u211d), IsClosed B \u2227 \u2203 x \u2208 B, x \u2209 closure (B \\ {x}) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Set",
+        "open Topology"
+      ],
+      "type_norm": "\u2203 (B : Set \u211d), IsClosed B \u2227 \u2203 x \u2208 B, x \u2209 closure (B \\ {x})"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_196418",
+      "header": "theorem problem_196418 (a : \u2115) (ha_pos : 0 < a) (ha_lt : a < 105)\n    (hdiv : 2014 \u2223 a ^ 2 - 1) : a = 1 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u2115) (ha_pos : 0 < a) (ha_lt : a < 105) (hdiv : 2014 \u2223 a ^ 2 - 1) : a = 1"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_263449",
+      "header": "theorem problem_263449 {n : \u2115} (A : Matrix (Fin n) (Fin n) \u211d) (q : \u211d) :\n  det (q \u2022 A) = q ^ n * det A := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Matrix"
+      ],
+      "type_norm": "\u2115} (A : Matrix (Fin n) (Fin n) \u211d) (q : \u211d) : det (q \u2022 A) = q ^ n * det A"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_427837",
+      "header": "theorem problem_427837 {\u03b1 : Type*} [DecidableEq \u03b1] {x y : \u03b1}\n    {A : Set (Set (Set \u03b1))} :\n    ({{x}, {x, y}} : Set (Set \u03b1)) \u2208 A \u2192 {x, y} \u2208 \u22c3\u2080 A := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Set"
+      ],
+      "type_norm": "Type*} [DecidableEq \u03b1] {x y : \u03b1} {A : Set (Set (Set \u03b1))} : ({{x}, {x, y}} : Set (Set \u03b1)) \u2208 A \u2192 {x, y} \u2208 \u22c3\u2080 A"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_562774",
+      "header": "theorem problem_562774 {a b : \u2115 \u2192 \u211d}\n  (ha_nonneg : \u2200 n, 0 \u2264 a n) (hb_nonneg : \u2200 n, 0 \u2264 b n) :\n  ((\u2200 n, a n \u2264 b n) \u2192 Summable b \u2192 Summable a) \u2227\n  ((\u2200 n, b n \u2264 a n) \u2192 \u00ac Summable b \u2192 \u00ac Summable a) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Filter"
+      ],
+      "type_norm": "\u2115 \u2192 \u211d} (ha_nonneg : \u2200 n, 0 \u2264 a n) (hb_nonneg : \u2200 n, 0 \u2264 b n) : ((\u2200 n, a n \u2264 b n) \u2192 Summable b \u2192 Summable a) \u2227 ((\u2200 n, b n \u2264 a n) \u2192 \u00ac Summable b \u2192 \u00ac Summable a)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_136930",
+      "header": "theorem problem_136930 {k T V : \u211d} (hV : V \u2260 0) :\n  V * (deriv (fun x : \u211d => k * T / x) V) = -(k * T / V) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Real"
+      ],
+      "type_norm": "\u211d} (hV : V \u2260 0) : V * (deriv (fun x : \u211d => k * T / x) V) = -(k * T / V)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_26311",
+      "header": "theorem problem_26311 (z : \u2102) (hz : z \u2260 0) : z * z\u207b\u00b9 = (1 : \u2102) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Complex"
+      ],
+      "type_norm": "\u2102) (hz : z \u2260 0) : z * z\u207b\u00b9 = (1 : \u2102)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_160109",
+      "header": "theorem problem_160109 {n : \u2115} (c : \u211d) (A : Matrix (Fin n) (Fin n) \u211d)\n    (hA : Matrix.IsUpperTriangular A) : Matrix.IsUpperTriangular (c \u2022 A) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Matrix"
+      ],
+      "type_norm": "\u2115} (c : \u211d) (A : Matrix (Fin n) (Fin n) \u211d) (hA : Matrix.IsUpperTriangular A) : Matrix.IsUpperTriangular (c \u2022 A)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_313764",
+      "header": "theorem problem_313764 {p q : Nat}\n  (h\u2081 : p \u2223 q ^ 2)        \n  (h\u2082 : Nat.gcd p q = 1)  \n  : p \u2223 q := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Nat} (h\u2081 : p \u2223 q ^ 2) (h\u2082 : Nat.gcd p q = 1) : p \u2223 q"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_378471",
+      "header": "theorem problem_378471 (Log : \u2102 \u2192 \u2102)\n  (hLog : \u2200 {z : \u2102}, z \u2260 0 \u2192 Complex.exp (Log z) = z) :\n  \u2200 (a b : \u2102) {z : \u2102}, z \u2260 0 \u2192\n    Complex.exp (a * Log z) * Complex.exp (b * Log z) =\n      Complex.exp ((a + b) * Log z) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Complex"
+      ],
+      "type_norm": "\u2102 \u2192 \u2102) (hLog : \u2200 {z : \u2102}, z \u2260 0 \u2192 Complex.exp (Log z) = z) : \u2200 (a b : \u2102) {z : \u2102}, z \u2260 0 \u2192 Complex.exp (a * Log z) * Complex.exp (b * Log z) = Complex.exp ((a + b) * Log z)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_53828",
+      "header": "theorem problem_53828 (x y z : Int) (hz : z > 0) : (x \u2264 y \u2194 x * z \u2264 y * z) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Int) (hz : z > 0) : (x \u2264 y \u2194 x * z \u2264 y * z)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_173094",
+      "header": "theorem problem_173094 {G : Type*}\n  [AddCommGroup G] [Module \u211a G] [FiniteDimensional \u211a G] :\n  \u2203 n : \u2115, Nonempty (G \u2243\u2097[\u211a] (Fin n \u2192 \u211a)) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Classical"
+      ],
+      "type_norm": "Type*} [AddCommGroup G] [Module \u211a G] [FiniteDimensional \u211a G] : \u2203 n : \u2115, Nonempty (G \u2243\u2097[\u211a] (Fin n \u2192 \u211a))"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_133769",
+      "header": "theorem problem_133769 {\u03b1 : Type*} {x y : \u03b1} : x = y \u2194 ({x} : Set \u03b1) = {y} := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*} {x y : \u03b1} : x = y \u2194 ({x} : Set \u03b1) = {y}"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_114785",
+      "header": "theorem problem_114785 : \u00ac \u2203 x y : Int, x ^ 2 - 4 * y ^ 2 = 3 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u00ac \u2203 x y : Int, x ^ 2 - 4 * y ^ 2 = 3"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_259203",
+      "header": "theorem problem_259203 : Continuous (fun x : \u211d => Real.exp x) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Real"
+      ],
+      "type_norm": "Continuous (fun x : \u211d => Real.exp x)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_190542",
+      "header": "theorem problem_190542 (n : Real) : n = Real.log (Real.exp n) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Real) : n = Real.log (Real.exp n)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_71",
+      "header": "theorem problem_71 {K : Type*} [Field K] {V : Type*}\n  [AddCommGroup V] [Module K V] [FiniteDimensional K V]\n  (U : Submodule K V)\n  (h_dim : finrank K U = finrank K V) : U = \u22a4 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open FiniteDimensional",
+        "open Module in"
+      ],
+      "type_norm": "Type*} [Field K] {V : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V] (U : Submodule K V) (h_dim : finrank K U = finrank K V) : U = \u22a4"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_410514",
+      "header": "theorem problem_410514 {X Y : Type*} [MetricSpace X] [MetricSpace Y]\n  {U : Set X} {V : Set Y} (hU : IsOpen U) (hV : IsOpen V)\n  (f : Homeomorph {x // x \u2208 U} {y // y \u2208 V}) :\n  \u2200 {U' : Set {x // x \u2208 U}}, IsOpen U' \u2192 IsOpen (f '' U') := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Set"
+      ],
+      "type_norm": "Type*} [MetricSpace X] [MetricSpace Y] {U : Set X} {V : Set Y} (hU : IsOpen U) (hV : IsOpen V) (f : Homeomorph {x // x \u2208 U} {y // y \u2208 V}) : \u2200 {U' : Set {x // x \u2208 U}}, IsOpen U' \u2192 IsOpen (f '' U')"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_154344",
+      "header": "theorem problem_154344 :\n  \u2203 (c : \u211d) (n\u2080 : \u2115),\n    \u2200 n : \u2115, n > n\u2080 \u2192 (2 * n + 1 : \u211d) \u2264 c * (2 * n : \u211d) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u2203 (c : \u211d) (n\u2080 : \u2115), \u2200 n : \u2115, n > n\u2080 \u2192 (2 * n + 1 : \u211d) \u2264 c * (2 * n : \u211d)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_235447",
+      "header": "theorem problem_235447 {s t : Prop} : s \u2192 (\u00ac s \u2192 t) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Prop} : s \u2192 (\u00ac s \u2192 t)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_488004",
+      "header": "theorem problem_488004 : \u2200 x : \u211d, \u2203 y : \u211d, y - x ^ 3 = 0 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u2200 x : \u211d, \u2203 y : \u211d, y - x ^ 3 = 0"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_123899",
+      "header": "theorem problem_123899 {R : Type*} [Semiring R] {n : Type*} [Fintype n] [DecidableEq n]\n  (A : Matrix n n R) (h_invol : A * A = (1 : Matrix n n R))\n  (h_idem : A * A = A) : A = (1 : Matrix n n R) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Matrix"
+      ],
+      "type_norm": "Type*} [Semiring R] {n : Type*} [Fintype n] [DecidableEq n] (A : Matrix n n R) (h_invol : A * A = (1 : Matrix n n R)) (h_idem : A * A = A) : A = (1 : Matrix n n R)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_311731",
+      "header": "theorem problem_311731 {\u03b1 : Type*} {A B : Set \u03b1} (h : A \u2229 B = \u2205) : A \u2286 B\u1d9c := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Set"
+      ],
+      "type_norm": "Type*} {A B : Set \u03b1} (h : A \u2229 B = \u2205) : A \u2286 B\u1d9c"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_131977",
+      "header": "theorem problem_131977 :\n  ((1 : \u211a) / 2) - ((5 : \u211a) / 15) = ((15 : \u211a) / 30) - ((10 : \u211a) / 30) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "((1 : \u211a) / 2) - ((5 : \u211a) / 15) = ((15 : \u211a) / 30) - ((10 : \u211a) / 30)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_393126",
+      "header": "theorem problem_393126 (A X Y : Type*) :\n    Nonempty (((A \u00d7 Y) \u2192 X) \u2243 (A \u2192 Y \u2192 X)) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*) : Nonempty (((A \u00d7 Y) \u2192 X) \u2243 (A \u2192 Y \u2192 X))"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_332122",
+      "header": "theorem problem_332122 (a : \u211d) : (\u230aa\u230b : \u211d) + 1 > a := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u211d) : (\u230aa\u230b : \u211d) + 1 > a"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_292089",
+      "header": "theorem problem_292089 {\u03b1 \u03b2 \u03b3 : Prop} (h : \u03b1 \u2192 (\u03b2 \u2228 \u03b3)) : (\u03b1 \u2192 \u03b2) \u2228 (\u03b1 \u2192 \u03b3) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Prop} (h : \u03b1 \u2192 (\u03b2 \u2228 \u03b3)) : (\u03b1 \u2192 \u03b2) \u2228 (\u03b1 \u2192 \u03b3)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_436327",
+      "header": "theorem problem_436327 {p q r : Prop} :\n    (p \u2227 q \u2192 r) \u2192 (p \u2192 q \u2192 r) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Prop} : (p \u2227 q \u2192 r) \u2192 (p \u2192 q \u2192 r)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_342681",
+      "header": "theorem problem_342681 {R : Type*} [Ring R] {a b x : R} (h : a = b) : a + x = b + x := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*} [Ring R] {a b x : R} (h : a = b) : a + x = b + x"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_519372",
+      "header": "theorem problem_519372 (P Q : Prop) : (\u00ac P \u2227 \u00ac Q) \u2192 \u00ac (P \u2227 Q) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Prop) : (\u00ac P \u2227 \u00ac Q) \u2192 \u00ac (P \u2227 Q)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_512649",
+      "header": "theorem problem_512649 {\u03a9 : Type*} (X Y : \u03a9 \u2192 \u211d) :\n  X / Y = X * (1 / Y) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open scoped Real"
+      ],
+      "type_norm": "Type*} (X Y : \u03a9 \u2192 \u211d) : X / Y = X * (1 / Y)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_389469",
+      "header": "theorem problem_389469 (x : \u211d) (hx : 0 < x) : log (x + 1) < x := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Real"
+      ],
+      "type_norm": "\u211d) (hx : 0 < x) : log (x + 1) < x"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_128364",
+      "header": "theorem problem_128364 (t : \u211d) :\n    Real.log 2 = Real.log (1.075 ^ t) \u2192 Real.log 2 = t * Real.log 1.075 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Real"
+      ],
+      "type_norm": "\u211d) : Real.log 2 = Real.log (1.075 ^ t) \u2192 Real.log 2 = t * Real.log 1.075"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_370954",
+      "header": "theorem problem_370954 {\u03b1 : Type*} {P : \u03b1 \u2192 \u03b1 \u2192 Prop} :\n  (\u2203 x : \u03b1, \u2200 y : \u03b1, P x y) \u2192                 \n  (\u2203 a : \u03b1, \u2203 b : \u03b1, a \u2260 b) \u2192                \n  \u2203 a : \u03b1, \u2203 b : \u03b1, a \u2260 b \u2227 \u2200 y : \u03b1, P a y \u2228 P b y := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*} {P : \u03b1 \u2192 \u03b1 \u2192 Prop} : (\u2203 x : \u03b1, \u2200 y : \u03b1, P x y) \u2192 (\u2203 a : \u03b1, \u2203 b : \u03b1, a \u2260 b) \u2192 \u2203 a : \u03b1, \u2203 b : \u03b1, a \u2260 b \u2227 \u2200 y : \u03b1, P a y \u2228 P b y"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_35882",
+      "header": "theorem problem_35882 {a b c d : \u211d} (hab : a < b) (hcd : c < d) : a + c < b + d := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u211d} (hab : a < b) (hcd : c < d) : a + c < b + d"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_434768",
+      "header": "theorem problem_434768 (a b : \u211d) :\n  (!![\n    1 + a ^ 2 - b ^ 2, 2 * a * b, -2 * b;\n    2 * a * b, 1 - a ^ 2 + b ^ 2, 2 * a;\n    2 * b, -2 * a, 1 - a ^ 2 - b ^ 2\n  ] : Matrix (Fin 3) (Fin 3) \u211d).det = (1 + a ^ 2 + b ^ 2) ^ 3 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open scoped Matrix"
+      ],
+      "type_norm": "\u211d) : (!![ 1 + a ^ 2 - b ^ 2, 2 * a * b, -2 * b; 2 * a * b, 1 - a ^ 2 + b ^ 2, 2 * a; 2 * b, -2 * a, 1 - a ^ 2 - b ^ 2 ] : Matrix (Fin 3) (Fin 3) \u211d).det = (1 + a ^ 2 + b ^ 2) ^ 3"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_77460",
+      "header": "theorem problem_77460\n  (f\u2081 f\u2082 : \u211d \u2192 \u211d)\n  (h\u2081_nonneg : \u2200 t \u2208 Icc (0 : \u211d) 1, 0 \u2264 f\u2081 t)\n  (h\u2082_nonneg : \u2200 t \u2208 Icc (0 : \u211d) 1, 0 \u2264 f\u2082 t)\n  (h\u2081_zero\u2080 : f\u2081 0 = 0)\n  (h\u2082_zero\u2080 : f\u2082 0 = 0)\n  (h\u2081_zero\u2081 : f\u2081 1 = 0)\n  (h\u2082_zero\u2081 : f\u2082 1 = 0) :\n  \u2203 t\u2080 \u2208 Icc (0 : \u211d) 1, f\u2081 t\u2080 = f\u2082 t\u2080 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Set"
+      ],
+      "type_norm": "\u211d \u2192 \u211d) (h\u2081_nonneg : \u2200 t \u2208 Icc (0 : \u211d) 1, 0 \u2264 f\u2081 t) (h\u2082_nonneg : \u2200 t \u2208 Icc (0 : \u211d) 1, 0 \u2264 f\u2082 t) (h\u2081_zero\u2080 : f\u2081 0 = 0) (h\u2082_zero\u2080 : f\u2082 0 = 0) (h\u2081_zero\u2081 : f\u2081 1 = 0) (h\u2082_zero\u2081 : f\u2082 1 = 0) : \u2203 t\u2080 \u2208 Icc (0 : \u211d) 1, f\u2081 t\u2080 = f\u2082 t\u2080"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_314966",
+      "header": "theorem problem_314966 : \u2200 x : \u2124, x ^ 2 \u2264 (30 : \u2124) \u2192 x \u2264 (5 : \u2124) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u2200 x : \u2124, x ^ 2 \u2264 (30 : \u2124) \u2192 x \u2264 (5 : \u2124)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_41179",
+      "header": "theorem problem_41179 (p q : Prop) : ((p \u2192 q) \u2227 q) \u2194 q := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Prop) : ((p \u2192 q) \u2227 q) \u2194 q"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_154183",
+      "header": "theorem problem_154183 {\u03b1 : Type*} [Fintype \u03b1] [TopologicalSpace \u03b1] :\n  \u2203 s : Set \u03b1, s.Countable \u2227 Dense s := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Set"
+      ],
+      "type_norm": "Type*} [Fintype \u03b1] [TopologicalSpace \u03b1] : \u2203 s : Set \u03b1, s.Countable \u2227 Dense s"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_493464",
+      "header": "theorem problem_493464 :\n    IsOpen { p : \u211d \u00d7 \u211d | \u2203 a b : \u211d, b \u2260 0 \u2227 p = (a + b, 1 / b) } := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Set"
+      ],
+      "type_norm": "IsOpen { p : \u211d \u00d7 \u211d | \u2203 a b : \u211d, b \u2260 0 \u2227 p = (a + b, 1 / b) }"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_577465",
+      "header": "theorem problem_577465 {\u03b1 : Type*}\n  {F G H K L : \u03b1 \u2192 Prop}\n  (h1 : (\u2203 x, F x) \u2192 \u2203 x, G x \u2227 H x)\n  (h2 : (\u2203 x, H x \u2228 K x) \u2192 \u2200 x, L x) :\n  \u2200 x, F x \u2192 L x := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*} {F G H K L : \u03b1 \u2192 Prop} (h1 : (\u2203 x, F x) \u2192 \u2203 x, G x \u2227 H x) (h2 : (\u2203 x, H x \u2228 K x) \u2192 \u2200 x, L x) : \u2200 x, F x \u2192 L x"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_93061",
+      "header": "theorem problem_93061 :\n  IntervalIntegrable (fun x : \u211d => Real.sqrt (Real.sqrt x)) volume 0 9 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open MeasureTheory"
+      ],
+      "type_norm": "IntervalIntegrable (fun x : \u211d => Real.sqrt (Real.sqrt x)) volume 0 9"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_3882",
+      "header": "theorem problem_3882\n  {n : Type*} [DecidableEq n] [Fintype n]\n  {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]\n  (A : Matrix n n R) (c : R)\n  (hc : 0 < c) (hA : A ^ 3 - c \u2022 A = (1 : Matrix n n R)) :\n  A\u207b\u00b9 = A ^ 2 - c \u2022 (1 : Matrix n n R) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Matrix"
+      ],
+      "type_norm": "Type*} [DecidableEq n] [Fintype n] {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] (A : Matrix n n R) (c : R) (hc : 0 < c) (hA : A ^ 3 - c \u2022 A = (1 : Matrix n n R)) : A\u207b\u00b9 = A ^ 2 - c \u2022 (1 : Matrix n n R)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_323092",
+      "header": "theorem problem_323092 {D : Type*} [TopologicalSpace D] {f : D \u2192 \u211d}\n    (hf : Continuous f) (k : \u211d) : Continuous (fun x => k * f x) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Topology"
+      ],
+      "type_norm": "Type*} [TopologicalSpace D] {f : D \u2192 \u211d} (hf : Continuous f) (k : \u211d) : Continuous (fun x => k * f x)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_503958",
+      "header": "theorem problem_503958 :\n  IsClosed { f : C(Icc (0 : \u211d) 1, \u211d) | \u2200 t, (0 : \u211d) \u2264 f t } := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Set"
+      ],
+      "type_norm": "IsClosed { f : C(Icc (0 : \u211d) 1, \u211d) | \u2200 t, (0 : \u211d) \u2264 f t }"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_342083",
+      "header": "theorem problem_342083 {f : \u2102 \u2192 \u2102} {a : \u2102} {f' : \u2102}\n  (hf : HasDerivAt f f' a) (hfa : f a \u2260 0) :\n  HasDerivAt (fun z => (f z)\u207b\u00b9) (-f' / (f a) ^ 2) a := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Complex"
+      ],
+      "type_norm": "\u2102 \u2192 \u2102} {a : \u2102} {f' : \u2102} (hf : HasDerivAt f f' a) (hfa : f a \u2260 0) : HasDerivAt (fun z => (f z)\u207b\u00b9) (-f' / (f a) ^ 2) a"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_205206",
+      "header": "theorem problem_205206 {\u03b2 : Type*} (\u03b1 : \u03b2 \u2192 Prop) (t : \u03b2) : \u03b1 t \u2192 \u2203 x, \u03b1 x := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*} (\u03b1 : \u03b2 \u2192 Prop) (t : \u03b2) : \u03b1 t \u2192 \u2203 x, \u03b1 x"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_563555",
+      "header": "theorem problem_563555 (x y z : Prop) :\n    (\u00ac y \u2227 (x \u2228 z) \u2227 (\u00ac x \u2228 \u00ac y)) = (\u00ac y \u2227 (x \u2228 z)) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Prop) : (\u00ac y \u2227 (x \u2228 z) \u2227 (\u00ac x \u2228 \u00ac y)) = (\u00ac y \u2227 (x \u2228 z))"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_266828",
+      "header": "theorem problem_266828 : (fun x : \u211d => Real.cos (x ^ 2)) 0 = 1 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Real"
+      ],
+      "type_norm": "(fun x : \u211d => Real.cos (x ^ 2)) 0 = 1"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_70196",
+      "header": "theorem problem_70196 (P Q : Prop) : (P \u2192 \u00ac Q) \u2192 (\u00ac P \u2228 \u00ac Q) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open Classical"
+      ],
+      "type_norm": "Prop) : (P \u2192 \u00ac Q) \u2192 (\u00ac P \u2228 \u00ac Q)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_110892",
+      "header": "theorem problem_110892 (m x y a b : \u2124) :\n  \u2203 c d : \u2124, (x ^ 2 + m * y ^ 2) * (a ^ 2 + m * b ^ 2) = c ^ 2 + m * d ^ 2 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u2124) : \u2203 c d : \u2124, (x ^ 2 + m * y ^ 2) * (a ^ 2 + m * b ^ 2) = c ^ 2 + m * d ^ 2"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_51794",
+      "header": "theorem problem_51794\n  {K V W : Type*} [Semiring K]\n  {n m : \u2115}\n  (M : Matrix (Fin m) (Fin n) K)\n  (reprV : V \u2192 Fin n \u2192 K) (reprW : W \u2192 Fin m \u2192 K)\n  (T : V \u2192 W) (v : V)\n  (hM : \u2200 v' : V, M.mulVec (reprV v') = reprW (T v')) :\n  M.mulVec (reprV v) = reprW (T v) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "Type*} [Semiring K] {n m : \u2115} (M : Matrix (Fin m) (Fin n) K) (reprV : V \u2192 Fin n \u2192 K) (reprW : W \u2192 Fin m \u2192 K) (T : V \u2192 W) (v : V) (hM : \u2200 v' : V, M.mulVec (reprV v') = reprW (T v')) : M.mulVec (reprV v) = reprW (T v)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_210868",
+      "header": "theorem problem_210868 :\n    (\u2203 a : ZMod 23, a ^ 2 = (3 : ZMod 23))                \n    \u2227\n    \u00ac (\u2203 b : ZMod 31, b ^ 2 = (3 : ZMod 31)) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat",
+        "open scoped Nat"
+      ],
+      "type_norm": "(\u2203 a : ZMod 23, a ^ 2 = (3 : ZMod 23)) \u2227 \u00ac (\u2203 b : ZMod 31, b ^ 2 = (3 : ZMod 31))"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_373973",
+      "header": "theorem problem_373973 {x : \u2115 \u2192 \u211d} {a : \u211d}\n  (h : \u2203 k : \u2115, \u2200 n \u2265 k, x n = a) :\n  \u2200 \u03b5 > 0, \u2203 N : \u2115, \u2200 n \u2265 N, |x n - a| < \u03b5 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u2115 \u2192 \u211d} {a : \u211d} (h : \u2203 k : \u2115, \u2200 n \u2265 k, x n = a) : \u2200 \u03b5 > 0, \u2203 N : \u2115, \u2200 n \u2265 N, |x n - a| < \u03b5"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_253068",
+      "header": "theorem problem_253068 :\n  \u2203 a : \u2124, \u2200 n : \u2124, (\u2203 k : \u2124, n = 2 * k) \u2228 (\u2203 k : \u2124, n = 2 * k + a) := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u2203 a : \u2124, \u2200 n : \u2124, (\u2203 k : \u2124, n = 2 * k) \u2228 (\u2203 k : \u2124, n = 2 * k + a)"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_71548",
+      "header": "theorem problem_71548 (x : \u211d) : Real.exp (x ^ 2) + Real.exp x \u2265 x ^ 2 + x + 2 := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u211d) : Real.exp (x ^ 2) + Real.exp x \u2265 x ^ 2 + x + 2"
+    },
+    {
+      "source_module": "NemotronLean4341.MathStack",
+      "theorem_name": "problem_54945",
+      "header": "theorem problem_54945\n  (\u03bc r : \u211d)               \n  (v_sq dr d\u03c6 : \u211d)        \n  (U : \u211d \u2192 \u211d)             \n  (hv : v_sq = dr ^ 2 + r ^ 2 * d\u03c6 ^ 2) :\n  (1 / 2 : \u211d) * \u03bc * v_sq + U r =\n  (1 / 2 : \u211d) * \u03bc * (dr ^ 2 + r ^ 2 * d\u03c6 ^ 2) + U r := by",
+      "open_lines": [
+        "open BigOperators Real Nat Topology Rat"
+      ],
+      "type_norm": "\u211d) (v_sq dr d\u03c6 : \u211d) (U : \u211d \u2192 \u211d) (hv : v_sq = dr ^ 2 + r ^ 2 * d\u03c6 ^ 2) : (1 / 2 : \u211d) * \u03bc * v_sq + U r = (1 / 2 : \u211d) * \u03bc * (dr ^ 2 + r ^ 2 * d\u03c6 ^ 2) + U r"
+    }
+  ]
+}

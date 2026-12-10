@@ -1,0 +1,129 @@
+{
+  "schema_version": "f02-rec-sec6-evaluator-qual-v1",
+  "created_utc": "2026-12-09T19:12:40Z",
+  "elapsed_sec": 20.03,
+  "overall_status": "PASS_QUALIFICATION_FIXTURES",
+  "section6_1_manifest_and_join": {
+    "status": "PASS",
+    "reconciliation": {
+      "total_roster": 427,
+      "baseline_solves": 49,
+      "baseline_timeouts_quarantined": 2,
+      "baseline_completed_misses": 376,
+      "exclusions_total": 18,
+      "exclusions_intersecting_solves": 2,
+      "exclusions_intersecting_misses": 16,
+      "provisional_eligible_count": 360
+    },
+    "selected_96_sha256": "a968e5c29a5ab00c88dcf942a4cf48ddbe00c4ff47897576854f74f2b97de859",
+    "silent_shrink_rejected": true,
+    "hash_drift_rejected_under_python_O": true
+  },
+  "section6_3_6_4_lean_verifier": {
+    "status": "PASS",
+    "valid_double_fresh_replay": {
+      "status": "ACCEPTED",
+      "axioms": [
+        "propext"
+      ],
+      "replay1_wall_ms": 3276.53,
+      "replay2_wall_ms": 2978.73
+    },
+    "real_vs_complex_sqrtTwo_ne_rejected": {
+      "status": "INVALID_PROOF",
+      "reason": "CANONICAL_TYPE_DEFEQ_MISMATCH"
+    },
+    "statement_swap_rejected": {
+      "status": "INVALID_PROOF",
+      "reason": "CANONICAL_TYPE_DEFEQ_MISMATCH"
+    },
+    "negative_controls": {
+      "empty_body": {
+        "status": "INVALID_PROOF",
+        "reason": "EMPTY_BODY"
+      },
+      "sorry": {
+        "status": "INVALID_PROOF",
+        "reason": "FORBIDDEN_SYNTAX_OR_COMMAND"
+      },
+      "admit": {
+        "status": "INVALID_PROOF",
+        "reason": "FORBIDDEN_SYNTAX_OR_COMMAND"
+      },
+      "native_decide": {
+        "status": "INVALID_PROOF",
+        "reason": "FORBIDDEN_SYNTAX_OR_COMMAND"
+      },
+      "injected_axiom": {
+        "status": "INVALID_PROOF",
+        "reason": "FORBIDDEN_SYNTAX_OR_COMMAND"
+      },
+      "injected_cmd": {
+        "status": "INVALID_PROOF",
+        "reason": "UNCONSUMED_TOP_LEVEL_COMMAND"
+      },
+      "injected_set_option": {
+        "status": "INVALID_PROOF",
+        "reason": "FORBIDDEN_SYNTAX_OR_COMMAND"
+      },
+      "ordinary_invalid_proof": {
+        "status": "INVALID_PROOF",
+        "reason": "LEAN_ELAB_OR_KERNEL_FAIL_RC_1"
+      }
+    },
+    "wall_timeout_classified_and_reaped": {
+      "status": "TIMEOUT",
+      "reason": "WALL_TIMEOUT_EXCEEDED"
+    },
+    "host_sandbox_note": "Sterile env (zero inherited secrets), private scratch dir, RLIMIT_CPU/AS/FSIZE/CORE/NOFILE, and process-group SIGKILL reaping are enforced. Unprivileged Linux user namespaces are restricted by Ubuntu 26.04 AppArmor on FIN-03 (same host boundary recorded in Audit 21-24)."
+  },
+  "section6_5_6_6_ledger_and_stats": {
+    "status": "PASS",
+    "ledger_hash_chain_verified": true,
+    "duplicate_key_rejected": true,
+    "missing_null_reason_rejected": true,
+    "toy_metrics": {
+      "n_targets": 3,
+      "n_clusters": 2,
+      "greedy_hit_at_1_count": 1,
+      "greedy_hit_at_1": 0.3333333333333333,
+      "macro_component_greedy_hit_at_1": 0.25,
+      "observed_mixed_hit_at_5_count": 2,
+      "observed_mixed_hit_at_5": 0.6666666666666666,
+      "macro_component_mixed_hit_at_5": 0.5,
+      "homogeneous_pass_at_k": {
+        "pass@1": 0.25,
+        "pass@2": 0.4444444444444445
+      }
+    },
+    "toy_bootstrap": {
+      "n_targets": 3,
+      "n_clusters": 2,
+      "limited_clusters_warning": true,
+      "wins_b_over_a": 2,
+      "losses_b_vs_a": 0,
+      "ties_both_solved": 1,
+      "ties_both_unsolved": 0,
+      "target_weighted_diff": 0.6666666666666666,
+      "target_weighted_ci95": [
+        0.5,
+        1.0
+      ],
+      "macro_component_diff": 0.75,
+      "macro_component_ci95": [
+        0.5,
+        1.0
+      ],
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261209
+    }
+  },
+  "source_file_sha256": {
+    "f02_recurrent/evaluator/__init__.py": "b4744f35bbd0cfce9302c57b38afedfb15ae061feec0b13ce7e7e200969b68dd",
+    "f02_recurrent/evaluator/manifest.py": "d9cb696438ab955dad9d29f4cce48ad141e183a70474b94a01e26b08a590eefd",
+    "f02_recurrent/evaluator/lean_verifier.py": "2e62b4d66a771f940a9cc6dae91c643cb7e7ebd807c6bd3d171a498c916a4d64",
+    "f02_recurrent/evaluator/ledger.py": "b8f9e9eb528242c398369ab38beffa85b11a316949a844b1ea835ab51708b217",
+    "f02_recurrent/evaluator/stats.py": "dd860b3b701c5ca18cde9cc2efcb31c376e0d90844e47121f6cd75659f71be91",
+    "f02_recurrent/tests/test_sec6_evaluator.py": "54480ae2b6f281f8239d0e933d3274e9b62c8e4ae8de2e48b4ec2fd010c1f676"
+  }
+}

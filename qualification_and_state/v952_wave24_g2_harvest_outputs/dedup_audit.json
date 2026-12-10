@@ -1,0 +1,11 @@
+{
+  "audit": {
+    "input_targets": 27,
+    "retained_targets": 27,
+    "excluded_duplicate_targets": 0,
+    "retained_challenges": 27,
+    "retained_components": 26,
+    "meets_minimum": true
+  },
+  "excluded": []
+}

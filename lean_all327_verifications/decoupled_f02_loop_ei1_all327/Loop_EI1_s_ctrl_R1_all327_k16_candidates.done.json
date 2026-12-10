@@ -1,0 +1,16 @@
+{
+  "schema_version": "f02-provisional-decoupled-lean-candidates-v1",
+  "status_label": "PROVISIONAL_DEV_DISCOVERY_NOT_OFFICIAL_SEC6",
+  "created_utc": "2026-12-10T05:28:32Z",
+  "label": "Loop_EI1_s_ctrl_R1",
+  "model_dir": "/mnt/rsi-lab/work/f02_rec_artifacts/loop_ei1_r32/loop_ei1_s_ctrl_r32_1000s/checkpoint",
+  "parent_dir": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/ei1_mega_final",
+  "R": 1,
+  "panel": "all327",
+  "n_targets": 327,
+  "k_samples": 16,
+  "gen_sec": 803.47,
+  "preflight_manifest_sha256": "d921b32ac5747accd8ec6bfde77f4133543e0573da2ddb230c42f6dfae9b674e",
+  "candidates_jsonl": "/mnt/rsi-lab/checkpoints/f01_qwen25_15b_lean4_heavy/decoupled_f02_loop_ei1_all327/Loop_EI1_s_ctrl_R1_all327_k16_candidates.jsonl",
+  "candidates_jsonl_sha256": "323b6f859dbaf3d88e9d5e5fe67e67fedc283b8ce513f9141b17a5046081c7cc"
+}

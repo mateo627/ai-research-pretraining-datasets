@@ -1,0 +1,46 @@
+{
+  "schema_version": "f01-hf-registered-mixture-v1",
+  "created_utc": "2026-12-09T08:35:15Z",
+  "elapsed_sec": 318.42,
+  "source_registry": "/mnt/rsi-lab/work/github-sync/ai-research-pretraining-datasets/DATASET_REGISTRY.json",
+  "excluded_frozen_sources": [
+    "google-deepmind/formal-papers"
+  ],
+  "datasets": {
+    "finemath4": {
+      "train_tokens": 650000000,
+      "val_tokens": 4000000,
+      "docs_kept": 433720,
+      "decontam_dropped": 0,
+      "elapsed_sec": 150.33,
+      "train_path": "/mnt/rsi-lab/work/f01_heavy_train/data/hf_finemath4_train.bin",
+      "train_sha256": "49e62ab4140d0b2572e7305561611d81973200621ba806c8c84f3999a2941513",
+      "val_path": "/mnt/rsi-lab/work/f01_heavy_train/data/hf_finemath4_val.bin",
+      "val_sha256": "5cf03d044ac96d811b664477ff1e08c490ff601e559ebceab73e16ce03691f9e"
+    },
+    "infiwebmath4": {
+      "train_tokens": 350000000,
+      "val_tokens": 2000000,
+      "docs_kept": 247757,
+      "decontam_dropped": 0,
+      "elapsed_sec": 71.35,
+      "train_path": "/mnt/rsi-lab/work/f01_heavy_train/data/hf_infiwebmath4_train.bin",
+      "train_sha256": "6068a7204d6e5f2f950279e536b7e8f9d8abcbee64211845f765f78a5bdea4f4",
+      "val_path": "/mnt/rsi-lab/work/f01_heavy_train/data/hf_infiwebmath4_val.bin",
+      "val_sha256": "ecf24687ca12411893aaffb97b9255d1378b82cbe6989eaa5070deb1c91f873f"
+    },
+    "finewebedu": {
+      "train_tokens": 250000000,
+      "val_tokens": 2000000,
+      "docs_kept": 246000,
+      "decontam_dropped": 0,
+      "elapsed_sec": 68.78,
+      "train_path": "/mnt/rsi-lab/work/f01_heavy_train/data/hf_finewebedu_train.bin",
+      "train_sha256": "0f2f6c9c8725c90e74e44bb16d5773e00fb1c5ff10f6d6fa9cdc5e709d44aa5b",
+      "val_path": "/mnt/rsi-lab/work/f01_heavy_train/data/hf_finewebedu_val.bin",
+      "val_sha256": "8517985c4979dbc95c83137ee534e30e789e2275e4ba1ee1fd31e1f0d566e4d3"
+    }
+  },
+  "total_hf_train_tokens": 1250000000,
+  "total_hf_val_tokens": 8000000
+}

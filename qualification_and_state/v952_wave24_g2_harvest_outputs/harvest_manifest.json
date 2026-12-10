@@ -1,0 +1,424 @@
+{
+  "schema_version": "v9.5.2-g2-role1-harvest-manifest-v6",
+  "created_utc": "2026-12-09T00:11:32.545990+00:00",
+  "is_synthetic_fixture": false,
+  "harvest_valid": false,
+  "total_infra_errors": 270,
+  "harvester_script_sha256": "817028176970db54e41edfe961bc2ea783fe154843bea858f3c58fdff119d993",
+  "dedup_audit": {
+    "input_targets": 27,
+    "retained_targets": 27,
+    "excluded_duplicate_targets": 0,
+    "retained_challenges": 27,
+    "retained_components": 26,
+    "meets_minimum": true
+  },
+  "shared_overhead": {
+    "no_premises_baseline_wall_s": 22.92,
+    "shared_g1_rank_reused_by_unver_wall_s": 139.695,
+    "no_premises_solved_count": 0,
+    "no_premises_solved_targets": [],
+    "no_premises_infra_errors": [
+      {
+        "target_id": "train_b::AmplitudeDamping::OAI.GAD.main",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::BoundedTreewidthL1::OAI.BoundedTreewidthL1.main_theorem",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::Brennan::OAI.Brennan.main_theorem",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::C0Absorption::OAI.C0Absorption.main_result",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::CoboundaryExpanders::OAI.CoboundaryExpanders.main",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::CoveringDensity::OAI.CoveringOrder.optimal_order",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::CriticalZ3::OAI.CriticalZ3.critical_no_infinite",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::CycleDecomposition::OAI.ErdosGallai.erdos_gallai",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::DiscreteLipschitzFree::OAI.DiscreteFree.source_endpoints",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::ElasticityUniqueness::OAI.Elasticity.global_uniqueness",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::EvenBarker::OAI.CirculantHadamard.Barker.even_length_eq_two_or_four",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::HalvingLines::OAI.PlanarHalving.power_bounds",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::HyperbolicCones::OAI.Paper256.main_result",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::Kervaire::OAI.Kervaire.coefficient_injective",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::ListHadwiger::OAI.LinearListHadwiger.main_theorem",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::LogspaceEquality::OAI.ExactDerandomization.exact_logarithmic_space_derandomization",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::MetricEntropyDuality::OAI.MetricEntropyDuality.exists_entropy_duality_counterexample_with_covers",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::PlanarUnitDistances::OAI.PlanarUnitDistances.main",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::RealL1Renorming::OAI.DiscreteFree.real_l1_quantitative_renorming",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::Saxl::OAI.Saxl.saxl_conjecture",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::SecondKahnKalai::OAI.LeanBlast.SecondKahnKalai.secondKahnKalaiBounds",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::SidorenkoCounterexample::OAI.SidorenkoCounterexample.main",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::SmoothObstruction::OAI.SmoothObstruction.main",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::Superstring::OAI.Superstring.main",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::SymmetricPolar::OAI.SymmetricPolar.symmetric_polar_main",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::ThreeMachine::OAI.ThreeMachine.main_theorem",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      {
+        "target_id": "train_b::ThreeTorus::OAI.ThreeTorus.simple_lebesgue_spectrum",
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      }
+    ],
+    "no_premises_per_target": {
+      "train_b::AmplitudeDamping::OAI.GAD.main": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::BoundedTreewidthL1::OAI.BoundedTreewidthL1.main_theorem": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::Brennan::OAI.Brennan.main_theorem": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::C0Absorption::OAI.C0Absorption.main_result": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::CoboundaryExpanders::OAI.CoboundaryExpanders.main": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::CoveringDensity::OAI.CoveringOrder.optimal_order": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::CriticalZ3::OAI.CriticalZ3.critical_no_infinite": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::CycleDecomposition::OAI.ErdosGallai.erdos_gallai": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::DiscreteLipschitzFree::OAI.DiscreteFree.source_endpoints": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::ElasticityUniqueness::OAI.Elasticity.global_uniqueness": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::EvenBarker::OAI.CirculantHadamard.Barker.even_length_eq_two_or_four": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::HalvingLines::OAI.PlanarHalving.power_bounds": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::HyperbolicCones::OAI.Paper256.main_result": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::Kervaire::OAI.Kervaire.coefficient_injective": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::ListHadwiger::OAI.LinearListHadwiger.main_theorem": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::LogspaceEquality::OAI.ExactDerandomization.exact_logarithmic_space_derandomization": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::MetricEntropyDuality::OAI.MetricEntropyDuality.exists_entropy_duality_counterexample_with_covers": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::PlanarUnitDistances::OAI.PlanarUnitDistances.main": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::RealL1Renorming::OAI.DiscreteFree.real_l1_quantitative_renorming": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::Saxl::OAI.Saxl.saxl_conjecture": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::SecondKahnKalai::OAI.LeanBlast.SecondKahnKalai.secondKahnKalaiBounds": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::SidorenkoCounterexample::OAI.SidorenkoCounterexample.main": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::SmoothObstruction::OAI.SmoothObstruction.main": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::Superstring::OAI.Superstring.main": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::SymmetricPolar::OAI.SymmetricPolar.symmetric_polar_main": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::ThreeMachine::OAI.ThreeMachine.main_theorem": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      },
+      "train_b::ThreeTorus::OAI.ThreeTorus.simple_lebesgue_spectrum": {
+        "outcome_kind": "INFRA_ERROR",
+        "status": "ADMIT_RC_1"
+      }
+    }
+  },
+  "unver_blind_streams": {
+    "42": {
+      "arm": "G2-G1-UNVER",
+      "seed": 42,
+      "pre_ver_stream_path": "/mnt/e/AI_RESEARCH_DATA/runs/v952_wave24_g2_harvest_outputs/blind_g1_pre_ver_stream_s42.jsonl",
+      "pre_ver_stream_sha256": "555f611c10875142ace3ec403c7c81ddca98651774420bf5e2d0681ac9d1287b",
+      "unver_traces_path": "/mnt/e/AI_RESEARCH_DATA/runs/v952_wave24_g2_harvest_outputs/g2_g1_unver_fixed_k3_s42.jsonl",
+      "unver_traces_sha256": "b23d295fd925b2d27ad4c6805942025a1b9c88af745c04a629fef42c6a35cac5",
+      "record_count": 27,
+      "verifier_feedback_used": false,
+      "arm_harvest_wall_s": 49.517
+    },
+    "43": {
+      "arm": "G2-G1-UNVER",
+      "seed": 43,
+      "pre_ver_stream_path": "/mnt/e/AI_RESEARCH_DATA/runs/v952_wave24_g2_harvest_outputs/blind_g1_pre_ver_stream_s43.jsonl",
+      "pre_ver_stream_sha256": "f447a5811755b2b291f4556d250560fdffc8aa05f36ecde8c76f6d0655ef4f18",
+      "unver_traces_path": "/mnt/e/AI_RESEARCH_DATA/runs/v952_wave24_g2_harvest_outputs/g2_g1_unver_fixed_k3_s43.jsonl",
+      "unver_traces_sha256": "0e2f6891c0bb21cf7ce5015d1176dbb51d83ba962063fc2852efdc4a52e64fad",
+      "record_count": 27,
+      "verifier_feedback_used": false,
+      "arm_harvest_wall_s": 45.033
+    },
+    "44": {
+      "arm": "G2-G1-UNVER",
+      "seed": 44,
+      "pre_ver_stream_path": "/mnt/e/AI_RESEARCH_DATA/runs/v952_wave24_g2_harvest_outputs/blind_g1_pre_ver_stream_s44.jsonl",
+      "pre_ver_stream_sha256": "e24c85ceccc8b1cf782162960ad2a7a003fb4580dbb5212aa4bc26bd8690e9ac",
+      "unver_traces_path": "/mnt/e/AI_RESEARCH_DATA/runs/v952_wave24_g2_harvest_outputs/g2_g1_unver_fixed_k3_s44.jsonl",
+      "unver_traces_sha256": "9e9d954cdb30b1607f5d75e2a0bd7d8666d61d91487ed6af7d637156bfb8ba95",
+      "record_count": 27,
+      "verifier_feedback_used": false,
+      "arm_harvest_wall_s": 45.145
+    }
+  },
+  "verified_arms": {
+    "G2-G1-VER::s42": {
+      "arm": "G2-G1-VER",
+      "seed": 42,
+      "traces_path": "/mnt/e/AI_RESEARCH_DATA/runs/v952_wave24_g2_harvest_outputs/g2_g1_ver_s42_verified_traces.jsonl",
+      "traces_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified_positive_records": 0,
+      "excluded_no_premises_baseline": 0,
+      "excluded_empty_retrieved_used": 0,
+      "proof_fails": 0,
+      "infra_errors": 27,
+      "arm_rank_wall_s": 49.517,
+      "arm_harvest_wall_s": 72.216
+    },
+    "G2-G1-VER::s43": {
+      "arm": "G2-G1-VER",
+      "seed": 43,
+      "traces_path": "/mnt/e/AI_RESEARCH_DATA/runs/v952_wave24_g2_harvest_outputs/g2_g1_ver_s43_verified_traces.jsonl",
+      "traces_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified_positive_records": 0,
+      "excluded_no_premises_baseline": 0,
+      "excluded_empty_retrieved_used": 0,
+      "proof_fails": 0,
+      "infra_errors": 27,
+      "arm_rank_wall_s": 45.033,
+      "arm_harvest_wall_s": 67.447
+    },
+    "G2-G1-VER::s44": {
+      "arm": "G2-G1-VER",
+      "seed": 44,
+      "traces_path": "/mnt/e/AI_RESEARCH_DATA/runs/v952_wave24_g2_harvest_outputs/g2_g1_ver_s44_verified_traces.jsonl",
+      "traces_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified_positive_records": 0,
+      "excluded_no_premises_baseline": 0,
+      "excluded_empty_retrieved_used": 0,
+      "proof_fails": 0,
+      "infra_errors": 27,
+      "arm_rank_wall_s": 45.145,
+      "arm_harvest_wall_s": 68.013
+    },
+    "G2-SYM-VER::s42": {
+      "arm": "G2-SYM-VER",
+      "seed": 42,
+      "traces_path": "/mnt/e/AI_RESEARCH_DATA/runs/v952_wave24_g2_harvest_outputs/g2_sym_ver_s42_verified_traces.jsonl",
+      "traces_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified_positive_records": 0,
+      "excluded_no_premises_baseline": 0,
+      "excluded_empty_retrieved_used": 0,
+      "proof_fails": 0,
+      "infra_errors": 27,
+      "arm_rank_wall_s": 2.106,
+      "arm_harvest_wall_s": 25.094
+    },
+    "G2-SYM-VER::s43": {
+      "arm": "G2-SYM-VER",
+      "seed": 43,
+      "traces_path": "/mnt/e/AI_RESEARCH_DATA/runs/v952_wave24_g2_harvest_outputs/g2_sym_ver_s43_verified_traces.jsonl",
+      "traces_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified_positive_records": 0,
+      "excluded_no_premises_baseline": 0,
+      "excluded_empty_retrieved_used": 0,
+      "proof_fails": 0,
+      "infra_errors": 27,
+      "arm_rank_wall_s": 1.807,
+      "arm_harvest_wall_s": 24.629
+    },
+    "G2-SYM-VER::s44": {
+      "arm": "G2-SYM-VER",
+      "seed": 44,
+      "traces_path": "/mnt/e/AI_RESEARCH_DATA/runs/v952_wave24_g2_harvest_outputs/g2_sym_ver_s44_verified_traces.jsonl",
+      "traces_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified_positive_records": 0,
+      "excluded_no_premises_baseline": 0,
+      "excluded_empty_retrieved_used": 0,
+      "proof_fails": 0,
+      "infra_errors": 27,
+      "arm_rank_wall_s": 1.796,
+      "arm_harvest_wall_s": 24.736
+    },
+    "G2-G0-VER::s42": {
+      "arm": "G2-G0-VER",
+      "seed": 42,
+      "traces_path": "/mnt/e/AI_RESEARCH_DATA/runs/v952_wave24_g2_harvest_outputs/g2_g0_ver_s42_verified_traces.jsonl",
+      "traces_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified_positive_records": 0,
+      "excluded_no_premises_baseline": 0,
+      "excluded_empty_retrieved_used": 0,
+      "proof_fails": 0,
+      "infra_errors": 27,
+      "arm_rank_wall_s": 44.196,
+      "arm_harvest_wall_s": 66.469
+    },
+    "G2-G0-VER::s43": {
+      "arm": "G2-G0-VER",
+      "seed": 43,
+      "traces_path": "/mnt/e/AI_RESEARCH_DATA/runs/v952_wave24_g2_harvest_outputs/g2_g0_ver_s43_verified_traces.jsonl",
+      "traces_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified_positive_records": 0,
+      "excluded_no_premises_baseline": 0,
+      "excluded_empty_retrieved_used": 0,
+      "proof_fails": 0,
+      "infra_errors": 27,
+      "arm_rank_wall_s": 44.361,
+      "arm_harvest_wall_s": 66.981
+    },
+    "G2-G0-VER::s44": {
+      "arm": "G2-G0-VER",
+      "seed": 44,
+      "traces_path": "/mnt/e/AI_RESEARCH_DATA/runs/v952_wave24_g2_harvest_outputs/g2_g0_ver_s44_verified_traces.jsonl",
+      "traces_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified_positive_records": 0,
+      "excluded_no_premises_baseline": 0,
+      "excluded_empty_retrieved_used": 0,
+      "proof_fails": 0,
+      "infra_errors": 27,
+      "arm_rank_wall_s": 44.249,
+      "arm_harvest_wall_s": 66.906
+    }
+  },
+  "total_wall_s": 505.426
+}

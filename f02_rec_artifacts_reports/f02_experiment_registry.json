@@ -1,0 +1,110 @@
+{
+  "schema_version": "f02-rec-registry-v0.1",
+  "created_utc": "2026-12-09T18:26:28Z",
+  "directive_commit": "9ad59d7529be2bcd1d1dd4700bfed8d7dce9f042",
+  "directive_sha256": "d21d39b79e06b96d02d68a0fd1c999c3d2123e2a941038c16a53ffa3d2739b8b",
+  "worktree": "/mnt/rsi-lab/work/f02-rec-worktree",
+  "artifacts_dir": "/mnt/rsi-lab/work/f02_rec_artifacts",
+  "current_stage": "P0_AUDIT_COMPLETED_HOLD",
+  "gpu_authorized": false,
+  "confirmation_authorized": false,
+  "gates": {
+    "P0": "AUDIT_COMPLETED_HOLD",
+    "P1": "CPU_LEVELS_A_B_PASS_PENDING_INDEPENDENT_AUDIT",
+    "P2": "NOT_STARTED",
+    "P3": "HOLD_REQUIRES_DIRECTOR_AUTH",
+    "P4": "NOT_STARTED",
+    "P5": "HOLD_REQUIRES_DIRECTOR_AUTH",
+    "P6": "NOT_STARTED"
+  },
+  "blockers": [
+    {
+      "id": "P0-BLOCKER-01",
+      "severity": "HARD_HOLD",
+      "item": "Planned parent checkpoint F01-SFT-5.5h not yet complete",
+      "detail": "F01-SFT-5.5h (task-1367) is actively training on B200 GPU 0 (ETA ~20:09 UTC). Per Section 3, F02 MUST NOT substitute another parent or interrupt F01."
+    },
+    {
+      "id": "P0-BLOCKER-02",
+      "severity": "HARD_HOLD",
+      "item": "Archived F01 evaluator (eval_f01_lean_pass16.py) requires Section 6 hardening before any F02 claim",
+      "detail": "Must add: (1) definitional-equality theorem-type check against original pinned canonical declaration, (2) full Lean env & roster authentication with fail-closed baseline/infra checks, (3) recheck proposition equivalence beyond the 18 excluded items, (4) isolated sandboxed Lean execution with no secrets/network/untrusted extensions, (5) full per-attempt failure taxonomy/hashes/seeds, (6) separate greedy hit@1 / mixed hit@k vs homogeneous pass@k reporting."
+    },
+    {
+      "id": "P0-BLOCKER-03",
+      "severity": "HARD_HOLD",
+      "item": "Independent Astra xhigh P0 audit, architecture specification, and separate Director GPU resource authorization pending",
+      "detail": "Per Sections 1, 5, 7, 8: no GPU launch, confirmation access, model upload, or merge until P0 audit passes, P1 parity spec & Codex tests pass, and Director authorizes measured GPU budget."
+    }
+  ],
+  "updated_utc": "2026-12-09T19:13:08Z",
+  "p0_independent_audit": {
+    "status": "COMPLETED",
+    "verdict": "HOLD",
+    "auditor": "codex/gpt-6.2-astra (reasoningEffort=xhigh, serviceTier=default)",
+    "report_path": "/mnt/rsi-lab/work/f02_rec_artifacts/astra_p0_independent_audit.md",
+    "report_sha256": "0b14ab435456084eba513ca533cff49f79de22e173f3ce0c7aa3b01e584d1786",
+    "excluded_18_ids_sha256": "15e7103dc63ceeb707b6902a0f515e16f16c79fb8aa899cba5f340214fe05bd1",
+    "open_closure_items": [
+      "01: Authenticate completed F01-SFT-5.5h parent checkpoint + summary + tensor finiteness on CPU",
+      "02: Build and pass 9-point Section 6 hardened F02 evaluator + roster preflight (fix 18 baseline solves leak & 35 type elaboration failures)",
+      "03: Run fresh independent Astra xhigh closure audit against completed parent & evaluator hashes"
+    ]
+  },
+  "protocol_amendments": [
+    {
+      "amendment_id": "F02-AMEND-001",
+      "timestamp_utc": "2026-12-09T18:41:42Z",
+      "authorized_by": "Director (Mateo Cafferata)",
+      "change": "Assign coding and ML implementation to Gemini 4 Neon (antigravity/gemini-4-neon) in isolated worktree; GPT-6.2 Astra xhigh retains Lead ML specification and separate fresh-session independent formal auditing."
+    },
+    {
+      "amendment_id": "F02-AMEND-002",
+      "timestamp_utc": "2026-12-09T18:43:55Z",
+      "authorized_by": "Director (Mateo Cafferata)",
+      "supersedes": "F02-AMEND-001",
+      "change": "Assign ML research, architecture design, AND implementation/testing to GPT-6.2 Astra xhigh (codex/gpt-6.2-astra); Gemini 4 Neon remains Master Orchestrator; strictly separate fresh GPT-6.2 Astra xhigh sessions perform independent formal audits."
+    },
+    {
+      "amendment_id": "F02-AMEND-003",
+      "timestamp_utc": "2026-12-09T18:44:16Z",
+      "authorized_by": "Director (Mateo Cafferata)",
+      "supersedes": "F02-AMEND-002",
+      "change": "Code implementation & testing assigned directly to Gemini 4 Neon (antigravity/gemini-4-neon); GPT-6.2 Astra xhigh owns ML research, architecture design/specification, mathematical verification, and separate fresh-session independent formal auditing."
+    }
+  ],
+  "architecture_spec": {
+    "path": "/mnt/rsi-lab/work/f02_rec_artifacts/f02_architecture_and_eval_spec_v01.md",
+    "sha256": "fdc9dd08e9137942cbe647ef2073d8f3dcdc1705f986d6b2d6c694bf720b4957",
+    "author": "codex/gpt-6.2-astra (xhigh, design session B)"
+  },
+  "p1_cpu_parity": {
+    "report_path": "/mnt/rsi-lab/work/f02_rec_artifacts/p1_cpu_parity_report.json",
+    "report_sha256": "0f2fc7766c97fe0c21b03b07f68bcf4bac0e6e5275b33a16fc0bae060113ba78",
+    "status": "PASS_V2_PENDING_REAUDIT"
+  },
+  "sec6_evaluator_qualification": {
+    "report_path": "/mnt/rsi-lab/work/f02_rec_artifacts/sec6_evaluator_qualification_report.json",
+    "report_sha256": "76166fc622bef71a5c5748624c5070de3f312b024b8d6b505cac9f432723b95a",
+    "status": "PASS_QUALIFICATION_FIXTURES"
+  },
+  "worktree_head_commit": "b5c4756164be66b2444a304b1f0aafe5bf716c3d",
+  "dev_preflight_manifest": {
+    "path": "/mnt/rsi-lab/work/f02_rec_artifacts/f02_dev_preflight_manifest.json",
+    "sha256": "d921b32ac5747accd8ec6bfde77f4133543e0573da2ddb230c42f6dfae9b674e",
+    "reconciliation": {
+      "total_roster": 427,
+      "baseline_solves": 49,
+      "baseline_timeouts_quarantined": 2,
+      "baseline_completed_misses": 376,
+      "exclusions_total": 18,
+      "exclusions_intersecting_solves": 2,
+      "exclusions_intersecting_misses": 16,
+      "provisional_eligible_count": 360,
+      "preflight_elaborable_clean_count": 327,
+      "preflight_elaborable_components_count": 24,
+      "preflight_quarantined_elab_failures": 33
+    },
+    "selected_96_sha256": "716c64a1e5ed7a9d7af3c8f3472d8734e6fd1cdf2a03b6e36be699829957c2dd"
+  }
+}

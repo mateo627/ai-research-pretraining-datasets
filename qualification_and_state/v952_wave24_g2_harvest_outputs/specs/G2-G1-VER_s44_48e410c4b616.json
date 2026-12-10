@@ -1,0 +1,35 @@
+{
+  "target_id": "train_b::PlanarUnitDistances::OAI.PlanarUnitDistances.main",
+  "stripped_imports": [
+    "Mathlib"
+  ],
+  "target_type_str": "\u2203 C \u03b2, 0 < C \u2227 1 \u2264 \u03b2 \u2227 \u03b2 < 4 / 3 \u2227 \u2200 (n : \u2115), \u2191(OAI.PlanarUnitDistances.u n) \u2264 C * \u2191n ^ \u03b2",
+  "proposed_premises": [
+    "Group.isUnit",
+    "Ne.isUnit",
+    "Dist.ext",
+    "ne_of_eq_of_ne",
+    "ne_of_ne_of_eq",
+    "Mathlib.Tactic.Linarith.eq_of_eq_of_eq",
+    "Mathlib.Tactic.Ring.of_eq",
+    "IsUnit.div",
+    "Even.of_isUnit_two",
+    "Mathlib.Tactic.Linarith.zero_mul_eq",
+    "Mathlib.Tactic.Linarith.mul_zero_eq",
+    "IsTop.isMax",
+    "Mathlib.Meta.NormNum.eq_of_true",
+    "peirce",
+    "Mathlib.Meta.NormNum.eq_of_false"
+  ],
+  "challenge_lean_relpath": "ComparatorChallenges/PlanarUnitDistances.lean",
+  "challenge_lean_sha256": "8c76d4107f6fe339b7864ef80f099eb2068a67a8b7ade7bcb3fc21e5dc2d3452",
+  "theorem_name": "OAI.PlanarUnitDistances.main",
+  "allowed_challenge_defs": [
+    "OAI.PlanarUnitDistances.IsUnitPair",
+    "OAI.PlanarUnitDistances.IsUnitPair._proof_1",
+    "OAI.PlanarUnitDistances.Plane",
+    "OAI.PlanarUnitDistances.u",
+    "OAI.PlanarUnitDistances.unitPairCount",
+    "_private._stdin.0.g2FormatRawAndUnfolded"
+  ]
+}

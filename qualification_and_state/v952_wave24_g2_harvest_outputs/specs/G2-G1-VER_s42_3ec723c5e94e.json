@@ -1,0 +1,33 @@
+{
+  "target_id": "train_b::CycleDecomposition::OAI.ErdosGallai.erdos_gallai",
+  "stripped_imports": [
+    "Mathlib"
+  ],
+  "target_type_str": "OAI.ErdosGallai.MainStatement",
+  "proposed_premises": [
+    "Rat.isDomain",
+    "le_refl",
+    "Rat.nontrivial",
+    "Equiv.symm_symm",
+    "instArchimedeanRat",
+    "instArchimedeanNNRat",
+    "Rat.instNoncompactSpace",
+    "Eq.le",
+    "Primrec.id",
+    "EReal.bot_ne_zero",
+    "Semigroup.isScalarTower",
+    "LE.ext",
+    "OrderHom.instOrderHomClass",
+    "Eq.ge",
+    "eq_equivalence"
+  ],
+  "challenge_lean_relpath": "ComparatorChallenges/CycleDecomposition.lean",
+  "challenge_lean_sha256": "393d1d07b22ff05791c9e623e497d89a2b0fcf70b27b3ef590256544a23eadd1",
+  "theorem_name": "OAI.ErdosGallai.erdos_gallai",
+  "allowed_challenge_defs": [
+    "OAI.ErdosGallai.CycleOrSingleEdge",
+    "OAI.ErdosGallai.EdgeDecomposition",
+    "OAI.ErdosGallai.MainStatement",
+    "_private._stdin.0.g2FormatRawAndUnfolded"
+  ]
+}

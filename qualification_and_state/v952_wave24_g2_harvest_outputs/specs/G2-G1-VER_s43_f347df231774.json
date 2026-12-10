@@ -1,0 +1,41 @@
+{
+  "target_id": "train_b::Brennan::OAI.Brennan.main_theorem",
+  "stripped_imports": [
+    "Mathlib"
+  ],
+  "target_type_str": "OAI.Brennan.MainStatement",
+  "proposed_premises": [
+    "Filter.lawfulMonad",
+    "Set.instLawfulSingleton",
+    "Rat.isDomain",
+    "Relation.comp_eq",
+    "peirce",
+    "Ultrafilter.neBot",
+    "Classical.by_contradiction",
+    "Fact.elim",
+    "by_contra",
+    "Ultrafilter.neBot'",
+    "continuous_top",
+    "Field.isDomain",
+    "Finset.instNontrivial",
+    "ne_or_eq",
+    "Ultrafilter.lawfulMonad"
+  ],
+  "challenge_lean_relpath": "ComparatorChallenges/Brennan.lean",
+  "challenge_lean_sha256": "caad0ba5701d82993add2e4408a2e9390c1155fb7c756629a98381b6d2bfaa1e",
+  "theorem_name": "OAI.Brennan.main_theorem",
+  "allowed_challenge_defs": [
+    "OAI.Brennan.MainStatement",
+    "OAI.Brennan.MainStatement._proof_1",
+    "OAI.Brennan.MainStatement._proof_2",
+    "OAI.Brennan.Schlicht",
+    "OAI.Brennan.SphericalBoundaryNontrivial",
+    "OAI.Brennan.UnivalentOn",
+    "OAI.Brennan.beta",
+    "OAI.Brennan.disk",
+    "OAI.Brennan.integralMean",
+    "OAI.Brennan.integralMean._proof_1",
+    "OAI.Brennan.spectrum",
+    "_private._stdin.0.g2FormatRawAndUnfolded"
+  ]
+}
