@@ -14,7 +14,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
-from typing import Any, Dict, List, Set
+from typing import Any, Dict, Set
 
 GENESIS_HASH = "0" * 64
 VALID_STATUSES = {
@@ -29,6 +29,59 @@ VALID_STATUSES = {
 }
 VALID_REPLAY_STATUSES = {"PASS", "INVALID_PROOF", "TIMEOUT", "RESOURCE_LIMIT", "INFRA_ERROR", "SKIPPED"}
 VALID_CHECKS = {"PASS", "FAIL", "EXCEPTION", "LIMIT", "NOT_RUN"}
+
+# Appendix A requires nullable fields to be present, with a reason for every null.
+# Keep the offline evaluator independent of the documentation and third-party packages.
+_ATTEMPT_FIELDS = {
+    "identity": frozenset("""
+        schema_version event_id prev_event_hash run_id comparison_id attempt_id retry_of try_index
+        started_utc ended_utc monotonic_elapsed_ms status reason_code reason_detail terminal
+        infrastructure_valid recorder_version checker_version
+    """.split()),
+    "manifests": frozenset("""
+        run_manifest_sha256 evaluator_sha256 sandbox_policy_sha256 rootfs_sha256 lean_version
+        lean_commit lean_binary_sha256 checker_sha256 env_tree_sha256 mathlib_commit roster_sha256
+        selected_order_sha256 baseline_sha256 exclusions_sha256 overlap_audit_sha256
+        train_provenance_sha256
+    """.split()),
+    "target": frozenset("""
+        target_id canonical_decl_fqn canonical_module module_sha256 owner_component_id
+        independent_cluster_id challenge_id split display_type_ref canonical_levels canonical_type_ref
+        canonical_type_sha256 candidate_type_sha256 eligible baseline_status exclusion_decision_id
+    """.split()),
+    "model_policy": frozenset("""
+        arm parent_sha256 checkpoint_sha256 adapter_sha256 architecture_sha256 R placement cache_mode
+        dtype attention_backend tokenizer_sha256 generation_config_sha256 prompt_template_sha256
+        sample_policy_id slot_index is_greedy seed_derivation_version seed rng_algorithm rng_state_ref
+        batch_schedule_ref temperature top_p top_k max_new_tokens eos_ids pad_id stopping_rules
+    """.split()),
+    "io": frozenset("""
+        prompt_ref prompt_sha256 input_ids_ref input_ids_sha256 attention_mask_ref prompt_tokens
+        output_ids_ref output_ids_sha256 raw_text_ref raw_sha256 body_ref proof_body_sha256
+        generated_tokens termination duplicate_of parser_policy_sha256 generation_exit generation_ms
+    """.split()),
+    "accounting": frozenset("""
+        accepted double_replay_match scheduled_draw counted_draw model_flops_estimate flop_model_id
+        gpu_ms cpu_verify_ms peak_gpu_bytes measured_energy_j measured_cost resource_ledger_ref
+    """.split()),
+    "replay": frozenset("""
+        index executed skip_reason fresh_worker_id fresh_checker_id environment_sha256 options_sha256
+        input_sha256 proof_expr_ref proof_expr_sha256 inferred_type_sha256 canonical_type_sha256
+        kernel_check defeq_result axiom_check_complete sorted_axioms dependency_closure_sha256
+        dependency_policy_result environment_delta_sha256 status reason exit_code signal limit_kind
+        wall_ms cpu_ms peak_rss_bytes stdout_ref stderr_ref attestation_ref
+    """.split()),
+}
+_REPLAY_CHECKS = ("kernel_check", "defeq_result", "dependency_policy_result")
+_MATCHED_EVIDENCE = ("canonical_type_sha256", "inferred_type_sha256", "proof_expr_sha256", "sorted_axioms")
+
+
+def _validate_fields(name: str, obj: Any) -> None:
+    if not isinstance(obj, dict):
+        raise ValueError(f"{name} must be an object")
+    diff = _ATTEMPT_FIELDS[name] ^ obj.keys()
+    if diff:
+        raise ValueError(f"{name} keys mismatch: {diff}")
 
 
 class ContentAddressedBlobStore:
@@ -85,34 +138,57 @@ def collect_null_pointers(obj: Any, prefix: str = "") -> Set[str]:
 def validate_attempt_record(rec: Dict[str, Any]) -> None:
     """Strict structural & null-reason validation matching Appendix A of f02_architecture_and_eval_spec_v01.md."""
     req_top = {"identity", "manifests", "target", "model_policy", "io", "accounting", "replays", "null_reasons"}
+    if not isinstance(rec, dict):
+        raise ValueError("Attempt must be an object")
     if set(rec.keys()) != req_top:
         raise ValueError(f"Top-level keys mismatch: {set(rec.keys()) ^ req_top}")
+    for name in req_top - {"replays", "null_reasons"}:
+        _validate_fields(name, rec[name])
+    if not isinstance(rec["null_reasons"], dict):
+        raise ValueError("null_reasons must be an object")
 
     ident = rec["identity"]
+    if not isinstance(ident["event_id"], str) or not ident["event_id"].strip():
+        raise ValueError("Missing or empty event_id")
     if ident.get("schema_version") != "f02-lean-attempt-v1":
         raise ValueError(f"Invalid schema_version: {ident.get('schema_version')}")
-    if ident.get("status") not in VALID_STATUSES:
+    if not isinstance(ident["status"], str) or ident["status"] not in VALID_STATUSES:
         raise ValueError(f"Invalid status: {ident.get('status')}")
+
+    accepted = ident["status"] == "ACCEPTED"
+    accounting = rec["accounting"]
+    if accounting["accepted"] is not accepted:
+        raise ValueError("accounting.accepted must agree with identity.status")
+    if accepted:
+        if rec["target"]["eligible"] is not True or ident["infrastructure_valid"] is not True:
+            raise ValueError("Accepted attempt requires an eligible target and valid infrastructure")
+        if accounting["double_replay_match"] is not True:
+            raise ValueError("Accepted attempt requires double_replay_match=True")
 
     replays = rec["replays"]
     if not isinstance(replays, list) or len(replays) != 2:
         raise ValueError("replays must be a list of length 2")
     for idx, rep in enumerate(replays, start=1):
-        if rep.get("index") != idx:
+        _validate_fields("replay", rep)
+        if type(rep["index"]) is not int or rep["index"] != idx:
             raise ValueError(f"Replay index mismatch: {rep.get('index')} != {idx}")
-        if rep.get("status") not in VALID_REPLAY_STATUSES:
+        if not isinstance(rep["status"], str) or rep["status"] not in VALID_REPLAY_STATUSES:
             raise ValueError(f"Invalid replay status: {rep.get('status')}")
-        for ck in ("kernel_check", "defeq_result", "dependency_policy_result"):
-            if rep.get(ck) not in VALID_CHECKS:
+        for ck in _REPLAY_CHECKS:
+            if not isinstance(rep[ck], str) or rep[ck] not in VALID_CHECKS:
                 raise ValueError(f"Invalid replay {ck}: {rep.get(ck)}")
+            if accepted and rep[ck] != "PASS":
+                raise ValueError(f"Accepted attempt requires replay {idx} {ck}=PASS")
+        if accepted and (rep["executed"] is not True or rep["status"] != "PASS"
+                         or rep["axiom_check_complete"] is not True):
+            raise ValueError(f"Accepted attempt requires completed, passing replay {idx}")
 
-    # Accepted record invariant: BOTH replays must have executed and PASSed!
-    if rec["accounting"]["accepted"]:
-        if ident["status"] != "ACCEPTED" or not rec["accounting"]["double_replay_match"]:
-            raise ValueError("Accepted record must have status=ACCEPTED and double_replay_match=True")
-        for rep in replays:
-            if not (rep["executed"] and rep["status"] == "PASS" and rep["kernel_check"] == "PASS" and rep["defeq_result"] == "PASS" and rep["axiom_check_complete"]):
-                raise ValueError("Accepted record requires both replays executed with PASS kernel/defeq/axiom checks")
+    if accepted:
+        # Mirror verify_double_fresh_replay even when reloading a saved ledger.
+        first, second = replays
+        for key in _MATCHED_EVIDENCE:
+            if first[key] is None or first[key] != second[key]:
+                raise ValueError(f"Missing or mismatched replay evidence: {key}")
 
     # Enforce exact null_reasons correspondence
     actual_nulls = collect_null_pointers(rec)
@@ -140,9 +216,9 @@ class AppendOnlyAttemptLedger:
                     if not raw.endswith(b"\n"):
                         raise RuntimeError("Truncated/unterminated JSONL line in ledger!")
                     rec = json.loads(raw.decode("utf-8"))
+                    validate_attempt_record(rec)
                     if rec["identity"]["prev_event_hash"] != self._last_hash:
                         raise RuntimeError("Ledger hash chain broken on reload!")
-                    validate_attempt_record(rec)
                     key = self._record_key(rec)
                     if key in self._seen_keys:
                         raise RuntimeError(f"Duplicate ledger key on reload: {key}")

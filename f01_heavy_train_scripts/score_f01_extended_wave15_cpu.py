@@ -153,8 +153,19 @@ def get_lean_env() -> Dict[str, str]:
     return _LEAN_ENV
 
 
+def _lean_candidates(rec: dict) -> List[str]:
+    # Earlier Wave 1.5 dumps stored the sole greedy candidate as a prediction.
+    if ("candidates" in rec) == ("prediction" in rec):
+        raise ValueError("Lean row requires exactly one of candidates or prediction")
+    candidates = rec["candidates"] if "candidates" in rec else [rec["prediction"]]
+    if not isinstance(candidates, list) or not candidates or not all(isinstance(c, str) for c in candidates):
+        raise ValueError("Lean candidates must be a nonempty list of strings")
+    return candidates
+
+
 def _verify_lean_item(args: Tuple[dict, int]) -> dict:
     rec, timeout_sec = args
+    cands = _lean_candidates(rec)
     prefix = rec["prefix"]
     # Find theorem/lemma name in prefix for #print axioms — fail closed if missing!
     m_name = re.findall(r"\b(?:theorem|lemma)\s+([A-Za-z_][A-Za-z0-9_']*)", prefix)
@@ -200,13 +211,12 @@ def _verify_lean_item(args: Tuple[dict, int]) -> dict:
             except OSError:
                 pass
 
-    cands = rec["candidates"]
     greedy_ok = False
     sampled_ok = False
     winner = None
     seen = set()
 
-    if cands and cands[0].strip():
+    if cands[0].strip():
         ok1, ax1 = check_one(cands[0])
         if ok1:
             ok2, ax2 = check_one(cands[0])
@@ -240,8 +250,37 @@ def _verify_lean_item(args: Tuple[dict, int]) -> dict:
     return res
 
 
-def score_lean_jsonl(jsonl_path: pathlib.Path, n_workers: int, timeout_sec: int = 25) -> Dict[str, Any]:
-    rows = [json.loads(ln) for ln in jsonl_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+def _read_dump(path: pathlib.Path, expected: Optional[dict], *, lean: bool = False) -> List[dict]:
+    """Validate the same bytes used for scoring before starting any verifier workers."""
+    raw = path.read_bytes()
+    if expected is not None and hashlib.sha256(raw).hexdigest() != expected.get("sha256"):
+        raise ValueError(f"Dump SHA-256 mismatch: {path}")
+    rows = [json.loads(line) for line in raw.splitlines() if line.strip()]
+    if not rows or (expected is not None and len(rows) != expected.get("n")):
+        raise ValueError(f"Empty dump or row count mismatch: {path}")
+    if lean:
+        k = expected.get("k") if expected is not None else len(_lean_candidates(rows[0]))
+        seen = set()
+        for row in rows:
+            ident = row.get("id")
+            if not isinstance(ident, str) or not ident.strip() or ident in seen:
+                raise ValueError(f"Invalid or duplicate Lean problem ID in {path}: {ident!r}")
+            seen.add(ident)
+            if len(_lean_candidates(row)) != k:
+                raise ValueError(f"Lean candidate count mismatch for {ident} in {path}")
+    return rows
+
+
+def score_lean_jsonl(jsonl_path: pathlib.Path, n_workers: int, timeout_sec: int = 25, *,
+                     expected: Optional[dict] = None) -> Dict[str, Any]:
+    # F02 miniF2F is scored directly, outside the multi-suite Wave 1.5 CLI.
+    meta_path = jsonl_path.with_suffix(".meta.json")
+    if expected is None and meta_path.is_file():
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        expected = meta.get("dumps", {}).get("minif2f_v2s_test")
+        if not isinstance(expected, dict):
+            raise ValueError(f"Missing miniF2F dump metadata in {meta_path}")
+    rows = _read_dump(jsonl_path, expected, lean=True)
     t0 = time.time()
     with ProcessPoolExecutor(max_workers=n_workers) as ex:
         res = list(ex.map(_verify_lean_item, [(r, timeout_sec) for r in rows]))
@@ -260,8 +299,8 @@ def score_lean_jsonl(jsonl_path: pathlib.Path, n_workers: int, timeout_sec: int 
     }
 
 
-def score_castle(jsonl_path: pathlib.Path) -> Dict[str, Any]:
-    rows = [json.loads(ln) for ln in jsonl_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+def score_castle(jsonl_path: pathlib.Path, *, expected: Optional[dict] = None) -> Dict[str, Any]:
+    rows = _read_dump(jsonl_path, expected)
     tp = tn = fp = fn = unparsed = 0
     for r in rows:
         gold = bool(r["vulnerable"])
@@ -294,8 +333,8 @@ def score_castle(jsonl_path: pathlib.Path) -> Dict[str, Any]:
     }
 
 
-def score_netconfeval(jsonl_path: pathlib.Path) -> Dict[str, Any]:
-    rows = [json.loads(ln) for ln in jsonl_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+def score_netconfeval(jsonl_path: pathlib.Path, *, expected: Optional[dict] = None) -> Dict[str, Any]:
+    rows = _read_dump(jsonl_path, expected)
     tp = tn = fp = fn = 0
     for r in rows:
         gold = bool(r["conflict_exist"])
@@ -335,9 +374,9 @@ def load_pypi_set() -> Set[str]:
     return s
 
 
-def score_slopsquat(jsonl_path: pathlib.Path, pypi_set: Set[str]) -> Dict[str, Any]:
+def score_slopsquat(jsonl_path: pathlib.Path, pypi_set: Set[str], *, expected: Optional[dict] = None) -> Dict[str, Any]:
     stdlib = set(sys.stdlib_module_names) | {"builtins", "__future__", "typing_extensions"}
-    rows = [json.loads(ln) for ln in jsonl_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    rows = _read_dump(jsonl_path, expected)
     total_imports = 0
     hallucinated_imports = 0
     prompts_with_halluc = 0
@@ -409,17 +448,21 @@ def main() -> None:
         d = json.loads(mf.read_text())
         lbl = d["label"]
         dumps = d["dumps"]
-        res: Dict[str, Any] = {
-            "castle_c250": score_castle(pathlib.Path(dumps["castle_c250"]["jsonl_path"])),
-            "netconfeval_conflict": score_netconfeval(pathlib.Path(dumps["netconfeval_conflict"]["jsonl_path"])),
-            "slopsquat_pypi300": score_slopsquat(pathlib.Path(dumps["slopsquat_pypi300"]["jsonl_path"]), pypi_set),
-        }
+        res: Dict[str, Any] = {}
+        for name, scorer, extra in (
+            ("castle_c250", score_castle, ()),
+            ("netconfeval_conflict", score_netconfeval, ()),
+            ("slopsquat_pypi300", score_slopsquat, (pypi_set,)),
+        ):
+            info = dumps[name]
+            res[name] = scorer(pathlib.Path(info["jsonl_path"]), *extra, expected=info)
         if not args.skip_lean:
             actual_lean_sha = hashlib.sha256(LEAN_BIN.read_bytes()).hexdigest()
             if actual_lean_sha != PINNED_LEAN_SHA:
                 raise RuntimeError(f"Pinned Lean binary SHA-256 mismatch: {actual_lean_sha} != {PINNED_LEAN_SHA}")
-            res["proofnet_verified"] = score_lean_jsonl(pathlib.Path(dumps["proofnet_verified"]["jsonl_path"]), args.lean_workers)
-            res["minif2f_v2s_test"] = score_lean_jsonl(pathlib.Path(dumps["minif2f_v2s_test"]["jsonl_path"]), args.lean_workers)
+            for name in ("proofnet_verified", "minif2f_v2s_test"):
+                info = dumps[name]
+                res[name] = score_lean_jsonl(pathlib.Path(info["jsonl_path"]), args.lean_workers, expected=info)
         scorecard["models"][lbl] = res
         print(f"[{lbl}] {json.dumps({k: {kk: vv for kk, vv in v.items() if kk != 'solved_records'} for k, v in res.items()})}", flush=True)
 

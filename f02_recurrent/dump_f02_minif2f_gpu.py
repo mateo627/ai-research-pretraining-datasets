@@ -22,7 +22,8 @@ WORKTREE_ROOT = pathlib.Path(__file__).resolve().parents[1]
 if str(WORKTREE_ROOT) not in sys.path:
     sys.path.insert(0, str(WORKTREE_ROOT))
 
-sys.path.insert(0, "/mnt/rsi-lab/work/f01_heavy_train")
+f01_dir = WORKTREE_ROOT / "f01_heavy_train_scripts"
+sys.path.insert(0, str(f01_dir) if f01_dir.is_dir() else "/mnt/rsi-lab/work/f01_heavy_train")
 import dump_f01_extended_wave15_gpu as w15
 from f02_recurrent import load_f02_checkpoint
 
@@ -39,15 +40,27 @@ def main() -> None:
     ap.add_argument("--max-new-tokens", type=int, default=224)
     ap.add_argument("--seed", type=int, default=2026)
     args = ap.parse_args()
+    if args.k_samples < 1:
+        ap.error("--k-samples must be at least 1")
 
     out_dir = pathlib.Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     jsonl_path = out_dir / f"{args.label}_minif2f_v2s_test.jsonl"
-    if jsonl_path.exists():
-        print(f"[SKIP] {jsonl_path} already exists", flush=True)
+    meta_path = jsonl_path.with_suffix(".meta.json")
+    items = w15.load_minif2f_v2s_test()
+    checkpoint = pathlib.Path(args.f02_ckpt_dir)
+    generation = w15.generation_signature(args.parent_dir, items, {
+        "R": args.R, "seed": args.seed, "k": args.k_samples, "batch_size": args.batch_size,
+        "max_new_tokens": args.max_new_tokens,
+        "generator_sha256": w15.sha256_file(pathlib.Path(__file__)),
+        "architecture_sha256": w15.sha256_file(pathlib.Path(__file__).with_name("architecture.py")),
+        "wrapper_meta_sha256": w15.sha256_file(checkpoint / "f02_wrapper_meta.json"),
+        "wrapper_state_sha256": w15.sha256_file(checkpoint / "f02_wrapper_state.pt"),
+    })
+    if w15.check_cached_dump(meta_path, generation, {"minif2f_v2s_test": jsonl_path}):
+        print(f"[SKIP] Verified existing dump {jsonl_path}", flush=True)
         return
 
-    items = w15.load_minif2f_v2s_test()
     prompts = [it["prompt"] for it in items]
     t0 = time.time()
     device = torch.device("cuda:0")
@@ -106,9 +119,14 @@ def main() -> None:
 
     tmp = out_dir / f".{jsonl_path.name}.tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        for it, cs in zip(items, all_cands):
+        for it, cs in zip(items, all_cands, strict=True):
             f.write(json.dumps({"id": it["id"], "prefix": it["prefix"], "candidates": cs}) + "\n")
     os.replace(tmp, jsonl_path)
+    dump = {"n": len(items), "k": args.k_samples, "jsonl_path": str(jsonl_path), "sha256": w15.sha256_file(jsonl_path)}
+    meta = {"generation": generation, "dumps": {"minif2f_v2s_test": dump}}
+    tmp_meta = meta_path.with_suffix(".json.tmp")
+    tmp_meta.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    os.replace(tmp_meta, meta_path)
     print(f"[F02 MINIF2F DUMP DONE] [{args.label}] R={args.R} {len(items)}x{args.k_samples} in {time.time()-t0:.1f}s -> {jsonl_path}", flush=True)
 
 

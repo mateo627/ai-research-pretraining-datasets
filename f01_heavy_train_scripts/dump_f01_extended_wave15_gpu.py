@@ -46,6 +46,37 @@ def sha256_file(path: pathlib.Path) -> str:
     return h.hexdigest()
 
 
+def generation_signature(model_dir: str, inputs: Any, settings: dict) -> dict:
+    """Bind cached predictions to the local weights, tokenizer, ordered inputs and decoding policy."""
+    root = pathlib.Path(model_dir)
+    weights = sorted([*root.glob("*.safetensors"), *root.glob("pytorch_model*.bin")])
+    config = ("config.json", "generation_config.json", "tokenizer.json", "tokenizer_config.json",
+              "tokenizer.model", "vocab.json", "merges.txt", "special_tokens_map.json", "added_tokens.json")
+    return {
+        "weights": {p.name: sha256_file(p) for p in weights},
+        "config": {name: sha256_file(root / name) for name in config if (root / name).is_file()},
+        "inputs_sha256": hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest(),
+        "generator_sha256": sha256_file(pathlib.Path(__file__)),
+        "settings": settings,
+    }
+
+
+def check_cached_dump(meta_path: pathlib.Path, signature: dict, outputs: dict) -> bool:
+    """Skip only a complete, identical run. Preserve mismatched artifacts for inspection."""
+    if not meta_path.exists() and not any(p.exists() for p in outputs.values()):
+        return False
+    if meta_path.is_file() and signature["weights"]:
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        dumps = meta.get("dumps", {})
+        if meta.get("generation") == signature and dumps.keys() == outputs.keys() and all(
+            path.is_file() and dumps[name].get("jsonl_path") == str(path)
+            and dumps[name].get("sha256") == sha256_file(path)
+            for name, path in outputs.items()
+        ):
+            return True
+    raise FileExistsError(f"Cannot verify existing dump for {meta_path}. Use a new label or output directory.")
+
+
 def clean_lean_proof(raw_text: str) -> str:
     if "<|endoftext|>" in raw_text:
         raw_text = raw_text.split("<|endoftext|>", 1)[0]
@@ -213,9 +244,13 @@ def batch_generate_k(
 
 
 def dump_model(label: str, model_dir: str, suites: Dict[str, List[dict]], out_dir: pathlib.Path, lean_k: int) -> None:
+    if lean_k < 1:
+        raise ValueError("--lean-k must be at least 1")
     out_meta = out_dir / f"{label}_wave15_dump.json"
-    if out_meta.exists():
-        print(f"[SKIP] [{label}] Wave 1.5 already dumped -> {out_meta.name}", flush=True)
+    generation = generation_signature(model_dir, suites, {"lean_k": lean_k})
+    outputs = {name: out_dir / f"{label}_{name}.jsonl" for name in suites}
+    if check_cached_dump(out_meta, generation, outputs):
+        print(f"[SKIP] [{label}] Verified existing Wave 1.5 dump -> {out_meta.name}", flush=True)
         return
 
     t0 = time.time()
@@ -231,9 +266,6 @@ def dump_model(label: str, model_dir: str, suites: Dict[str, List[dict]], out_di
     ).to(device)
     model.eval()
 
-    ms_path = pathlib.Path(model_dir) / "model.safetensors"
-    model_sha = sha256_file(ms_path) if ms_path.exists() else None
-
     specs = [
         ("proofnet_verified", lean_k, 128, 1024, 224, True),
         ("minif2f_v2s_test", lean_k, 128, 1024, 224, True),
@@ -246,14 +278,16 @@ def dump_model(label: str, model_dir: str, suites: Dict[str, List[dict]], out_di
         tb = time.time()
         items = suites[name]
         cands = batch_generate_k(model, tok, [it["prompt"] for it in items], k, bs, max_in, max_new, device, is_lean=is_lean)
-        jsonl_path = out_dir / f"{label}_{name}.jsonl"
+        if len(cands) != len(items) or any(len(cs) != k for cs in cands):
+            raise ValueError(f"Incomplete generation for {name}: expected {len(items)} rows of {k} candidates")
+        jsonl_path = outputs[name]
         with open(jsonl_path, "w", encoding="utf-8") as f:
-            for it, cs in zip(items, cands):
+            for it, cs in zip(items, cands, strict=True):
                 rec = {kk: vv for kk, vv in it.items() if kk != "prompt"}
-                if k == 1:
-                    rec["prediction"] = cs[0]
-                else:
+                if is_lean:
                     rec["candidates"] = cs
+                else:
+                    rec["prediction"] = cs[0]
                 f.write(json.dumps(rec) + "\n")
         dt = time.time() - tb
         dumps[name] = {"n": len(items), "k": k, "gen_sec": round(dt, 2), "jsonl_path": str(jsonl_path), "sha256": sha256_file(jsonl_path)}
@@ -267,7 +301,8 @@ def dump_model(label: str, model_dir: str, suites: Dict[str, List[dict]], out_di
         "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "label": label,
         "model_dir": model_dir,
-        "model_safetensors_sha256": model_sha,
+        "model_safetensors_sha256": generation["weights"].get("model.safetensors"),
+        "generation": generation,
         "total_sec": round(time.time() - t0, 2),
         "dumps": dumps,
     }
@@ -283,6 +318,8 @@ def main() -> None:
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--lean-k", type=int, default=4)
     args = ap.parse_args()
+    if args.lean_k < 1:
+        ap.error("--lean-k must be at least 1")
 
     out_dir = pathlib.Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
