@@ -18,6 +18,14 @@ Source registry, reproducible corpus acquisition tooling, and full experimental 
 - `docs/QUALITY_PROTOCOL.md`: verification, license review, decontamination and split freezing.
 - `TRAINING_MIXTURES.json`: proposed experimental mixtures, not validated optima.
 
+## Matched F01 and F02 Lean evaluation
+
+The panel and miniF2F drivers use [one sampler](f01_heavy_train_scripts/lean_sampling.py) for F01 and every F02 depth. Slot 1 is greedy. Later slots use temperature 0.7, top-p 0.95 and no top-k cutoff. Each target ID and slot has its own random stream, shared across models. The defaults are seed 2026 and batch size 64.
+
+For a paired run, use the same parent, tokenizer, target order and hardware. Match `--seed`, `--batch-size`, `--max-new-tokens` and the candidate count on both arms. The panels default to 16 attempts and 256 new tokens. miniF2F defaults to four attempts and 224 new tokens (`--lean-k` on Wave 1.5, `--k-samples` on F02). Compare the recorded `sampling_policy` fields and check that the unmodified R=1 bypass reproduces the parent before interpreting deeper runs.
+
+Use fresh output labels for both arms. Historical scores used different sampling settings and need a paired rerun. Run `python -m unittest discover -s tests` for offline checks. With PyTorch and Transformers installed, `python -m unittest discover -s f02_recurrent/tests -p test_sampling_parity.py` also checks token IDs on a small CPU model without downloading weights.
+
 ## Suggested first acquisitions
 
 FineMath-4+, Mathlib4, DeepMind Formal Papers (audit custom axioms), UltraData-Math L2/L3 and AlgebraicStack. Use small, independently sampled and checked shards first. Do not count nested subsets twice; hold out evaluations before any training. Never run downloaded upstream code without reviewing it.

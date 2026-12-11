@@ -288,6 +288,7 @@ def score_lean_jsonl(jsonl_path: pathlib.Path, n_workers: int, timeout_sec: int 
     s = sum(1 for r in res if r["sampled_solved"])
     m = [r for r in res if r["solved"]]
     return {
+        **({"sampling_policy": expected["sampling_policy"]} if expected and "sampling_policy" in expected else {}),
         "n": len(rows),
         "greedy_hit_at_1": g,
         "sampled_hit": s,

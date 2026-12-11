@@ -20,14 +20,18 @@ import os
 import pathlib
 import re
 import subprocess
-import sys
 import tempfile
 import time
 from concurrent.futures import ProcessPoolExecutor
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Tuple
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
+
+if __package__:
+    from . import lean_sampling as sampling
+else:
+    import lean_sampling as sampling
 
 ROSTER_PATH = "/mnt/rsi-lab/work/path2_pilot/pilot_v3/p2_v3_exclusive_dev_roster.json"
 V3_SUMMARY_PATH = "/mnt/rsi-lab/work/path2_pilot/pilot_v3/pilot_v3_summary.json"
@@ -75,44 +79,6 @@ def sha256_file(path: pathlib.Path) -> str:
                 break
             h.update(b)
     return h.hexdigest()
-
-
-def build_prompt(target: dict) -> str:
-    mod = target["source_module"]
-    thm = target["theorem_name"]
-    ty = target["target_type_str"]
-    return (
-        f"-- Lean 4.34.1 Theorem Proving | Module: {mod}\n"
-        f"import Mathlib\n\n"
-        f"theorem {thm} : {ty} := by\n"
-    )
-
-
-def clean_generated_proof(raw_text: str) -> str:
-    """Truncate at next top-level declaration or EOF marker while preserving indented tactic block."""
-    # Stop at <|endoftext|> if present
-    if "<|endoftext|>" in raw_text:
-        raw_text = raw_text.split("<|endoftext|>", 1)[0]
-    lines = raw_text.splitlines()
-    kept = []
-    top_re = re.compile(
-        r"^(?:@\[|theorem|lemma|def|abbrev|structure|class|inductive|instance|example|axiom|namespace|end\b|section|import\b|#)"
-    )
-    for ln in lines:
-        if kept and ln and not ln[0].isspace() and top_re.match(ln):
-            break
-        kept.append(ln)
-    body = "\n".join(kept).rstrip()
-    # Ensure every non-empty line is indented by at least 2 spaces inside `:= by`
-    indented = []
-    for ln in body.splitlines():
-        if not ln.strip():
-            continue
-        if ln[0].isspace():
-            indented.append(ln)
-        else:
-            indented.append("  " + ln)
-    return "\n".join(indented)
 
 
 def verify_single_proof_fresh(
@@ -238,6 +204,7 @@ def evaluate_model(
     max_new_tokens: int,
     n_lean_workers: int,
     timeout_sec: int,
+    seed: int = sampling.SEED,
 ) -> dict:
     t0 = time.time()
     print(f"\n=== EVALUATING [{label}] ({model_dir}) on {len(targets)} unseen lemmas (pass@{k_samples}) ===", flush=True)
@@ -249,59 +216,13 @@ def evaluate_model(
 
     model = AutoModelForCausalLM.from_pretrained(
         model_dir,
-        torch_dtype=torch.bfloat16,
+        dtype=torch.bfloat16,
         attn_implementation="sdpa",
     ).to(device)
     model.eval()
 
-    # Build expanded prompt list (k_samples per target: 1 greedy + k-1 sampled)
-    all_candidates: List[List[str]] = [[] for _ in range(len(targets))]
-
-    # 1. Greedy candidate (temp=0)
-    prompts = [build_prompt(t) for t in targets]
-    for st in range(0, len(prompts), batch_size):
-        batch_p = prompts[st : st + batch_size]
-        enc = tok(batch_p, return_tensors="pt", padding=True, truncation=True, max_length=1536).to(device)
-        in_len = enc["input_ids"].shape[1]
-        with torch.no_grad():
-            gen = model.generate(
-                **enc,
-                max_new_tokens=max_new_tokens,
-                do_sample=False,
-                pad_token_id=tok.pad_token_id,
-                eos_token_id=tok.eos_token_id,
-            )
-        for i in range(len(batch_p)):
-            txt = tok.decode(gen[i, in_len:], skip_special_tokens=False)
-            all_candidates[st + i].append(clean_generated_proof(txt))
-
-    # 2. Sampled candidates (k_samples - 1)
-    n_samp = max(0, k_samples - 1)
-    if n_samp > 0:
-        torch.manual_seed(2026)
-        flat_idx = []
-        flat_prompts = []
-        for idx, p in enumerate(prompts):
-            for _ in range(n_samp):
-                flat_idx.append(idx)
-                flat_prompts.append(p)
-        for st in range(0, len(flat_prompts), batch_size):
-            batch_p = flat_prompts[st : st + batch_size]
-            enc = tok(batch_p, return_tensors="pt", padding=True, truncation=True, max_length=1536).to(device)
-            in_len = enc["input_ids"].shape[1]
-            with torch.no_grad():
-                gen = model.generate(
-                    **enc,
-                    max_new_tokens=max_new_tokens,
-                    do_sample=True,
-                    temperature=0.7,
-                    top_p=0.95,
-                    pad_token_id=tok.pad_token_id,
-                    eos_token_id=tok.eos_token_id,
-                )
-            for i in range(len(batch_p)):
-                txt = tok.decode(gen[i, in_len:], skip_special_tokens=False)
-                all_candidates[flat_idx[st + i]].append(clean_generated_proof(txt))
+    policy = sampling.policy(k_samples, batch_size, 1536, max_new_tokens, seed)
+    all_candidates = sampling.generate_panel(model, tok, targets, policy, device)
 
     gen_sec = time.time() - t0
     del model
@@ -330,6 +251,7 @@ def evaluate_model(
         "label": label,
         "model_dir": model_dir,
         "k_samples": k_samples,
+        "sampling_policy": policy,
         "targets_evaluated": len(targets),
         "solved_count": len(solved),
         "solve_rate_pct": round(100.0 * len(solved) / max(1, len(targets)), 2),
@@ -347,7 +269,8 @@ def main():
     ap.add_argument("--out-json", required=True)
     ap.add_argument("--max-targets", type=int, default=96)
     ap.add_argument("--k-samples", type=int, default=16)
-    ap.add_argument("--batch-size", type=int, default=64)
+    ap.add_argument("--batch-size", type=int, default=sampling.BATCH_SIZE)
+    ap.add_argument("--seed", type=int, default=sampling.SEED)
     ap.add_argument("--max-new-tokens", type=int, default=256)
     ap.add_argument("--lean-workers", type=int, default=24)
     ap.add_argument("--timeout-sec", type=int, default=35)
@@ -417,6 +340,7 @@ def main():
             targets=selected,
             k_samples=args.k_samples,
             batch_size=args.batch_size,
+            seed=args.seed,
             max_new_tokens=args.max_new_tokens,
             n_lean_workers=args.lean_workers,
             timeout_sec=args.timeout_sec,

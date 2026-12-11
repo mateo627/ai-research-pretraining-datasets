@@ -13,7 +13,6 @@ import os
 import pathlib
 import sys
 import time
-from typing import List
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -25,6 +24,7 @@ if str(WORKTREE_ROOT) not in sys.path:
 f01_dir = WORKTREE_ROOT / "f01_heavy_train_scripts"
 sys.path.insert(0, str(f01_dir) if f01_dir.is_dir() else "/mnt/rsi-lab/work/f01_heavy_train")
 import dump_f01_extended_wave15_gpu as w15
+import lean_sampling as sampling
 from f02_recurrent import load_f02_checkpoint
 
 
@@ -36,9 +36,9 @@ def main() -> None:
     ap.add_argument("--R", type=int, required=True)
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--k-samples", type=int, default=4)
-    ap.add_argument("--batch-size", type=int, default=128)
+    ap.add_argument("--batch-size", type=int, default=sampling.BATCH_SIZE)
     ap.add_argument("--max-new-tokens", type=int, default=224)
-    ap.add_argument("--seed", type=int, default=2026)
+    ap.add_argument("--seed", type=int, default=sampling.SEED)
     args = ap.parse_args()
     if args.k_samples < 1:
         ap.error("--k-samples must be at least 1")
@@ -49,15 +49,11 @@ def main() -> None:
     meta_path = jsonl_path.with_suffix(".meta.json")
     items = w15.load_minif2f_v2s_test()
     checkpoint = pathlib.Path(args.f02_ckpt_dir)
-    generation = w15.generation_signature(args.parent_dir, items, {
-        "R": args.R, "seed": args.seed, "k": args.k_samples, "batch_size": args.batch_size,
-        "max_new_tokens": args.max_new_tokens,
-        "generator_sha256": w15.sha256_file(pathlib.Path(__file__)),
-        "architecture_sha256": w15.sha256_file(pathlib.Path(__file__).with_name("architecture.py")),
-        "wrapper_meta_sha256": w15.sha256_file(checkpoint / "f02_wrapper_meta.json"),
-        "wrapper_state_sha256": w15.sha256_file(checkpoint / "f02_wrapper_state.pt"),
-    })
-    if w15.check_cached_dump(meta_path, generation, {"minif2f_v2s_test": jsonl_path}):
+    policy = sampling.policy(args.k_samples, args.batch_size, 1024, args.max_new_tokens, args.seed)
+    generation = sampling.generation_signature(args.parent_dir, items, {
+        "sampling_policy": policy, **sampling.wrapper_settings(checkpoint, args.R, __file__),
+    }, __file__)
+    if sampling.check_cached_dump(meta_path, generation, {"minif2f_v2s_test": jsonl_path}):
         print(f"[SKIP] Verified existing dump {jsonl_path}", flush=True)
         return
 
@@ -77,52 +73,17 @@ def main() -> None:
     wrapper = load_f02_checkpoint(base, args.f02_ckpt_dir, expected_parent_sha256=ckpt_meta["parent_fingerprint_sha256"]).to(device)
     wrapper.eval()
 
-    all_cands: List[List[str]] = [[] for _ in range(len(items))]
-
-    # 1. Greedy
-    for st in range(0, len(prompts), args.batch_size):
-        bp = prompts[st : st + args.batch_size]
-        enc = tok(bp, return_tensors="pt", padding=True, truncation=True, max_length=1024).to(device)
-        in_len = enc["input_ids"].shape[1]
-        with torch.no_grad():
-            res = wrapper.generate_f02(
-                enc["input_ids"], attention_mask=enc["attention_mask"], R=args.R,
-                max_new_tokens=args.max_new_tokens, do_sample=False,
-                eos_token_id=tok.eos_token_id, pad_token_id=tok.pad_token_id, use_cache=True,
-            )
-            gen = res["sequences"]
-        for i in range(len(bp)):
-            all_cands[st + i].append(w15.clean_lean_proof(tok.decode(gen[i, in_len:], skip_special_tokens=False)))
-
-    # 2. Sampled (k-1)
-    n_samp = max(0, args.k_samples - 1)
-    if n_samp > 0:
-        flat_idx, flat_p = [], []
-        for idx, p in enumerate(prompts):
-            for _ in range(n_samp):
-                flat_idx.append(idx)
-                flat_p.append(p)
-        for b_idx, st in enumerate(range(0, len(flat_p), args.batch_size)):
-            bp = flat_p[st : st + args.batch_size]
-            enc = tok(bp, return_tensors="pt", padding=True, truncation=True, max_length=1024).to(device)
-            in_len = enc["input_ids"].shape[1]
-            with torch.no_grad():
-                res = wrapper.generate_f02(
-                    enc["input_ids"], attention_mask=enc["attention_mask"], R=args.R,
-                    max_new_tokens=args.max_new_tokens, do_sample=True, temperature=0.7, top_p=0.95,
-                    eos_token_id=tok.eos_token_id, pad_token_id=tok.pad_token_id,
-                    seed=args.seed + b_idx, use_cache=True,
-                )
-                gen = res["sequences"]
-            for i in range(len(bp)):
-                all_cands[flat_idx[st + i]].append(w15.clean_lean_proof(tok.decode(gen[i, in_len:], skip_special_tokens=False)))
+    all_cands = sampling.generate_candidates(
+        wrapper, tok, prompts, [it["id"] for it in items], policy, device, depth=args.R,
+    )
 
     tmp = out_dir / f".{jsonl_path.name}.tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         for it, cs in zip(items, all_cands, strict=True):
             f.write(json.dumps({"id": it["id"], "prefix": it["prefix"], "candidates": cs}) + "\n")
     os.replace(tmp, jsonl_path)
-    dump = {"n": len(items), "k": args.k_samples, "jsonl_path": str(jsonl_path), "sha256": w15.sha256_file(jsonl_path)}
+    dump = {"n": len(items), "k": args.k_samples, "jsonl_path": str(jsonl_path), "sha256": sampling.sha256_file(jsonl_path),
+            "sampling_policy": policy}
     meta = {"generation": generation, "dumps": {"minif2f_v2s_test": dump}}
     tmp_meta = meta_path.with_suffix(".json.tmp")
     tmp_meta.write_text(json.dumps(meta, indent=2), encoding="utf-8")

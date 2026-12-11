@@ -259,13 +259,18 @@ def verify_done_file(
     panel = meta["panel"]
     k_samples = int(meta["k_samples"])
     out_json = done_path.parent / f"{label}_{panel}_k{k_samples}_verified.json"
-    if out_json.exists():
-        print(f"[SKIP VERIFY] [{label}] Already verified -> {out_json.name}", flush=True)
-        return out_json
-
     cand_path = pathlib.Path(meta["candidates_jsonl"])
-    obs_sha = sha256_file(cand_path)
-    assert obs_sha == meta["candidates_jsonl_sha256"], f"SHA mismatch on {cand_path}"
+    if meta["preflight_manifest_sha256"] != preflight_sha:
+        raise ValueError(f"Preflight manifest mismatch on {done_path}")
+    if sha256_file(cand_path) != meta["candidates_jsonl_sha256"]:
+        raise ValueError(f"SHA mismatch on {cand_path}")
+    if out_json.exists():
+        prior = json.loads(out_json.read_text(encoding="utf-8"))
+        if (prior.get("dump_meta") != meta or prior.get("preflight_manifest_sha256") != preflight_sha
+                or prior.get("pinned_lean_bin_sha256") != lean_sha
+                or prior.get("pinned_mathlib_olean_sha256") != olean_sha):
+            raise FileExistsError(f"Stale verification {out_json}. Use a fresh label or output directory.")
+        return out_json
 
     records = [json.loads(line) for line in cand_path.read_text(encoding="utf-8").splitlines() if line.strip()]
     print(
@@ -323,18 +328,18 @@ def verify_done_file(
     return out_json
 
 
-def rebuild_summary(watch_dir: pathlib.Path) -> None:
-    verified_files = sorted(watch_dir.glob("*_verified.json"))
+def rebuild_summary(watch_dir: pathlib.Path, verified_files: Set[pathlib.Path]) -> None:
     summary = {
         "schema_version": "f01-decoupled-lean-summary-v1",
         "updated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "models": {},
     }
-    for vf in verified_files:
+    for vf in sorted(verified_files):
         d = json.loads(vf.read_text())
         lbl = d["dump_meta"]["label"]
         summary["models"][lbl] = {
             "model_dir": d["dump_meta"]["model_dir"],
+            "sampling_policy": d["dump_meta"].get("sampling_policy"),
             "model_safetensors_sha256": d["dump_meta"].get("model_safetensors_sha256"),
             "gen_sec": d["dump_meta"]["gen_sec"],
             "verify_sec": d["verify_sec"],
@@ -379,39 +384,34 @@ def main() -> None:
     )
 
     t_start = time.time()
+    previous = None
     while True:
-        done_files = sorted(watch_dir.glob("*_candidates.done.json"))
-        did_work = False
-        for df in done_files:
-            meta = json.loads(df.read_text())
-            vf = watch_dir / f"{meta['label']}_{meta['panel']}_k{meta['k_samples']}_verified.json"
-            if not vf.exists():
-                verify_done_file(
-                    df,
-                    selected_96_ids=selected_96_ids,
-                    n_workers=args.lean_workers,
-                    timeout_sec=args.timeout_sec,
-                    lean_sha=lean_sha,
-                    olean_sha=olean_sha,
-                    preflight_sha=preflight_sha,
-                )
-                rebuild_summary(watch_dir)
-                did_work = True
+        verified = {
+            verify_done_file(
+                df,
+                selected_96_ids=selected_96_ids,
+                n_workers=args.lean_workers,
+                timeout_sec=args.timeout_sec,
+                lean_sha=lean_sha,
+                olean_sha=olean_sha,
+                preflight_sha=preflight_sha,
+            )
+            for df in sorted(watch_dir.glob("*_candidates.done.json"))
+        }
+        if verified != previous:
+            rebuild_summary(watch_dir, verified)
+            previous = verified
 
-        n_verified = len(list(watch_dir.glob("*_verified.json")))
+        n_verified = len(verified)
         if args.expected_count <= 0:
-            rebuild_summary(watch_dir)
             break
         if n_verified >= args.expected_count:
-            rebuild_summary(watch_dir)
             print(f"\n=== ALL {n_verified}/{args.expected_count} MODELS VERIFIED ON CPU ===", flush=True)
             break
         if time.time() - t_start > args.max_wait_sec:
-            rebuild_summary(watch_dir)
             print(f"[STOP] Max wait exceeded ({n_verified}/{args.expected_count} verified)", flush=True)
             break
-        if not did_work:
-            time.sleep(args.poll_sec)
+        time.sleep(args.poll_sec)
 
 
 if __name__ == "__main__":

@@ -239,6 +239,7 @@ class Wave15Tests(unittest.TestCase):
                 with self.subTest(change=change), self.assertRaises(ValueError):
                     self.scorer.score_lean_jsonl(path, 1, expected={**meta, **change})
             scored = self.scorer.score_lean_jsonl(path, 1, expected=meta)
+            self.assertEqual(scored["sampling_policy"], meta["sampling_policy"])
             self.assertEqual((scored["n"], scored["observed_mixed_hit"]), (1, 0))
             path.write_bytes(path.read_bytes() * 2)
             duplicate = dict(meta, n=2, sha256=hashlib.sha256(path.read_bytes()).hexdigest())
@@ -275,7 +276,9 @@ class Wave15Tests(unittest.TestCase):
         fresh = self.root / "fresh_minif2f_v2s_test.jsonl"
         self.assertEqual(json.loads(fresh.read_text())["candidates"], ["  sorry"] * 4)
         with patch.object(self.scorer, "ProcessPoolExecutor", ThreadPoolExecutor):
-            self.assertEqual(self.scorer.score_lean_jsonl(fresh, 1)["n"], 1)
+            result = self.scorer.score_lean_jsonl(fresh, 1)
+            self.assertEqual(result["n"], 1)
+            self.assertEqual(result["sampling_policy"]["top_k"], 0)
             fresh.write_bytes(fresh.read_bytes().replace(b"sorry", b"admit"))
             with self.assertRaises(ValueError):
                 self.scorer.score_lean_jsonl(fresh, 1)
