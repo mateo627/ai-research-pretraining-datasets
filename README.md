@@ -26,6 +26,28 @@ For a paired run, use the same parent, tokenizer, target order and hardware. Mat
 
 Use fresh output labels for both arms. Historical scores used different sampling settings and need a paired rerun. Run `python -m unittest discover -s tests` for offline checks. With PyTorch and Transformers installed, `python -m unittest discover -s f02_recurrent/tests -p test_sampling_parity.py` also checks token IDs on a small CPU model without downloading weights.
 
+### Paired decisions without decoding
+
+[The decision probe](f02_recurrent/decision_probe.py) runs one forward call per item at each of R=1, R=2 and R=4. R=1 must return the native parent output directly. Higher depths must visit the recurrent core in the expected order. The probe rejects a first-visit adapter, unsupported depths, changed token boundaries and incomplete pairs. It leaves model weights and the generation samplers unchanged.
+
+Freeze the options and their order before inference. Supply UTF-8 JSONL with exactly `id` and `prefix` per row. The prefix includes the entire question, the four options labelled A through D and the final answer delimiter. For example:
+
+```json
+{"id":"demo-1","prefix":"Which number is even?\nA. 3\nB. 4\nC. 5\nD. 7\nAnswer:"}
+```
+
+Keep the evaluator's key in a separate JSONL file. Each row needs the same `id`, a `family`, a single certified `answer` (A, B, C or D) and `prefix_sha256` computed from the exact decoded prefix with `hashlib.sha256(prefix.encode("utf-8")).hexdigest()`. This probe assumes the options were checked independently. It never invokes Lean. Put each rotation or hidden-goal control in a separate development panel.
+
+```bash
+python -m f02_recurrent.decision_probe predict --parent-dir PARENT --f02-ckpt-dir CHECKPOINT --panel panel.jsonl --out predictions.json
+python -m f02_recurrent.decision_probe score --predictions predictions.json --key key.jsonl
+python -m unittest f02_recurrent.tests.test_decision_probe
+```
+
+Use the local parent and tokenizer paired with the checkpoint. The prefix limit is 2,048 tokens or the model limit, whichever is smaller. The probe takes the largest of four next-token logits, breaking exact ties in A–D order. Each item consumes three prefills and zero generated tokens. Recorded forward times include instrumentation. A repeated four-layer block in a 28-layer model gives 28, 32 and 40 layer visits respectively.
+
+Scoring reports accuracy averaged within each family and then across families, plus paired changes in percentage points from R=1. Report each depth separately. This measures recognition with extra computation. Isolating the learned adapters requires a same-depth ablation. Efficiency claims require a compute-matched baseline.
+
 ## Suggested first acquisitions
 
 FineMath-4+, Mathlib4, DeepMind Formal Papers (audit custom axioms), UltraData-Math L2/L3 and AlgebraicStack. Use small, independently sampled and checked shards first. Do not count nested subsets twice; hold out evaluations before any training. Never run downloaded upstream code without reviewing it.
