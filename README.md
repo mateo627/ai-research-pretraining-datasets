@@ -1,4 +1,4 @@
-# AI Research Pretraining Datasets & B200 Lean 4 Formal-Proving Lab
+# RECUR — Formal Verification & Multidisciplinary AI Research Lab
 
 Source registry, reproducible corpus acquisition tooling, and full experimental record for mathematical pretraining, Lean 4 formal theorem proving (`F01`, `F02-REC`), Blackwell B200 kernel verification (`FSV-LKV-01`, `Nanoda`), and 47-track evaluation forensics.
 
@@ -7,7 +7,18 @@ Source registry, reproducible corpus acquisition tooling, and full experimental 
 > - **F02-REC (`InfiLoop + STARS + LoRA`, `+0.051%` params):** `51/244` peak (`55/244` 3-depth union), documented honestly alongside audited confounders (`top_k=0/50`, `grad_norm` collapse, `convex_norm_bound` counterexample in $\mathbb{R}$) and exact repair plan.
 > - **Verification & Forensics:** `FSV-LKV-01` V1 PASS on B200 (`121/121` KIR negatives, `496/496` PTX, `4,800` live TMA descriptors), `Nanoda 0.4.17` (`8/8` controls, `884 checks/s`), `99.88%` Mathlib `.olean` extraction, 6 procedural depth families (`0/288` trivial closures), and 47-track evaluation + scorer forensics (`BigO +9.07 pp` vs `GSM8K -10.20 pp`; `-0.22 pp` clean balance).
 
-**This repository is a catalogue, experimental record, and acquisition pipeline—not a mirror of raw third-party corpora.** All third-party data remains at its original source until acquired locally after review. No third-party license or access terms are waived by inclusion.
+**This repository is a catalogue, experimental record, and acquisition pipeline—not a mirror of raw third-party corpora.** Third-party data may be acquired into private quarantine after review; the public repository does not mirror the multidisciplinary archive. No third-party license or access terms are waived by inclusion.
+
+## December 11, 2026 — Multidisciplinary research library
+
+RECUR is expanding its research infrastructure beyond formal mathematics into computer science, machine learning, physics, chemistry, biology, engineering and other scientific domains. A sequential metadata observation recorded **476 file entries across 20 categories (approximately 9.6 GB stored)**. Multipart files count separately; this is not a count of unique repositories or usable training examples. The archive remains acquisition-stage, not a certified corpus.
+
+- [Library manifest](RECUR_LIBRARY_MANIFEST.json): public aggregate metadata; raw archives and private storage locations are not published.
+- [Research claims](RESEARCH_CLAIMS.json): historical results, evidence links and limitations, not new replications.
+- [Acceptance policy](ACCEPTANCE_POLICY.json) and [research integrity](docs/RECUR_RESEARCH_INTEGRITY.md): quarantine, reserved datasets, evidence binding, local checks.
+- [Research roadmap and protocols](docs/RECUR_RESEARCH_ROADMAP.md): planned work, with controls and explicit acceptance gates.
+
+No external application, hosted dashboard, new dependency or third-party integration is required by this update.
 
 ## Start here
 
@@ -28,7 +39,7 @@ Use fresh output labels for both arms. Historical scores used different sampling
 
 ## Suggested first acquisitions
 
-FineMath-4+, Mathlib4, DeepMind Formal Papers (audit custom axioms), UltraData-Math L2/L3 and AlgebraicStack. Use small, independently sampled and checked shards first. Do not count nested subsets twice; hold out evaluations before any training. Never run downloaded upstream code without reviewing it.
+FineMath-4+, Mathlib4, UltraData-Math L2/L3 and AlgebraicStack, subject to approval. DeepMind Formal Papers and the reserved benchmark sources are NO_TRAIN; use only as isolated reference or evaluation material under the applicable protocol and license. Use small, independently sampled and checked shards first. Do not count nested subsets twice; hold out evaluations before any training. Never run downloaded upstream code without reviewing it.
 
 Keep large files and local manifests under ignored `data/` and `runs/` directories, or on dedicated storage. Review dataset-specific license and redistribution terms before downloading or sharing any content. See individual dataset cards for attribution.
 

@@ -10,6 +10,8 @@ import re
 import sqlite3
 import unicodedata
 from batch_acquire import load, save, digest, reviews, registry, approved
+from recur_policy import require_training_source
+from recur_integrity import load_clearance
 
 WORD = re.compile(r"\w+|[^\w\s]", re.UNICODE)
 EMAIL = re.compile(r"\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b")
@@ -165,6 +167,7 @@ def prepare(config_path,output):
     prepared=[]
     for s in sources:
         d=reg[s["id"]]
+        require_training_source(s["id"], d)
         if not approved(revs,s["id"]):
             raise ValueError("License review pending: "+s["id"])
         if not re.fullmatch(r"[0-9a-f]{40}",s["revision"]):
@@ -173,8 +176,7 @@ def prepare(config_path,output):
         clearance={}
         if is_formal:
             c=check_file(s["formal_clearance"])
-            entries=load(c)["documents"]
-            clearance={x["content_sha256"]:x for x in entries}
+            clearance=load_clearance(c,s["revision"])
         prepared.append((s,[(f,check_file(f)) for f in s["files"]],is_formal,clearance))
     output.mkdir(parents=True,exist_ok=False)
     db=Dedup(output/"dedup.sqlite")

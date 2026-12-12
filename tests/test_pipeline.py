@@ -3,6 +3,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from batch_acquire import safe, approved, save, digest
 from corpus_pipeline import normalized, shingles, simhash, Dedup, EvaluationIndex, quality, formal_allowed, hash_text, split_for
@@ -54,11 +55,14 @@ class PipelineTests(unittest.TestCase):
             root=Path(tmp)/"corpus"
             root.mkdir()
             docs=[{"id":"a","split":"train","lane":"x","tokens":2,"text":"a"},{"id":"b","split":"validation","lane":"x","tokens":2,"text":"b"},{"id":"c","split":"train","lane":"y","tokens":1,"text":"c"}]
+            for row in docs:
+                row["dataset_id"]="demo"
             p=root/"documents.jsonl"
             p.write_text("".join(json.dumps(r)+"\n" for r in docs),encoding="utf-8")
             save(root/"manifest.json",{"status":"complete","tokenizer_sha256":"test","files":{"documents.jsonl":digest(p)}})
             dest=Path(tmp)/"mix"
-            result=build(root,dest,{"x":0.5,"y":0.5},4,"seed")
+            with patch("mix_training.registry",return_value={"demo":{"id":"demo","source":"fixture/demo","source_url":"https://github.com/fixture/demo"}}),patch("mix_training.reviews",return_value={"demo":{"review_status":"approved","review_evidence":"Synthetic fixture only","approved_use":"training"}}):
+                result=build(root,dest,{"x":0.5,"y":0.5},4,"seed")
             self.assertEqual(result["status"],"underfilled")
             ids={json.loads(x)["id"] for x in (dest/"train.jsonl").read_text().splitlines()}
             self.assertEqual(ids,{"a","c"})

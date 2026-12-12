@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-11",
+  "status": "metadata_only_non_atomic_observation",
+  "notes": [
+    "Sequential observations during acquisition; not an atomic or current inventory.",
+    "Split archives count as separate file entries. Stored bytes are not unique corpus bytes or tokens.",
+    "No private locator, payload, checksum, license clearance, build or training approval is asserted."
+  ],
+  "totals": {
+    "file_entries": 476,
+    "observed_bytes": 9570983057,
+    "top_level_categories": 20
+  },
+  "categories": [
+    {
+      "id": "00",
+      "domain": "Guides and manifests",
+      "file_entries": 0,
+      "observed_bytes": 0,
+      "admission": "quarantine"
+    },
+    {
+      "id": "01",
+      "domain": "Mathematics and foundations",
+      "file_entries": 56,
+      "observed_bytes": 284880850,
+      "admission": "quarantine"
+    },
+    {
+      "id": "02",
+      "domain": "Computer science and programming",
+      "file_entries": 53,
+      "observed_bytes": 852841057,
+      "admission": "quarantine"
+    },
+    {
+      "id": "03",
+      "domain": "Scientific computing and optimization",
+      "file_entries": 49,
+      "observed_bytes": 1617222890,
+      "admission": "quarantine"
+    },
+    {
+      "id": "04",
+      "domain": "Probability, statistics and causality",
+      "file_entries": 18,
+      "observed_bytes": 184896888,
+      "admission": "quarantine"
+    },
+    {
+      "id": "05",
+      "domain": "Physics and quantum computing",
+      "file_entries": 35,
+      "observed_bytes": 785189798,
+      "admission": "quarantine"
+    },
+    {
+      "id": "06",
+      "domain": "Chemistry and materials",
+      "file_entries": 8,
+      "observed_bytes": 10430568,
+      "admission": "quarantine"
+    },
+    {
+      "id": "07",
+      "domain": "Biology, ecology and health",
+      "file_entries": 21,
+      "observed_bytes": 544261294,
+      "admission": "quarantine"
+    },
+    {
+      "id": "08",
+      "domain": "Earth, climate and space",
+      "file_entries": 11,
+      "observed_bytes": 2721851,
+      "admission": "quarantine"
+    },
+    {
+      "id": "09",
+      "domain": "Engineering, signals and operations",
+      "file_entries": 16,
+      "observed_bytes": 22862635,
+      "admission": "quarantine"
+    },
+    {
+      "id": "10",
+      "domain": "Economics, finance and games",
+      "file_entries": 28,
+      "observed_bytes": 78440468,
+      "admission": "quarantine"
+    },
+    {
+      "id": "11",
+      "domain": "Language, humanities and social science",
+      "file_entries": 27,
+      "observed_bytes": 161673752,
+      "admission": "quarantine"
+    },
+    {
+      "id": "12",
+      "domain": "Machine learning and AI",
+      "file_entries": 25,
+      "observed_bytes": 276457283,
+      "admission": "quarantine"
+    },
+    {
+      "id": "13",
+      "domain": "AI research and learning",
+      "file_entries": 21,
+      "observed_bytes": 184586793,
+      "admission": "quarantine"
+    },
+    {
+      "id": "14",
+      "domain": "Art, games and recreational mathematics",
+      "file_entries": 22,
+      "observed_bytes": 33770546,
+      "admission": "quarantine"
+    },
+    {
+      "id": "15",
+      "domain": "Cross-disciplinary collections",
+      "file_entries": 23,
+      "observed_bytes": 1863987855,
+      "admission": "quarantine"
+    },
+    {
+      "id": "16",
+      "domain": "VeriSoftBench and SR-Lab environments",
+      "file_entries": 27,
+      "observed_bytes": 1640185725,
+      "admission": "quarantine"
+    },
+    {
+      "id": "17",
+      "domain": "Published research / reserved",
+      "file_entries": 35,
+      "observed_bytes": 1026459868,
+      "admission": "no_train"
+    },
+    {
+      "id": "18",
+      "domain": "Pilot dependencies / Lean 4.35.0",
+      "file_entries": 0,
+      "observed_bytes": 0,
+      "admission": "quarantine"
+    },
+    {
+      "id": "99",
+      "domain": "Historical Lean 3 reference",
+      "file_entries": 1,
+      "observed_bytes": 112936,
+      "admission": "no_train"
+    }
+  ],
+  "examples": [
+    "leanprover-community/mathlib4 (archive labeled v4.36.0)",
+    "google-deepmind/formal-conjectures",
+    "google/anneal",
+    "opencompl/lean-mlir",
+    "utopia-group/VeriSoftBench",
+    "lean-dojo/TorchLean",
+    "leanprover/comparator",
+    "leanprover/lean4checker"
+  ],
+  "reserved_examples": [
+    "google-deepmind/formal-papers",
+    "google-deepmind/alphaproof-nexus-results"
+  ]
+}
