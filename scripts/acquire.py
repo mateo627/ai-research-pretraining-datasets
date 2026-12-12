@@ -9,6 +9,7 @@ from pathlib import Path, PurePosixPath
 import subprocess
 import sys
 from datetime import datetime, timezone
+from recur_policy import require_training_source
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "DATASET_REGISTRY.json"
@@ -53,6 +54,8 @@ def main():
     d = next((x for x in items if x["id"] == args.id), None)
     if not d:
         p.error("Choose a dataset ID from --list")
+    if args.apply:
+        require_training_source(d["id"], d)
     if args.max_bytes <= 0 or args.max_files <= 0:
         p.error("Limits must be positive")
     if d["kind"] != "hf":
