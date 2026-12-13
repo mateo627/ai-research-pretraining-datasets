@@ -56,6 +56,16 @@ The distinction matters. Recurrence could help generate diverse examples even if
 
 ## Proposed F03 experiment · frozen weights and proof memory
 
+### Nicholas Gannon on in-context learning
+
+> Weight updates are not required for effective continual learning. In context learning is sufficient.
+
+— [Nicholas Gannon (@NicholasGanno12)](https://x.com/NicholasGanno12), X, 12 December 2026. The wording and date come from a screenshot of the post. The link opens the author’s profile.
+
+Gannon’s personal hypothesis motivates F03. See [Related work](#related-work) for Google DeepMind’s published studies. EI1–EI3 involved weight updates, so those results cannot establish either claim.
+
+F03 tests whether a frozen prover can use past experience to solve unfamiliar theorem families while retaining earlier skills. An external archive stores verified proofs across sessions, and a retriever selects examples for each prompt. A positive result would support continual learning without weight updates in this system. It would leave open whether in-context learning alone suffices without that archive and retriever.
+
 **Primary question.** Does a growing archive of verified experience improve first-try generalization over a static archive at a fixed prompt budget? A second question asks whether the benefit changes with recurrent depth.
 
 ### A. Establish a paired baseline
