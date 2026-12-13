@@ -15,6 +15,7 @@ Source registry, reproducible corpus acquisition tooling, and full experimental 
 - `UPSTREAM_REPOSITORIES.json`: GitHub projects for source acquisition and optional forks.
 - `scripts/acquire.py`: inspect remote metadata, plan bounded downloads, and acquire explicitly approved files at pinned revisions.
 - `scripts/fork_upstreams.py`: optional GitHub CLI fork workflow (public upstreams may produce public forks; dry run by default).
+- [EI1–EI3 proof analysis and the proposed F03 memory experiment](docs/RECUR_CONTINUAL_LEARNING.md) includes a [searchable comparison of 244 targets](docs/RECUR-EI1-EI3.html). Download the HTML and open it locally to inspect each winning proof.
 - [Recursive self-improvement and the two F01 updates](docs/RECUR_RSI_FEEDBACK.md) connects the Anthropic Institute feedback model to EI1–EI3 and proposes a frozen-teacher comparison.
 - `docs/QUALITY_PROTOCOL.md`: verification, license review, decontamination and split freezing.
 - `TRAINING_MIXTURES.json`: proposed experimental mixtures, not validated optima.

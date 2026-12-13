@@ -2,6 +2,8 @@
 
 **F01 improved its first answer on miniF2F-v2s.** Greedy wins rose from 27 to 35 out of 244 over two updates. Seven of the nine new greedy wins came from problems EI1 had already solved by sampling. The open question is whether an updated teacher can make an identical student learn more than a frozen teacher at the same cost.
 
+See [the paired theorem analysis and proposed frozen-weight experiment](RECUR_CONTINUAL_LEARNING.md) for the distribution of gains across families and a separate test of proof memory.
+
 ## What the feedback equation measures
 
 Jones et al., [*Recursive Self-Improvement and the Pace of AI Progress*](https://www.anthropic.com/research/working-papers/2026-04), Anthropic Institute Working Paper 2026-04, 10 December 2026, model the rate at which AI helps researchers develop more capable AI.
@@ -60,6 +62,7 @@ Run this Python snippet from the repository root. It uses the observed fixed-tac
 
 ```python
 import json
+from math import comb
 from pathlib import Path
 
 fixed = {"amc12a_2009_p2", "mathd_algebra_190", "mathd_algebra_462"}
@@ -81,6 +84,27 @@ gained = greedy[3] - greedy[1]
 print("Kept, gained, lost", len(greedy[1] & greedy[3]), len(gained),
       len(greedy[1] - greedy[3]))
 print("Previously sampled only", len(gained & solved[1]))
+
+# Compare paired wins using the exact two-sided McNemar test.
+
+def paired(before, after):
+    wins, losses = len(after - before), len(before - after)
+    discordant = wins + losses
+    tail = sum(comb(discordant, i) for i in range(min(wins, losses) + 1))
+    p = min(1.0, 2 * tail / 2**discordant)
+    return wins, losses, round(p, 4)
+
+for label, excluded in [("All", set()), ("Outside tactic coverage", fixed)]:
+    for metric, sets in [("Greedy", greedy), ("Within four", solved)]:
+        print(label, metric, paired(sets[1] - excluded, sets[3] - excluded))
+
+for sets in (greedy, solved):
+    other = [{x for x in sets[i] if not x.startswith("mathd_")} for i in (1, 2, 3)]
+    print("Outside MathD", list(map(len, other)), "Same IDs", other[0] == other[1] == other[2])
+print("EI3 first-try wins first solved at EI2", sorted((greedy[3] - solved[1]) & solved[2]))
+print("EI3 first-try wins missed by both earlier checkpoints", sorted(greedy[3] - solved[1] - solved[2]))
+print("EI1 wins lost by EI3 within four", sorted(solved[1] - solved[3]))
+print("EI2 wins lost by EI3 within four", sorted(solved[2] - solved[3]))
 ```
 
 </details>
