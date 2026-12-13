@@ -37,6 +37,23 @@ class RecordedCoverage(unittest.TestCase):
         doc = (audit.ROOT / "docs/RECUR_ATTEMPTS.md").read_text(encoding="utf-8")
         self.assertIn(audit.table(audit.historical_report()), doc)
 
+    def test_cpu_record_agrees_with_pins_and_documented_subset(self):
+        record = audit.read_json(audit.ROOT / "docs/RECUR_SMOKE_CPU.json")
+        doc = (audit.ROOT / "docs/RECUR_ATTEMPTS.md").read_text(encoding="utf-8")
+        self.assertEqual(len(set(record["ids"])), 4)
+        self.assertEqual(record["sampling_policy"]["k"], 4)
+        self.assertEqual(record["inputs_sha256"]["pinned-mini.jsonl"], runner.PANEL_SHA)
+        self.assertEqual(record["inputs_sha256"]["Mathlib.olean"], runner.MATHLIB_SHA)
+        self.assertEqual(record["flat_sha256"], record["depths"]["R1"]["dump_sha256"])
+        for depth in runner.DEPTHS:
+            row = record["depths"][f"R{depth}"]
+            self.assertEqual(sum(row["matches_to_flat_by_slot"]), row["matches_to_flat"])
+            self.assertEqual(row["verified_within_four"], len(row["solved_ids"]))
+            self.assertEqual([v["id"] for v in row["winners"]], row["solved_ids"])
+            self.assertTrue(set(row["solved_ids"]) <= set(record["ids"]))
+            self.assertIn(f"| R={depth} | {row['matches_to_flat']}/16 | {row['at_token_limit']}/16 "
+                          f"| {row['greedy_verified']}/4 | {row['verified_within_four']}/4 |", doc)
+
     def test_invalid_winners_and_counters_fail(self):
         card = audit.archived_cards()["R2"]
         for index in (-1, True, 0.0, 4, 2):

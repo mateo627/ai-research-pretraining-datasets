@@ -2,7 +2,7 @@
 
 **One more distinct theorem across the two recurrent runs.** The first three attempts at each depth covered 52 of 244 targets. Four attempts at each depth covered 53. The extra target was `mathd_numbertheory_149`. Its winning script was `decide +kernel`, which also succeeded in a [separate fixed-tactic run](RECUR_RSI_FEEDBACK.md#what-the-two-updates-measured).
 
-These are historical miniF2F-v2s test results. The [matched rerun](#local-ei3-rerun) and the [memory and teacher experiments](#experiments-after-the-rerun) have no new scores here.
+These are historical miniF2F-v2s test results. A [four-problem CPU check](#four-problem-cpu-check) exercises the local runner. The full paired rerun and the [memory and teacher experiments](#experiments-after-the-rerun) remain open.
 
 ## Reproduce the comparison
 
@@ -39,6 +39,20 @@ The pooled row spends up to **six** candidates per problem in column three and *
 - Five targets were absent from all seven flat scorecards and the fixed-tactic set. The first appeared greedily (`mathd_algebra_104`), another on attempt two (`amc12a_2008_p2`), and three on attempt three (`algebra_sqineq_36azm9asqle36zsq`, `amc12a_2017_p2`, `mathd_algebra_101`). This is a retrospective shortlist. Keep it out of training and retrieval.
 - EI3, R2 and R4 solved 30, 28 and 29 targets respectively in both decoding modes. A sample can repeat the greedy script. Agreement within one run gives no estimate of reproducibility across seeds.
 
+## Four-problem CPU check
+
+On 12 December 2026, the local EI3 parent and Loop-EI3 adapter ran on the first four miniF2F-v2s test problems in file order. **All three depths solved the same single theorem**, `mathd_algebra_182`, on the first attempt with `ring_nf`. The three AMC problems remained unsolved. The [compact result record](RECUR_SMOKE_CPU.json) contains the IDs, file fingerprints, generation settings, verification counts and winning proof hashes.
+
+| Depth | Sequences identical to flat EI3 | Reached the 224-token limit | Greedy wins | Wins within four |
+| --- | ---: | ---: | ---: | ---: |
+| R=1 | 16/16 | 6/16 | 1/4 | 1/4 |
+| R=2 | 8/16 | 10/16 | 1/4 | 1/4 |
+| R=4 | 6/16 | 8/16 | 1/4 | 1/4 |
+
+R=1 reproduced the parent token for token, including sampled candidates. R=2 and R=4 changed many sequences without adding a verified win in this subset. These four IDs test the implementation. They are too few to rank depths, measure transfer or establish a stopping rule.
+
+To reproduce this check, use the [generation](#check-generation-without-lean) and [replay](#verify-all-244-problems) commands below. Generation used BF16, PyTorch 2.15.0+cpu and Transformers 5.27.0 with six OpenMP and MKL threads. A verifier probe timed out during concurrent inference. After generation finished, Lean 4.34.1 replayed the saved candidates with two workers, two Lean threads per worker and a 120-second timeout. The verifier checks accepted proofs twice in fresh processes. The initial timeout is excluded from the proof counts.
+
 ## Local EI3 rerun
 
 [The runner](../scripts/run_recur_minif2f.py) uses the shared sampler and Wave 1.5 verifier on local files. It makes no cluster submissions or checkpoint downloads. Run from the repository root in the lab's Linux environment with compatible PyTorch, Transformers and a built Lean 4.34.1 project. The default invocation only checks the input files and needs no ML packages.
@@ -62,16 +76,16 @@ If the model is already assembled, skip that step. The runner checks the followi
 
 ### Check generation without Lean
 
-For a short CPU check, generate one greedy and three sampled attempts for each of the first four test IDs in file order. This checks loading, token parity and recurrent execution. The resulting token counts measure agreement only. The command never assigns proof scores.
+For a short CPU check, generate one greedy and three sampled attempts for each of the first four test IDs in file order. This checks loading, token parity and recurrent execution. The reported matches count identical token sequences. The command never assigns proof scores.
 
 ```bash
-python -m scripts.run_recur_minif2f --parent "$EI3" --adapter "$LOOP_EI3" \
+OMP_NUM_THREADS=6 MKL_NUM_THREADS=6 python -m scripts.run_recur_minif2f --parent "$EI3" --adapter "$LOOP_EI3" \
     --panel "$MINIF2F" --smoke --device cpu --seed 2026 --batch-size 12 --out runs/ei3-smoke
 ```
 
 ### Verify all 244 problems
 
-Set `LEAN_BIN` to the actual Lean executable and `LEAN_PROJECT` to the built project root containing `.lake/packages/mathlib`. The binary and Mathlib sentinel must match the [pinned environment](../f01_heavy_train_scripts/verify_f01_lean_candidates_cpu.py).
+Set `LEAN_BIN` to the actual Lean executable and `LEAN_PROJECT` to the built project root containing `.lake/packages/mathlib`. The runner checks the [pinned binary and tuple file](../f01_heavy_train_scripts/verify_f01_lean_candidates_cpu.py) and the [Mathlib root import](../research_and_audits_2026/wave11_lean4341_soundness_and_decontam_astra_xhigh.md).
 
 ```bash
 inputs=(--parent "$EI3" --adapter "$LOOP_EI3" --panel "$MINIF2F"
@@ -89,11 +103,11 @@ python -m scripts.run_recur_minif2f "${inputs[@]}" --run \
 To verify an existing smoke test separately, use the same input pins. A replay checks the hashes, slot counts, problem IDs and theorem prefixes against the pinned panel. Only replay your own trusted dumps. It writes scorecards to a new directory and omits the full coverage report for a four-problem subset.
 
 ```bash
-python -m scripts.run_recur_minif2f "${inputs[@]}" --replay runs/ei3-smoke \
-    --out runs/ei3-smoke-replay --workers 2 --timeout 60
+LEAN_NUM_THREADS=2 python -m scripts.run_recur_minif2f "${inputs[@]}" --replay runs/ei3-smoke \
+    --out runs/ei3-smoke-replay --workers 2 --timeout 120
 ```
 
-For the full run, after a Lean smoke test, generate a flat control and R=1 with the same prompts, tokenizer and paired draws. The runner compares every token through the first EOS and the cleaned candidates. Any difference stops the run before R=2 or R=4. The identical flat and R=1 dumps share one verification pass. Repeat visits use trained adapters, so a depth-only attribution still requires an adapter-disabled control.
+The full run checks Lean with a trivial proof, then generates a flat control and R=1 with the same prompts, tokenizer and paired draws. The runner compares every token through the first EOS and the cleaned candidates. Any difference stops the run before R=2 or R=4. The identical flat and R=1 dumps share one verification pass. Repeat visits use trained adapters, so a depth-only attribution still requires an adapter-disabled control.
 
 The run keeps four slots per target, a 1,024-token input limit, a 224-token output limit, temperature 0.7, top-p 0.95 and no top-k cutoff. `generation.json` records input and dump hashes, runtime versions and timing. The local JSONL dumps retain token IDs, theorem prefixes and candidate text. `R1.json`, `R2.json` and `R4.json` contain the scorecards. `coverage.json` reports all four prefixes and gains and losses relative to R=1. Keep raw outputs in the ignored `runs/` directory.
 

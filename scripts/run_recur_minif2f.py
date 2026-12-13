@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import gc
 import hashlib
 import json
 import os
@@ -16,6 +17,9 @@ if not __package__:
 from scripts.recur_attempts import PANEL_SIZE, ROOT, SLOTS, read_json, summarize, table
 
 PANEL_SHA = "c22f9f7fbd72fda095c0284a891d97bd97b3e48ed413ac518de7fca49d5fcaa5"
+MATHLIB_SHA = "065be85a86482547d3349f913e9aedc228bd81c651937d0a7e0550a112ef94fc"
+PARENT_FILES = ("config.json", "generation_config.json", "tokenizer.json",
+                "tokenizer_config.json", "model.safetensors")
 TRAINING = ROOT / ("f02_rec_summaries/loop_ei3_r32/"
                    "loop_ei3_infiloop_channel_stars_r32_1000s/p3_training_summary.json")
 RECEIPT = ROOT / "checkpoints_metadata/ei3_mega_hf_backup_receipt.json"
@@ -53,11 +57,11 @@ def check_inputs(args, *, smoke=False):
     if not smoke:
         expected[args.lean_bin] = scorer.PINNED_LEAN_SHA
         expected[args.project / pins.MATHLIB_TUPLE_OLEAN.relative_to(pins.OAI_CACHE_ROOT)] = pins.PINNED_OLEAN_SHA
+        expected[args.project / ".lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean"] = MATHLIB_SHA
     files = read_json(RECEIPT)["verified_files"]
-    for name in ("config.json", "generation_config.json", "tokenizer.json",
-                 "tokenizer_config.json", "model.safetensors"):
+    for name in PARENT_FILES:
         expected[args.parent / name] = files[f"ei3_mega/{name}"]["local_sha256"]
-    if len(expected) != (7 if smoke else 9):
+    if len(expected) != (7 if smoke else 10):
         raise ValueError("Expected distinct input files")
     for path, sha in expected.items():
         if digest(path) != sha:
@@ -76,7 +80,8 @@ def prepare_scorer(args):
     probe = {"id": "probe", "prefix": "import Mathlib\ntheorem recur_probe : True := by",
              "candidates": ["  trivial"]}
     if not scorer._verify_lean_item((probe, args.timeout))["solved"]:
-        raise RuntimeError("Lean/Mathlib smoke check failed before model loading")
+        raise RuntimeError(f"Lean/Mathlib failed the trivial proof check with a {args.timeout}s timeout. "
+                           "Check the package paths and memory pressure before scoring.")
     return scorer
 
 
@@ -179,6 +184,11 @@ def run(args, fingerprints, *, smoke=False):
         for name in ("R1", "R2", "R4"):
             print(f"{name}: {dumps[name]['identical_to_flat']}/{len(items) * SLOTS}")
         return
+    # Avoid retaining a multi-GB model while Lean loads Mathlib on CPU.
+    del generate, wrapper, base, tok
+    gc.collect()
+    if device.type == "cuda":
+        torch.cuda.empty_cache()
     score(args, scorer, args.out, dumps)
 
 
@@ -216,9 +226,7 @@ def replay(args, fingerprints):
     if (not manifest["flat_r1_token_parity"] or dumps["flat"]["sha256"] != dumps["R1"]["sha256"]
             or digest(source / "flat.jsonl") != dumps["flat"]["sha256"]):
         raise ValueError("Flat baseline and R=1 parity check failed")
-    generation_inputs = {args.panel.name, "f02_wrapper_state.pt", "config.json",
-                         "generation_config.json", "tokenizer.json", "tokenizer_config.json",
-                         "model.safetensors"}
+    generation_inputs = {args.panel.name, "f02_wrapper_state.pt", *PARENT_FILES}
     for key in generation_inputs:
         value = fingerprints[key]
         if manifest["inputs"].get(key) != value:
@@ -260,7 +268,7 @@ def main():
     if min(args.batch_size, args.workers, args.timeout) < 1:
         parser.error("Batch size, worker count and timeout must be positive")
     if not args.smoke and (args.lean_bin is None or args.project is None):
-        parser.error("Supply --lean-bin and --project for preflight or a full run")
+        parser.error("Supply --lean-bin and --project for preflight, replay or a full run")
     if (args.run or args.smoke or args.replay) and (args.out is None or args.out.exists()):
         parser.error("Generation and replay require a new --out directory")
     try:
