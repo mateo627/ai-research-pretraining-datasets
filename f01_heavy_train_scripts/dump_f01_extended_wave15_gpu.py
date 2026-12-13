@@ -25,7 +25,6 @@ import time
 from typing import Any, Dict, List
 
 import torch
-from datasets import load_dataset
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 if __package__:
@@ -52,8 +51,9 @@ def load_proofnet_verified() -> List[dict]:
     return items
 
 
-def load_minif2f_v2s_test() -> List[dict]:
-    rows = [json.loads(ln) for ln in MINIF2F_V2S_JSONL.read_text(encoding="utf-8").splitlines() if ln.strip()]
+def load_minif2f_v2s_test(path: pathlib.Path | None = None) -> List[dict]:
+    source = path if path is not None else MINIF2F_V2S_JSONL
+    rows = [json.loads(ln) for ln in source.read_text(encoding="utf-8").splitlines() if ln.strip()]
     items = []
     for r in rows:
         if r.get("split") != "test":
@@ -95,6 +95,8 @@ def load_castle_c250() -> List[dict]:
 
 
 def load_netconfeval_conflict(n_total: int = 500) -> List[dict]:
+    from datasets import load_dataset
+
     ds = load_dataset("NetConfEval/NetConfEval", "Translation Conflict Detection", split="train", cache_dir=str(CACHE_DIR))
     pos = [r for r in ds if str(r["conflict_exist"]).lower() == "true"]
     neg = [r for r in ds if str(r["conflict_exist"]).lower() == "false"]
@@ -119,6 +121,8 @@ def load_netconfeval_conflict(n_total: int = 500) -> List[dict]:
 
 
 def load_slopsquat_prompts(n_total: int = 300) -> List[dict]:
+    from datasets import load_dataset
+
     ds = load_dataset("bigcode/bigcodebench", split="v0.1.4", cache_dir=str(CACHE_DIR))
     items = []
     for i in range(min(n_total, len(ds))):

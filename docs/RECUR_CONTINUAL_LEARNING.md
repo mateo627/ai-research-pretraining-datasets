@@ -45,6 +45,8 @@ These retrospective comparisons share targets and have no multiple-testing corre
 
 ## What can recurrent exploration contribute?
 
+The [attempt-by-attempt audit](RECUR_ATTEMPTS.md) separates the two recurrent runs from the pool that includes flat EI3. It includes a [local paired rerun](RECUR_ATTEMPTS.md#local-ei3-rerun) and a separate [LeanNTBench transfer check](RECUR_ATTEMPTS.md#leanntbench-transfer).
+
 Two experiments involve different checkpoints and answer different questions.
 
 | Evidence | Observed outcome | Limit |
@@ -67,6 +69,21 @@ Gannon’s personal hypothesis motivates F03. See [Related work](#related-work) 
 F03 tests whether a frozen prover can use past experience to solve unfamiliar theorem families while retaining earlier skills. An external archive stores verified proofs across sessions, and a retriever selects examples for each prompt. A positive result would support continual learning without weight updates in this system. It would leave open whether in-context learning alone suffices without that archive and retriever.
 
 **Primary question.** Does a growing archive of verified experience improve first-try generalization over a static archive at a fixed prompt budget? A second question asks whether the benefit changes with recurrent depth.
+
+### Where the AlphaGo analogy applies
+
+In a separate exchange on X, Jerry Tworek asks about starting from scratch. Noam Brown questions whether that would be desirable. Demis Hassabis suggests trying an AlphaGo-like approach first and urges caution about going further. This paraphrases the supplied screenshot. Their exchange motivates a comparison and makes no claim about RECUR.
+
+[DeepMind's account](https://deepmind.google/research/alphazero-and-muzero/) distinguishes AlphaGo's use of human games from AlphaZero's learning through self-play from the rules. Gannon's hypothesis asks a different question. Where does experience persist once a trained model starts solving new problems?
+
+| Change one thing | What stays fixed | Evidence to look for |
+| --- | --- | --- |
+| Increase R within a proof attempt | Checkpoint, prompt and random draws | Additional verified wins and losses at measured cost |
+| Grow the proof archive between sessions (F03) | Weights, retriever and example budget | New families solved more often, with earlier skills retained |
+| Train a student on verified proofs | Initial student, training budget and evaluation prompts | Gains that survive removing the archive |
+| Improve the writer's access to experience (F04) | Fresh reader, selection rule and teaching budget | The writer supplies better examples for unseen reader tasks |
+
+RECUR inherits a pretrained model, human-authored statements and a mathematical library. Its closest parallel to AlphaGo is the use of prior knowledge followed by feedback. Lean checks a candidate against a supplied goal. It does not act as an opponent, select a useful curriculum or certify that a later solver learned from the proof. A frozen reader can benefit from an archive even if the writer never improves. The [teacher comparison](RECUR_ATTEMPTS.md#experiments-after-the-rerun) tests that distinction. Starting from random weights would be a separate project.
 
 ### A. Establish a paired baseline
 

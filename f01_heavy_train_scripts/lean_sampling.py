@@ -88,8 +88,8 @@ def decode_batch(model, ids, mask, *, depth, max_new_tokens, eos_id, pad_id, dra
     return torch.stack(tokens, dim=1)
 
 
-def generate_candidates(model, tok, prompts, target_ids, config, device, *, depth=None):
-    """One greedy answer followed by ordered independent draws per target."""
+def generate_candidates(model, tok, prompts, target_ids, config, device, *, depth=None, on_tokens=None):
+    """One greedy answer followed by ordered draws. Optionally observe tokens through first EOS."""
     if len(prompts) != len(target_ids) or len(set(target_ids)) != len(target_ids):
         raise ValueError("Each Lean prompt needs one unique target ID")
     if any(not isinstance(t, str) or not t for t in target_ids):
@@ -110,11 +110,12 @@ def generate_candidates(model, tok, prompts, target_ids, config, device, *, dept
                 model, enc["input_ids"], enc["attention_mask"], depth=depth, draws=draws,
                 max_new_tokens=config["max_new_tokens"], eos_id=tok.eos_token_id, pad_id=tok.pad_token_id,
             ).tolist()
-            for row, (i, _) in enumerate(batch):
+            for row, (i, slot) in enumerate(batch):
                 ids = generated[row]
-                if tok.eos_token_id in ids:
-                    ids = ids[:ids.index(tok.eos_token_id)]
-                output[i].append(clean_lean_proof(tok.decode(ids, skip_special_tokens=False)))
+                end = ids.index(tok.eos_token_id) if tok.eos_token_id in ids else len(ids)
+                if on_tokens is not None:
+                    on_tokens(target_ids[i], slot, ids[:end + 1])
+                output[i].append(clean_lean_proof(tok.decode(ids[:end], skip_special_tokens=False)))
     return output
 
 

@@ -111,6 +111,8 @@ print("EI2 wins lost by EI3 within four", sorted(solved[2] - solved[3]))
 
 ## Proposed RECUR test at matched cost
 
+The [F04 teacher comparison](RECUR_ATTEMPTS.md#experiments-after-the-rerun) isolates the effect of a growing archive by keeping the reader and selector fixed. The broader experiment below allows the teacher and selector to change together.
+
 This is a proposed experiment. The scorecards above do not contain the required control arm.
 
 1. Clone the same student for each arm. In B, freeze the initial teacher and its example selector. In C, update the teacher and selector using only prior training evidence. Both arms generate new examples from the same fresh training pool. If the teachers initially coincide, use that step as a parity check.
