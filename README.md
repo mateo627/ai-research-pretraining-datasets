@@ -15,11 +15,14 @@ Source registry, reproducible corpus acquisition tooling, and full experimental 
 - `UPSTREAM_REPOSITORIES.json`: GitHub projects for source acquisition and optional forks.
 - `scripts/acquire.py`: inspect remote metadata, plan bounded downloads, and acquire explicitly approved files at pinned revisions.
 - `scripts/fork_upstreams.py`: optional GitHub CLI fork workflow (public upstreams may produce public forks; dry run by default).
+- [EI1–EI3 proof analysis and the proposed F03 memory experiment](docs/RECUR_CONTINUAL_LEARNING.md) includes a [searchable comparison of 244 targets](docs/RECUR-EI1-EI3.html). Download the HTML and open it locally to inspect each winning proof.
 - [Recursive self-improvement and the two F01 updates](docs/RECUR_RSI_FEEDBACK.md) connects the Anthropic Institute feedback model to EI1–EI3 and proposes a frozen-teacher comparison.
 - `docs/QUALITY_PROTOCOL.md`: verification, license review, decontamination and split freezing.
 - `TRAINING_MIXTURES.json`: proposed experimental mixtures, not validated optima.
 
 ## Matched F01 and F02 Lean evaluation
+
+[**Reproduce the attempt-by-attempt results or prepare a local EI3 run**](docs/RECUR_ATTEMPTS.md). Across the two archived Loop-EI3 depths, three attempts per depth covered 52 distinct targets and four covered 53. The extra theorem also fell within the fixed Lean tactic's coverage. Run `python scripts/recur_attempts.py` offline to regenerate the table. The [local runner](scripts/run_recur_minif2f.py) checks flat and R=1 token parity before R=2 and R=4.
 
 The panel and miniF2F drivers use [one sampler](f01_heavy_train_scripts/lean_sampling.py) for F01 and every F02 depth. Slot 1 is greedy. Later slots use temperature 0.7, top-p 0.95 and no top-k cutoff. Each target ID and slot has its own random stream, shared across models. The defaults are seed 2026 and batch size 64.
 

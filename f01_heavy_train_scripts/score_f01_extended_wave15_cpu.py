@@ -29,8 +29,6 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
 
-from datasets import load_dataset
-
 CACHE_DIR = "/mnt/rsi-lab/work/f01_heavy_train/external_eval_cache"
 OAI_CACHE_ROOT = pathlib.Path("/opt/research_cache/oai_kernel_v4341")
 LEAN_BIN = pathlib.Path("/mnt/rsi-lab/toolchains/elan/toolchains/leanprover--lean4---v4.34.1/bin/lean")
@@ -272,7 +270,7 @@ def _read_dump(path: pathlib.Path, expected: Optional[dict], *, lean: bool = Fal
 
 
 def score_lean_jsonl(jsonl_path: pathlib.Path, n_workers: int, timeout_sec: int = 25, *,
-                     expected: Optional[dict] = None) -> Dict[str, Any]:
+                     expected: Optional[dict] = None, executor_cls=None) -> Dict[str, Any]:
     # F02 miniF2F is scored directly, outside the multi-suite Wave 1.5 CLI.
     meta_path = jsonl_path.with_suffix(".meta.json")
     if expected is None and meta_path.is_file():
@@ -282,7 +280,7 @@ def score_lean_jsonl(jsonl_path: pathlib.Path, n_workers: int, timeout_sec: int 
             raise ValueError(f"Missing miniF2F dump metadata in {meta_path}")
     rows = _read_dump(jsonl_path, expected, lean=True)
     t0 = time.time()
-    with ProcessPoolExecutor(max_workers=n_workers) as ex:
+    with (executor_cls or ProcessPoolExecutor)(max_workers=n_workers) as ex:
         res = list(ex.map(_verify_lean_item, [(r, timeout_sec) for r in rows]))
     g = sum(1 for r in res if r["greedy_solved"])
     s = sum(1 for r in res if r["sampled_solved"])
@@ -370,6 +368,8 @@ def pep503(name: str) -> str:
 
 
 def load_pypi_set() -> Set[str]:
+    from datasets import load_dataset
+
     ds = load_dataset("garak-llm/pypi-20241031", split="train", cache_dir=CACHE_DIR)
     s = {pep503(x) for x in ds["text"] if x}
     return s

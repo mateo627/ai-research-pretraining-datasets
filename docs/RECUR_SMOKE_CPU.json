@@ -1,0 +1,148 @@
+{
+  "mode": "generation_smoke_with_separate_lean_replay",
+  "torch": "2.15.0+cpu",
+  "transformers": "5.27.0",
+  "device": "cpu",
+  "sampling_policy": {
+    "family": "lean-eval-v1",
+    "k": 4,
+    "greedy_slots": 1,
+    "batch_size": 12,
+    "max_input_tokens": 1024,
+    "max_new_tokens": 224,
+    "seed": 2026,
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "top_k": 0,
+    "seed_derivation": "sha256-lp32be-utf8-first64-v1",
+    "rng": "shake256-u24be-v1"
+  },
+  "flat_r1_token_parity": true,
+  "description": "First four miniF2F-v2s test problems in file order. Generation followed by a separate Lean replay. No population estimate.",
+  "inputs_sha256": {
+    "pinned-mini.jsonl": "c22f9f7fbd72fda095c0284a891d97bd97b3e48ed413ac518de7fca49d5fcaa5",
+    "f02_wrapper_state.pt": "0870e05d1f5ac2e4dabb652aab9e74e21fc281c6f512aeeb6f0b072aa73f295c",
+    "lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "Basic.olean": "3401cd026447514de8b674e9fde2d1f5d88e50a78ea7a763f398ad923f4bfbb2",
+    "Mathlib.olean": "065be85a86482547d3349f913e9aedc228bd81c651937d0a7e0550a112ef94fc",
+    "config.json": "41a4cac95a2870a2af8456431fe5094ff28c5181f15eec195cb564102eade485",
+    "generation_config.json": "8a2171a4f539ac50f25aaff3f487e5a41cac09f1459da93db307c0be7bc68e55",
+    "tokenizer.json": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+    "tokenizer_config.json": "5f007d04324afa93876e2a484190e868136c69dfe0e1a29a1063eae583df9d32",
+    "model.safetensors": "5f2f2c7052897085be7a7bd7c29c3020ff30909353c0b9fa699d054b18232f4a"
+  },
+  "generator_components_sha256": {
+    "dump_f01_extended_wave15_gpu.py": "ace6b5a217ec81c8007f70b4109c873db095a430006a2f4d6c3ba118ba111571",
+    "lean_sampling.py": "38e55c6424f82957d9769fe42ca79b688ffa1921f755cf001ddc93861fd6da69",
+    "architecture.py": "e2c27dce8d1eec15fc5dd812e6412277a5372d7a580a02f9a0c3d8f6460960be",
+    "recur_attempts.py": "e2fa3d90a13c83698cfb92391c702576cd5a62af85240edb1fc9c719ed8431ad"
+  },
+  "scorer_sha256": "36f31ef93a32c76431fb42cf688f0f718db7dd18c9b7bf3c951321eff36cac23",
+  "generation_environment": {
+    "dtype": "bfloat16",
+    "attention": "sdpa",
+    "omp_threads": 6,
+    "mkl_threads": 6
+  },
+  "replay_lean_threads": 2,
+  "lean_version": "4.34.1",
+  "mathlib_rev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "lean_workers": 2,
+  "lean_timeout_sec": 120,
+  "depths": {
+    "R1": {
+      "dump_sha256": "12e6f273cf6f805bc8fd9a0976d590482598d1b4482b42934e8f3fc1da8a09ca",
+      "generated_tokens": 1931,
+      "at_token_limit": 6,
+      "matches_to_flat_by_slot": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "matches_to_flat": 16,
+      "greedy_verified": 1,
+      "verified_within_four": 1,
+      "solved_ids": [
+        "mathd_algebra_182"
+      ],
+      "winners": [
+        {
+          "id": "mathd_algebra_182",
+          "slot": 1,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "proof_sha256": "015a11f74a7a793a27b80371c07cc413616c06f8f0c45abe3601ab44f058cc1d"
+        }
+      ]
+    },
+    "R2": {
+      "dump_sha256": "770c4f6273975011e82b58ee39abe10069796b823a9fc6c51c9cb077921874cc",
+      "generated_tokens": 2321,
+      "at_token_limit": 10,
+      "matches_to_flat_by_slot": [
+        3,
+        2,
+        1,
+        2
+      ],
+      "matches_to_flat": 8,
+      "greedy_verified": 1,
+      "verified_within_four": 1,
+      "solved_ids": [
+        "mathd_algebra_182"
+      ],
+      "winners": [
+        {
+          "id": "mathd_algebra_182",
+          "slot": 1,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "proof_sha256": "015a11f74a7a793a27b80371c07cc413616c06f8f0c45abe3601ab44f058cc1d"
+        }
+      ]
+    },
+    "R4": {
+      "dump_sha256": "cfa8e18e5f4749b8df750b6c33937f12eae88650f22a7358a2979dfcc657ebd4",
+      "generated_tokens": 2283,
+      "at_token_limit": 8,
+      "matches_to_flat_by_slot": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "matches_to_flat": 6,
+      "greedy_verified": 1,
+      "verified_within_four": 1,
+      "solved_ids": [
+        "mathd_algebra_182"
+      ],
+      "winners": [
+        {
+          "id": "mathd_algebra_182",
+          "slot": 1,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "proof_sha256": "015a11f74a7a793a27b80371c07cc413616c06f8f0c45abe3601ab44f058cc1d"
+        }
+      ]
+    }
+  },
+  "ids": [
+    "amc12a_2019_p21",
+    "amc12a_2015_p10",
+    "amc12a_2008_p8",
+    "mathd_algebra_182"
+  ],
+  "flat_sha256": "12e6f273cf6f805bc8fd9a0976d590482598d1b4482b42934e8f3fc1da8a09ca"
+}
