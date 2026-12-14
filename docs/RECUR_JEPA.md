@@ -1,5 +1,7 @@
 # RECUR-JEPA · RJ-02B
 
+The next experiment, [RJ-02C Formal Equivariance](RJ02C.md), adds a learned encoder, a moving-average teacher and explicit Lean equivalence certificates. It runs independently of RJ-02B outputs.
+
 **Does the representation of a Lean proof state affect which action a small predictor chooses?** RJ-02B compares four views on a controlled one-step task. It is the representation ablation for RJ-02, before adding recurrence or adapting F02-REC. Each predictor maps a current state and a candidate action to an embedding of the next goal. The target encoder is fixed. This is a CPU baseline for joint-embedding prediction, with no trainable target encoder, neural pretraining or model downloads.
 
 ## Local run
