@@ -1,5 +1,7 @@
 # RECUR-JEPA · RJ-02B
 
+[Continue to RJ-03B Adaptive Halting and RJ-03C Recurrent Stability](rj03bc/README.md)
+
 **Does learning the next Lean proof state help choose a tactic?** This local CPU pilot compares four representations of the same problems. For each representation it compares a predictor of the next state with a model trained directly on successful tactics. F02-REC stays unchanged. The runner never downloads a checkpoint or reads the historical harvest, miniF2F, Mathlib, quarantine files or private corpora.
 
 [Read the first Lean replay results](PILOT.md) for all four views, the intervention and reproducibility checks.
