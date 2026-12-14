@@ -46,13 +46,18 @@ def main(argv=None):
     p.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     p.add_argument("--out", type=Path, help="must be a new folder")
     p.add_argument("--lean", default="lean", help="installed Lean 4.34.1 executable")
+    p.add_argument("--full-fixture", action="store_true",
+                   help="use the whole configured Python panel in smoke mode only")
     args = p.parse_args(argv)
     cfg = settings(args.config)
     smoke = args.mode == "smoke"
-    if smoke:
+    if args.full_fixture and not smoke:
+        p.error("--full-fixture is only valid with smoke")
+    if smoke and not args.full_fixture:
         cfg["families"] = min(16, cfg["families"])
     cases = panel(cfg["seed"], cfg["families"])
-    out = args.out or ROOT / "runs" / f"rj02b-{args.mode}"
+    label = "full-fixture" if args.full_fixture else args.mode
+    out = args.out or ROOT / "runs" / f"rj02b-{label}"
     if out.exists():
         raise FileExistsError(f"{out} already exists. Use --out with a fresh directory.")
     if args.mode != "prepare":
@@ -66,7 +71,8 @@ def main(argv=None):
             toolchain = preflight(args.lean, cfg["timeout_seconds"])
     out.mkdir(parents=True, exist_ok=False)
     sources = list(PROBE.parent.glob("*.py")) + [PROBE]
-    manifest = dict(experiment="RJ-02B", mode=args.mode, python=platform.python_version(),
+    manifest = dict(experiment="RJ-02B", mode=args.mode, full_fixture=args.full_fixture,
+                    python=platform.python_version(),
                     config=cfg, code_sha256={f.name: digest(f.read_bytes()) for f in sources},
                     source_panel_sha256=digest(lean_job(cases)[0].encode()),
                     split={c.key: c.split for c in cases})
@@ -98,12 +104,12 @@ def main(argv=None):
                   manifest_sha256=digest((out / "manifest.json").read_bytes()))
     dump(out / "summary.json", result)
     print(f"{result['kind']} | {out / 'summary.json'}")
-    print("view        assignment   selection    h-swap    order-swap   verified@1")
+    print("view        assignment   selection    h-swap    order-swap    margin   verified@1")
     for view, m in report.items():
         count = "n/a" if smoke else f"{m['verified_at_1']}/{m['test_cases']}"
         print(f"{view:<11} {m['assignment_credit']:9.1%} {m['selection_rate']:11.1%}"
               f" {m['changed_h_both_correct']:9.1%} {m['reversed_options_both_correct']:12.1%}"
-              f"   {count}")
+              f" {m['alignment']['margin']:+9.4f}   {count}")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 """Offline RJ-02B controls plus an opt-in integration test with local Lean."""
 from collections import Counter
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from importlib.util import find_spec
 from io import StringIO
 import json
@@ -87,6 +87,8 @@ class VerificationTests(unittest.TestCase):
             parse([lines[0], json.dumps(bad), *lines[2:]])
 
     def test_version_gate(self):
+        with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
+            rj02b.main(["run", "--full-fixture"])
         with patch("shutil.which", return_value=None), self.assertRaises(FileNotFoundError):
             verify.preflight("lean", 1)
         with patch("shutil.which", return_value="lean"), patch("subprocess.run") as run:
@@ -118,6 +120,25 @@ class VerificationTests(unittest.TestCase):
 
 @unittest.skipUnless(find_spec("numpy") is not None, "install requirements-rj02b.txt")
 class PredictorTests(unittest.TestCase):
+    def test_alignment_follows_subgoal_and_detects_collapse(self):
+        import numpy as np
+
+        sample = cases.panel(42, 4)[:8]
+        partners = probe.order_partners(sample)
+
+        def measure(outputs):
+            return probe.alignment(sample, range(len(sample)), partners, np.array(outputs))
+
+        follows_goal = measure([np.eye(2)[::1 - 2 * c.order] for c in sample])
+        self.assertEqual(follows_goal["pairs"], 4)
+        self.assertEqual(follows_goal["wins"], 4)
+        self.assertEqual(follows_goal["margin"], 1)
+        self.assertEqual(measure([np.eye(2)] * 8)["margin"], -1)
+        collapsed = measure([[[1, 0], [1, 0]]] * 8)
+        self.assertEqual(collapsed["matched_cosine"], 1)
+        self.assertEqual(collapsed["margin"], 0)
+        self.assertEqual(collapsed["ties"], 4)
+
     def test_patch_endpoints_and_blind_readout(self):
         import numpy as np
 
@@ -146,6 +167,7 @@ class PredictorTests(unittest.TestCase):
         self.assertEqual([r["action"] for r in a], [r["action"] for r in b])
         for view in views.VIEWS:
             self.assertEqual(report[view]["intervention"], other[view]["intervention"])
+            self.assertEqual(report[view]["alignment"], other[view]["alignment"])
             self.assertAlmostEqual(report[view]["assignment_credit"] +
                                    other[view]["assignment_credit"], 1)
 
@@ -170,6 +192,7 @@ class PredictorTests(unittest.TestCase):
                 self.assertTrue((out / f"{view}.npz").exists())
                 self.assertIsNone(scores["verified_at_1"])
                 self.assertEqual(scores["test_cases"], 32)
+                self.assertEqual(scores["alignment"]["pairs"], 16)
                 for patch_result in scores["intervention"].values():
                     self.assertEqual(patch_result["random_controls"], 32)
                     self.assertEqual(len(patch_result["coordinates"]), 25)

@@ -61,19 +61,34 @@ def patch_choices(base, donor, wanted, masks):
     return [choice(float(d)) for d in (changed[:, 0] - changed[:, 1]) @ wanted]
 
 
-def intervene(cases, train, held, predictions, wanted, rows, seed):
+def order_partners(cases):
+    lookup = {(c.family, c.task, c.order, c.swap): i for i, c in enumerate(cases)}
+    return [lookup[c.family, c.task, 1 - c.order, c.swap] for c in cases]
+
+
+def alignment(cases, held, partners, predictions):
+    """Compare the same subgoal across action slots against a same-slot foil."""
+    import numpy as np
+
+    # One observation per unordered pair, including wrong or abstained decisions.
+    base = [i for i in held if cases[i].order == 0]
+    p = predictions[base]
+    q = predictions[[partners[i] for i in base]]
+    matched = (p * q[:, ::-1]).sum(axis=2).mean(axis=1)
+    same_slot = (p * q).sum(axis=2).mean(axis=1)
+    delta = matched - same_slot
+    return dict(pairs=len(base), matched_cosine=float(matched.mean()),
+                same_slot_cosine=float(same_slot.mean()), margin=float(delta.mean()),
+                wins=int((delta > 1e-10).sum()), ties=int((np.abs(delta) <= 1e-10).sum()))
+
+
+def intervene(cases, train, held, partners, predictions, wanted, rows, seed):
     """Select dimensions on training pairs only. Evaluate both transfer directions."""
     import numpy as np
 
     width = predictions.shape[-1]
     k = max(1, width // 10)
-    lookup = {(c.family, c.task, c.order, c.swap): i for i, c in enumerate(cases)}
-
-    def opposite(i):
-        c = cases[i]
-        return lookup[c.family, c.task, 1 - c.order, c.swap]
-
-    delta = predictions[train] - predictions[[opposite(i) for i in train]]
+    delta = predictions[train] - predictions[[partners[i] for i in train]]
     energy = np.mean(delta ** 2, axis=(0, 1))
     top = np.argsort(-energy, kind="stable")[:k]
     masks = np.zeros((33, width), dtype=bool)
@@ -83,7 +98,7 @@ def intervene(cases, train, held, predictions, wanted, rows, seed):
         mask[rng.choice(width, k, replace=False)] = True
     effects = []
     for i in held:
-        j = opposite(i)
+        j = partners[i]
         row = rows[i]
         eligible = row["hit"] and rows[j]["hit"]
         row.update(patch_eligible=eligible, patch_flip=None, random_flip_rate=None)
@@ -122,6 +137,7 @@ def compare(cases, traces, width, penalty, out, verified, seed):
 
     y, wanted = outcomes(cases, traces, width)
     test = [i for i, c in enumerate(cases) if c.split == "test"]
+    partners = order_partners(cases)
     report, records = {}, []
     for view in VIEWS:
         start = perf_counter()
@@ -154,9 +170,11 @@ def compare(cases, traces, width, penalty, out, verified, seed):
         by_task, patches = {}, {}
         for task, (train, held) in groups.items():
             by_task[task] = summarize([rows[i] for i in held], verified)
-            patches[task] = intervene(cases, train, held, predictions, wanted, rows, seed)
+            by_task[task]["alignment"] = alignment(cases, held, partners, predictions)
+            patches[task] = intervene(cases, train, held, partners, predictions, wanted, rows, seed)
         metrics = summarize(rows.values(), verified)
         report[view] = dict(metrics, predictor_parameters=sum(v.size for v in fits.values()),
+                            alignment=alignment(cases, test, partners, predictions),
                             by_task=by_task, intervention=patches,
                             encode_fit_predict_seconds=round(seconds, 5))
     return report, records
