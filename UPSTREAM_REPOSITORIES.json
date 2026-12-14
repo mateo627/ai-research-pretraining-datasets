@@ -170,6 +170,15 @@
       "revision": null,
       "fork_status": "not_forked",
       "validation": "resolve before acquisition"
+    },
+    {
+      "source": "Thinking-Space/AutoRLBench",
+      "category": "benchmark",
+      "url": "https://github.com/Thinking-Space/AutoRLBench",
+      "revision": "d5e48021b5f7aa0368d95a6ccfad616e9551afbe",
+      "fork_status": "not_forked",
+      "contribute": "https://thinking-space.ai/AutoRLBench/contribute.html",
+      "validation": "Evaluation only. Apache-2.0 harness. Individual workspaces retain upstream licenses. See docs/AUTORLBENCH.md."
     }
   ]
 }
