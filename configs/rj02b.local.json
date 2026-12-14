@@ -1,0 +1,7 @@
+{
+  "seed": 2026,
+  "families": 128,
+  "width": 256,
+  "ridge": 0.05,
+  "timeout_seconds": 180
+}
