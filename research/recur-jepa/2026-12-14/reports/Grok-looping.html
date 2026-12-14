@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grok and the cost of looping</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#102f32;--muted:#506468;--green:#006b60;--orange:#b33e12;--rule:#c9d6d5;--pale:#e6f3f0}
+body{background:#f6f7f3;color:var(--ink);font:16px/1.52 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1010px;margin:auto;padding:32px 25px}header{border-top:4px solid;padding:16px 0 22px}
+.tag,.sec{font: bold .76rem/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.tag{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}h1,h2,p{margin:0 0 12px}h1,h2{line-height:1.1;letter-spacing:-.04em}h1{font:normal clamp(37px,5vw,60px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:21px 0 12px}h2{font-size:clamp(23px,3vw,31px);margin:6px 0 16px}
+header p{font-size:1.13rem;color:var(--muted);max-width:800px}section{background:white;border:1px solid var(--rule);padding:clamp(16px,3vw,30px);border-radius:14px;margin-bottom:20px}
+small,.note,footer{font-size:.86rem;color:var(--muted)}.note{margin:8px 0 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:start;margin:20px 0 10px}
+.strong{color:var(--orange)}.old{color:var(--green)}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.92rem;font-weight:650}
+svg{display:block;width:100%;margin:8px 0}svg text{font-family:system-ui,sans-serif;fill:var(--muted)}svg path{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+label{display:flex;gap:8px;justify-content:space-between;font-size:.92rem;font-weight:650}output{color:var(--green)}
+input{margin:6px 0 14px;display:block;accent-color:var(--green);width:100%;height:22px;cursor:pointer}
+.result{padding:18px;background:var(--pale);border-radius:8px;min-height:135px}.big{display:block;font-size:2.15rem;letter-spacing:-.045em;font-weight:680;line-height:1.15;margin-bottom:6px}
+.bar{height:11px;background:#d8e5e1;border-radius:4px;overflow:hidden;margin:5px 0 10px}.bar b{display:block;height:100%;border-radius:4px;background:var(--green)}.bar b.orange{background:var(--orange)}.br{display:flex;justify-content:space-between;font-size:.85rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{text-align:right;padding:10px 3px;border-bottom:1px solid var(--rule)}td:first-child,th:first-child{text-align:left}th{font-weight:600;font-size:.85rem}
+button{cursor:pointer;border:1px solid var(--rule);border-radius:20px;background:white;color:var(--ink);font:600 .87rem system-ui;padding:7px 12px;margin:4px 2px 4px 0}button[aria-pressed=true]{background:var(--ink);color:white}
+a{color:var(--green);text-underline-offset:3px}footer{padding-bottom:20px}footer p{margin-bottom:7px}
+@media(max-width:670px){.grid{grid-template-columns:1fr;gap:10px}main{padding:17px 12px}body{font-size:15px}header{padding-bottom:10px}.legend{font-size:13px;gap:10px}td,th{font-size:12px;padding:8px 2px}.result{min-height:0}.tag{font-size:11px}}
+@media print{section{break-inside:avoid}body{background:white}input,button{display:none}main{padding:0}.grid{grid-template-columns:1fr 1fr}}
+</style></head><body><main>
+<noscript>Enable JavaScript in a browser to adjust the examples. This preview shows the default assumptions.</noscript><header><div class="tag"><span>Model efficiency / research note</span><span>14 Dec 2026</span></div>
+<h1>What does looping buy?</h1><p>Grok’s new curve reaches the same coding loss much earlier in its schedule. Explore what that implies for training compute, then examine the cost of solving a coding task in a separate study.</p></header>
+<section><div class="sec">01 &nbsp; The observed curve</div><h2>One threshold, two training schedules</h2>
+<div class="legend"><span class="strong">● Looped 1.8T</span><span class="old">● Earlier 1.7T</span><span>┄ Earlier final ≈ 0.413</span></div>
+<svg viewBox="0 0 333 240" id="plot" role="img" aria-label="Coding NLL reaches about 0.424 near 14 percent of the 1.8T schedule and 70 percent of the 1.7T schedule. The later 1.8T trajectory is unknown."><text x="46" y="209" text-anchor="middle" font-size="12">0%</text><text x="99.4" y="209" text-anchor="middle" font-size="12">20%</text><text x="152.8" y="209" text-anchor="middle" font-size="12">40%</text><text x="206.2" y="209" text-anchor="middle" font-size="12">60%</text><text x="259.6" y="209" text-anchor="middle" font-size="12">80%</text><text x="313" y="209" text-anchor="middle" font-size="12">100%</text><line x1="46" y1="191" x2="313" y2="191" stroke="#d8e1df" stroke-dasharray=""/><text x="39" y="195" text-anchor="end" font-size="12">0.41</text><line x1="46" y1="161.49999999999997" x2="313" y2="161.49999999999997" stroke="#d8e1df" stroke-dasharray=""/><text x="39" y="165.49999999999997" text-anchor="end" font-size="12">0.42</text><line x1="46" y1="131.99999999999994" x2="313" y2="131.99999999999994" stroke="#d8e1df" stroke-dasharray=""/><text x="39" y="135.99999999999994" text-anchor="end" font-size="12">0.43</text><line x1="46" y1="102.49999999999993" x2="313" y2="102.49999999999993" stroke="#d8e1df" stroke-dasharray=""/><text x="39" y="106.49999999999993" text-anchor="end" font-size="12">0.44</text><line x1="46" y1="72.99999999999989" x2="313" y2="72.99999999999989" stroke="#d8e1df" stroke-dasharray=""/><text x="39" y="76.99999999999989" text-anchor="end" font-size="12">0.45</text><line x1="46" y1="43.499999999999865" x2="313" y2="43.499999999999865" stroke="#d8e1df" stroke-dasharray=""/><text x="39" y="47.499999999999865" text-anchor="end" font-size="12">0.46</text><line x1="46" y1="14" x2="313" y2="14" stroke="#d8e1df" stroke-dasharray=""/><text x="39" y="18" text-anchor="end" font-size="12">0.47</text><text x="179.5" y="234" text-anchor="middle" font-size="12">Fraction of each run completed</text><line x1="46" y1="182.14999999999998" x2="313" y2="182.14999999999998" stroke="#555e64" stroke-dasharray="4 3"/><path fill="none" stroke-width="3" stroke="#006b60" d="M59.35,40.549999999999855 L72.7,64.14999999999989 L83.38,72.99999999999989 L99.4,84.7999999999999 L126.1,96.59999999999991 L152.8,106.92499999999993 L179.5,120.19999999999993 L206.2,134.94999999999996 L232.9,149.69999999999996 L259.6,164.44999999999996 L286.3,174.775 L313,182.14999999999998"/><path fill="none" stroke-width="3" stroke="#b33e12" d="M48.67,14 L50.005,55.29999999999987 L52.141,84.7999999999999 L54.544,108.39999999999992 L56.68,120.19999999999993 L59.35,126.09999999999995 L62.554,131.99999999999994 L67.36,137.89999999999995 L72.7,143.79999999999995 L79.108,148.22499999999997 L81.244,147.63499999999988 L83.38,149.69999999999996"/><line x1="83.38" y1="149.69999999999996" x2="232.9" y2="149.69999999999996" stroke="#728784" stroke-dasharray="3 3"/><line x1="83.38" y1="149.69999999999996" x2="83.38" y2="191" stroke="#728784" stroke-dasharray="3 3"/><circle cx="83.38" cy="149.69999999999996" r="4" fill="#b33e12"/><text x="83.38" y="137.69999999999996" text-anchor="start" font-size="12">14%</text><line x1="232.9" y1="149.69999999999996" x2="232.9" y2="191" stroke="#728784" stroke-dasharray="3 3"/><circle cx="232.9" cy="149.69999999999996" r="4" fill="#006b60"/><text x="232.9" y="137.69999999999996" text-anchor="start" font-size="12">70%</text></svg>
+<p>At roughly 14% completion, the new run is at <strong>0.424</strong>, compared with <strong>0.450</strong> at the same point in the earlier run. The new curve still needs to shed about 0.011 to reach the earlier final value.</p>
+<p class="note">Approximate points read by eye from the <a href="https://pbs.twimg.com/media/HZf88orXQAAvCqa?format=jpg&amp;name=large">original chart</a>, labeled “xGift · pre-ai-coding 32k”. Lines interpolate readings. A lower negative log likelihood (NLL) means less surprise on the scored tokens. The chart does not identify the split or the training budget.</p></section>
+<section><div class="sec">02 &nbsp; Conditional calculation</div><h2>How much compute reaches 0.424?</h2>
+<p>Assume each percentage means a fraction of planned tokens and each run has a constant average training cost per token. Adjust both unknowns relative to the 1.7T run.</p>
+<div class="grid"><div>
+<label for="budget">Planned tokens <output id="b">1.00×</output></label><input id="budget" type="range" min=".5" max="4" step=".1" value="1">
+<label for="cost">Training FLOPs per token <output id="c">1.00×</output></label><input id="cost" type="range" min=".5" max="5" step=".1" value="1">
+<button data-b="1" data-c="1">Equal budget</button><button data-b="2" data-c="1.5">3× budget</button><button data-b="2" data-c="2.5">Break-even</button>
+</div><div class="result" aria-live="polite"><span class="big" id="compute">0.20× the compute</span><div class="br">Earlier run <span>70 units</span></div><div class="bar"><b style="width:100%" id="oldbar"></b></div><div class="br">Looped run <span id="u">14 units</span></div><div class="bar"><b style="width:20%" id="newbar" class="orange"></b></div><small>100 units = total compute in the earlier run.</small></div></div>
+<p class="note">Relative work = (14 ÷ 70) × token ratio × FLOPs-per-token ratio. A total budget above 5× reverses the apparent advantage at this threshold. The sliders describe hypothetical runs. They cannot recover xAI’s actual FLOPs, wall time or starting checkpoint.</p></section>
+<section><div class="sec">03 &nbsp; Independent study · Xiaomi &amp; SJTU</div><h2>What does one successful run cost?</h2>
+<p>These 700B experiments added a second pass over 22 layers during supervised fine-tuning. Switch tasks to see how the same extra cost per token affects each outcome.</p>
+<div id="choice"><button data-i="0">DeepSWE</button><button data-i="1">AutomationBench</button><button data-i="2">Internal tasks</button></div>
+<table><thead><tr><th>Model</th><th>Pass rate</th><th>Tokens / run</th><th>Tokens / success</th></tr></thead><tbody id="data"><tr><td>Original</td><td>23.0%</td><td>122k</td><td>530.4k</td></tr><tr><td>Expert-tied loop</td><td>44.0%</td><td>83k</td><td>188.6k</td></tr></tbody></table>
+<div class="grid"><div><label for="price">Relative cost per output token <output id="v">1.50×</output></label><input id="price" type="range" min=".5" max="4" step=".05" value="1.5">
+<p class="note">The default 1.5× is illustrative. The paper supplies the pass rates and generated-token counts. Actual serving prices are unknown.</p></div>
+<div class="result" aria-live="polite"><span id="dollar" class="big"></span><div>in output cost per success</div><strong id="limit">Break-even at 2.81× per token</strong></div></div>
+<p class="note">Aggregate generated tokens per success = mean tokens per attempt ÷ pass rate. This charges unsuccessful attempts to the total. It excludes input, context caching, tools and latency. It is neither a forecast of Grok nor a measurement of GPU cost.</p></section>
+<footer><p><strong>Primary materials</strong> · <a href="https://x.com/elonmusk/status/2132511126512431471">Musk’s comparison</a> · <a href="https://x.com/GavinSBaker/status/2132542282016694613">Baker’s interpretation</a> · <a href="https://arxiv.org/pdf/2612.13385#page=9">MiMiMo, figure 9, p. 9</a> · <a href="https://arxiv.org/abs/2609.01343">SMELT</a></p>
+<p>All calculations run locally. Values are rounded. The two calculators are independent.</p></footer>
+<script>
+const $=id=>document.getElementById(id),fmt=x=>x.toFixed(2)+'×'
+function draw(){
+const W=Math.max(275,$('plot').clientWidth),H=W<500?240:280, L=46, R=W-20,B=H-49;
+const x=t=>L+t*(R-L)/100,y=n=>14+(.47-n)*(B-14)/.06;
+const line=(a,b,c,d,col='#d8e1df',dash='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+col+'" stroke-dasharray="'+dash+'"/>';
+const label=(a,b,t,anchor='middle')=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" font-size="12">'+t+'</text>';
+const curve=(arr,col)=>'<path fill="none" stroke-width="3" stroke="'+col+'" d="M'+arr.map(([t,n])=>x(t)+','+y(n)).join(' L')+'"/>';
+let html='';
+for(let t of [0,20,40,60,80,100]) html+=label(x(t),B+18,t+'%');
+for(let k=41;k<=47;k+=1) html+=line(L,y(k/100),R,y(k/100))+label(L-7,y(k/100)+4,(k/100).toFixed(2),'end');
+html+=label((L+R)/2,H-6,'Fraction of each run completed')+line(L,y(.413),R,y(.413),'#555e64','4 3');
+html+=curve([[5,.461],[10,.453],[14,.450],[20,.446],[30,.442],[40,.4385],[50,.434],[60,.429],[70,.424],[80,.419],[90,.4155],[100,.413]],'#006b60');
+html+=curve([[1,.470],[1.5,.456],[2.3,.446],[3.2,.438],[4,.434],[5,.432],[6.2,.430],[8,.428],[10,.426],[12.4,.4245],[13.2,.4247],[14,.424]],'#b33e12');
+html+=line(x(14),y(.424),x(70),y(.424),'#728784','3 3');
+for(const t of [14,70])html+=line(x(t),y(.424),x(t),B,'#728784','3 3')+'<circle cx="'+x(t)+'" cy="'+y(.424)+'" r="4" fill="'+(t===14?'#b33e12':'#006b60')+'"/>'+label(x(t),y(.424)-12,t+'%','start');
+$('plot').setAttribute('viewBox','0 0 '+W+' '+H);$('plot').innerHTML=html}
+function train(){
+const b=+$('budget').value,c=+$('cost').value,n=14*b*c,m=Math.max(n,70);
+$('b').value=fmt(b);$('c').value=fmt(c);$('compute').textContent=fmt(n/70)+' the compute';$('u').textContent=Number(n.toFixed(1))+' units';
+$('oldbar').style.width=(7000/m)+'%';$('newbar').style.width=(n*100/m)+'%';
+for(let btt of document.querySelectorAll('[data-b]'))btt.setAttribute('aria-pressed',b===+btt.dataset.b&&c===+btt.dataset.c)}
+const rows=[[[23,122],[44,83]],[[35.8,8.8],[44.3,7.8]],[[40.5,77],[49.7,49]]];let active=0;
+function tasks(){
+const a=rows[active],price=+$('price').value,per=a.map(([rate,count])=>count*100/rate),threshold=per[0]/per[1],pct=(price/threshold-1)*100;
+$('data').innerHTML=a.map(([r,c],i)=>'<tr><td>'+(i?'Expert-tied loop':'Original')+'</td><td>'+r.toFixed(1)+'%</td><td>'+c+'k</td><td>'+per[i].toFixed(1)+'k</td></tr>').join('');
+$('v').value=fmt(price);$('dollar').textContent=Math.abs(pct).toFixed(1)+'% '+(pct<0?'decrease':'increase');$('limit').textContent='Break-even at '+fmt(threshold)+' per token';
+for(let b of document.querySelectorAll('[data-i]'))b.setAttribute('aria-pressed',+b.dataset.i===active)}
+for(const b of document.querySelectorAll('[data-b]'))b.onclick=()=>{$('budget').value=b.dataset.b;$('cost').value=b.dataset.c;train()};
+for(const b of document.querySelectorAll('[data-i]'))b.onclick=()=>{active=+b.dataset.i;tasks()};
+$('budget').oninput=$('cost').oninput=train;$('price').oninput=tasks;
+window.addEventListener('resize',draw);draw();train();tasks();
+</script></body></html>

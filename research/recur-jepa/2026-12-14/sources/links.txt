@@ -1,0 +1,37 @@
+Original links from pasted material. Media URLs are unescaped. Authorship links and repeated references are retained once.
+https://x.com/0xN10N
+https://x.com/0xN10N/status/2132474339140530401
+https://x.com/0xN10N/status/2132474339140530401/photo/1
+https://pbs.twimg.com/media/HZgRs5XbcAAHX9l?format=jpg&name=large
+https://x.com/DavidSunok47
+https://x.com/DavidSunok47/status/2132123317746499813
+https://wrong.systems/research/action-equivariance/
+https://x.com/i/trending/2132374702953787479
+https://x.com/Sofilyzia_1
+https://x.com/Sofilyzia_1/status/2132482939594420612
+https://x.com/Sofilyzia_1/status/2132482939594420612/photo/1
+https://pbs.twimg.com/media/HZgU6eyaYAAV2Wx?format=jpg&name=large
+https://x.com/Sofilyzia_1/status/2132482939594420612/analytics
+https://x.com/Sofilyzia_1/status/2132482939594420612/quotes
+https://x.com/Sofilyzia_1/status/2132482949412962411
+https://t.co/TfD13gVGjP
+https://deepcybo-physai.github.io/360-JEPA/
+https://x.com/GavinSBaker
+https://x.com/GavinSBaker/status/2132542282016694613
+https://x.com/GavinSBaker/status/2132542282016694613/photo/1
+https://pbs.twimg.com/media/HZf88orXQAAvCqa?format=jpg&name=large
+https://x.com/GavinSBaker/status/2132542282016694613/analytics
+https://x.com/GavinSBaker/status/2132542282016694613/quotes
+https://x.com/GavinSBaker/status/2132561151045095508
+https://x.com/elonmusk
+https://x.com/elonmusk/status/2132511126512431471
+https://x.com/ArthurMacwaters
+https://x.com/ArthurMacwaters/status/2132555221599732011
+https://x.com/ArthurMacwaters/status/2132555221599732011/photo/1
+https://pbs.twimg.com/media/HZhbrA0bcAAeULh?format=jpg&name=large
+https://x.com/_Vasilievich_
+https://x.com/_Vasilievich_/status/2132453991929839887
+
+Named references with normalized URLs. The CSPD paste contained no full status or paper URL.
+https://x.com/zhenzhangzz
+https://github.com/UCSB-AI/CSPD

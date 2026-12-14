@@ -14,14 +14,14 @@ def theorem(case, slot):
     return f"rj03_{case.key}_{slot}"
 
 
-def source(panel):
+def source(panel, *, paths=paths_for):
     lines = ["import Lean", "set_option autoImplicit false", "set_option linter.unusedVariables false"]
     names = " ".join(f"P{i}" for i in range(NODES))
     for case in panel:
         s = case.state
         rules = [f"(r{i} : P{a} → P{b})" for i, (a, b) in enumerate(s.rules)]
         statement = f"({names} : Prop) (h : P{s.fact}) " + " ".join(rules)
-        for k, path in enumerate(paths_for(case)):
+        for k, path in enumerate(paths(case)):
             name = theorem(case, k)
             opening = k//2 if case.split == "fork" else k
             lines.append(f"\ntheorem {name} {statement} : P{s.options[0]} ∨ P{s.options[1]} := by")
@@ -48,7 +48,7 @@ def valid_version(version):
     return version.startswith(f"Lean (version {PIN},") and f"commit {COMMIT}," in version
 
 
-def replay(panel, out: Path, lean, timeout):
+def replay(panel, out: Path, lean, timeout, *, paths=paths_for):
     exe = shutil.which(lean)
     if not exe:
         raise RuntimeError(f"Lean {PIN} unavailable. Install the pinned toolchain or use --lean PATH")
@@ -67,7 +67,7 @@ def replay(panel, out: Path, lean, timeout):
     if v.returncode or not valid_version(version):
         raise RuntimeError(f"Expected Lean {PIN} ({COMMIT}). Got {version!r}: {v.stderr.decode()[:200]}")
     target = out / "Paths.lean"
-    expected = source(panel).encode()
+    expected = source(panel, paths=paths).encode()
     if target.is_symlink() or target.read_bytes() != expected:
         raise ValueError("Generated Lean source changed")
     p = invoke("--json", "-j2", str(target.absolute()))
