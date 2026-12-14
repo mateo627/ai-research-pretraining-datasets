@@ -12,6 +12,7 @@ Source registry, reproducible corpus acquisition tooling, and full experimental 
 ## Start here
 
 - [RECUR-JEPA · RJ-02B](docs/RECUR_JEPA.md) compares four representations of Lean proof states on CPU. After installing `requirements-rj02b.txt`, try `python -m scripts.recur_jepa.rj02b smoke`.
+- [RECUR-JEPA · RJ-02C Formal Equivariance](docs/RJ02C.md) trains a small predictor on paired transformations and tests their composition on new families. Try `python -m scripts.recur_jepa.rj02c smoke` in the same CPU environment.
 - `DATASET_REGISTRY.json`: dataset sources, subsets, provenance, overlaps and acquisition status.
 - `UPSTREAM_REPOSITORIES.json`: GitHub projects for source acquisition and optional forks.
 - `scripts/acquire.py`: inspect remote metadata, plan bounded downloads, and acquire explicitly approved files at pinned revisions.
