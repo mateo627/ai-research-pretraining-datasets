@@ -1,5 +1,7 @@
 # RJ-03 · Choosing a short proof over several steps
 
+[Continue to RJ-03B Adaptive Halting and RJ-03C Recurrent Stability](../rj03bc/README.md)
+
 Can a model still choose the cheaper opening when both branches are provable, the
 decisive implication is several steps away, and the test proofs are longer?
 Does predicting future proof goals add anything to a value objective with the same

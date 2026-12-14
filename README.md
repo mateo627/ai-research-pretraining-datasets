@@ -17,6 +17,7 @@ Source registry, reproducible corpus acquisition tooling, and full experimental 
 - `scripts/fork_upstreams.py`: optional GitHub CLI fork workflow (public upstreams may produce public forks; dry run by default).
 - [RECUR-JEPA · RJ-02B](recur_jepa/README.md) compares raw statements, proof-state tokens, Lean expression trees and dependency graphs in a local CPU experiment. It includes a fixture check and a separate Lean 4.34.1 replay.
 - [RECUR-JEPA · RJ-03](recur_jepa/rj03/README.md) tests whether recurrent prediction helps choose a short proof across one or two decisions. It includes matched training controls and a separate Lean replay.
+- [RJ-03B Adaptive Halting and RJ-03C Recurrent Stability](recur_jepa/rj03bc/README.md) test when to stop and why proof choices can reverse. See the [session archive](research/recur-jepa/2026-12-14/README.md) for the source posts, experiments and replay files.
 - [Recursive self-improvement and the two F01 updates](docs/RECUR_RSI_FEEDBACK.md) connects the Anthropic Institute feedback model to EI1–EI3 and proposes a frozen-teacher comparison.
 - `docs/QUALITY_PROTOCOL.md`: verification, license review, decontamination and split freezing.
 - `TRAINING_MIXTURES.json`: proposed experimental mixtures, not validated optima.
