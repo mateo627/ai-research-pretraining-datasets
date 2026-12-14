@@ -15,6 +15,7 @@ Source registry, reproducible corpus acquisition tooling, and full experimental 
 - `UPSTREAM_REPOSITORIES.json`: GitHub projects for source acquisition and optional forks.
 - `scripts/acquire.py`: inspect remote metadata, plan bounded downloads, and acquire explicitly approved files at pinned revisions.
 - `scripts/fork_upstreams.py`: optional GitHub CLI fork workflow (public upstreams may produce public forks; dry run by default).
+- [F02-MC-01 matched-compute evaluation](scripts/f02_mc01/README.md) compares R=2, R=4 and adaptive proof search under common GPU time, wall time and estimated FLOP budgets. It includes offline checks and a local Lean runner.
 - [RECUR-JEPA · RJ-02B](recur_jepa/README.md) compares raw statements, proof-state tokens, Lean expression trees and dependency graphs in a local CPU experiment. It includes a fixture check and a separate Lean 4.34.1 replay.
 - [RECUR-JEPA · RJ-03](recur_jepa/rj03/README.md) tests whether recurrent prediction helps choose a short proof across one or two decisions. It includes matched training controls and a separate Lean replay.
 - [RJ-03B Adaptive Halting and RJ-03C Recurrent Stability](recur_jepa/rj03bc/README.md) test when to stop and why proof choices can reverse. See the [session archive](research/recur-jepa/2026-12-14/README.md) for the source posts, experiments and replay files.
