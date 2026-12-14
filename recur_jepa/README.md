@@ -2,6 +2,8 @@
 
 **Does learning the next Lean proof state help choose a tactic?** This local CPU pilot compares four representations of the same problems. For each representation it compares a predictor of the next state with a model trained directly on successful tactics. F02-REC stays unchanged. The runner never downloads a checkpoint or reads the historical harvest, miniF2F, Mathlib, quarantine files or private corpora.
 
+[Read the first Lean replay results](PILOT.md) for all four views, the intervention and reproducibility checks.
+
 ## First run
 
 Use CPython 3.10–3.13 and a fresh virtual environment. Run from the repository root. On Windows, use `.venv\Scripts\Activate.ps1` in PowerShell for the activation step.
