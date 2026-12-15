@@ -28,6 +28,8 @@
 - [RSI, JEPA, 360°-JEPA, FERN, Atlas and DeepSeek](sources/README.md). This separates the authors’ results, checks on released files and unresolved claims.
 - [Questions and controls](protocol/PLAN.md) · [Candidate literature](sources/literature-screen.csv) · [Discovery queries](sources/searches.csv). A paper in the candidate set is a search hit. Only specifically cited work supports a finding.
 
+- [RSI-Compass and HyperAgents](sources/rsi-compass/README.md) · [Lean repair protocol](sources/rsi-compass/PROTOCOLO.md). All 25 available changes agree with Table 5 at the published precision. The two losses among 15 near-transfer results occur on Mixed40K. The public table has no complete recursive comparison.
+
 ## Reproduce the checks
 
 Run `python check_snapshot.py` in this directory using Python 3.10 or newer. The script checks cross-table counts, repeated-measure denominators, decision totals, candidate identifiers and the release manifest with the standard library. For a fresh baseline use the [pinned runner](https://github.com/mateo627/ai-research-pretraining-datasets/tree/6fbb0b607d2d54201f993efea837bb54dddec762/recur_jepa) and the commands in [its setup guide](https://github.com/mateo627/ai-research-pretraining-datasets/blob/6fbb0b607d2d54201f993efea837bb54dddec762/recur_jepa/README.md). The runner requires Lean 4.34.1 and NumPy 2.2.6. Compare `decisions.csv` and `results.json` with the [reference hashes](baseline/SHA256SUMS.txt).
