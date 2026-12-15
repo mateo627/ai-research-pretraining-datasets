@@ -16,6 +16,10 @@ The [360°-JEPA project](https://deepcybo-physai.github.io/360-JEPA/) by Yao Zha
 
 In the [extracted measurements](fern-log-extract.csv), analytical key–value cache size is 21.5 at depths 2–1,024 under the authors’ MB label. This says nothing by itself about training activation memory or runtime. At length 16 the separate 50M tracking model improves from 3.91% to 55.47% on S4 between 4 and 16 loops, then stays flat at 32. A5 stays at 3.12% from 4 to 32. These are published measurements, without a fresh 50M or 125M training replication.
 
+## Atlas
+
+[Atlas at World Labs](atlas.md) covers camera-conditioned frame synthesis, scale anchors, view scheduling, explicit reconstruction and long-horizon drift. World Labs announced a release window in early 2027 for code and weights. Four scene scores in Figure 9b yield an unweighted mean MIND of 10.6 for sequential generation and 5.3 with hierarchical generation. This is an arithmetic check on published numbers.
+
 ## DeepSeek
 
 The [pinned official V4.1-Flash-1214 release](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/tree/1589ebaad349c28fa53ee02584ff0b48c1728522) lists 85 files totalling 510,311,320,090 bytes. The [release metadata](deepseek-release.json) and [per-shard header checks](deepseek-headers.json) cover 48 weight shards and 37 supporting files. The 96,085 indexed tensors agree with the names, offsets, sizes and shape-based byte widths in the headers. Header checks do not certify all payload bytes, benchmark claims or a complete local copy. No weights are embedded here.

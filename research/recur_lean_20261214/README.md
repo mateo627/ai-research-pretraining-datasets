@@ -6,7 +6,7 @@
 
 - [RJ-02B reproduction](baseline/REPORT.md) · [Offline case reader](baseline/reader.html) · [Per-seed metrics](baseline/results.json). The fresh replay matched all 3,072 decisions in the [initial run](https://github.com/mateo627/ai-research-pretraining-datasets/blob/6fbb0b607d2d54201f993efea837bb54dddec762/recur_jepa/PILOT.md). Raw-text prediction got 351 of 384 choices right and the direct graph model got 350. These are three passes over the same 128 generated statements. The symbolic rule solved every one.
 - [Lean 1–4 catalogues](lean/README.md) · [197 primary releases](lean/datasets.csv) · [Ten priority domains](lean/priority-update.csv). The catalogues track revisions, rights labels, intended use, counts and source URLs. The rows include evaluation data and unverified statements. Check upstream terms before reuse.
-- [RSI, JEPA, 360°-JEPA, FERN and DeepSeek](sources/README.md). This separates the authors’ results, checks on released files and unresolved claims.
+- [RSI, JEPA, 360°-JEPA, FERN, Atlas and DeepSeek](sources/README.md). This separates the authors’ results, checks on released files and unresolved claims.
 - [Questions and controls](protocol/PLAN.md) · [Candidate literature](sources/literature-screen.csv) · [Discovery queries](sources/searches.csv). A paper in the candidate set is a search hit. Only specifically cited work supports a finding.
 
 ## Reproduce the checks
