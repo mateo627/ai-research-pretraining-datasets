@@ -1,0 +1,5 @@
+selection,input_rows,included,exact_copy,format_variant,earlier_archive,name_variant,validation_content,unavailable_representative,first_goal,alternative,context,review,validation
+validation,3120,3103,0,0,17,0,0,17,0,0,0,0,3103
+sft,660149,648769,1971,1707,5749,929,1024,6817,428588,198051,641,21489,0
+pretrain_8k,224100,128372,36779,56597,4,1,2347,3510,6137,84503,31496,6236,0
+pretrain_2k,1437776,474674,893236,69421,26,293,126,11167,128619,339799,3264,2992,0

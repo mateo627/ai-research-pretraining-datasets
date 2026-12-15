@@ -1,0 +1,66 @@
+{
+  "compiler": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "files": {
+    "array_hashes.json": {
+      "sha256": "b870baa403e04120d75f8d38ffc9903e973db65f9e84f6049e6ec31ca689603d",
+      "same_bytes": true
+    },
+    "by_family.csv": {
+      "sha256": "f9a574c8d7352fae768b860111b2e49a04c88089594e3416d044b317405f036f",
+      "same_bytes": true
+    },
+    "by_seed.csv": {
+      "sha256": "5095f8abd38050521dd0ee4478f63b63028a8c728b44fd56f0c94a20ce2731dc",
+      "same_bytes": true
+    },
+    "contrast_families.csv": {
+      "sha256": "76a3d9d8da53a82543a083ae7d4bbe1f7b469b722cacf9d4b5dabcfc3c7b3f01",
+      "same_bytes": true
+    },
+    "contrast_seeds.csv": {
+      "sha256": "45a540a3521e29b60938d5f8dd91c8e997402ba5e1e6ce4a45abc9b31e741f48",
+      "same_bytes": true
+    },
+    "contrasts.csv": {
+      "sha256": "e54698d9ccfa0893caa2a0ca629d3f03d90d38d69364fa0d7e879110e72ae779",
+      "same_bytes": true
+    },
+    "inverse.csv": {
+      "sha256": "7f3cb48c750f7351d6cf44056afd213261411b693c56079286912343e13ee26c",
+      "same_bytes": true
+    },
+    "inverse_by_seed.csv": {
+      "sha256": "12c1b75b171f88196b026a2a29d5fd6efcb045c44e88348283148539aa7677d1",
+      "same_bytes": true
+    },
+    "lean-checks.json": {
+      "sha256": "e0ff9ffe10876de26e6d3d2994acc6a48c49ca7a31ae695f63546144ed37e5d1",
+      "same_bytes": false
+    },
+    "overlap.json": {
+      "sha256": "e6edcabf41860da4ebddf8ae46ec7b4f957761267f677373675ceae4cd1af197",
+      "same_bytes": true
+    },
+    "policies.csv": {
+      "sha256": "f68b32a3a77c00717c12b82970f3bce2e4a51b9ad1c98e06d4a35af49089a0dd",
+      "same_bytes": true
+    },
+    "runs.csv": {
+      "sha256": "e2c0e60673ec63d9aa94dcf182e60f96006f36058a527ee2b3a6e77c06f3af06",
+      "same_bytes": false
+    },
+    "scores.csv": {
+      "sha256": "c68368e01ba271ae40b370670aebcba2a90baeeddd0dc74bd772fb6f566be4d1",
+      "same_bytes": true
+    },
+    "states.csv": {
+      "sha256": "cbc19bb521782a741dd5847108579e373eb80ffc0506cce7ab76ce1d0fb30576",
+      "same_bytes": true
+    },
+    "summary.json": {
+      "sha256": "cb5647d7c1a754d0a581e3e9356ebad4b0c2b16f5e51723a3695a8d2bb361451",
+      "same_bytes": false
+    }
+  },
+  "same_primary": true
+}

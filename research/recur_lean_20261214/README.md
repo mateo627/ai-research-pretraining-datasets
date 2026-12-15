@@ -4,6 +4,10 @@
 
 ## Current evidence
 
+- [PureLean v2 audit](lean/update-20261215/purelean/README.md). Of 2,325,145 source rows, 1,254,918 were retained. The audit found 3,497 training candidates containing an entire validation example after removing whitespace.
+
+- [Robustness of Lean proof choices](experiments/edits/README.md). Changing the presentation of the same two-action problems lowered raw prediction accuracy from 91.4% to 50.3%. A fresh replay and refit reproduced all 507,904 scores.
+
 - [Cross-collection split checks](lean/update-20261215/OVERLAP.md). Two training collections together match 236 of 244 original miniF2F test questions by text. EcoLib matches 447 of 449 ecology benchmark signatures. In the cosmology trajectories, two metadata fields reveal every outcome.
 
 - [Lean source updates and split audit](lean/update-20261215/README.md) · [Selection register](lean/update-20261215/selections.csv). An extraction puts 383 original benchmark test problems into a training split. Keep miniF2F and ProofNet separate when preparing training data.

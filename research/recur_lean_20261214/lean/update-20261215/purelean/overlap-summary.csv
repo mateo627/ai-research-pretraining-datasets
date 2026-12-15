@@ -1,0 +1,4 @@
+selection,source_rows,before_content_checks,val_type,val_type_ge70,val_text,bench_decl_or_type,bench_id,bench_text,after_content_checks,remaining_val_type,remaining_val_type_ge70,remaining_bench_id,remaining_bench_text
+sft,660149,656471,8835,3195,1024,0,17,6,648769,7825,3015,17,6
+pretrain_8k,224100,130724,7483,2288,2347,0,3,8,128372,5193,1753,3,8
+pretrain_2k,1437776,475119,2312,796,126,0,7,1,474674,2184,761,7,1

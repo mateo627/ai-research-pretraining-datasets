@@ -3,6 +3,8 @@
 import csv
 import hashlib
 import json
+import subprocess
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -140,6 +142,29 @@ def validate():
     hashes = (HERE / "baseline/SHA256SUMS.txt").read_text(encoding="utf-8")
     assert hashlib.sha256((HERE / "baseline/results.json").read_bytes()).hexdigest() in hashes
     print("Baseline totals and recorded results digest agree.")
+
+    pure = rows(update_dir + "purelean/selections")
+    ps = rows(update_dir + "purelean/sources")
+    assert len(pure) == 4 and len(ps) == 21
+    assert sum(int(x["input_rows"]) for x in ps) == 2_325_145
+    assert sum(int(x["included"]) for x in pure) == 1_254_918
+    assert sum(int(x["earlier_archive"]) for x in pure) == 5796
+    codes = ["included", "earlier_archive", "exact_copy", "format_variant", "name_variant", "validation_content"]
+    roles = ["first_goal", "alternative", "review", "context", "validation"]
+    assert all(sum(int(x[k]) for k in codes) == int(x["input_rows"]) for x in ps + pure)
+    assert all(sum(int(x[k]) for k in roles) == int(x["included"]) for x in pure)
+    topics = rows(update_dir + "purelean/topics")
+    for k in roles:
+        assert sum(int(x["records"]) for x in topics if x["use"] == k) == sum(int(x[k]) for x in pure)
+    assert sum(int(x["first_goal"]) for x in pure) == 563344
+    assert sum(nums[k] for k in ("PV4", "PS4", "P24", "P84")) == 1_254_918
+    print("PureLean source and exclusion counts reconcile.")
+
+    edit = HERE / "experiments" / "edits"
+    values = json.loads(subprocess.check_output([sys.executable, "-I", str(edit / "src/audit_edits.py")]))
+    assert values == read_json("experiments/edits/results/independent")
+    assert values["scores"] == 507904 and values["counts"]["correct"] == 193
+    print("Lean replay metadata, paired predictions and primary effects reconcile.")
 
     leads = rows("sources/literature-screen")
     assert len(leads) == len({r["arxiv_id"] for r in leads}) == 269
