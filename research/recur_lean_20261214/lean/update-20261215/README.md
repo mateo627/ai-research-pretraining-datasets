@@ -6,6 +6,8 @@ The [selection register](selections.csv) covers new releases, revisions, alignme
 
 The [cross-collection review](OVERLAP.md) traces overlap across two independent publications of miniF2F data, examines EcoLib and checks for label leakage in cosmology trajectories.
 
+The [verification report](verification/README.md) checks proof repairs against their requested types, tracks changes across three Lean toolchains, groups historical compiler tests and compares duplicate TensorLean files across platforms.
+
 ## Training and evaluation overlap
 
 | Source | Observation | Recommended use |

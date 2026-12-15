@@ -1,0 +1,23 @@
+{
+  "4.15.0": [
+    "@List.reverse_append : ∀ {α : Type u_1} (as bs : List α), (as ++ bs).reverse = bs.reverse ++ as.reverse",
+    "List.reverse_append.{u_1} {α : Type u_1} (as bs : List α) : (as ++ bs).reverse = bs.reverse ++ as.reverse",
+    "'rev_concat' depends on axioms: [propext]",
+    "'add_before_sub' depends on axioms: [propext, Quot.sound]",
+    "'nested_sub' depends on axioms: [propext, Quot.sound]"
+  ],
+  "4.34.1": [
+    "@List.reverse_append : ∀ {α : Type u_1} {as bs : List α}, (as ++ bs).reverse = bs.reverse ++ as.reverse",
+    "List.reverse_append.{u_1} {α : Type u_1} {as bs : List α} : (as ++ bs).reverse = bs.reverse ++ as.reverse",
+    "'rev_concat' depends on axioms: [propext]",
+    "'add_before_sub' depends on axioms: [propext, Quot.sound]",
+    "'nested_sub' depends on axioms: [propext, Quot.sound]"
+  ],
+  "4.36.0": [
+    "@List.reverse_append : ∀ {α : Type u_1} {as bs : List α}, (as ++ bs).reverse = bs.reverse ++ as.reverse",
+    "List.reverse_append.{u_1} {α : Type u_1} {as bs : List α} : (as ++ bs).reverse = bs.reverse ++ as.reverse",
+    "'rev_concat' depends on axioms: [propext]",
+    "'add_before_sub' depends on axioms: [propext, Quot.sound]",
+    "'nested_sub' depends on axioms: [propext, Quot.sound]"
+  ]
+}

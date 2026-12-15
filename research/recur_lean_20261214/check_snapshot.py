@@ -92,6 +92,38 @@ def validate():
         digest, name = line.split()
         if name != "work/shakespeare.txt":
             assert hashlib.sha256((loop_root / name).read_bytes()).hexdigest() == digest
+    verify = update_dir + "verification/"
+    audit = read_json(verify + "counts")
+    rdf = audit["rdf"]
+    assert rdf["catalog_total"] - rdf["unchanged"] == rdf["selected"] == 254
+    assert audit["statistics"]["results"] == sum(v for k, v in nums.items() if k.startswith("STS")) == 355
+    assert audit["circuits"]["specifications"] == nums["CIRC4"] == 392
+    assert audit["integer_multiplication"]["claims"] == nums["MUL4"] == 71
+    assert sum(int(t["pairs"]) for t in rows(verify + "compiler-groups")) == 8335
+    assert sum(audit["releases"]["combined"]["split_counts"].values()) == 8335
+    assert sum(int(q["n_new"]) + int(q["n_updated"]) for q in updates
+               if q["key"] in {"OUT1", "OUT2", "RLS3", "RLS3C", "RLS4"}) == 4941
+    trials = rows(verify + "condition-totals")
+    assert len(trials) == 22 and sum(int(c["trials"]) for c in trials) == nums["FVR4"] == 1478
+    assert sum(int(c["outcome_correct"]) for c in trials) == 952
+    assert sum(audit["verifier"]["selected"].values()) == nums["FVR4"]
+    drift = rows(verify + "compiler-comparison")
+    assert len(drift) == 12
+    for row in drift:
+        assert int(row["passed"]) == int(row["pass_415"]) + int(row["gains"]) - int(row["losses"])
+    bank = read_json(verify + "bank-replay")
+    assert len(bank["checks"]) == 14 and len(bank["compilers"]) == 3
+    assert all(len(r["dependencies"]) == 28 for r in bank["compilers"].values())
+    assert hashlib.sha256((HERE / verify / "ProofBank.lean").read_bytes()).hexdigest() == bank["source_sha256"]
+    for row in rows(verify + "contrasts"):
+        assert int(row["correct_b"]) - int(row["correct_a"]) == int(row["gain"]) - int(row["loss"])
+    tensor = audit["tensor"]
+    assert sum(tensor["union"]["release_membership"].values()) == tensor["union"]["files"] == nums["TEN4"]
+    assert sum(int(t["count"]) for t in rows(verify + "tensor-topics")) == nums["TEN4"] == 6558
+    for edition, totals in tensor["edition_sizes"].items():
+        current = [r for r in rows(verify + "tensor-editions") if r["edition"] == edition]
+        for key in ["files", "bytes", "goals"]:
+            assert sum(int(t[key]) for t in current) == totals[key]
     print("New Lean selections, overlap counts and training code digests agree.")
 
     metrics = read_json("baseline/results")
