@@ -12,6 +12,8 @@ The [migration audit](migration/README.md) compares 78,687 Lean 3 and Lean 4 the
 
 ## Training and evaluation overlap
 
+The [FaithformBench audit](faithform/README.md) reconciles 255,680 Lean 4 autoformalization attempts across GitHub and Hugging Face and tests whether the published systems saw the same edits.
+
 | Source | Observation | Recommended use |
 |---|---|---|
 | [AperLumen](https://huggingface.co/datasets/AperLumen/theorem-proving-corpus/tree/f94a1bedc0c67193653627fe97e5205b92f84975) and [its matching GitHub tables](https://github.com/JUNNYOfficial/New-Mode-Math/tree/c222d49c690ecac536843d4413e4929dbee39048/data) | All 858 extracted Lean 3 records were matched to their source fields. The GitHub train split contains 221 test problems from miniF2F and 162 from ProofNet. | Use the [alignment counts](benchmark-overlap.csv) to audit the extraction. Exclude the full benchmark families from training if you intend to report their scores. |

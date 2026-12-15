@@ -1,0 +1,54 @@
+{
+  "C": {
+    "file": "Faithform-AF.csv",
+    "repository": "Ighina/FaithformBench",
+    "revision": "fd90fe330bf423f6046af24435d44cf03a227584",
+    "pointer": "f7cc381594d76d2382aefc99a57dfdc264954e3a",
+    "sha256": "9a0ab5e178ca037c65b4efb7d92b2ae6bbd6cbec811ad2e92f488c11eaa55498",
+    "bytes": 528287194,
+    "rows": 153408,
+    "same_position": 2,
+    "comparison": {
+      "equal": 153408
+    }
+  },
+  "D": {
+    "file": "Faithform-LLM.csv",
+    "repository": "Ighina/FaithformBench",
+    "revision": "fd90fe330bf423f6046af24435d44cf03a227584",
+    "pointer": "e66351a2f6994297ad7247a8e96437844c8c1122",
+    "sha256": "c2486541e49934aa002b81635073ff7fee3bea4dac81774cf0c3640a54b54287",
+    "bytes": 133184843,
+    "rows": 102272,
+    "same_position": 102272,
+    "comparison": {
+      "equal": 102272
+    }
+  },
+  "A": {
+    "file": "FaithformBench.csv",
+    "repository": "Ighina/FaithformBench",
+    "revision": "fd90fe330bf423f6046af24435d44cf03a227584",
+    "blob": "07a68794323d033c5f231ca65ae408ca464bd60a",
+    "sha256": "ddbf3e418922559f38ea247b421883a938adff4e6f96961bd9d343a817713ca5",
+    "bytes": 9354135,
+    "rows": 27866,
+    "same_position": 27866,
+    "comparison": {
+      "equal": 27866
+    }
+  },
+  "B": {
+    "file": "FaithformBench-Regex.csv",
+    "repository": "Ighina/FaithformBench",
+    "revision": "fd90fe330bf423f6046af24435d44cf03a227584",
+    "blob": "9c829a651419d8b33579c413a49b52550f83fcac",
+    "sha256": "4984768ee560fcb62e38fa194fe1850f6b4fb380f5eeee43ec040e49576296d8",
+    "bytes": 9285029,
+    "rows": 27866,
+    "same_position": 27866,
+    "comparison": {
+      "equal": 27866
+    }
+  }
+}

@@ -143,6 +143,19 @@ def validate():
     assert hashlib.sha256((HERE / "baseline/results.json").read_bytes()).hexdigest() in hashes
     print("Baseline totals and recorded results digest agree.")
 
+    fcounts = rows(update_dir + "faithform/metrics")
+    ftopics = rows(update_dir + "faithform/topics")
+    assert len(fcounts) == 48
+    assert [nums["FF36" + c] for c in "ABCD"] == [27866, 12784, 153408, 102272]
+    assert sum(int(q["count"]) for q in ftopics) == 255680
+    assert sum(int(q["count"]) for q in ftopics if q["exact"] == "0") == 16168
+    for q in fcounts:
+        n = int(q["pairs"])
+        assert abs(int(q["desired"]) / n - float(q["paired_success"])) <= 5.001e-9
+        if q["scope"] == "exact_and_changed":
+            assert n == {"A": 11957, "B": 1840}[q["perturbation"]]
+    print("FaithformBench release counts and strict comparison rates agree.")
+
     hcounts = rows(update_dir + "hott/overview")
     htopics = rows(update_dir + "hott/topics")
     assert len(rows(update_dir + "hott/sources")) == 6
