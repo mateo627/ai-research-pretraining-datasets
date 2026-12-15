@@ -4,6 +4,8 @@
 
 ## Current evidence
 
+- [Lean source updates and split audit](lean/update-20261215/README.md) · [Selection register](lean/update-20261215/selections.csv). An extraction puts 383 original benchmark test problems into a training split. Keep miniF2F and ProofNet separate when preparing training data.
+- [Repeated-block experiment](experiments/loops/README.md) · [Frozen protocol](experiments/loops/protocol/LOOPS.md). The comparison covers six architectures, three tasks and eight paired seeds.
 - [RJ-02B reproduction](baseline/REPORT.md) · [Offline case reader](baseline/reader.html) · [Per-seed metrics](baseline/results.json). The fresh replay matched all 3,072 decisions in the [initial run](https://github.com/mateo627/ai-research-pretraining-datasets/blob/6fbb0b607d2d54201f993efea837bb54dddec762/recur_jepa/PILOT.md). Raw-text prediction got 351 of 384 choices right and the direct graph model got 350. These are three passes over the same 128 generated statements. The symbolic rule solved every one.
 - [Lean 1–4 catalogues](lean/README.md) · [197 primary releases](lean/datasets.csv) · [Ten priority domains](lean/priority-update.csv). The catalogues track revisions, rights labels, intended use, counts and source URLs. The rows include evaluation data and unverified statements. Check upstream terms before reuse.
 - [RSI, JEPA, 360°-JEPA, FERN, Atlas and DeepSeek](sources/README.md). This separates the authors’ results, checks on released files and unresolved claims.

@@ -46,6 +46,36 @@ def validate():
     assert sum(int(r["lean_files"] or 0) for r in early) == 70_276
     print("Catalogue quantities reconcile to key and domain level.")
 
+    update_dir = "lean/update-20261215/"
+    updates = rows(update_dir + "selections")
+    nums = {r["key"]: int(r["n_new"]) for r in updates}
+    assert len(updates) == len(nums) >= 29
+    assert all(len(r["commit"]) == 40 for r in updates)
+    assert sum(nums["HI" + str(i)] for i in range(1, 5)) == 1651
+    assert sum(nums["NT" + str(i)] for i in range(1, 5)) == 47448
+    assert sum(nums[k] for k in nums if k.startswith("FA15")) == 438
+    assert sum(nums[k] for k in ("SV15CT", "SV15IVA", "SV15RENTA")) == 2501
+    assert sum(nums[k] for k in ("CM4PNT", "CM4HTPI", "CM4HEP")) == 200
+    names = rows(update_dir + "naming-generations")
+    assert sum(int(r["first_seen"]) for r in names) == 47448
+    assert sum(int(r["occurrences"]) for r in names) == 91801
+    assert sum(int(r["occurrences"]) for r in rows(update_dir + "naming-sources")) == 91801
+    hits = rows(update_dir + "benchmark-overlap")
+    assert sum(int(r["matched"]) for r in hits) == 858
+    assert sum(int(r["original_test_in_publisher_train"]) for r in hits) == 383
+    trace = read_json(update_dir + "trace-checks")
+    assert sum(int(r["paired_examples"]) for r in rows(update_dir + "trace-splits")) == nums["TR419"]
+    assert sum(trace["coverage"].values()) == 564031 == nums["TR419"]
+    assert trace["programs_in_multiple_splits"] == 0 and trace["signatures_in_multiple_splits"] == 11
+    loop_root = HERE / "experiments/loops"
+    frozen = (loop_root / "protocol/loop-freeze.sha256").read_text().splitlines()
+    assert len(frozen) == 6
+    for line in frozen:
+        digest, name = line.split()
+        if name != "work/shakespeare.txt":
+            assert hashlib.sha256((loop_root / name).read_bytes()).hexdigest() == digest
+    print("New Lean selections, overlap counts and training code digests agree.")
+
     metrics = read_json("baseline/results")
     assert metrics["evidence"] == "lean_replay"
     assert metrics["verified_statements"] == metrics["rejected_alternatives"] == 512
