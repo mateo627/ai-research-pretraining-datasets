@@ -21,6 +21,10 @@ The [migration audit](migration/README.md) compares 78,687 Lean 3 and Lean 4 the
 
 ## Generation coverage
 
+The [homotopy type theory supplement](hott/README.md) traces 50,616 file appearances across six Lean 2 project histories.
+
+The [early history review](early/README.md) traces 8,752 revisions of the 0.1 and 0.2 build lines and records alternate names for earlier exercises.
+
 Lean 1 era denotes the historical 0.1 line. The old repository name alone cannot establish which generation a file uses. The [revision table](naming-sources.csv) records evidence including build metadata and project manifests. The two new tasks were generated from pinned source trees. They are distinct from publisher-provided benchmarks.
 
 | Generation | Within-generation file edits | Name prompts observed | First observed in this sample |

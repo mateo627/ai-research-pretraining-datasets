@@ -1,0 +1,48 @@
+collection,domain,subdomain,partition,count
+Spectral,Abstract algebra,"Groups, modules and exactness",test,19
+Spectral,Abstract algebra,"Groups, modules and exactness",train,142
+Spectral,Abstract algebra,"Groups, modules and exactness",validation,20
+Spectral,Algebraic topology,Eilenberg–Mac Lane spaces,train,39
+Spectral,Algebraic topology,Homology and cohomology,test,11
+Spectral,Algebraic topology,Homology and cohomology,train,44
+Spectral,Algebraic topology,Homology and cohomology,validation,4
+Spectral,Algebraic topology,Long exact sequences and homotopy groups,test,4
+Spectral,Algebraic topology,Long exact sequences and homotopy groups,train,27
+Spectral,Algebraic topology,Long exact sequences and homotopy groups,validation,1
+Spectral,Algebraic topology,Serre spectral sequence and exact couples,test,1
+Spectral,Algebraic topology,Serre spectral sequence and exact couples,train,67
+Spectral,Algebraic topology,Serre spectral sequence and exact couples,validation,6
+Spectral,Algebraic topology,Spaces and fibrations,train,3
+Spectral,Algebraic topology,Spaces and fibrations,validation,21
+Spectral,Algebraic topology,Spectra and spectrification,test,11
+Spectral,Algebraic topology,Spectra and spectrification,train,73
+Spectral,Category theory,"Categories, functors and equivalences",train,4
+Spectral,Homotopy type theory,Auxiliary results and exploratory files,train,108
+Spectral,Homotopy type theory,Higher groups,train,17
+Spectral,Homotopy type theory,Limits and colimits,test,9
+Spectral,Homotopy type theory,Limits and colimits,train,21
+Spectral,Homotopy type theory,Limits and colimits,validation,21
+Spectral,Homotopy type theory,"Pointed types, suspensions and smash products",test,28
+Spectral,Homotopy type theory,"Pointed types, suspensions and smash products",train,102
+Spectral,Homotopy type theory,"Pointed types, suspensions and smash products",validation,10
+Spectral,Homotopy type theory,Quotients and higher inductive types,train,31
+Spectral,Homotopy type theory,Truncation and homotopy levels,train,15
+Spectral,Logic and foundations,Type formers and propositions,test,3
+Spectral,Logic and foundations,Type formers and propositions,validation,4
+leansnippets,Abstract algebra,"Groups, modules and exactness",test,4
+leansnippets,Algebraic topology,Eilenberg–Mac Lane spaces,validation,2
+leansnippets,Algebraic topology,Spaces and fibrations,test,3
+leansnippets,Algebraic topology,Spaces and fibrations,validation,6
+leansnippets,Homotopy type theory,Auxiliary results and exploratory files,train,28
+leansnippets,Homotopy type theory,Limits and colimits,test,2
+leansnippets,Homotopy type theory,Limits and colimits,train,16
+leansnippets,Homotopy type theory,Limits and colimits,validation,5
+leansnippets,Homotopy type theory,"Paths, equivalences and univalence",train,1
+leansnippets,Homotopy type theory,"Paths, equivalences and univalence",validation,1
+leansnippets,Homotopy type theory,"Pointed types, suspensions and smash products",train,3
+leansnippets,Homotopy type theory,"Pointed types, suspensions and smash products",validation,3
+leansnippets,Homotopy type theory,Quotients and higher inductive types,test,10
+leansnippets,Homotopy type theory,Quotients and higher inductive types,train,64
+leansnippets,Homotopy type theory,Truncation and homotopy levels,test,3
+leansnippets,Homotopy type theory,Truncation and homotopy levels,train,66
+leansnippets,Homotopy type theory,Truncation and homotopy levels,validation,5

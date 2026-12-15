@@ -143,6 +143,34 @@ def validate():
     assert hashlib.sha256((HERE / "baseline/results.json").read_bytes()).hexdigest() in hashes
     print("Baseline totals and recorded results digest agree.")
 
+    hcounts = rows(update_dir + "hott/overview")
+    htopics = rows(update_dir + "hott/topics")
+    assert len(rows(update_dir + "hott/sources")) == 6
+    assert sum(int(q["include"]) for q in hcounts) == 1088
+    assert sum(int(q["objects"]) for q in hcounts) == 1410
+    assert sum(int(q["related_to_earlier"]) for q in hcounts) == 958
+    for r in hcounts:
+        key = {"leansnippets": "HOTT2A", "Spectral": "HOTT2B"}[r["collection"]]
+        assert nums[key] == int(r["include"]) == sum(int(r[x]) for x in ("train", "validation", "test"))
+        assert int(r["objects"]) == sum(int(r[x]) for x in ("include", "earlier", "format_variant", "earlier_format", "license_review", "blank"))
+        for split in ("train", "validation", "test"):
+            assert int(r[split]) == sum(int(v["count"]) for v in htopics if v["collection"] == r["collection"] and v["partition"] == split)
+    print("Historical Lean 2 sources agree with the topic and split counts.")
+
+    early_counts = rows(update_dir + "early/task-counts")
+    early_topics = rows(update_dir + "early/task-topics")
+    for r in early_counts:
+        letter = {"name": "N", "change": "D"}[r["task"]]
+        assert nums["HIST" + letter + r["lineage"]] == int(r["added"]) == int(r["distinct"]) - int(r["reference"])
+        sub = [v for v in early_topics if v["task"] == r["task"] and v["lineage"] == r["lineage"]]
+        for label in ("train", "validation", "test", "review", "reference"):
+            assert sum(int(z["count"]) for z in sub if z["partition"] == label) == int(r[label])
+    older_labels = rows(update_dir + "early/earlier-name-audit")
+    assert sum(int(r["total"]) for r in older_labels) == 47448
+    assert sum(int(r["new_labels"]) for r in older_labels) == 650
+    assert sum(int(r["found"]) for r in older_labels) == 8462
+    print("Early Lean additions and historical naming checks agree.")
+
     migration = rows(update_dir + "migration/topics")
     totals = rows(update_dir + "migration/summary")
     part = rows(update_dir + "migration/copy-split-audit")

@@ -4,6 +4,10 @@
 
 ## Current evidence
 
+- [Historical Lean 2 projects](lean/update-20261215/hott/README.md). First-parent history adds 1,088 distinct file versions. Only 130 have no observed path or content connection to earlier matches.
+
+- [Early Lean labels](lean/update-20261215/early/README.md). Looking between releases found 3,974 additional naming exercises and 650 earlier signatures that gained at least one other local name.
+
 - [Mathlib migration](lean/update-20261215/migration/README.md). Of 78,687 candidate Lean 3 to Lean 4 theorem pairs, 65,684 survive a cross-split text screen. Short generic proofs account for most repeated bodies.
 
 - [PureLean v2 audit](lean/update-20261215/purelean/README.md). Of 2,325,145 source rows, 551,836 were retained after comparing reconstructed proofs. The audit found 3,497 training candidates containing an entire validation example after removing whitespace.
