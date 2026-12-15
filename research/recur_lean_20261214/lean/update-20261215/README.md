@@ -4,6 +4,8 @@
 
 The [selection register](selections.csv) covers new releases, revisions, alignment tables and newly derived tasks. It supplements the [earlier inventory](../README.md). Several rows may refer to a single release. Read the unit before comparing counts. The number of source rows can exceed the number of retained observations. A zero in both retention columns can indicate that a crosswalk was sufficient. New means unmatched in the specific comparison described. It gives no assurance that a model has never seen the item.
 
+The [cross-collection review](OVERLAP.md) traces overlap across two independent publications of miniF2F data, examines EcoLib and checks for label leakage in cosmology trajectories.
+
 ## Training and evaluation overlap
 
 | Source | Observation | Recommended use |

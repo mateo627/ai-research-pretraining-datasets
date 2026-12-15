@@ -67,6 +67,24 @@ def validate():
     assert sum(int(r["paired_examples"]) for r in rows(update_dir + "trace-splits")) == nums["TR419"]
     assert sum(trace["coverage"].values()) == 564031 == nums["TR419"]
     assert trace["programs_in_multiple_splits"] == 0 and trace["signatures_in_multiple_splits"] == 11
+    cc = read_json(update_dir + "cross-checks")
+    proof = cc["proof_pile"]
+    assert sum(proof["by_split"].values()) == sum(proof["by_project"].values()) == 3567
+    assert sum(proof["transforms"].values()) == proof["lean_records"]
+    assert sum(nums[k] for k in ("PPZ", "PPC3", "PPP", "PPL", "PPS", "PPM")) == 118
+    mini = cc["minif2f"]["test_only"]
+    assert mini["ap_train"] + mini["pile_name_train"] - mini["both_names"] == mini["either_name"] == 240
+    assert mini["either_text"] == 236
+    eco = cc["ecolib"]
+    assert eco["stated"] == nums["ECO4S"] == 2009
+    assert eco["other"] == nums["ECO4U"] == 615
+    assert sum(eco["overlap"].values()) == eco["benchmark_rows"] == 449
+    assert sum(cc["metrics"]["kinds"].values()) == sum(nums[k] for k in ("MET22F", "MET22B", "MET22H")) == 10580
+    assert cc["litlib"]["labels"] == cc["litlib"]["header_kinds"]["class"] == 571
+    assert cc["bao"]["lean_steps"] == nums["BAO4"] == 16
+    assert sum(cc["bao"]["study_sizes"].values()) == 206
+    assert sum(int(r["occurrences"]) for r in rows(update_dir + "documentation-sources")) == 116940
+    assert sum(int(r["links"]) for r in rows(update_dir + "documentation-topics")) == 89365
     loop_root = HERE / "experiments/loops"
     frozen = (loop_root / "protocol/loop-freeze.sha256").read_text().splitlines()
     assert len(frozen) == 6
