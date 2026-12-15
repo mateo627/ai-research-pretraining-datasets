@@ -204,10 +204,9 @@ els.append(f'<rect x="0" y="0" width="{W}" height="{H}" fill="{C["page"]}"/>')
 text(32, 34, f"RSI-LAB · F01 / F02-REC · SNAPSHOT {NOW:%Y-%m-%d %H:%M} UTC", size=11, bold=True,
      fill=C["ink2"], scope="page", letter_spacing="0")
 text(32, 66, "Latest verified results", size=28, bold=True, scope="page")
-text(32, 90, "Últimos resultados verificados · Qwen2.5-1.5B (F01) + Loop Transformer (F02-REC)", size=15,
+text(32, 90, "Qwen2.5-1.5B (F01) + Loop Transformer (F02-REC)", size=15,
      fill=C["ink2"], scope="page")
-text(32, 110, "Every number is parsed at render time from on-disk JSON scorecards & logs (read-only) · "
-              "Cada cifra se lee de disco", size=11, fill=C["ink3"], scope="page")
+text(32, 110, "The dashboard reads all figures from local JSON scorecards and logs without modifying them.", size=11, fill=C["ink3"], scope="page")
 
 # KPI tiles
 bpb_b = D["bpb"]["Base"]["val_sft_proof"]
@@ -230,7 +229,7 @@ tiles = [
      f"solved /{mf['Base']['n']} · Base → {LBL[mf_best_m]}",
      f"ProofNet-Verified {pn['Base']['observed_mixed_hit']} → {pn[pn_best_m]['observed_mixed_hit']} /{pn['Base']['n']}"),
     ("BPB · val_sft_proof", f"{sgn(bpb_rel)}%",
-     f"{bpb_b:.4f} → {bpb_best:.4f} ({LBL[bpb_best_m]})", "lower is better · menor es mejor"),
+     f"{bpb_b:.4f} → {bpb_best:.4f} ({LBL[bpb_best_m]})", "lower is better"),
     ("EI1-MEGA solve rate", f_pct(last["pct"]),
      f"{last['solved']}/{last['checked']} checked · live",
      f"v1 harvest: {mega['v1_solved']}/{mega['v1_n']} ({100 * mega['v1_solved'] / mega['v1_n']:.1f}%)"),
@@ -254,7 +253,7 @@ PY2 = PY1 + PH + GUT
 # ================================================================ PANEL A — Lean ladder
 x0, y0 = PX, PY1
 panel("A", x0, y0, PW, PH, "A", f"Lean {LEAN} theorem-proving ladder",
-      "Escalera de demostración Lean · theorems solved, kernel-verified on CPU")
+      "Theorems solved and verified by the Lean kernel on CPU")
 # legend (top right)
 lx = x0 + PW - 24
 leg = [("greedy@1", (C["blue_d"], C["orange_d"])), ("+ sampled (mixed@k)", (C["blue_l"], C["orange_l"]))]
@@ -346,8 +345,8 @@ ry += PITCH
 NY = y0 + PH - 40
 text(x0 + 24, NY, "Gaps of ≤ 3 theorems sit inside overlapping CIs (sampling noise) · "
                   "S-CTRL = no-loop control on SFT 5.5h (R=1, LoRA r8, 600 s)", size=10.5, fill=C["ink2"], scope="A")
-text(x0 + 24, NY + 16, "Brechas ≤ 3 teoremas = ruido de muestreo · R1 ∪ R2 pools two depths (32 samples): "
-                       "not like-for-like with k=16", size=10.5, fill=C["ink3"], scope="A")
+text(x0 + 24, NY + 16, "R1 ∪ R2 pools two depths (32 samples). "
+                       "A single depth uses k=16.", size=10.5, fill=C["ink3"], scope="A")
 
 # --- right block: miniF2F + ProofNet
 RX_LABEL = x0 + 582
@@ -384,12 +383,12 @@ yb = y0 + 92
 yb = mini_block(yb, f"miniF2F-v2s × k={D['k_minif2f']}", f"  n={mf['Base']['n']}", mf)
 yb += 18
 yb = mini_block(yb, f"ProofNet-Verified × k={D['k_proofnet']}", f"  n={pn['Base']['n']}", pn)
-text(RX_LABEL - 62, yb + 4, "same scale · misma escala · g = greedy@1", size=10, fill=C["ink3"], scope="A")
+text(RX_LABEL - 62, yb + 4, "same scale · g = greedy@1", size=10, fill=C["ink3"], scope="A")
 
 # ================================================================ PANEL B — tornado
 x0, y0 = PX + PW + GUT, PY1
 panel("B", x0, y0, PW, PH, "B", "Cross-domain transfer & retention",
-      "Transferencia y retención · Δ vs Base in pp, best of 3 F01 checkpoints per track")
+      "Change from Base in percentage points · best of 3 F01 checkpoints per track")
 cross = [b for b in benches if b["id"] not in ("minif2f", "proofnet")]
 n_up = sum(1 for b in cross if b["delta"] > 0)
 n_eq = sum(1 for b in cross if b["delta"] == 0)
@@ -436,7 +435,7 @@ allrows = [("g", b) for b in gains] + [("sep", None)] + [("l", b) for b in losse
 for kind, b in allrows:
     if kind == "sep":
         line(x0 + 24, ry + 6, x0 + PW - 24, ry + 6, C["grid"], 1)
-        text(x0 + 24, ry + 19, "Largest regressions · Mayores regresiones", size=10.5, bold=True,
+        text(x0 + 24, ry + 19, "Largest regressions", size=10.5, bold=True,
              fill=C["ink2"], scope="B")
         ry += 26
         continue
@@ -472,7 +471,7 @@ text(x0 + 24, y0 + PH - 12, "† ProcessBench = error-step accuracy (F1 = 0 for 
 # ================================================================ PANEL C — Loop Transformer evolution
 x0, y0 = PX, PY2
 panel("C", x0, y0, PW, PH, "C", "Loop Transformer (F02-REC) evolution",
-      "Evolución del Loop Transformer · val BPB at loop depth R=4 (lower is better)")
+      "Validation bits per byte at loop depth R=4 (lower is better)")
 A = arms
 plain = [A["arm_rec_plain_v2_120s"]["before"]["R4"], A["arm_rec_plain_v2_120s"]["after"]["R4"],
          A["arm_rec_plain_v2_600s"]["after"]["R4"]]
@@ -586,7 +585,7 @@ CALLOUT_IDX = len(els)
 gap_init = plain[0] - r1_floor
 gap_now = ch32["after"]["R4"] - r1_floor
 cyy = cy0 + 20
-text(TX0 + 12, cyy, "R=4 penalty vs R=1 · penalización", size=11.5, bold=True, scope="C")
+text(TX0 + 12, cyy, "R=4 penalty vs R=1", size=11.5, bold=True, scope="C")
 cyy += 17
 rich(TX0 + 12, cyy, [("init (plain): ", False, C["ink2"]), (f"+{gap_init:.5f} BPB", True, C["ink"])], size=11,
      scope="C")
@@ -594,7 +593,7 @@ cyy += 16
 rich(TX0 + 12, cyy, [("1200 s (channel+STARS): ", False, C["ink2"]), (f"+{gap_now:.5f}", True, C["ink"])],
      size=11, scope="C")
 cyy += 21
-text(TX0 + 12, cyy, "Honest read · lectura honesta", size=11.5, bold=True, scope="C")
+text(TX0 + 12, cyy, "How to read these results", size=11.5, bold=True, scope="C")
 cyy += 17
 text(TX0 + 12, cyy, f"R=2 {sc32['after']['R2']:.5f} < R=1 {sc32['after']['R1']:.5f}: parity",
      size=11, fill=C["ink2"], scope="C")
@@ -615,9 +614,9 @@ text(x0 + 24, y0 + PH - 8, f"plain+STARS overlaps plain (600 s R=4: {plain_st[2]
 # ================================================================ PANEL D — EI1-MEGA gauge
 x0, y0 = PX + PW + GUT, PY2
 panel("D", x0, y0, PW, PH, "D", "F01-EI1-MEGA on-policy harvest",
-      "Cosecha on-policy EI1-MEGA · double-fresh + 3-axiom kernel verification")
+      "Two fresh kernel checks with a 3-axiom allowlist")
 if not mega["done"]:
-    pill(x0 + PW - 24, y0 + 32, "EN PROGRESO / IN PROGRESS", 10.5, C["warn_ink"], C["warn_bg"],
+    pill(x0 + PW - 24, y0 + 32, "IN PROGRESS", 10.5, C["warn_ink"], C["warn_bg"],
          border=C["warn"], anchor="end", scope="D", icon="●")
 GX, GY, GR, GS = x0 + 196, y0 + 268, 132, 24
 
@@ -646,7 +645,7 @@ fa = math.pi * (1 - last["pct"] / 100)
 line(GX + (GR - GS / 2 - 4) * math.cos(fa), GY - (GR - GS / 2 - 4) * math.sin(fa),
      GX + (GR + GS / 2 + 4) * math.cos(fa), GY - (GR + GS / 2 + 4) * math.sin(fa), C["ink"], 2)
 text(GX, GY - 34, f_pct(last["pct"]), size=46, bold=True, anchor="middle", scope="D")
-text(GX, GY - 12, "solve rate · tasa de resolución", size=11.5, anchor="middle", fill=C["ink2"], scope="D")
+text(GX, GY - 12, "solve rate", size=11.5, anchor="middle", fill=C["ink2"], scope="D")
 text(GX, GY + 4, f"{last['solved']} / {last['checked']} theorems checked", size=11, anchor="middle",
      fill=C["ink3"], scope="D")
 # v1 vs v2
@@ -661,12 +660,12 @@ KX = x0 + 404
 KR = x0 + PW - 24
 ky = y0 + 104
 text(KX, ky, f"{last['proofs']}", size=32, bold=True, scope="D")
-text(KX + FB.width(f"{last['proofs']}", 32) + 10, ky - 14, "verified proofs so far", size=12, bold=True, scope="D")
-text(KX + FB.width(f"{last['proofs']}", 32) + 10, ky + 1, "pruebas verificadas hasta ahora", size=11,
+text(KX + FB.width(f"{last['proofs']}", 32) + 10, ky - 14, "verified proofs", size=12, bold=True, scope="D")
+text(KX + FB.width(f"{last['proofs']}", 32) + 10, ky + 1, "across all attempts so far", size=11,
      fill=C["ink2"], scope="D")
 ky += 36
 frac = last["checked"] / last["total"]
-text(KX, ky, "Checked · revisados", size=11.5, bold=True, scope="D")
+text(KX, ky, "Theorems checked", size=11.5, bold=True, scope="D")
 text(KR, ky, f"{last['checked']:,} / {last['total']:,} ({100 * frac:.1f}%)", size=11.5, anchor="end",
      fill=C["ink2"], scope="D", mono=True)
 ky += 9
@@ -682,7 +681,7 @@ text(KX, ky, "linear extrapolation · shortest-first order → likely optimistic
      scope="D")
 # sparkline
 ky += 24
-text(KX, ky, "Solve rate vs theorems checked · tasa por tramo", size=11.5, bold=True, scope="D")
+text(KX, ky, "Solve rate as more theorems are checked", size=11.5, bold=True, scope="D")
 SP_T, SP_B = ky + 14, ky + 66
 SL, SR = KX + 10, KR - 22
 pr = mega["prog"]
@@ -722,14 +721,14 @@ text(x0 + PW - 24, y0 + PH - 8, f"log snapshot {MEGA_TS:%Y-%m-%d %H:%M} UTC · "
 
 # ================================================================ footer
 fy = PY2 + PH + 20
-text(32, fy, "Sources · Fuentes (/mnt/rsi-lab): logs/cpu_async_lean_verifier_wave1.log · "
+text(32, fy, "Sources (/mnt/rsi-lab): logs/cpu_async_lean_verifier_wave1.log · "
              "logs/cpu_async_lean_verifier_f02_600s.log · logs/cpu_ei1_mega_verify_and_pack.log · "
              "logs/f01_ei1_and_ctrl_pipeline.log (v1 harvest)", size=10.5, fill=C["ink2"], scope="page")
 text(32, fy + 14, "checkpoints/f01_qwen25_15b_lean4_heavy/external_eval{,_w15,_w16,_w17,_w18,_w19}/*scorecard.json · "
                   "work/f02_rec_artifacts/p3_pilot_v2/*/p3_training_summary.json · "
                   f"Lean {LEAN} pinned SHA {D['wave1']['sha'][:12]}…", size=10.5, fill=C["ink2"], scope="page")
 text(32, fy + 28, f"{len(benches)} scored tracks in scorecards + Lean all327 = {len(benches) + 1} benchmarks · "
-                  "pp = percentage points · CI = confidence interval · IC = intervalo de confianza",
+                  "pp = percentage points · CI = confidence interval",
      size=10.5, fill=C["ink3"], scope="page")
 
 # ---------------------------------------------------------------- reorder: panel-B gridlines behind bars
@@ -762,7 +761,7 @@ for a in ("A", "B", "C", "D"):
 
 svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
        f'font-family="{esc(FONT)}" role="img" aria-labelledby="ttl dsc">',
-       '<title id="ttl">F01 · F02-REC — Latest verified results / Últimos resultados verificados</title>',
+       '<title id="ttl">F01 · F02-REC — Latest verified results</title>',
        f'<desc id="dsc">Four-panel executive dashboard generated {NOW:%Y-%m-%dT%H:%M:%SZ} from on-disk scorecards '
        'and logs under /mnt/rsi-lab (read-only). A: Lean theorem-proving ladder. B: cross-domain transfer and '
        'retention deltas. C: F02-REC loop-transformer BPB by depth. D: live F01-EI1-MEGA harvest.</desc>']
