@@ -143,21 +143,42 @@ def validate():
     assert hashlib.sha256((HERE / "baseline/results.json").read_bytes()).hexdigest() in hashes
     print("Baseline totals and recorded results digest agree.")
 
+    migration = rows(update_dir + "migration/topics")
+    totals = rows(update_dir + "migration/summary")
+    part = rows(update_dir + "migration/copy-split-audit")
+    assert len({r["domain"] for r in migration}) == 22
+    assert len({(r["domain"], r["subdomain"]) for r in migration}) == 1092
+    for kind, k, n in (("name", "MP3N", 141059), ("module", "MP3I", 6749)):
+        assert nums[k] == sum(int(r["count"]) for r in migration if r["kind"] == kind) == n
+        assert sum(int(r["count"]) for r in totals if r["kind"] == kind) == n
+    for k, n, m in (("train", 62949, 52891), ("validation", 7869, 6475), ("test", 7869, 6318)):
+        assert sum(int(r["count"]) for r in migration if r["split"] == k) == n
+        allrow, = (r for r in part if r["split"] == k and r["domain"] == "All")
+        assert int(allrow["rows"]) == n and int(allrow["target_exclusive"]) == m
+        for key in set(allrow) - {"domain", "split"}:
+            assert sum(int(r[key]) for r in part if r["split"] == k and r["domain"] != "All") == int(allrow[key])
+    print("Migration totals, subjects and candidate screens agree.")
+
     pure = rows(update_dir + "purelean/selections")
     ps = rows(update_dir + "purelean/sources")
     assert len(pure) == 4 and len(ps) == 21
     assert sum(int(x["input_rows"]) for x in ps) == 2_325_145
-    assert sum(int(x["included"]) for x in pure) == 1_254_918
+    assert sum(int(x["included"]) for x in pure) == 551_836
     assert sum(int(x["earlier_archive"]) for x in pure) == 5796
-    codes = ["included", "earlier_archive", "exact_copy", "format_variant", "name_variant", "validation_content"]
+    codes = ["included", "earlier_archive", "exact_copy", "format_variant", "name_variant", "validation_content", "upstream_proof", "proof_variant"]
     roles = ["first_goal", "alternative", "review", "context", "validation"]
     assert all(sum(int(x[k]) for k in codes) == int(x["input_rows"]) for x in ps + pure)
     assert all(sum(int(x[k]) for k in roles) == int(x["included"]) for x in pure)
     topics = rows(update_dir + "purelean/topics")
     for k in roles:
         assert sum(int(x["records"]) for x in topics if x["use"] == k) == sum(int(x[k]) for x in pure)
-    assert sum(int(x["first_goal"]) for x in pure) == 563344
-    assert sum(nums[k] for k in ("PV4", "PS4", "P24", "P84")) == 1_254_918
+    assert sum(int(x["first_goal"]) for x in pure) == 186846
+    assert sum(nums[k] for k in ("PV4", "PS4", "P24", "P84")) == 551_836
+    up = rows(update_dir + "purelean/upstream")
+    assert len(up) == 16 and len({k["repository"] for k in up}) == 7
+    assert sum(int(x["rows"]) for x in up) == 3_999_907
+    assert sum(int(x["assigned"]) for x in up) == sum(int(x["upstream_proof"]) for x in pure) == 703_019
+    assert sum(int(x["proof_variant"]) for x in pure) == 63
     print("PureLean source and exclusion counts reconcile.")
 
     edit = HERE / "experiments" / "edits"

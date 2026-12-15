@@ -4,7 +4,9 @@
 
 ## Current evidence
 
-- [PureLean v2 audit](lean/update-20261215/purelean/README.md). Of 2,325,145 source rows, 1,254,918 were retained. The audit found 3,497 training candidates containing an entire validation example after removing whitespace.
+- [Mathlib migration](lean/update-20261215/migration/README.md). Of 78,687 candidate Lean 3 to Lean 4 theorem pairs, 65,684 survive a cross-split text screen. Short generic proofs account for most repeated bodies.
+
+- [PureLean v2 audit](lean/update-20261215/purelean/README.md). Of 2,325,145 source rows, 551,836 were retained after comparing reconstructed proofs. The audit found 3,497 training candidates containing an entire validation example after removing whitespace.
 
 - [Robustness of Lean proof choices](experiments/edits/README.md). Changing the presentation of the same two-action problems lowered raw prediction accuracy from 91.4% to 50.3%. A fresh replay and refit reproduced all 507,904 scores.
 

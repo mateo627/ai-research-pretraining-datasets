@@ -8,6 +8,8 @@ The [cross-collection review](OVERLAP.md) traces overlap across two independent 
 
 The [verification report](verification/README.md) checks proof repairs against their requested types, tracks changes across three Lean toolchains, groups historical compiler tests and compares duplicate TensorLean files across platforms.
 
+The [migration audit](migration/README.md) compares 78,687 Lean 3 and Lean 4 theorem candidates and reports the effect of excluding shared Lean 4 target text. The [PureLean audit](purelean/README.md) accounts for each selection from a larger pretraining release.
+
 ## Training and evaluation overlap
 
 | Source | Observation | Recommended use |

@@ -1,0 +1,20 @@
+[
+  {
+    "kind": "name",
+    "source": "mathport",
+    "file": "Aligns/mathlib-align.json",
+    "bytes": 8508151,
+    "blob": "5d8570632323f7553932ecef2ba5cbd36a747e5e",
+    "sha256": "654868abefec155460d8d14be5f7a9fb9f9bcb5e3b01d040a697f77bf479a390",
+    "mappings": 130784
+  },
+  {
+    "kind": "module",
+    "source": "mathport",
+    "file": "Aligns/mathlib-alignImport.json",
+    "bytes": 223515,
+    "blob": "4277d56937c7ab8824a164c3d88621e3d65e0d6c",
+    "sha256": "4de3ef426d001404fa1a63a1c1d3aefa107129478d1e4e40b1ee7ab0c9438c70",
+    "mappings": 3019
+  }
+]
