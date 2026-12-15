@@ -1,0 +1,20 @@
+# InfiLoop en Sudoku, plan de comprobación local
+
+15 de diciembre de 2026 UTC. Diseño fijado antes de puntuar los tableros. El ensayo es una comprobación de inferencia con un modelo publicado y una muestra reproducible. No incluye reentrenamiento, ARC ni atribución de diferencias a hiperparámetros aprendidos.
+
+## Fuentes y unidades
+
+* [Informe v2](https://arxiv.org/abs/2610.11570v2) y [pesos de Sudoku](https://huggingface.co/pengxiang/InfiLoop-Sudoku/tree/4b6e8ad1f4f92e49290e73c514ff7329f79cc6b2), SHA-256 `ebcbffccb44a2dbf907454a5b2b183c12e114cc2dd0ec4aa2c44ab919394286a`.
+* [Test de Sudoku-Extreme](https://huggingface.co/datasets/sapientinc/sudoku-extreme/tree/58942f96baeb572ca3127e2a9e9c70f330783d6b), SHA-256 de test.csv `a2fd52aea23d331d5b4ee723c856236e838a9fb9a70e66f4e0e0cf26c338c6a8`. Se comprueban las respuestas de referencia antes de calcular aciertos. Se publican índices y huellas, sin copiar el conjunto.
+* El repositorio enlazado por los autores respondió 404 al consultarlo. La [copia conservada en GitHub](https://github.com/mbrukman/InfiLoop/tree/63716a9c46723d3592c8ad4fc5819855f22aaa47/sudoku) incluye el enlace a los pesos. Las formas de todos los tensores coinciden en la carga estricta. El ensayo usa ese código para el modelo, y una medición independiente por ciclo. No es posible certificar que el repositorio de origen fuera idéntico.
+* Un ciclo externo actualiza L veces el estado interno y una vez el externo. Cada bloque ejecuta dos capas. La cuenta es 2 × S × H × (L + 1) para S segmentos de H ciclos. En el barrido, L vale 12 y cada ciclo ejecuta 26 capas. Las capas no incluyen el costo de las conexiones, el evaluador ni las cabezas.
+
+## Muestra y contrastes
+
+1. Ordenar las preguntas por SHA-256 del texto ASCII `RECUR-InfiLoop-2610.11570-v1|` seguido de las 81 celdas con los puntos del CSV. Conservar la primera fila de cada pregunta idéntica, empezando en índice 0. Tomar las primeras 96 preguntas de esa permutación. Evaluar todas las filas elegidas sin sustituir errores.
+2. Con el checkpoint congelado registrar los 72 ciclos externos. Medir acierto exacto a 18, 36 y 72 ciclos y cambio emparejado entre 36 y 72. Contar tableros ganados, perdidos y conservados, y fracción de celdas vacías correctas al ciclo 36 que se estropean al menos una vez en los 36 siguientes. La retención entre dos puntos fijos difiere de alinear cada trayectoria al primer acierto. Calcular también la retención desde el primer acierto cuando quedan 36 ciclos disponibles.
+3. En los primeros 24 tableros, repetir con los mismos pesos y presupuesto, sustituyendo la mezcla por la última propuesta en ambas conexiones. Esta prueba interviene sobre un modelo entrenado con mezcla. Su resultado no es el de TRM reentrenado. Comparar también una media sin ponderación por contenido que conserva el decaimiento aprendido. Reevaluar un subconjunto en otra precisión si los recursos lo permiten.
+4. En los primeros 8 tableros, extender el barrido sin reiniciar hasta 960 ciclos, equivalentes a 24.960 capas. Informar, además, los puntos de 144 y 288 ciclos. No elegir el mejor punto mirando las respuestas. Los estados intermedios son correlacionados.
+5. Comparar en los primeros 8 casos la secuencia publicada de 39 configuraciones con reinicio y validador. Una propuesta pasa el filtro solo si conserva pistas y satisface filas, columnas y cajas. El validador no ve la solución. Contar el costo de todos los intentos consumidos e informar exactitud frente a la solución y aceptación por separado. Una interrupción se marca como tal. Informar el denominador real de cada ensayo completado.
+
+Se usa CPU con un hilo en un entorno aislado. La precisión principal será la más rápida entre FP32 y BF16 en una entrada sintética vacía de 6 problemas con un ciclo y L igual a 12. La comparación de velocidad se ejecuta antes de inspeccionar aciertos. Para la incertidumbre se informa un intervalo de Wilson del 95 % para las fracciones y remuestreo de tableros emparejados con semilla 261011570 para el cambio. El tamaño reducido limita la extrapolación, sobre todo en la cola de profundidad y en el análisis de pérdidas raras.
