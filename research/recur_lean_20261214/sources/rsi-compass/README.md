@@ -49,3 +49,7 @@ También importa la progresión estricta del tratamiento. Una diferencia positiv
 Cinco identificadores de versión de los resultados difieren del catálogo, con compatibilidad declarada en el tablero. Entre ellos se encuentran los dos JEV, medidos en 0.1.1 frente a la 0.2.0 del catálogo. El código de [RSI-Compass](https://github.com/hypervolve-ai/rsi-compass/blob/00e8ae5f1a7087c909fd7343215ca272b1e0c40f/LICENSE) se distribuye bajo Apache-2.0. Los [activos de Hugging Face](https://huggingface.co/datasets/hypervolve-ai/rsi-compass-assets) tienen acceso condicionado y términos propios. [Meta distribuye su implementación](https://github.com/facebookresearch/HyperAgents/blob/59a68f672dfb92c74aeb7e61535d776fb36e172d/LICENSE.md) bajo CC BY-NC-SA 4.0, con restricción de uso comercial. No se incorporó ese código al conjunto de entrenamiento.
 
 Con Python 3.10 o posterior, en este directorio, ejecutar `python audit_compass.py --fetch verificacion` y comparar `verificacion` con `recalculated`. También se puede pasar una copia local de data.js en lugar de `--fetch`. El script verifica el SHA-256 antes de leer los datos como JSON. No ejecuta JavaScript. Las revisiones, fuentes y huellas están en [fuentes.json](fuentes.json).
+
+## Comprobación experimental
+
+En [el ensayo local de reparación de pruebas](RESULTADOS.md), las dos políticas finales acertaron los mismos 13 de 21 casos. La comparación distingue una recuperación tras caer en la primera ronda de una ventaja persistente por acumular experiencia.
