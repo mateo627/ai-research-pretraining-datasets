@@ -4,6 +4,8 @@
 
 ## Current evidence
 
+- [OpenAI Math release audit](lean/update-20261215/openai/README.md). Beal and Fermat share 924 Lean modules. Import metadata differs from the parsed source in 18,657 Hugging Face rows. The audit separates the formal statements, computational searches and prize claim.
+
 - [FaithformBench input matching](lean/update-20261215/faithform/README.md). Comparing the exact input text leaves 11,957 visibly different language-model edits and 1,840 rule-based edits across all available systems.
 
 - [Historical Lean 2 projects](lean/update-20261215/hott/README.md). First-parent history adds 1,088 distinct file versions. Only 130 have no observed path or content connection to earlier matches.

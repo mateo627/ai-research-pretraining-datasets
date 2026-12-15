@@ -12,6 +12,8 @@ The [migration audit](migration/README.md) compares 78,687 Lean 3 and Lean 4 the
 
 ## Training and evaluation overlap
 
+The [OpenAI Math dependency audit](openai/README.md) covers 458 challenge configurations. Use the component IDs to group related solutions before sampling training and test sets.
+
 The [FaithformBench audit](faithform/README.md) reconciles 255,680 Lean 4 autoformalization attempts across GitHub and Hugging Face and tests whether the published systems saw the same edits.
 
 | Source | Observation | Recommended use |

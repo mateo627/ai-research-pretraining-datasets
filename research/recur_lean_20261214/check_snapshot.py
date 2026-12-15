@@ -51,6 +51,8 @@ def validate():
     update_dir = "lean/update-20261215/"
     updates = rows(update_dir + "selections")
     nums = {r["key"]: int(r["n_new"]) for r in updates}
+    assert nums["OA40"] == 661 and nums["OA41"] == 212302
+    subprocess.run([sys.executable, str(HERE / update_dir / "openai/audit_public.py")], check=True)
     assert len(updates) == len(nums) >= 29
     assert all(len(r["commit"]) == 40 for r in updates)
     assert sum(nums["HI" + str(i)] for i in range(1, 5)) == 1651

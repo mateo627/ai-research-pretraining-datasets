@@ -1,0 +1,14 @@
+{
+ "hits_step_1": 137,
+ "pairs_1": 46,
+ "hits_step_2": 43,
+ "pairs_2": 15,
+ "compiler_blocks_each": 109,
+ "jobs": 2198,
+ "step_2_bands": 8,
+ "step_2_last_b": 4194304,
+ "primes_used": 37,
+ "prime_checks": 95,
+ "certificates_step_1": 75,
+ "certificates_step_2": 6
+}

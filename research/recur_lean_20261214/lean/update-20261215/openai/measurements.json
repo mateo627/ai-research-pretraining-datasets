@@ -1,0 +1,57 @@
+{
+  "diff": {
+    "entire": {
+      "files": 2937,
+      "added": 155503,
+      "deleted": 35,
+      "fresh": 2922,
+      "sha": 748
+    },
+    "sources": {
+      "files": 669,
+      "added": 98716,
+      "deleted": 21,
+      "fresh": 661,
+      "sha": 669
+    },
+    "Beal": {
+      "files": 655,
+      "added": 98128,
+      "deleted": 0,
+      "fresh": 655,
+      "sha": 655
+    },
+    "shared": {
+      "files": 7,
+      "added": 497,
+      "deleted": 4,
+      "fresh": 4,
+      "sha": 7
+    },
+    "challenges": {
+      "files": 7,
+      "added": 91,
+      "deleted": 17,
+      "fresh": 2,
+      "sha": 7
+    }
+  },
+  "flags": {
+    "challenge sorry": 12
+  },
+  "decl": {
+    "structure": 278,
+    "lemma": 2118,
+    "def": 2110,
+    "theorem": 5812,
+    "instance": 121,
+    "abbrev": 219,
+    "inductive": 29
+  },
+  "direct_imports": {
+    "Internal to Beal": 1354,
+    "External": 333,
+    "Earlier OAI module": 81,
+    "Other PR 9 module": 11
+  }
+}
