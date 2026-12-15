@@ -1,0 +1,31 @@
+{
+  "code": {
+    "__init__.py": "a308e0d36a10e056f1fe7b6d80f8f7d3e7209a2d684956991d35fb0d56af1164",
+    "__main__.py": "772df693252f7271c5d1ff135452bc376225540f934f57d59089a1223df882f4",
+    "backend.py": "079c910d957cd280d1aac9cafc174532fa069e9510c72ca4fbcbcce467b897d5",
+    "evaluate.py": "b6d26a78e4f4056df9980e7aae3fe1f45aa98f5516c3ee6bf84089e497ade1c3",
+    "experiment.py": "d38b0ddd792b3544b94bf70757f0815d81c281eb40f7e54f632c18f2757cca8b",
+    "model.py": "524419e912f519457db39cb7f7b9d9d9460cf7d1de7e9190144b836da3c15b4c",
+    "panel.py": "a7687a74ccadf1148b6979b2cb532c5b87e00ced181f358135d6a57324792f5c",
+    "views.py": "4cc9dd33d4f2523aab1480e9955639f4f00f80de810766050b15e880ff9d054e"
+  },
+  "epochs": 48,
+  "evidence": "lean_replay",
+  "mode": "run",
+  "numpy": "2.2.6",
+  "pairs_per_family": 8,
+  "protocol": "RJ-02B-v1",
+  "python": "3.12.14",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "sources": {
+    "Replay.lean": "692697caa310ee9925423d55f359632fc4d9eee80069f74fd8ff7e75962e1589",
+    "Transitions.lean": "7b9ed7262b53539b41495318b05f76679a8aeed2e8eb7cd55d67e4f36a3944cb",
+    "panel.jsonl": "c5c5b7b99c5b3d0c893f31b6b0324cd3acff3bf78e11f5359935f76f960493b8"
+  },
+  "states": 512,
+  "system": "Linux"
+}

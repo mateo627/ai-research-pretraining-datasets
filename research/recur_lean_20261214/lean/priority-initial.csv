@@ -1,0 +1,11 @@
+domain,label,github_repositories,hf_releases,lean_files,companion_files,new_subdomains,prior_github_references,prior_hf_references
+HUM,Humanities and social sciences,21,3,5165,30431,10,61,1
+LIN,Linguistics and semiotics,6,0,47,2,4,26,2
+WEB,Ontologies and semantic web,18,2,1691,20,6,55,0
+MUS,Music theory and composition,15,0,94,0,4,14,0
+PRI,Privacy and mathematical cryptography,125,3,13173,0,10,302,1
+CIV,Social choice and mechanism design,33,0,3797,3,5,103,0
+FIN,"Finance, insurance and accounting",25,1,1024,8,10,59,2
+JUR,Law and tax rules,33,0,36679,30,4,189,2
+CTL,"Control, dynamics and robotics",38,2,7680,3,7,75,1
+QUI,Chemistry and materials,23,0,926,0,5,49,1

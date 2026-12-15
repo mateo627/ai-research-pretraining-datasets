@@ -1,0 +1,16 @@
+# RECUR · Lean and latent reasoning
+
+**What is worth more for a proof system, an extra reasoning loop, a better premise, or another verified training example?** This study starts with a reproduced two-choice pilot, public-source audits and two dated Lean catalogues. All new experiments use separate generated cases. No F02-REC weights or training pipelines change.
+
+## Current evidence
+
+- [RJ-02B reproduction](baseline/REPORT.md) · [Offline case reader](baseline/reader.html) · [Per-seed metrics](baseline/results.json). The fresh replay matched all 3,072 decisions in the [initial run](https://github.com/mateo627/ai-research-pretraining-datasets/blob/6fbb0b607d2d54201f993efea837bb54dddec762/recur_jepa/PILOT.md). Raw-text prediction got 351 of 384 choices right and the direct graph model got 350. These are three passes over the same 128 generated statements. The symbolic rule solved every one.
+- [Lean 1–4 catalogues](lean/README.md) · [197 primary releases](lean/datasets.csv) · [Ten priority domains](lean/priority-update.csv). The catalogues track revisions, rights labels, intended use, counts and source URLs. The rows include evaluation data and unverified statements. Check upstream terms before reuse.
+- [RSI, JEPA, 360°-JEPA, FERN and DeepSeek](sources/README.md). This separates the authors’ results, checks on released files and unresolved claims.
+- [Questions and controls](protocol/PLAN.md) · [Candidate literature](sources/literature-screen.csv) · [Discovery queries](sources/searches.csv). A paper in the candidate set is a search hit. Only specifically cited work supports a finding.
+
+## Reproduce the checks
+
+Run `python check_snapshot.py` in this directory using Python 3.10 or newer. The script checks cross-table counts, repeated-measure denominators, decision totals, candidate identifiers and the release manifest with the standard library. For a fresh baseline use the [pinned runner](https://github.com/mateo627/ai-research-pretraining-datasets/tree/6fbb0b607d2d54201f993efea837bb54dddec762/recur_jepa) and the commands in [its setup guide](https://github.com/mateo627/ai-research-pretraining-datasets/blob/6fbb0b607d2d54201f993efea837bb54dddec762/recur_jepa/README.md). The runner requires Lean 4.34.1 and NumPy 2.2.6. Compare `decisions.csv` and `results.json` with the [reference hashes](baseline/SHA256SUMS.txt).
+
+The HTML reader can be saved locally and opened offline. Its first table is static. Selecting a pair and seed reveals the two Lean goals, both models’ choices and the patch diagnostic. All experiment outputs are separate from the historical evaluations. The catalogues provide source metadata, not copies of the upstream datasets or a grant of usage rights.
