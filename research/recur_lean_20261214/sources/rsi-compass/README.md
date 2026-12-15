@@ -1,55 +1,55 @@
-# HyperAgents y RSI-Compass, del resultado publicado a un ensayo en Lean
+# From HyperAgents and RSI-Compass to a Lean experiment
 
-**La mejora más útil para RECUR es aprender cómo elegir el próximo intento.** En el informe de RSI-Compass, cambiar el procedimiento de trabajo con GLM 5.3 Flash elevó Decision20K en 8,27 puntos. Al trasladarlo a Mixed40K perdió 2,82. Hay que conservar opciones y medir el costo de fijar una sola estrategia. Los resultados disponibles miden una ronda de mejora del investigador.
+**The most useful question for RECUR is how to choose the next attempt.** In the RSI-Compass report, changing the workflow used with GLM 5.3 Flash raised the Decision20K score by 8.27 points. Transferring that workflow to Mixed40K cost 2.82 points. That makes it worth retaining alternatives and measuring the cost of committing to a single strategy. The reported results cover one round of improvement to the researcher.
 
-Se consultaron las fuentes el 15 de diciembre de 2026. [RSI-Compass v1](https://arxiv.org/abs/2612.18769v1) se registró el 11 de diciembre y el PDF muestra el 14. El marco de referencia es v0.1. Las versiones de cada tarea tienen numeración propia.
+We checked the sources on December 15, 2026. [RSI-Compass v1](https://arxiv.org/abs/2612.18769v1) was submitted on December 11. The PDF is dated December 14. The framework is v0.1. Individual tasks have their own versions.
 
-## Qué se pudo verificar
+## What we verified
 
-El archivo del [tablero público](https://hypervolve-ai.github.io/rsi-compass/) coincidió byte a byte con [data.js de la revisión 00e8ae5](https://github.com/hypervolve-ai/rsi-compass/blob/00e8ae5f1a7087c909fd7343215ca272b1e0c40f/leaderboard/site/data.js). También coincidió su contenido JSON con el de data.json y 155 campos de las tres [entradas de evolución](https://github.com/hypervolve-ai/rsi-compass/tree/00e8ae5f1a7087c909fd7343215ca272b1e0c40f/leaderboard/entries/evolution). Los archivos son distintas representaciones de los mismos resultados. El recálculo usa los agregados publicados. No se repitieron los entrenamientos ni se auditaron las trayectorias individuales.
+The data file behind the [public leaderboard](https://hypervolve-ai.github.io/rsi-compass/) matched [data.js at revision 00e8ae5](https://github.com/hypervolve-ai/rsi-compass/blob/00e8ae5f1a7087c909fd7343215ca272b1e0c40f/leaderboard/site/data.js) byte for byte. Its JSON also agreed with `data.json` and 155 fields in the three [evolution entries](https://github.com/hypervolve-ai/rsi-compass/tree/00e8ae5f1a7087c909fd7343215ca272b1e0c40f/leaderboard/entries/evolution). These files represent the same results. We recomputed the published aggregates without rerunning training or auditing individual trajectories.
 
-* [60 resultados estáticos](recalculated/tier0.csv) cubren seis sistemas y diez tareas. Gemini 4 Neon lideró seis tareas. Hubo un empate entre Opus 5.5 y DeepSeek V4.1 Flash 1017 en BioHarness-Omics. Por eso hay once primeros puestos al contar empates.
-* [25 diferencias calculables](recalculated/tier1.csv) coinciden al redondear a dos decimales con la tabla 5 del informe. Los cinco resultados de Skills Evolve en la tarea original faltan. Se conservan vacíos.
-* [Estado del segundo nivel de mejora](recalculated/check.json). El tablero marca pendientes a HyperAgents y Skills Evolve. Hill Climb carece de entrada de ese nivel. No se publican los cuatro valores de ninguna comparación recursiva.
+* [60 static results](recalculated/tier0.csv) cover six systems and ten tasks. Gemini 4 Neon led six tasks. Opus 5.5 and DeepSeek V4.1 Flash 1017 tied on BioHarness-Omics, giving eleven first-place finishes when ties count.
+* [25 computable changes](recalculated/tier1.csv) agree with Table 5 of the report to two decimal places. All five Skills Evolve scores on the original tasks were missing. We left those cells empty.
+* [Second-round status](recalculated/check.json) lists HyperAgents and Skills Evolve as pending. Hill Climb has no entry at this level. No recursive comparison provides all four required values.
 
-| Familia | Cambio de HyperAgents en Base | Cambio de HyperAgents en la tarea vecina | Skills Evolve en la vecina | Hill Climb en la vecina |
+| Family | HyperAgents change on base task | HyperAgents change on neighboring task | Skills Evolve on neighboring task | Hill Climb on neighboring task |
 | --- | ---: | ---: | ---: | ---: |
-| Posentrenamiento | +5,61 | +10,00 | +6,40 | +7,60 |
-| JEV | +8,27 | −2,82 | +3,60 | −5,59 |
-| Modelado de proteínas | +3,41 | +11,89 | +6,11 | +11,79 |
-| DualBrain | +13,15 | +5,09 | +0,27 | +6,09 |
-| BioAnalysis | +13,33 | +1,58 | +0,78 | +1,84 |
+| Post-training | +5.61 | +10.00 | +6.40 | +7.60 |
+| JEV | +8.27 | −2.82 | +3.60 | −5.59 |
+| Protein modeling | +3.41 | +11.89 | +6.11 | +11.79 |
+| DualBrain | +13.15 | +5.09 | +0.27 | +6.09 |
+| BioAnalysis | +13.33 | +1.58 | +0.78 | +1.84 |
 
-Se calcula cada cambio contra GLM sin actualizar en **la misma tarea** y versión, desde el estado inicial del objetivo. Por ejemplo, en Mixed40K la resta es 52,96 − 55,78. Las quince celdas de transferencia corresponden a cinco familias por tres métodos. Trece son positivas. Los métodos comparten problemas y controles. Esta fracción no estima una probabilidad de éxito sobre problemas nuevos. Las métricas son propias de cada tarea y se evita promediarlas entre familias.
+Each change uses unmodified GLM on **the same task and version** as the baseline, starting from the target's initial state. On Mixed40K, for example, the difference is 52.96 − 55.78. The 15 transfer cells cover five families and three methods. Thirteen are positive. The methods share problems and controls, so that fraction cannot estimate the probability of success on new problems. Each family uses its own metric. We do not average across families.
 
-En Decision20K, GLM pasó de 43,94 ± 4,21 a 52,21 ± 0,21, frente a 51,35 ± 0,52 de Gemini y 48,34 ± 2,83 de GPT-6.2 Sol. La ventaja de la media sobre Gemini fue de 0,86. Con ocho repeticiones por condición, la desviación estándar publicada se redujo unas veinte veces. No se dispone aquí de los pares por semilla para estimar una ventaja pareada. En BioHarness-Omics, el 93,33 corresponde a **Hill Climb**. HyperAgents obtuvo 91,11 y los mejores sistemas estáticos 88,89.
+On Decision20K, GLM rose from 43.94 ± 4.21 to 52.21 ± 0.21. Gemini scored 51.35 ± 0.52 and GPT-6.2 Sol scored 48.34 ± 2.83. The mean advantage over Gemini was 0.86. With eight replicates per condition, the published standard deviation fell by a factor of about twenty. We lack the seed-level pairs needed to estimate a paired advantage. On BioHarness-Omics the score of 93.33 belongs to **Hill Climb**. HyperAgents scored 91.11 and the strongest static systems scored 88.89.
 
-## Cómo funciona la optimización
+## How the optimization works
 
-En [Hyperagents, versión 2](https://arxiv.org/abs/2603.19461v2), Zhang y colaboradores describen DGM-H. El agente de tarea intenta resolver el problema. El metaagente propone cambios a partir de ejecuciones anteriores. El archivo de variantes permite explorar distintas líneas de desarrollo. El metaagente también es editable. En los experimentos principales la selección de progenitores sigue una regla diseñada por los autores y el evaluador queda fuera del mecanismo de edición. El [bucle de ejecución de Meta](https://github.com/facebookresearch/HyperAgents/blob/59a68f672dfb92c74aeb7e61535d776fb36e172d/generate_loop.py) incluye controles que desactivan componentes.
+In [Hyperagents v2](https://arxiv.org/abs/2603.19461v2), Zhang and colleagues describe DGM-H. A task agent attempts the problem. A meta-agent proposes changes based on previous runs. An archive of variants lets the system explore several development paths. The meta-agent itself can be edited. In the main experiments, the authors supply the parent-selection rule and keep the evaluator outside the editing process. [Meta's execution loop](https://github.com/facebookresearch/HyperAgents/blob/59a68f672dfb92c74aeb7e61535d776fb36e172d/generate_loop.py) includes controls that disable components.
 
-La ablación más informativa transfirió agentes de revisión de artículos y diseño de recompensas a la **evaluación** de soluciones olímpicas. A 50 iteraciones, los autores informan una mejora imp@50 de 0,620 al transferir solo el metaagente, 0,630 al transferir ambos, 0,100 con el agente de tarea y 0,000 sin transferencia. En ese experimento se mantiene fijo el metaagente transferido. Esto respalda medir cuánto aporta el procedimiento que propone mejoras. La calificación de soluciones y la demostración de teoremas son tareas distintas.
+The most informative ablation transferred agents from paper review and reward design to **grading** olympiad solutions. At 50 iterations the authors report an imp@50 improvement of 0.620 for transferring only the meta-agent, 0.630 for both agents, 0.100 for the task agent and 0.000 without transfer. They held the transferred meta-agent fixed. This supports evaluating the contribution of the improvement procedure itself. Grading solutions and proving theorems require different skills.
 
-RSI-Compass evalúa otra configuración. Congela los pesos del modelo investigador y cambia habilidades o procedimientos. El modelo **objetivo** de una tarea de entrenamiento sí puede cambiar. La sección 3 y el [diseño de Skills Evolve](https://github.com/hypervolve-ai/rsi-compass/blob/00e8ae5f1a7087c909fd7343215ca272b1e0c40f/docs/design/skills-evolve.md) detallan el contenedor aislado y el presupuesto de 60 minutos, 45 en ProteinGym, del método de referencia. La entrada pública de HyperAgents no especifica ese presupuesto. Los números publicados por sí solos tampoco demuestran ausencia total de filtraciones.
+RSI-Compass tests another setting. It freezes the researcher model's weights while changing skills or workflows. In a training task, the **target model** may change. Section 3 and the [Skills Evolve design](https://github.com/hypervolve-ai/rsi-compass/blob/00e8ae5f1a7087c909fd7343215ca272b1e0c40f/docs/design/skills-evolve.md) describe the isolated container and reference method's 60-minute budget, reduced to 45 minutes on ProteinGym. The public HyperAgents entry does not specify that budget. The published scores alone cannot rule out all leakage.
 
-## Prueba para RECUR
+## A test for RECUR
 
-El [protocolo local de Lean](PROTOCOLO.md) confronta una sugerencia fija con una memoria de aciertos por tipo de enunciado. El verificador, los enunciados, las particiones y el límite de intentos quedan fuera del alcance del selector. Para medir una segunda actualización se comparan dos ramas sobre el mismo conjunto D2 y se evalúan cuatro versiones en un conjunto E reservado.
+The [local Lean protocol](PROTOCOL.md) compares a fixed suggestion with a memory of successes by statement type. The selector cannot edit the verifier, statements, splits or attempt limit. To measure a second update, we compare two branches using the same D2 set and evaluate four versions on a held-out set E.
 
 ```text
-ganancia de control     = E(R2 que parte de R0) − E(R0)
-ganancia de tratamiento = E(R2 que parte de R1) − E(R1)
-diferencia              = ganancia de tratamiento − ganancia de control
+control gain   = E(R2 starting from R0) − E(R0)
+treatment gain = E(R2 starting from R1) − E(R1)
+difference     = treatment gain − control gain
 ```
 
-También importa la progresión estricta del tratamiento. Una diferencia positiva puede reflejar la memoria disponible o distintas dificultades de las tareas. Para atribuirla al algoritmo que cambia la política hay que separar esos efectos con controles. Este ensayo no ejecuta DGM-H ni certifica un resultado oficial del nivel 2.
+Strict improvement along the treatment path also matters. A positive difference might reflect available memory or changes in task difficulty. Attributing it to the policy update algorithm requires controls that separate those effects. This experiment does not run DGM-H or certify an official Tier 2 result.
 
-## Versiones, acceso y reproducción
+## Versions, access and reproduction
 
-Cinco identificadores de versión de los resultados difieren del catálogo, con compatibilidad declarada en el tablero. Entre ellos se encuentran los dos JEV, medidos en 0.1.1 frente a la 0.2.0 del catálogo. El código de [RSI-Compass](https://github.com/hypervolve-ai/rsi-compass/blob/00e8ae5f1a7087c909fd7343215ca272b1e0c40f/LICENSE) se distribuye bajo Apache-2.0. Los [activos de Hugging Face](https://huggingface.co/datasets/hypervolve-ai/rsi-compass-assets) tienen acceso condicionado y términos propios. [Meta distribuye su implementación](https://github.com/facebookresearch/HyperAgents/blob/59a68f672dfb92c74aeb7e61535d776fb36e172d/LICENSE.md) bajo CC BY-NC-SA 4.0, con restricción de uso comercial. No se incorporó ese código al conjunto de entrenamiento.
+Five version identifiers in the results differ from the catalog. The leaderboard declares them compatible. Both JEV tasks were measured on 0.1.1 while the catalog lists 0.2.0. [RSI-Compass code](https://github.com/hypervolve-ai/rsi-compass/blob/00e8ae5f1a7087c909fd7343215ca272b1e0c40f/LICENSE) is distributed under Apache-2.0. The [Hugging Face assets](https://huggingface.co/datasets/hypervolve-ai/rsi-compass-assets) are gated and carry separate terms. [Meta's implementation](https://github.com/facebookresearch/HyperAgents/blob/59a68f672dfb92c74aeb7e61535d776fb36e172d/LICENSE.md) uses CC BY-NC-SA 4.0, which restricts commercial use. We excluded that code from the training set.
 
-Con Python 3.10 o posterior, en este directorio, ejecutar `python audit_compass.py --fetch verificacion` y comparar `verificacion` con `recalculated`. También se puede pasar una copia local de data.js en lugar de `--fetch`. El script verifica el SHA-256 antes de leer los datos como JSON. No ejecuta JavaScript. Las revisiones, fuentes y huellas están en [fuentes.json](fuentes.json).
+From this directory with Python 3.10 or later, run `python audit_compass.py --fetch verification` and compare `verification` with `recalculated`. A local copy of `data.js` can replace `--fetch`. The script verifies SHA-256 before parsing the data as JSON. It never executes JavaScript. See [sources.json](sources.json) for revisions, sources and hashes.
 
-## Comprobación experimental
+## Experimental check
 
-En [el ensayo local de reparación de pruebas](RESULTADOS.md), las dos políticas finales acertaron los mismos 13 de 21 casos. La comparación distingue una recuperación tras caer en la primera ronda de una ventaja persistente por acumular experiencia.
+In the [local proof-repair trial](RESULTS.md), the two final policies solved exactly the same 13 of 21 cases. This comparison distinguishes recovery after a first-round decline from a lasting benefit of accumulating experience.

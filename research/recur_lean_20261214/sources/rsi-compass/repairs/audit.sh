@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 base=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
-lib=$(CDPATH= cd -- "${1:?Indicar el directorio de mathlib4 con sus dependencias}" && pwd)
+lib=$(CDPATH= cd -- "${1:?Provide the path to the Mathlib project with its dependencies}" && pwd)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 mkdir "$tmp/RecurHistory"
@@ -37,6 +37,6 @@ for line in p('ReviewEquivalence.log').read_text().splitlines():
  r=table.pop(int(i))
  assert name==r['target']and src==r['source']and equal=='true'and not route and int(count)>0
 assert not table
-print('OK 42 comprobaciones de tipo y dependencia. OK 70 informes de axiomas.')
+print('Passed all 42 type and dependency checks and all 70 axiom checks.')
 PY
 if [ "${REPLAY:-0}" = 1 ];then "$checker" -v --fresh CheckRepairs;fi

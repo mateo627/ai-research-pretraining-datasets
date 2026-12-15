@@ -1,24 +1,28 @@
-# 42 demostraciones alternativas en Lean 4.36.0
+# 42 alternative proofs in Lean 4.36.0
 
-El conjunto de evaluación inicial tenía 65 enunciados cuyo paso de prueba aislado había fallado con los imports mínimos. El ensayo de ocho tácticas resolvió 23. Estas 42 soluciones corresponden a los casos restantes. Se construyeron después de observar los fallos, con acceso a Mathlib. **No son una segunda puntuación del selector** y no miden el rendimiento en problemas inéditos.
+The initial evaluation included 65 statements whose isolated proof step had failed with minimal imports. The eight-tactic experiment solved 23. These 42 proofs address the remaining cases. We wrote them after inspecting the failures, with access to Mathlib. **Keep them separate from the selector's score.** They cannot measure performance on unseen problems.
 
-## Qué se comprobó
+## What we checked
 
-* En RecurRepair.lean, 42 pruebas nuevas y 20 lemas de apoyo pasaron el compilador. En RecurStability.lean se verificaron ocho resultados independientes sobre la mezcla recurrente. CheckRepairs.lean registra los axiomas de las 70 declaraciones. Todas usan como máximo propext, Classical.choice y Quot.sound.
-* ReviewEquivalence.lean comparó cada tipo de la serie de 42 con su referencia usando igualdad definicional de Lean. Las 42 comparaciones dieron verdadero. Para 41 se usó la declaración de Mathlib con su nombre original. Para zsmul_int_one se usó la versión adaptada de la fuente histórica en RecurHistory/C052.lean. RecurRepair.lean se compiló sin importar ese archivo.
-* La inspección recorrió los nombres de constantes de cada tipo y cuerpo disponibles en el entorno. No encontró ninguna ruta desde las 42 soluciones hasta el nombre de su referencia. Una versión descartada de repair68534 sí llegaba a Int.sq_of_gcd_eq_one pasando por Int.sq_of_isCoprime. La versión conservada extrae una raíz cuadrada sobre los naturales y recupera el signo del entero. La auditoría detecta dependencia de una referencia concreta, no equivalencia matemática con otros lemas.
-* En estas 42 filas el enunciado se conserva y cambia la demostración. Las nuevas formulaciones sobre estabilidad son un experimento aparte. Bajo aritmética real, pesos positivos, decaimiento no negativo y vectores de escritura con norma acotada, la media de cualquier lista finita de escrituras conserva la cota. Un contraejemplo muestra que el signo de una salida puede cambiar incluso bajo esa cota. Esto no garantiza exactitud, estabilidad en precisión finita ni que un sudoku continúe resuelto.
+* Lean compiled 42 new proofs and 20 supporting lemmas in [RecurRepair.lean](RecurRepair.lean), plus eight independent results about recurrent mixtures in [RecurStability.lean](RecurStability.lean). [CheckRepairs.lean](CheckRepairs.lean) reports the axioms for all 70 declarations. Their dependencies use at most `propext`, `Classical.choice` and `Quot.sound`.
+* [ReviewEquivalence.lean](ReviewEquivalence.lean) compared each of the 42 types with its reference using Lean's definitional equality. All 42 matched. For 41 we used the original Mathlib name. For `zsmul_int_one` we used the adapted historical source in [RecurHistory/C052.lean](RecurHistory/C052.lean). We compiled `RecurRepair.lean` without importing that file.
+* We traversed constant names in each type and body available in the environment. None of the 42 final proofs had a dependency path to its own reference. A discarded version of `repair68534` did reach `Int.sq_of_gcd_eq_one` through `Int.sq_of_isCoprime`. The retained proof extracts a natural square root and recovers the sign of the integer. This audit detects dependence on a specific reference. It cannot exclude mathematical equivalence to other lemmas.
+* The 42 examples preserve the statements and change the proofs. The stability results form a separate experiment. In real arithmetic, with positive weights, nonnegative decay and bounded write-vector norms, the mean of any finite sequence of writes preserves the bound. A counterexample shows that an output can still change sign. This gives no guarantee of accuracy, finite-precision stability or retention of a solved Sudoku board.
 
-## Cómo reproducir
+## Reproduction
 
-Usar Lean v4.36.0 y [Mathlib fc4f59e](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) con sus dependencias. En una copia de Mathlib preparada, situar los archivos en un directorio aparte y agregarlo a LEAN_PATH junto a las dependencias. El archivo audit.sh recibe la ruta al proyecto Mathlib ya compilado y genera una copia temporal de trabajo. No descarga dependencias. Al final puede pedirse un segundo recorrido con el kernel mediante REPLAY=1.
+Use Lean v4.36.0 and [Mathlib fc4f59e](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) with its dependencies. Keep these files in their own directory. The [audit script](audit.sh) takes the path to an already built Mathlib project, prepares a temporary working copy and sets `LEAN_PATH` for the project and its dependencies. It does not download dependencies. Set `REPLAY=1` to request an additional fresh kernel replay.
 
-    sh audit.sh /ruta/a/mathlib4
+```sh
+sh audit.sh /path/to/mathlib4
+```
 
-La comparación aplica a los fuentes cuyos SHA-256 figuran en verification.json. El campo de segunda comprobación se actualiza únicamente cuando hay recibo de leanchecker --fresh. Los teoremas de RecurStability no son parte de las 42 comparaciones contra Mathlib.
+The comparison applies to the files identified by SHA-256 in [verification.json](verification.json). We only update the fresh replay field when we have a receipt from `leanchecker --fresh`. The stability theorems are outside the 42 comparisons with Mathlib.
 
-## Datos
+## Data
 
-La copia de GitHub incluye el generador y la huella de la exportación. Para reconstruir los datos, ejecutar `python export.py alternatives.jsonl`. Cada línea en alternatives.jsonl contiene el enunciado, la prueba Lean, el identificador, el dominio, el subdominio y las evidencias. Para reconstruir el entorno mínimo del archivo, leer el prefijo de RecurRepair.lean anterior a theorem repair51794, agregar el enunciado y la prueba, y cerrar el espacio de nombres. Se preservan los nombres auxiliares. Un modelo entrenado en todas las pruebas de Mathlib podría memorizar el nombre de la respuesta. Mantener estas familias fuera de su evaluación ciega y separar por enunciado, también entre Lean 3 y 4.
+This repository includes the export generator and the expected digest. Run `python export.py alternatives.jsonl` to reconstruct the data. Each line contains a statement, Lean proof, identifier, domain, subdomain and evidence. To reconstruct an example in its file context, take the prefix of `RecurRepair.lean` before `theorem repair51794`, append the statement and proof, then close the namespace. Keep the helper names intact.
 
-Los enunciados y la referencia adaptada provienen de Mathlib, con autores y licencia Apache 2.0 de las fuentes originales. Las pruebas alternativas y los controles son trabajo local. Se conserva la licencia y se identifica cada módulo de origen en mapping.json.
+A model trained on all Mathlib proofs might memorize the name of the answer. Exclude these families from that model's blind evaluation. Split by statement across both Lean 3 and Lean 4.
+
+The statements and adapted reference come from Mathlib. The original authors and Apache 2.0 license apply. We wrote the alternative proofs and controls locally. The [license](LICENSE) is included and [mapping.json](mapping.json) identifies the source module for each example.

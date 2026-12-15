@@ -1,39 +1,45 @@
-# Dos ciclos de mejora en la investigación con IA
+# Two feedback loops in AI research
 
-**Qué muestra la comparación.** En la tarea de Anthropic, una sola instancia de Opus 5.5 logró una mayor aceleración del paso de entrenamiento que cuatro de Opus 5. Un equipo de cuatro con Opus 5.5 logró el mejor resultado de estas cuatro configuraciones. Falta observar el efecto sobre modelos sucesores y comprobar si una nueva forma de coordinarse se transfiere a otros problemas.
+**On Anthropic's task, a single Opus 5.5 agent achieved a larger training-step speedup than four Opus 5 agents.** A team of four running Opus 5.5 performed best among the four configurations. Two questions remain open. Do these changes improve successor models? Does a new way of coordinating the agents transfer to other tasks?
 
-[Wang, Favaro y Clark, The Anthropic Institute, 15 de diciembre de 2026](https://www.anthropic.com/institute/scaling-agents#how-agent-teams-scale-in-controlled-settings-of-ai-rd-and-science) · [PDF, pp. 15–16](https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf#page=15) · [Resumen de una página](https://assets.claude.com/cf59910693c2c7a052a0ba62959907ca1ec2fcc3.pdf) · [Datos recalculados](results.json)
+[Wang, Favaro and Clark, The Anthropic Institute, December 15, 2026](https://www.anthropic.com/institute/scaling-agents#how-agent-teams-scale-in-controlled-settings-of-ai-rd-and-science) · [Full report, pp. 15–16](https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf#page=15) · [One-page summary](https://assets.claude.com/cf59910693c2c7a052a0ba62959907ca1ec2fcc3.pdf) · [Recomputed data](results.json)
 
-## Cuánto tarda la operación optimizada
+## How long does the optimized step take?
 
-El encargo consiste en modificar código para acelerar **una operación repetida durante el entrenamiento**. La diferencia entre el tiempo que se le concede al equipo y la duración del paso optimizado importa. Si el paso original durase 100 ms, se obtendrían los siguientes tiempos ilustrativos a partir del texto redondeado.
+The team modifies code to accelerate **one repeated operation in a training run**. The time allotted to the team differs from the duration of the optimized step. If the original operation took 100 ms, the rounded speedups in the text would imply the following illustrative times.
 
-| Modelo | Un agente | Cuatro agentes | Tiempo con uno | Tiempo con cuatro |
-|---|---:|---:|---:|---:|
-| Opus 5 | ≈1,2× | ≈1,4× | 83 ms | 71 ms |
-| Opus 5.5 | ≈1,9× | ≈2,2× | 53 ms | 45 ms |
+| Model | One agent | Four agents | Step time with one | Step time with four |
+| --- | ---: | ---: | ---: | ---: |
+| Opus 5 | ≈1.2× | ≈1.4× | 83 ms | 71 ms |
+| Opus 5.5 | ≈1.9× | ≈2.2× | 53 ms | 45 ms |
 
-La figura 12 sigue equipos de cuatro durante tres horas. Los valores finales sin redondear del gráfico son 1,0839× con Opus 4.8, 1,3934× con Opus 5 y 2,1782× con Opus 5.5. El párrafo que acompaña el diagrama aporta los valores de un agente. No publica repeticiones individuales de esas cuatro celdas ni barras de incertidumbre para el contraste. La extrapolación al tiempo de una corrida completa exige saber qué fracción de la corrida consume la operación. Si fuese el 40 %, una aceleración de 2,2× de esa parte daría 1 ÷ (0,6 + 0,4 ÷ 2,2) ≈ 1,28× en total.
+Figure 12 follows four-agent teams for three hours. The chart data give final speedups of 1.0839× for Opus 4.8, 1.3934× for Opus 5 and 2.1782× for Opus 5.5. The paragraph accompanying the feedback diagram gives the single-agent values. The report does not publish individual replicates or uncertainty bars for the four-way comparison.
 
-## ¿Hay un efecto adicional al combinar las mejoras?
+To estimate the impact on a full training run, we need to know how much of it the operation occupies. If it accounted for 40%, a 2.2× speedup on that part would yield 1 ÷ (0.6 + 0.4 ÷ 2.2) ≈ 1.28× overall.
 
-En este ejemplo, agrandar el equipo multiplica la aceleración por 1,167 con Opus 5 y 1,158 con Opus 5.5. Cambiar de modelo la multiplica por 1,583 con un agente y 1,571 con cuatro. El cociente de los efectos relativos del equipo es aproximadamente **0,9925**. En escala aditiva, la diferencia de diferencias de los multiplicadores es +0,1. La escala cambia la lectura. Si cada dato del párrafo se hubiera redondeado a la décima más cercana, el cociente podría estar entre 0,874 y 1,126 solo por ese redondeo. Ese rango mide sensibilidad aritmética. No es un intervalo de confianza.
+## Do the improvements reinforce each other?
 
-Estas cuatro celdas comparan modelo y tamaño de equipo. El segundo ciclo del diagrama plantea que los equipos pueden crear **mejor software de coordinación**. Cambiar el número de agentes no aísla esa variable. Un cociente próximo a uno en una tarea tampoco descarta retroalimentación entre versiones futuras.
+Increasing team size multiplies speedup by 1.167 with Opus 5 and 1.158 with Opus 5.5. Switching models multiplies speedup by 1.583 with one agent and 1.571 with four. The ratio of the two relative team effects is approximately **0.9925**. On an additive scale, the difference in differences between speedup factors is +0.1. The interpretation depends on the scale.
 
-## Tres comprobaciones adicionales
+If the paragraph rounded each value to the nearest tenth, rounding alone could put the ratio anywhere between 0.874 and 1.126. This sensitivity range measures arithmetic uncertainty from rounding. It has no statistical confidence level.
 
-- **Figura 9, Mythos 5.** Con cinco agentes, 1,5379× a las tres horas. Con veinte, 1,8877×. El equipo de veinte iguala o supera 1,5379× en el registro de 1,3833 h. El de cinco ya lo había logrado a las 2,625 h. Comparar tiempos hasta ese nivel da 1,90×. Comparar velocidades finales da 1,23×. Son preguntas distintas.
-- **Figura 10, Fable 5.2.** Los 14 exponentes de la relación tiempo–tamaño van de 0,38 a 0,91, con mediana 0,67. Las dos tareas de demostración matemática dan 0,87 y 0,90. Son precedentes para evaluar el reparto del trabajo, con una muestra demasiado pequeña para fijar el valor de Lean. La ley ajustada es T(n) = W / n^λ. El informe también considera un tiempo fijo de preparación.
-- **Figura 11, Fable 5.2.** Pasar de 10 a 100 agentes redujo el tiempo hasta el 50 % de la puntuación de referencia de 12,32 h a 2,90 h, a cambio de 2,55 veces más tokens de salida. Para el 95 %, los valores fueron 142,47 h y 13,61 h con 1,14 veces los tokens. Son razones calculadas sobre los gráficos agregados. No son costos monetarios ni horas de GPU.
+The four cells vary model and team size. The diagram's second loop proposes that teams can build **better coordination software**. Varying headcount does not isolate software quality. A ratio close to one on a single task also leaves open the possibility of feedback across future model generations.
 
-## Qué probar en RECUR
+## Three more checks
 
-1. **Datos y modelo.** Congelar un conjunto de problemas con familias disjuntas. Entrenar un selector inicial y otro con reparaciones verificadas. Mantener el mismo compilador, presupuesto y conjunto de evaluación. Medir enunciados originales resueltos y revisar si se colaron versiones equivalentes.
-2. **Software.** Mantener fijo el selector. Comparar solicitudes aisladas con una cola de lemas y módulos identificados por firma, herramienta y huella del contexto. Una prueba con dependencias distintas no satisface automáticamente una solicitud del mismo nombre. Contar intentos, módulos repetidos, espera y tiempo de CPU hasta el mismo umbral.
-3. **Efecto conjunto.** Cruzar ambas condiciones y reservar un segundo proyecto para transferencia. Evaluar si las mejoras sobreviven en el proyecto siguiente y si el sistema aprende a introducir cambios en la propia regla. El informe menciona una cola creada durante una prueba matemática. No proporciona una ablación cuantitativa de esa cola. En RECUR podemos medir primero la superposición de dependencias con un único proceso de coordinación.
-4. **Separar escalas.** InfiLoop mezcla estados de una inferencia. Sleep refina la memoria de ventanas terminadas. La mejora del selector con datos nuevos opera entre ejecuciones. El diagrama de Anthropic describe un proceso de I+D entre generaciones. Avanzar en uno de estos niveles no establece mejoras en los demás.
+- **Figure 9, Mythos 5.** Five agents achieved 1.5379× at three hours and twenty achieved 1.8877×. The twenty-agent team reached or exceeded 1.5379× at the 1.3833-hour observation. The five-agent team had reached that level by 2.625 hours. The ratio of times to that threshold is 1.90×. The ratio of final speedups is 1.23×. These answer different questions.
+- **Figure 10, Fable 5.2.** The 14 exponents in the time–team size relationship range from 0.38 to 0.91 with a median of 0.67. The two mathematical proof tasks yielded 0.87 and 0.90. Those are useful precedents for studying how to divide the work, but two tasks are too few to set an exponent for Lean. The fitted relationship is T(n) = W / n^λ. The report also considers a fixed setup time.
+- **Figure 11, Fable 5.2.** Moving from 10 agents to 100 cut time to 50% of the reference score from 12.32 hours to 2.90 hours while using 2.55× as many output tokens. At 95%, the corresponding times were 142.47 hours and 13.61 hours with 1.14× as many tokens. These ratios come from aggregate charts. Token counts alone do not establish dollar costs or GPU hours.
 
-## Reproducir
+## What to test in RECUR
 
-Ejecutar `python audit_scaling.py > actual.json`. El programa lee los datos públicos de cinco gráficos de la página sin ejecutar JavaScript, calcula las razones e informa las huellas de los CSV. También acepta una ruta al HTML guardado. Los elementos de presentación del sitio pueden cambiar sin que cambien las series. El SHA-256 del PDF completo consultado es `30ed5f8a2457f4fdbbf52b45ae0c93336acbd25393e40c0ceb0501dd582afd88`. Los valores calculados se refieren a la publicación consultada. No ejecutamos la infraestructura interna de Anthropic.
+1. **Data and model.** Freeze a set of problems with disjoint families. Train a baseline selector and another on verified repairs. Hold the compiler, budget and evaluation set constant. Count original statements solved and check for leakage through equivalent versions.
+2. **Software.** Hold the selector fixed. Compare isolated requests against a shared queue of lemmas and modules keyed by signature, toolchain and context digest. Two requests for the same name can have different dependencies. Count attempts, repeated modules, waiting time and CPU time to the same threshold.
+3. **Joint effect.** Cross the two conditions and reserve a second project for transfer. Test whether gains persist in the next project and whether the system learns to change its own rule. The report describes a queue built during a proof task but gives no quantitative ablation of that queue. RECUR can first measure dependency overlap with one coordinator.
+4. **Levels of improvement.** InfiLoop mixes states within one inference. Sleep refines memory over completed windows. New training data can improve a selector between runs. Anthropic's diagram describes research across model generations. A gain at one level gives no guarantee of a gain at another.
+
+## Reproduction
+
+Run `python audit_scaling.py > actual.json`. The program reads public data from five charts without running JavaScript, computes the ratios and reports the CSV digests. It also accepts a path to saved HTML. Presentation elements on the site may change without altering the series.
+
+The SHA-256 of the full report we consulted is `30ed5f8a2457f4fdbbf52b45ae0c93336acbd25393e40c0ceb0501dd582afd88`. The calculations apply to that publication. We did not run Anthropic's internal infrastructure.

@@ -1,8 +1,14 @@
 # RECUR · Lean and latent reasoning
 
-**What is worth more for a proof system, an extra reasoning loop, a better premise, or another verified training example?** This study starts with a reproduced two-choice pilot, public-source audits and two dated Lean catalogues. All new experiments use separate generated cases. No F02-REC weights or training pipelines change.
+**What is worth more for a proof system, an extra reasoning loop, a better premise, or another verified training example?** This study starts with a reproduced two-choice pilot, public-source audits and two dated Lean catalogues. New experiments state how they sample generated and public cases and how they separate evaluation from training. No F02-REC weights or training pipelines change.
 
 ## Current evidence
+
+- [Sleep and recurrent depth](sources/sleep-loop/PLAN.md) · [Cache study](sources/sleep-loop/PLAN-CACHE.md). Compare three ways to split six block applications between prediction and memory refinement, then test selective updates and 4-bit storage.
+- [InfiLoop Sudoku results](experiments/infiloop/RESULTS.md). On 96 boards, the number solved rose from 80 to 86 between cycles 36 and 72. All 80 stayed solved throughout that interval.
+- [FormalGen chain audit](sources/formalgen/README.md). The 59,653 counted chains include 46,180 with formal evidence for a starting state and 13,473 with external numerical checks.
+- [Model and team scaling](sources/anthropic-scaling/README.md). Recompute five public charts and separate time to a target from the speedup of the resulting training step.
+- [Lean selector results](sources/rsi-compass/RESULTS.md) · [Alternative proofs](sources/rsi-compass/repairs/README.md). Both final policies solved the same 13 of 21 held-out cases. The subsequent 42 repairs are outside that score.
 
 - [OpenAI Math release audit](lean/update-20261215/openai/README.md). Beal and Fermat share 924 Lean modules. Import metadata differs from the parsed source in 18,657 Hugging Face rows. The audit separates the formal statements, computational searches and prize claim.
 
@@ -28,7 +34,7 @@
 - [RSI, JEPA, 360°-JEPA, FERN, Atlas and DeepSeek](sources/README.md). This separates the authors’ results, checks on released files and unresolved claims.
 - [Questions and controls](protocol/PLAN.md) · [Candidate literature](sources/literature-screen.csv) · [Discovery queries](sources/searches.csv). A paper in the candidate set is a search hit. Only specifically cited work supports a finding.
 
-- [RSI-Compass and HyperAgents](sources/rsi-compass/README.md) · [Lean repair protocol](sources/rsi-compass/PROTOCOLO.md). All 25 available changes agree with Table 5 at the published precision. The two losses among 15 near-transfer results occur on Mixed40K. The public table has no complete recursive comparison.
+- [RSI-Compass and HyperAgents](sources/rsi-compass/README.md) · [Lean repair protocol](sources/rsi-compass/PROTOCOL.md). All 25 available changes agree with Table 5 at the published precision. The two losses among 15 near-transfer results occur on Mixed40K. The public table has no complete recursive comparison.
 
 ## Reproduce the checks
 
