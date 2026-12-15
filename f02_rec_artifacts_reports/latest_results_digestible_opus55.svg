@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1120" width="1600" height="1120" font-family="Inter, &#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;DejaVu Sans&#x27;, sans-serif" role="img" aria-labelledby="ttl dsc">
-<title id="ttl">F01 · F02-REC — Latest verified results / Últimos resultados verificados</title>
+<title id="ttl">F01 · F02-REC — Latest verified results</title>
 <desc id="dsc">Four-panel executive dashboard generated 2026-12-10T02:21:25Z from on-disk scorecards and logs under /mnt/rsi-lab (read-only). A: Lean theorem-proving ladder. B: cross-domain transfer and retention deltas. C: F02-REC loop-transformer BPB by depth. D: live F01-EI1-MEGA harvest.</desc>
 <rect x="0" y="0" width="1600" height="1120" fill="#f4f4f1"/>
 <text x="32.0" y="34.0" font-size="11" fill="#5f5f5f" font-weight="700" letter-spacing="0">RSI-LAB · F01 / F02-REC · SNAPSHOT 2026-12-10 02:21 UTC</text>
 <text x="32.0" y="66.0" font-size="28" fill="#191919" font-weight="700">Latest verified results</text>
-<text x="32.0" y="90.0" font-size="15" fill="#5f5f5f">Últimos resultados verificados · Qwen2.5-1.5B (F01) + Loop Transformer (F02-REC)</text>
-<text x="32.0" y="110.0" font-size="11" fill="#8a8a8a">Every number is parsed at render time from on-disk JSON scorecards &amp; logs (read-only) · Cada cifra se lee de disco</text>
+<text x="32.0" y="90.0" font-size="15" fill="#5f5f5f">Qwen2.5-1.5B (F01) + Loop Transformer (F02-REC)</text>
+<text x="32.0" y="110.0" font-size="11" fill="#8a8a8a">The dashboard reads all figures from local JSON scorecards and logs without modifying them.</text>
 <rect x="794.0" y="14.0" width="186.0" height="100.0" fill="#ffffff" rx="12" stroke="#e3e3df" stroke-width="1"/>
 <text x="808.0" y="34.0" font-size="10.5" fill="#5f5f5f" font-weight="700">LEAN all327 × k=16</text>
 <text x="808.0" y="66.0" font-size="26" fill="#191919" font-weight="700">0 → 9</text>
@@ -20,7 +20,7 @@
 <text x="1200.0" y="34.0" font-size="10.5" fill="#5f5f5f" font-weight="700">BPB · val_sft_proof</text>
 <text x="1200.0" y="66.0" font-size="26" fill="#191919" font-weight="700">−38.3%</text>
 <text x="1200.0" y="86.0" font-size="10" fill="#5f5f5f">0.8384 → 0.5172 (SFT-CTRL)</text>
-<text x="1200.0" y="101.0" font-size="10" fill="#8a8a8a">lower is better · menor es mejor</text>
+<text x="1200.0" y="101.0" font-size="10" fill="#8a8a8a">lower is better</text>
 <rect x="1382.0" y="14.0" width="186.0" height="100.0" fill="#ffffff" rx="12" stroke="#e3e3df" stroke-width="1"/>
 <text x="1396.0" y="34.0" font-size="10.5" fill="#5f5f5f" font-weight="700">EI1-MEGA solve rate</text>
 <text x="1396.0" y="66.0" font-size="26" fill="#191919" font-weight="700">26.3%</text>
@@ -30,7 +30,7 @@
 <rect x="56.0" y="146.0" width="24.0" height="24.0" fill="#191919" rx="6"/>
 <text x="68.0" y="163.0" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">A</text>
 <text x="90.0" y="163.0" font-size="17" fill="#191919" font-weight="700">Lean 4.34.1 theorem-proving ladder</text>
-<text x="90.0" y="183.0" font-size="12" fill="#5f5f5f">Escalera de demostración Lean · theorems solved, kernel-verified on CPU</text>
+<text x="90.0" y="183.0" font-size="12" fill="#5f5f5f">Theorems solved and verified by the Lean kernel on CPU</text>
 <rect x="508.3" y="156.0" width="11.0" height="10.0" fill="#1b64be" rx="2"/>
 <rect x="521.3" y="156.0" width="11.0" height="10.0" fill="#c4561f" rx="2"/>
 <text x="538.3" y="165.0" font-size="11" fill="#5f5f5f">greedy@1</text>
@@ -132,7 +132,7 @@
 <text x="454.0" y="487.0" font-size="11.5" fill="#5f5f5f" xml:space="preserve"> · 3.06%</text>
 <text x="501.5" y="487.0" font-size="11.5" fill="#8a8a8a" xml:space="preserve"> · 2×16 samples</text>
 <text x="56.0" y="548.0" font-size="10.5" fill="#5f5f5f">Gaps of ≤ 3 theorems sit inside overlapping CIs (sampling noise) · S-CTRL = no-loop control on SFT 5.5h (R=1, LoRA r8, 600 s)</text>
-<text x="56.0" y="564.0" font-size="10.5" fill="#8a8a8a">Brechas ≤ 3 teoremas = ruido de muestreo · R1 ∪ R2 pools two depths (32 samples): not like-for-like with k=16</text>
+<text x="56.0" y="564.0" font-size="10.5" fill="#8a8a8a">R1 ∪ R2 pools two depths (32 samples). A single depth uses k=16.</text>
 <text x="552.0" y="218.0" font-size="12.5" fill="#191919" font-weight="700" xml:space="preserve">miniF2F-v2s × k=4</text>
 <text x="684.4" y="218.0" font-size="12.5" fill="#5f5f5f" xml:space="preserve">  n=244</text>
 <text x="614.0" y="241.0" font-size="12" fill="#191919" text-anchor="end">Base</text>
@@ -175,12 +175,12 @@
 <text x="736.4" y="439.0" font-size="11.5" fill="#191919" font-weight="700" xml:space="preserve">3</text>
 <text x="744.4" y="439.0" font-size="11.5" fill="#8a8a8a" xml:space="preserve"> · g0</text>
 <line x1="622.0" y1="354.0" x2="622.0" y2="444.0" stroke="#c2c2c2" stroke-width="1"/>
-<text x="552.0" y="456.0" font-size="10" fill="#8a8a8a">same scale · misma escala · g = greedy@1</text>
+<text x="552.0" y="456.0" font-size="10" fill="#8a8a8a">same scale · g = greedy@1</text>
 <rect x="806.0" y="126.0" width="762.0" height="462.0" fill="#ffffff" rx="14" stroke="#e3e3df" stroke-width="1"/>
 <rect x="830.0" y="146.0" width="24.0" height="24.0" fill="#191919" rx="6"/>
 <text x="842.0" y="163.0" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">B</text>
 <text x="864.0" y="163.0" font-size="17" fill="#191919" font-weight="700">Cross-domain transfer &amp; retention</text>
-<text x="864.0" y="183.0" font-size="12" fill="#5f5f5f">Transferencia y retención · Δ vs Base in pp, best of 3 F01 checkpoints per track</text>
+<text x="864.0" y="183.0" font-size="12" fill="#5f5f5f">Change from Base in percentage points · best of 3 F01 checkpoints per track</text>
 <rect x="1354.0" y="150.0" width="75.7" height="8.0" fill="#257de0" rx="2"><title>18 ↑ of 44 cross-domain tracks</title></rect>
 <rect x="1431.7" y="150.0" width="15.3" height="8.0" fill="#a3a3a3" rx="2"><title>4 = of 44 cross-domain tracks</title></rect>
 <rect x="1449.0" y="150.0" width="93.0" height="8.0" fill="#ec4647" rx="2"><title>22 ↓ of 44 cross-domain tracks</title></rect>
@@ -264,7 +264,7 @@
 <text x="1406.0" y="428.4" font-size="10.5" fill="#5f5f5f" xml:space="preserve">12.5 → 14.3</text>
 <text x="1468.2" y="428.4" font-size="10.5" fill="#8a8a8a" xml:space="preserve"> · CPT</text>
 <line x1="830.0" y1="439.2" x2="1544.0" y2="439.2" stroke="#ececec" stroke-width="1"/>
-<text x="830.0" y="452.2" font-size="10.5" fill="#5f5f5f" font-weight="700">Largest regressions · Mayores regresiones</text>
+<text x="830.0" y="452.2" font-size="10.5" fill="#5f5f5f" font-weight="700">Largest regressions</text>
 <text x="994.0" y="472.0" font-size="11.5" fill="#191919" text-anchor="end">OpenBookQA</text>
 <rect x="1091.0" y="462.0" width="58.7" height="12.0" fill="#ec4647" rx="3"><title>OpenBookQA: Base 75.80 → SFT 71.00 (−4.80 pp)</title></rect>
 <text x="1394.0" y="472.0" font-size="11.5" fill="#191919" font-weight="700" text-anchor="end">−4.8</text>
@@ -297,7 +297,7 @@
 <rect x="56.0" y="620.0" width="24.0" height="24.0" fill="#191919" rx="6"/>
 <text x="68.0" y="637.0" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">C</text>
 <text x="90.0" y="637.0" font-size="17" fill="#191919" font-weight="700">Loop Transformer (F02-REC) evolution</text>
-<text x="90.0" y="657.0" font-size="12" fill="#5f5f5f">Evolución del Loop Transformer · val BPB at loop depth R=4 (lower is better)</text>
+<text x="90.0" y="657.0" font-size="12" fill="#5f5f5f">Validation bits per byte at loop depth R=4 (lower is better)</text>
 <circle cx="61.0" cy="680.0" r="4.5" fill="#6a4ce2"/>
 <text x="70.0" y="684.0" font-size="11" fill="#5f5f5f">plain_block (±STARS) · r8</text>
 <circle cx="233.7" cy="680.0" r="4.5" fill="#f47230"/>
@@ -382,12 +382,12 @@
 <text x="770.0" y="864.0" font-size="11" fill="#191919" font-weight="700" text-anchor="end" style="font-variant-numeric:tabular-nums">0.50405</text>
 <text x="464.0" y="882.0" font-size="10" fill="#8a8a8a">bold = lowest among trained arms</text>
 <rect x="464.0" y="896.0" width="306.0" height="133.0" fill="#f7f7f5" rx="10"/>
-<text x="476.0" y="916.0" font-size="11.5" fill="#191919" font-weight="700">R=4 penalty vs R=1 · penalización</text>
+<text x="476.0" y="916.0" font-size="11.5" fill="#191919" font-weight="700">R=4 penalty vs R=1</text>
 <text x="476.0" y="933.0" font-size="11" fill="#5f5f5f" xml:space="preserve">init (plain): </text>
 <text x="539.5" y="933.0" font-size="11" fill="#191919" font-weight="700" xml:space="preserve">+0.31039 BPB</text>
 <text x="476.0" y="949.0" font-size="11" fill="#5f5f5f" xml:space="preserve">1200 s (channel+STARS): </text>
 <text x="621.1" y="949.0" font-size="11" fill="#191919" font-weight="700" xml:space="preserve">+0.00014</text>
-<text x="476.0" y="970.0" font-size="11.5" fill="#191919" font-weight="700">Honest read · lectura honesta</text>
+<text x="476.0" y="970.0" font-size="11.5" fill="#191919" font-weight="700">How to read these results</text>
 <text x="476.0" y="987.0" font-size="11" fill="#5f5f5f">R=2 0.50398 &lt; R=1 0.50399: parity</text>
 <text x="476.0" y="1003.0" font-size="11" fill="#5f5f5f">S-CTRL R=1 0.50390 is still lowest</text>
 <text x="476.0" y="1019.0" font-size="11" fill="#5f5f5f">stars_raw @1200: 0.559 / 0.559</text>
@@ -397,9 +397,9 @@
 <rect x="830.0" y="620.0" width="24.0" height="24.0" fill="#191919" rx="6"/>
 <text x="842.0" y="637.0" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">D</text>
 <text x="864.0" y="637.0" font-size="17" fill="#191919" font-weight="700">F01-EI1-MEGA on-policy harvest</text>
-<text x="864.0" y="657.0" font-size="12" fill="#5f5f5f">Cosecha on-policy EI1-MEGA · double-fresh + 3-axiom kernel verification</text>
-<rect x="1337.3" y="621.8" width="206.7" height="20.5" fill="#fff4d6" rx="10.25" stroke="#fbb315" stroke-width="1"/>
-<text x="1346.3" y="635.8" font-size="10.5" fill="#6b4a00" font-weight="700">● EN PROGRESO / IN PROGRESS</text>
+<text x="864.0" y="657.0" font-size="12" fill="#5f5f5f">Two fresh kernel checks with a 3-axiom allowlist</text>
+<rect x="1433.1" y="621.8" width="110.9" height="20.5" fill="#fff4d6" rx="10.25" stroke="#fbb315" stroke-width="1"/>
+<text x="1442.1" y="635.8" font-size="10.5" fill="#6b4a00" font-weight="700">● IN PROGRESS</text>
 <path d="M870.00,868.00 A132,132 0 1 1 1134.00,868.00" fill="none" stroke="#ececec" stroke-width="24" stroke-linecap="butt"/>
 <path d="M870.00,868.00 A132,132 0 0 1 912.55,770.93" fill="none" stroke="#257de0" stroke-width="24" stroke-linecap="butt"/>
 <line x1="855.0" y1="868.0" x2="849.0" y2="868.0" stroke="#c2c2c2" stroke-width="1.2"/>
@@ -414,7 +414,7 @@
 <text x="1160.0" y="872.0" font-size="10" fill="#8a8a8a">100%</text>
 <line x1="923.4" y1="782.7" x2="901.7" y2="759.2" stroke="#191919" stroke-width="2"/>
 <text x="1002.0" y="834.0" font-size="46" fill="#191919" font-weight="700" text-anchor="middle">26.3%</text>
-<text x="1002.0" y="856.0" font-size="11.5" fill="#5f5f5f" text-anchor="middle">solve rate · tasa de resolución</text>
+<text x="1002.0" y="856.0" font-size="11.5" fill="#5f5f5f" text-anchor="middle">solve rate</text>
 <text x="1002.0" y="872.0" font-size="11" fill="#8a8a8a" text-anchor="middle">316 / 1200 theorems checked</text>
 <text x="885.3" y="912.0" font-size="12" fill="#191919" font-weight="700" xml:space="preserve">v1 </text>
 <text x="905.6" y="912.0" font-size="12" fill="#5f5f5f" xml:space="preserve">0.0% (0/500)</text>
@@ -422,9 +422,9 @@
 <text x="1016.8" y="912.0" font-size="12" fill="#191919" font-weight="700" xml:space="preserve">v2 MEGA </text>
 <text x="1080.6" y="912.0" font-size="12" fill="#5f5f5f" xml:space="preserve">26.3%</text>
 <text x="1210.0" y="704.0" font-size="32" fill="#191919" font-weight="700">512</text>
-<text x="1286.8" y="690.0" font-size="12" fill="#191919" font-weight="700">verified proofs so far</text>
-<text x="1286.8" y="705.0" font-size="11" fill="#5f5f5f">pruebas verificadas hasta ahora</text>
-<text x="1210.0" y="740.0" font-size="11.5" fill="#191919" font-weight="700">Checked · revisados</text>
+<text x="1286.8" y="690.0" font-size="12" fill="#191919" font-weight="700">verified proofs</text>
+<text x="1286.8" y="705.0" font-size="11" fill="#5f5f5f">across all attempts so far</text>
+<text x="1210.0" y="740.0" font-size="11.5" fill="#191919" font-weight="700">Theorems checked</text>
 <text x="1544.0" y="740.0" font-size="11.5" fill="#5f5f5f" text-anchor="end" style="font-variant-numeric:tabular-nums">1,200 / 2,066 (58.1%)</text>
 <rect x="1210.0" y="749.0" width="334.0" height="10.0" fill="#ececec" rx="5"/>
 <rect x="1210.0" y="749.0" width="194.0" height="10.0" fill="#257de0" rx="5"><title>1200/2066 targets checked</title></rect>
@@ -432,7 +432,7 @@
 <text x="1224.4" y="783.0" font-size="12.5" fill="#191919" font-weight="700" xml:space="preserve">881</text>
 <text x="1250.5" y="783.0" font-size="12.5" fill="#5f5f5f" xml:space="preserve"> proofs at completion if rate holds</text>
 <text x="1210.0" y="799.0" font-size="10.5" fill="#8a8a8a">linear extrapolation · shortest-first order → likely optimistic</text>
-<text x="1210.0" y="823.0" font-size="11.5" fill="#191919" font-weight="700">Solve rate vs theorems checked · tasa por tramo</text>
+<text x="1210.0" y="823.0" font-size="11.5" fill="#191919" font-weight="700">Solve rate as more theorems are checked</text>
 <line x1="1214.0" y1="897.0" x2="1528.0" y2="897.0" stroke="#c2c2c2" stroke-width="1"/>
 <polyline points="1220.0,850.0 1280.4,869.5 1340.8,861.7 1401.2,857.8 1461.6,858.5 1522.0,874.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="1220.0" cy="850.0" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>200 checked: 60 solved (30.0%), 97 proofs</title></circle>
@@ -463,7 +463,7 @@
 <rect x="830.0" y="1024.0" width="165.0" height="20.0" fill="#e7f5e9" rx="10.0" stroke="none" stroke-width="0"/>
 <text x="839.0" y="1037.6" font-size="10" fill="#006c10">✓ reload byte-identical 10/10</text>
 <text x="1544.0" y="1054.0" font-size="10" fill="#8a8a8a" text-anchor="end">log snapshot 2026-12-10 02:20 UTC · 54 min verifying</text>
-<text x="32.0" y="1082.0" font-size="10.5" fill="#5f5f5f">Sources · Fuentes (/mnt/rsi-lab): logs/cpu_async_lean_verifier_wave1.log · logs/cpu_async_lean_verifier_f02_600s.log · logs/cpu_ei1_mega_verify_and_pack.log · logs/f01_ei1_and_ctrl_pipeline.log (v1 harvest)</text>
+<text x="32.0" y="1082.0" font-size="10.5" fill="#5f5f5f">Sources (/mnt/rsi-lab): logs/cpu_async_lean_verifier_wave1.log · logs/cpu_async_lean_verifier_f02_600s.log · logs/cpu_ei1_mega_verify_and_pack.log · logs/f01_ei1_and_ctrl_pipeline.log (v1 harvest)</text>
 <text x="32.0" y="1096.0" font-size="10.5" fill="#5f5f5f">checkpoints/f01_qwen25_15b_lean4_heavy/external_eval{,_w15,_w16,_w17,_w18,_w19}/*scorecard.json · work/f02_rec_artifacts/p3_pilot_v2/*/p3_training_summary.json · Lean 4.34.1 pinned SHA e8baaa71855a…</text>
-<text x="32.0" y="1110.0" font-size="10.5" fill="#8a8a8a">46 scored tracks in scorecards + Lean all327 = 47 benchmarks · pp = percentage points · CI = confidence interval · IC = intervalo de confianza</text>
+<text x="32.0" y="1110.0" font-size="10.5" fill="#8a8a8a">46 scored tracks in scorecards + Lean all327 = 47 benchmarks · pp = percentage points · CI = confidence interval</text>
 </svg>
