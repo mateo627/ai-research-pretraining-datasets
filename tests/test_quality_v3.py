@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from batch_acquire import digest, save
 from corpus_pipeline import normalized, hash_text, shingles
@@ -93,7 +94,8 @@ class V3Tests(unittest.TestCase):
             report=json.loads((p/"a"/"analytics.json").read_text(encoding="utf-8"))
             self.assertEqual(report["split_totals"]["validation"]["documents"],2)
             verify(p/"a",required=("documents.jsonl","rejections.jsonl","analytics.json"))
-            mixed=build(p/"a",p/"mixture",{"math":1},original[1]["tokens"],"42")
+            with patch("mix_training.registry",return_value={"demo":{"id":"demo","source":"fixture/demo","source_url":"https://github.com/fixture/demo"}}),patch("mix_training.reviews",return_value={"demo":{"review_status":"approved","review_evidence":"Synthetic fixture only","approved_use":"training"}}):
+                mixed=build(p/"a",p/"mixture",{"math":1},original[1]["tokens"],"42")
             self.assertEqual(mixed["status"],"complete")
             self.assertEqual(list(read_rows(p/"mixture"/"train.jsonl"))[0]["id"],original[1]["id"])
 

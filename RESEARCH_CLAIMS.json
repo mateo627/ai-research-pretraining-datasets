@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "status": "historical_claim_index",
+  "claims": [
+    {
+      "id": "f01-minif2f",
+      "result": "2 to 45 of 244",
+      "status": "reported",
+      "evidence": [
+        "EXPERIMENTS_REPORT.md"
+      ],
+      "limitations": "Historical evaluation; no new replication."
+    },
+    {
+      "id": "f01-ood",
+      "result": "0 to 11 of 327",
+      "status": "reported",
+      "evidence": [
+        "EXPERIMENTS_REPORT.md"
+      ],
+      "limitations": "OOD under the reported protocol; pretraining contamination not ruled out."
+    },
+    {
+      "id": "f01-harvest",
+      "result": "1,780 harvested proofs",
+      "status": "reported",
+      "evidence": [
+        "EXPERIMENTS_REPORT.md"
+      ],
+      "limitations": "Not a count of novel mathematical results."
+    },
+    {
+      "id": "f01-replay",
+      "result": "59 final solutions; 118/118 replays",
+      "status": "reported",
+      "evidence": [
+        "EXPERIMENTS_REPORT.md"
+      ],
+      "limitations": "Historical replay report; not replicated in this update."
+    },
+    {
+      "id": "nanoda-throughput",
+      "result": "884 checks/s",
+      "status": "reported",
+      "evidence": [
+        "EXPERIMENTS_REPORT.md"
+      ],
+      "limitations": "Specific to the reported qualification workload."
+    },
+    {
+      "id": "f02-rec",
+      "result": "51/244 peak; 55/244 union",
+      "status": "reported",
+      "evidence": [
+        "EXPERIMENTS_REPORT.md"
+      ],
+      "limitations": "Confounds documented; no causal improvement established."
+    }
+  ]
+}

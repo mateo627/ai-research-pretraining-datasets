@@ -7,6 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+from recur_integrity import validate_metadata
 
 ROOT=Path(__file__).resolve().parents[1]
 HEX40=re.compile(r"[0-9a-f]{40}")
@@ -25,6 +26,10 @@ def blob_sha(path):
 def validate(root):
     root=Path(root).resolve()
     errors=[]
+    try:
+        validate_metadata(root)
+    except (OSError,ValueError,TypeError,KeyError) as exc:
+        errors.append("RECUR metadata: "+str(exc))
     try:
         datasets=read(root/"DATASET_REGISTRY.json")["datasets"]
         licenses=read(root/"LICENSE_REGISTRY.json")["licenses"]

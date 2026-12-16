@@ -7,6 +7,7 @@ import hashlib
 import json
 from pathlib import Path, PurePosixPath
 from datetime import datetime, timezone
+from recur_policy import require_training_source
 
 ROOT = Path(__file__).resolve().parents[1]
 def load(path):
@@ -110,6 +111,7 @@ def apply(plan, output):
         original = reg[d["id"]]
         if original["kind"] != "hf" or d["source"] != original["source"] or not re.fullmatch(r"[0-9a-f]{40}",d["revision"]):
             raise ValueError("Unexpected source or unpinned revision")
+        require_training_source(d["id"], original)
         if not approved(revs,d["id"]):
             raise ValueError(f"License review pending: {d['id']}")
         for f in d["files"]:

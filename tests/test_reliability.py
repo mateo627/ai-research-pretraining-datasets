@@ -142,7 +142,9 @@ class ReliabilityTests(unittest.TestCase):
             self.assertEqual(report["counts"]["accepted"],2)
             self.assertEqual(report["counts"]["duplicate_exact"],1)
             self.assertEqual(report["counts"]["eval_exact"],1)
-            result=mixture.build(p/"curated",p/"mix",{"math":1},len(a.split()),"42")
+            with patch.object(mixture,"registry",return_value=REG),patch.object(mixture,"reviews",return_value=REVIEW):
+                result=mixture.build(p/"curated",p/"mix",{"math":1},len(a.split()),"42",tokenizer_path=tok)
+            self.assertEqual(result["token_count_status"],"recounted")
             self.assertEqual(result["status"],"complete")
             self.assertEqual(json.loads((p/"mix"/"train.jsonl").read_text(encoding="utf-8"))["text"],a)
             mixture.verify(p/"mix",required=("train.jsonl",))

@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use the repository's original research tooling or experimental reports, please cite this repository and the relevant upstream sources separately."
+title: "RECUR — Formal Verification & Multidisciplinary AI Research Lab"
+authors:
+  - family-names: Cafferata Pardina
+    given-names: Mateo
+repository-code: "https://github.com/mateo627/ai-research-pretraining-datasets"
+type: software

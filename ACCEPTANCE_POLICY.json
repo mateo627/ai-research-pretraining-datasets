@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "default_archive_admission": "quarantine",
+  "no_train_dataset_ids": [
+    "deepmind-formal-papers",
+    "formal-papers",
+    "alphaproof-nexus-results",
+    "ten-proofs",
+    "putnambench",
+    "minif2f",
+    "minif2f-v2s",
+    "all327",
+    "lean3-reference"
+  ],
+  "no_train_sources": [
+    "google-deepmind/formal-papers",
+    "google-deepmind/alphaproof-nexus-results",
+    "openai/ten-proofs",
+    "trishullab/putnambench"
+  ],
+  "no_train_categories": [
+    "17",
+    "99"
+  ],
+  "limitations": "Registered-source guard only; copied or mislabeled material requires independent lineage and theorem-family screening. New archives remain quarantined."
+}
