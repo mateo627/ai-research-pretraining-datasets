@@ -24,3 +24,40 @@ python -u src/fit_loops.py --text work/shakespeare.txt --out work/loop
 ```
 
 The script saves NumPy parameter arrays and a JSON training record for each model. Retain both. The training code checks the run identity and hashes on restart. Use the final updates for the primary comparisons. The two group tasks and the character corpus have different targets, so report their metrics separately.
+
+## Read or reproduce the evaluation
+
+Read [the results](RESULTS.md) and [the paired changes](results/contrasts.csv). The [training records](results/runs.csv) give each model's hash and data stream. The test data come from the same held-out panels across the six designs. All tests within an arm reuse the final trained parameters.
+
+Check the published numbers without installing PyTorch or downloading a corpus. Python 3.12 suffices.
+
+~~~sh
+python src/review_tables.py
+python src/plot_loops.py --out verified-depth.svg
+~~~
+
+To run the scorer after training, use the environment and corpus above. Keep the raw logs and arrays in work/loop. Each saved score is tied to the training record, model digest and scorer. Pick a new scores directory to force a new evaluation. Fresh timing records change the files' hashes, even if the predictions match.
+
+~~~sh
+python -u src/score_loops.py --text work/shakespeare.txt --models work/loop --out work/loop-scores --complete
+python src/analyze_loops.py --models work/loop --scores work/loop-scores --output rebuilt
+python src/review_tables.py rebuilt
+~~~
+
+The optional [restart driver](src/resume_loops.py) runs the same update schedule and writes local progress files every 500 steps. Use it in place of fit_loops.py if you need to resume interrupted jobs. Use a separate directory for each experiment and assign each model to one worker at a time. Resume only your own trusted progress files. Final model parameters are NumPy arrays that load with pickle disabled.
+
+## Table guide
+
+| File | Contents |
+| --- | --- |
+| [Summary](results/summary.json) | Totals, code hashes, training and scoring time and the three primary tests. |
+| [Runs](results/runs.csv) | Seed, design, parameter count, optimization steps, training stream digest, driver and original file hashes. |
+| [Fixed-depth scores](results/fixed.csv) | One row per task, design, seed, input length and evaluation depth. Each evaluation records the number correct and changes relative to four loops. |
+| [Means](results/means.csv) | Averages across the eight paired seeds. Gains and losses in this file are mean counts per seed. |
+| [Paired changes](results/contrasts.csv) | Changes for each seed and the corresponding mean with a descriptive interval. Positive values favor the variant. |
+| [Development choices](results/development.csv) | All twelve candidate rules per tracking model on 1,024 development sequences. |
+| [Held-out stopping results](results/stopping.csv) | Score, actual depth distribution and budget overruns after applying the selected rule to 2,048 test sequences at each length. |
+
+The fixed tables show the eleven planned depths. The scorer also computes depths five and seven on tracking tasks to evaluate the stopping rules. NLL is mean negative log likelihood in nats. The multiclass Brier score is the sum of squared class-probability errors per case. Confidence is the top predicted probability. Movement is the size of the latest hidden-state change relative to the preceding state. A gain changes an incorrect prediction to a correct one. A loss reverses a correct answer. A change between wrong answers affects agreement but counts as neither.
+
+The example text file, trained arrays, binary progress files and raw per-run logs are excluded from Git. The published tables include the hashes needed to match the recorded runs.

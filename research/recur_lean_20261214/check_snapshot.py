@@ -91,6 +91,12 @@ def validate():
     assert sum(int(r["occurrences"]) for r in rows(update_dir + "documentation-sources")) == 116940
     assert sum(int(r["links"]) for r in rows(update_dir + "documentation-topics")) == 89365
     loop_root = HERE / "experiments/loops"
+    subprocess.run([sys.executable, "-B", str(loop_root / "src/review_tables.py")], check=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        figure = Path(tmp) / 'depth.svg'
+        subprocess.run([sys.executable, "-B", str(loop_root / "src/plot_loops.py"),
+                        "--out", str(figure)], check=True)
+        assert figure.read_bytes() == (loop_root / "depth.svg").read_bytes()
     frozen = (loop_root / "protocol/loop-freeze.sha256").read_text().splitlines()
     assert len(frozen) == 6
     for line in frozen:
