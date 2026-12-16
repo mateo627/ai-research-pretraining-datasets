@@ -239,6 +239,30 @@ def validate():
             assert (Path(tmp) / name).read_bytes() == (experiment / "tables" / name).read_bytes()
     print("All 120 training records and 36 cache panels reproduce the published tables.")
 
+    sudoku = HERE / "experiments/infiloop"
+    subprocess.run([sys.executable, "-B", str(sudoku / "contrasts.py")], check=True)
+    primary = read_json("experiments/infiloop/primary")
+    extended = read_json("experiments/infiloop/observed")
+    assert primary["sample_hash"] == extended["sample_hash"]
+    for key, value in primary["modes"]["full"].items():
+        if key not in ("checksums", "cpu_seconds_for_entire_files"):
+            assert value == extended["modes"]["full"][key]
+
+    modules = rows("sources/formalgen/modules")
+    fg = read_json("sources/formalgen/module-summary")
+    assert fg["modules_sha256"] == hashlib.sha256((HERE / "sources/formalgen/modules.csv").read_bytes()).hexdigest()
+    assert len({r["module"] for r in modules}) == len(modules) == fg["compiled_modules"] == 27
+    assert sum(int(r["adapted"]) for r in modules) == fg["changed_sources"] == 17
+    assert all(int(r["adapted"]) == (r["original_sha256"] != r["compiled_source_sha256"]) for r in modules)
+    total = sum(int(r["inspected_declarations"]) for r in modules)
+    written = sum(int(r["written_theorems"]) for r in modules)
+    assert total == 5261 and written == total - sum(fg["skipped"].values()) == 2661
+    assert sum(int(k) * n for k, n in fg["multiplicity"].items()) == written
+    assert sum(fg["multiplicity"].values()) == fg["distinct_texts"] == 1786
+    assert set(fg["observed_axioms"]) == {"propext", "Quot.sound", "Classical.choice"}
+    assert fg["local_replay_exit"] == 0
+    print("FormalGen source, declaration and exact duplicate counts agree.")
+
     leads = rows("sources/literature-screen")
     assert len(leads) == len({r["arxiv_id"] for r in leads}) == 269
     assert sum(int(r["returned"]) for r in rows("sources/searches")) == 360

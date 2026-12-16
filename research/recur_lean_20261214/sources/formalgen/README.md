@@ -26,6 +26,25 @@ The paper reports 32 mechanisms and 234 component proofs, of which 176 were reus
 
 The audit checks counts and source references. It runs neither the kernel nor physical experiments. We record local compilation and proof replay separately.
 
+## Checking the base modules in Lean 4.36.0
+
+We compiled all 27 base modules in the `modules/` directory of the pinned `two_mechanisms.tar.xz` archive. Ten sources compiled unchanged. Seventeen required compatibility edits, including renamed inequalities and tactics that now reject a step when it makes no progress. The [module ledger](modules.csv) records the hashes of the upstream source, the version compiled here and the resulting Lean object. The [summary](module-summary.json) records the toolchain, dependencies and counts.
+
+A combined import of the 27 modules passed a local `leanchecker` replay using the existing imports. Across 5,261 theorem declarations inspected in those modules, the axiom union contained only `propext`, `Classical.choice` and `Quot.sound`. The union does not say which of those axioms each proof uses. This result covers the base modules. Checking all 59,653 longer chains would require separate evidence.
+
+### How many distinct training examples?
+
+| Selection | Count |
+| --- | ---: |
+| Theorem declarations inspected | 5,261 |
+| No source range available | 2,078 |
+| Outside the written theorem filter | 522 |
+| Written statements paired with exact proof text | 2,661 |
+| Repeated statement and proof text beyond the first copy | 875 |
+| Distinct statement and proof strings | 1,786 |
+
+We hashed the concatenated UTF-8 text of each prompt and continuation. Of the 1,786 distinct strings, 1,695 occurred once. Fourteen occurred 27 times each. Keeping every occurrence in a random split would put identical material on both sides of some comparisons. A repeated string can also refer to different local definitions, so retain the module identity and dependencies when using one representative. This filter does not detect equivalent proofs written differently.
+
 ## Reproduce the counts
 
 With Python 3.11 or later, place [audit.py](audit.py) alongside a copy of the pinned repository named `FormalGen`. Run `python audit.py FormalGen` with assertions enabled. The program writes `audit.json` to the current directory. It needs only the data in `benchmark/results/proof_reuse`. The script reads the archives without extracting them to disk or running upstream code.
