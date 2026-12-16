@@ -1,0 +1,21 @@
+topic,query,date,returned
+auto,Lean autoformalization semantic equivalence evaluation mathematical statements,2026-12-14,18
+causal,causal intervention activation patching pitfalls matched control mechanistic interpretability,2026-12-14,18
+conjectures,formal conjecture generation lemma discovery conjecturing Lean theorem proving,2026-12-14,18
+counter,LLM formal theorem proving counterexample generation refutation conjectures Lean,2026-12-14,18
+curric,curriculum learning self play automated theorem proving Lean curriculum difficulty,2026-12-14,18
+depth,recurrent depth language models scaling test time latent reasoning huggingface huginn,2026-12-14,18
+fern,FERN eliminating implicit clocks looped language models,2026-12-14,18
+fernp,looped transformer recurrent computation template collapse implicit clocks normalization,2026-12-14,18
+forget,catastrophic forgetting continual learning repeated self training language models reasoning,2026-12-14,18
+jepa,JEPA language reasoning latent prediction text proof,2026-12-14,18
+jepa2,language models joint embedding predictive architecture non contrastive learning collapse SIGReg,2026-12-14,18
+kernel,independent proof checker Lean type theory soundness verification axioms,2026-12-14,18
+lean,Lean theorem proving formal proof state representation graph learning,2026-12-14,18
+loop,looped transformers depth extrapolation reasoning recurrent language models,2026-12-14,18
+memory,looped transformers cache sharing recurrent depth KV memory,2026-12-14,18
+retrieval,Lean mathematics theorem proving premise selection retrieval and proof search,2026-12-14,18
+rsi,self-improving theorem provers iterative self training Lean verifier,2026-12-14,18
+rsi2,theorem proving self play expert iteration self improvement proof generation conjecturing Lean,2026-12-14,18
+stop,adaptive computation time early exit recurrent depth reasoning latent halting,2026-12-14,18
+transfer,out of distribution generalization cross domain theorem proving mathematical benchmarks formal,2026-12-14,18

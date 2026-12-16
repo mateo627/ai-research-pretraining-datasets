@@ -1,0 +1,864 @@
+{
+  "menu": [
+    "simp_all",
+    "rfl",
+    "omega",
+    "grind",
+    "decide",
+    "first | assumption | contradiction",
+    "constructor <;> simp_all",
+    "intros <;> simp_all <;> omega"
+  ],
+  "actions_zero_indexed": true,
+  "split": {
+    "D1": {
+      "n": 22,
+      "groups": 5,
+      "table": [
+        3,
+        0,
+        4,
+        4,
+        0,
+        0,
+        0,
+        3
+      ],
+      "classes": {
+        "arithmetic": 22
+      },
+      "oracle": 6
+    },
+    "D2": {
+      "n": 22,
+      "groups": 5,
+      "table": [
+        1,
+        1,
+        3,
+        4,
+        0,
+        0,
+        1,
+        1
+      ],
+      "classes": {
+        "arithmetic": 18,
+        "sequences": 4
+      },
+      "oracle": 4
+    },
+    "E": {
+      "n": 21,
+      "groups": 4,
+      "table": [
+        4,
+        0,
+        0,
+        13,
+        0,
+        0,
+        1,
+        5
+      ],
+      "classes": {
+        "arithmetic": 13,
+        "logic": 8
+      },
+      "oracle": 13
+    }
+  },
+  "policy": {
+    "R1": {
+      "fit": [
+        "D1"
+      ],
+      "n": 22,
+      "counts": [
+        3,
+        0,
+        4,
+        4,
+        0,
+        0,
+        0,
+        3
+      ],
+      "by_class": {
+        "sequences": {
+          "n": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            "3/22",
+            "0",
+            "2/11",
+            "2/11",
+            "0",
+            "0",
+            "0",
+            "3/22"
+          ],
+          "best": 2
+        },
+        "arithmetic": {
+          "n": 22,
+          "counts": [
+            3,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0,
+            3
+          ],
+          "scores": [
+            "3/22",
+            "0",
+            "2/11",
+            "2/11",
+            "0",
+            "0",
+            "0",
+            "3/22"
+          ],
+          "best": 2
+        },
+        "logic": {
+          "n": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            "3/22",
+            "0",
+            "2/11",
+            "2/11",
+            "0",
+            "0",
+            "0",
+            "3/22"
+          ],
+          "best": 2
+        },
+        "other": {
+          "n": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            "3/22",
+            "0",
+            "2/11",
+            "2/11",
+            "0",
+            "0",
+            "0",
+            "3/22"
+          ],
+          "best": 2
+        }
+      },
+      "global_best": 2
+    },
+    "R2C": {
+      "fit": [
+        "D2"
+      ],
+      "n": 22,
+      "counts": [
+        1,
+        1,
+        3,
+        4,
+        0,
+        0,
+        1,
+        1
+      ],
+      "by_class": {
+        "sequences": {
+          "n": 4,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            "1/44",
+            "1/44",
+            "3/44",
+            "1/11",
+            "0",
+            "0",
+            "1/44",
+            "1/44"
+          ],
+          "best": 3
+        },
+        "arithmetic": {
+          "n": 18,
+          "counts": [
+            1,
+            1,
+            3,
+            4,
+            0,
+            0,
+            1,
+            1
+          ],
+          "scores": [
+            "13/242",
+            "13/242",
+            "39/242",
+            "26/121",
+            "0",
+            "0",
+            "13/242",
+            "13/242"
+          ],
+          "best": 3
+        },
+        "logic": {
+          "n": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            "1/22",
+            "1/22",
+            "3/22",
+            "2/11",
+            "0",
+            "0",
+            "1/22",
+            "1/22"
+          ],
+          "best": 3
+        },
+        "other": {
+          "n": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            "1/22",
+            "1/22",
+            "3/22",
+            "2/11",
+            "0",
+            "0",
+            "1/22",
+            "1/22"
+          ],
+          "best": 3
+        }
+      },
+      "global_best": 3
+    },
+    "R2T": {
+      "fit": [
+        "D1",
+        "D2"
+      ],
+      "n": 44,
+      "counts": [
+        4,
+        1,
+        7,
+        8,
+        0,
+        0,
+        1,
+        4
+      ],
+      "by_class": {
+        "sequences": {
+          "n": 4,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            "1/22",
+            "1/88",
+            "7/88",
+            "1/11",
+            "0",
+            "0",
+            "1/88",
+            "1/22"
+          ],
+          "best": 3
+        },
+        "arithmetic": {
+          "n": 40,
+          "counts": [
+            4,
+            1,
+            7,
+            8,
+            0,
+            0,
+            1,
+            4
+          ],
+          "scores": [
+            "12/121",
+            "3/121",
+            "21/121",
+            "24/121",
+            "0",
+            "0",
+            "3/121",
+            "12/121"
+          ],
+          "best": 3
+        },
+        "logic": {
+          "n": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            "1/11",
+            "1/44",
+            "7/44",
+            "2/11",
+            "0",
+            "0",
+            "1/44",
+            "1/11"
+          ],
+          "best": 3
+        },
+        "other": {
+          "n": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            "1/11",
+            "1/44",
+            "7/44",
+            "2/11",
+            "0",
+            "0",
+            "1/44",
+            "1/11"
+          ],
+          "best": 3
+        }
+      },
+      "global_best": 3
+    }
+  },
+  "results_eval": {
+    "R0": 4,
+    "global_D1": 0,
+    "R1": 0,
+    "R2C": 13,
+    "R2T": 13,
+    "oracle": 13,
+    "delta_control": 9,
+    "delta_treatment": 13,
+    "interaction": 4
+  },
+  "eval_details": [
+    {
+      "id": 99521,
+      "group": "b86af40ff43e20d2a248dc1e248012c0fadc3ca359c10d46a74e1a1cc076c66e",
+      "picks": {
+        "R0": 0,
+        "global_D1": 2,
+        "R1": 2,
+        "R2C": 3,
+        "R2T": 3
+      },
+      "R0": 0,
+      "global_D1": 0,
+      "R1": 0,
+      "R2C": 0,
+      "R2T": 0,
+      "oracle": 0,
+      "delta_control": 0,
+      "delta_treatment": 0,
+      "interaction": 0
+    },
+    {
+      "id": 99973,
+      "group": "b86af40ff43e20d2a248dc1e248012c0fadc3ca359c10d46a74e1a1cc076c66e",
+      "picks": {
+        "R0": 0,
+        "global_D1": 2,
+        "R1": 2,
+        "R2C": 3,
+        "R2T": 3
+      },
+      "R0": 0,
+      "global_D1": 0,
+      "R1": 0,
+      "R2C": 1,
+      "R2T": 1,
+      "oracle": 1,
+      "delta_control": 1,
+      "delta_treatment": 1,
+      "interaction": 0
+    },
+    {
+      "id": 99975,
+      "group": "b86af40ff43e20d2a248dc1e248012c0fadc3ca359c10d46a74e1a1cc076c66e",
+      "picks": {
+        "R0": 0,
+        "global_D1": 2,
+        "R1": 2,
+        "R2C": 3,
+        "R2T": 3
+      },
+      "R0": 0,
+      "global_D1": 0,
+      "R1": 0,
+      "R2C": 1,
+      "R2T": 1,
+      "oracle": 1,
+      "delta_control": 1,
+      "delta_treatment": 1,
+      "interaction": 0
+    },
+    {
+      "id": 100098,
+      "group": "b86af40ff43e20d2a248dc1e248012c0fadc3ca359c10d46a74e1a1cc076c66e",
+      "picks": {
+        "R0": 0,
+        "global_D1": 2,
+        "R1": 2,
+        "R2C": 3,
+        "R2T": 3
+      },
+      "R0": 0,
+      "global_D1": 0,
+      "R1": 0,
+      "R2C": 1,
+      "R2T": 1,
+      "oracle": 1,
+      "delta_control": 1,
+      "delta_treatment": 1,
+      "interaction": 0
+    },
+    {
+      "id": 100100,
+      "group": "b86af40ff43e20d2a248dc1e248012c0fadc3ca359c10d46a74e1a1cc076c66e",
+      "picks": {
+        "R0": 0,
+        "global_D1": 2,
+        "R1": 2,
+        "R2C": 3,
+        "R2T": 3
+      },
+      "R0": 0,
+      "global_D1": 0,
+      "R1": 0,
+      "R2C": 1,
+      "R2T": 1,
+      "oracle": 1,
+      "delta_control": 1,
+      "delta_treatment": 1,
+      "interaction": 0
+    },
+    {
+      "id": 100127,
+      "group": "b86af40ff43e20d2a248dc1e248012c0fadc3ca359c10d46a74e1a1cc076c66e",
+      "picks": {
+        "R0": 0,
+        "global_D1": 2,
+        "R1": 2,
+        "R2C": 3,
+        "R2T": 3
+      },
+      "R0": 0,
+      "global_D1": 0,
+      "R1": 0,
+      "R2C": 0,
+      "R2T": 0,
+      "oracle": 0,
+      "delta_control": 0,
+      "delta_treatment": 0,
+      "interaction": 0
+    },
+    {
+      "id": 100184,
+      "group": "b86af40ff43e20d2a248dc1e248012c0fadc3ca359c10d46a74e1a1cc076c66e",
+      "picks": {
+        "R0": 0,
+        "global_D1": 2,
+        "R1": 2,
+        "R2C": 3,
+        "R2T": 3
+      },
+      "R0": 0,
+      "global_D1": 0,
+      "R1": 0,
+      "R2C": 0,
+      "R2T": 0,
+      "oracle": 0,
+      "delta_control": 0,
+      "delta_treatment": 0,
+      "interaction": 0
+    },
+    {
+      "id": 100461,
+      "group": "b86af40ff43e20d2a248dc1e248012c0fadc3ca359c10d46a74e1a1cc076c66e",
+      "picks": {
+        "R0": 0,
+        "global_D1": 2,
+        "R1": 2,
+        "R2C": 3,
+        "R2T": 3
+      },
+      "R0": 0,
+      "global_D1": 0,
+      "R1": 0,
+      "R2C": 0,
+      "R2T": 0,
+      "oracle": 0,
+      "delta_control": 0,
+      "delta_treatment": 0,
+      "interaction": 0
+    },
+    {
+      "id": 100558,
+      "group": "b86af40ff43e20d2a248dc1e248012c0fadc3ca359c10d46a74e1a1cc076c66e",
+      "picks": {
+        "R0": 0,
+        "global_D1": 2,
+        "R1": 2,
+        "R2C": 3,
+        "R2T": 3
+      },
+      "R0": 0,
+      "global_D1": 0,
+      "R1": 0,
+      "R2C": 1,
+      "R2T": 1,
+      "oracle": 1,
+      "delta_control": 1,
+      "delta_treatment": 1,
+      "interaction": 0
+    },
+    {
+      "id": 41190,
+      "group": "9422841fcf63472f9f5c8f05dd9618343718f26d1dc482e55ca3822e68c205a7",
+      "picks": {
+        "R0": 0,
+        "global_D1": 2,
+        "R1": 2,
+        "R2C": 3,
+        "R2T": 3
+      },
+      "R0": 0,
+      "global_D1": 0,
+      "R1": 0,
+      "R2C": 1,
+      "R2T": 1,
+      "oracle": 1,
+      "delta_control": 1,
+      "delta_treatment": 1,
+      "interaction": 0
+    },
+    {
+      "id": 44206,
+      "group": "9422841fcf63472f9f5c8f05dd9618343718f26d1dc482e55ca3822e68c205a7",
+      "picks": {
+        "R0": 0,
+        "global_D1": 2,
+        "R1": 2,
+        "R2C": 3,
+        "R2T": 3
+      },
+      "R0": 0,
+      "global_D1": 0,
+      "R1": 0,
+      "R2C": 1,
+      "R2T": 1,
+      "oracle": 1,
+      "delta_control": 1,
+      "delta_treatment": 1,
+      "interaction": 0
+    },
+    {
+      "id": 48267,
+      "group": "9422841fcf63472f9f5c8f05dd9618343718f26d1dc482e55ca3822e68c205a7",
+      "picks": {
+        "R0": 0,
+        "global_D1": 2,
+        "R1": 2,
+        "R2C": 3,
+        "R2T": 3
+      },
+      "R0": 1,
+      "global_D1": 0,
+      "R1": 0,
+      "R2C": 1,
+      "R2T": 1,
+      "oracle": 1,
+      "delta_control": 0,
+      "delta_treatment": 1,
+      "interaction": 1
+    },
+    {
+      "id": 48413,
+      "group": "9422841fcf63472f9f5c8f05dd9618343718f26d1dc482e55ca3822e68c205a7",
+      "picks": {
+        "R0": 0,
+        "global_D1": 2,
+        "R1": 2,
+        "R2C": 3,
+        "R2T": 3
+      },
+      "R0": 1,
+      "global_D1": 0,
+      "R1": 0,
+      "R2C": 1,
+      "R2T": 1,
+      "oracle": 1,
+      "delta_control": 0,
+      "delta_treatment": 1,
+      "interaction": 1
+    },
+    {
+      "id": 58790,
+      "group": "9422841fcf63472f9f5c8f05dd9618343718f26d1dc482e55ca3822e68c205a7",
+      "picks": {
+        "R0": 0,
+        "global_D1": 2,
+        "R1": 2,
+        "R2C": 3,
+        "R2T": 3
+      },
+      "R0": 1,
+      "global_D1": 0,
+      "R1": 0,
+      "R2C": 1,
+      "R2T": 1,
+      "oracle": 1,
+      "delta_control": 0,
+      "delta_treatment": 1,
+      "interaction": 1
+    },
+    {
+      "id": 60894,
+      "group": "9422841fcf63472f9f5c8f05dd9618343718f26d1dc482e55ca3822e68c205a7",
+      "picks": {
+        "R0": 0,
+        "global_D1": 2,
+        "R1": 2,
+        "R2C": 3,
+        "R2T": 3
+      },
+      "R0": 0,
+      "global_D1": 0,
+      "R1": 0,
+      "R2C": 1,
+      "R2T": 1,
+      "oracle": 1,
+      "delta_control": 1,
+      "delta_treatment": 1,
+      "interaction": 0
+    },
+    {
+      "id": 104554,
+      "group": "9422841fcf63472f9f5c8f05dd9618343718f26d1dc482e55ca3822e68c205a7",
+      "picks": {
+        "R0": 0,
+        "global_D1": 2,
+        "R1": 2,
+        "R2C": 3,
+        "R2T": 3
+      },
+      "R0": 1,
+      "global_D1": 0,
+      "R1": 0,
+      "R2C": 1,
+      "R2T": 1,
+      "oracle": 1,
+      "delta_control": 0,
+      "delta_treatment": 1,
+      "interaction": 1
+    },
+    {
+      "id": 105744,
+      "group": "9422841fcf63472f9f5c8f05dd9618343718f26d1dc482e55ca3822e68c205a7",
+      "picks": {
+        "R0": 0,
+        "global_D1": 2,
+        "R1": 2,
+        "R2C": 3,
+        "R2T": 3
+      },
+      "R0": 0,
+      "global_D1": 0,
+      "R1": 0,
+      "R2C": 1,
+      "R2T": 1,
+      "oracle": 1,
+      "delta_control": 1,
+      "delta_treatment": 1,
+      "interaction": 0
+    },
+    {
+      "id": 68363,
+      "group": "71fb29adec2be9be8e683b2b14990346ea8cf5cf466e7ccebd17241866ac7ebf",
+      "picks": {
+        "R0": 0,
+        "global_D1": 2,
+        "R1": 2,
+        "R2C": 3,
+        "R2T": 3
+      },
+      "R0": 0,
+      "global_D1": 0,
+      "R1": 0,
+      "R2C": 0,
+      "R2T": 0,
+      "oracle": 0,
+      "delta_control": 0,
+      "delta_treatment": 0,
+      "interaction": 0
+    },
+    {
+      "id": 68529,
+      "group": "71fb29adec2be9be8e683b2b14990346ea8cf5cf466e7ccebd17241866ac7ebf",
+      "picks": {
+        "R0": 0,
+        "global_D1": 2,
+        "R1": 2,
+        "R2C": 3,
+        "R2T": 3
+      },
+      "R0": 0,
+      "global_D1": 0,
+      "R1": 0,
+      "R2C": 0,
+      "R2T": 0,
+      "oracle": 0,
+      "delta_control": 0,
+      "delta_treatment": 0,
+      "interaction": 0
+    },
+    {
+      "id": 68530,
+      "group": "71fb29adec2be9be8e683b2b14990346ea8cf5cf466e7ccebd17241866ac7ebf",
+      "picks": {
+        "R0": 0,
+        "global_D1": 2,
+        "R1": 2,
+        "R2C": 3,
+        "R2T": 3
+      },
+      "R0": 0,
+      "global_D1": 0,
+      "R1": 0,
+      "R2C": 0,
+      "R2T": 0,
+      "oracle": 0,
+      "delta_control": 0,
+      "delta_treatment": 0,
+      "interaction": 0
+    },
+    {
+      "id": 103961,
+      "group": "64426fa475c446cee20c576ac560b58dfd787df18b6f75a13586288a68c177f3",
+      "picks": {
+        "R0": 0,
+        "global_D1": 2,
+        "R1": 2,
+        "R2C": 3,
+        "R2T": 3
+      },
+      "R0": 0,
+      "global_D1": 0,
+      "R1": 0,
+      "R2C": 0,
+      "R2T": 0,
+      "oracle": 0,
+      "delta_control": 0,
+      "delta_treatment": 0,
+      "interaction": 0
+    }
+  ],
+  "leave_one_group_out": {
+    "64426fa475c446cee20c576ac560b58dfd787df18b6f75a13586288a68c177f3": 0.2,
+    "71fb29adec2be9be8e683b2b14990346ea8cf5cf466e7ccebd17241866ac7ebf": 0.2222222222222222,
+    "9422841fcf63472f9f5c8f05dd9618343718f26d1dc482e55ca3822e68c205a7": 0.0,
+    "b86af40ff43e20d2a248dc1e248012c0fadc3ca359c10d46a74e1a1cc076c66e": 0.3333333333333333
+  },
+  "interval": [
+    0.0,
+    0.4444444444444444
+  ],
+  "mean_interaction": 0.19047619047619047,
+  "groups": 4
+}

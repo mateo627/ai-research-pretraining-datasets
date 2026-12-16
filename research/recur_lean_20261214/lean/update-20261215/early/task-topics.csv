@@ -1,0 +1,227 @@
+task,lineage,domain,subdomain,partition,count
+change,1,Computer science,Data types and structures,reference,2
+change,1,Logic and foundations,Dependent and inductive types,reference,1
+change,1,Logic and foundations,Kernel and library foundations,reference,144
+change,1,Logic and foundations,Kernel and library foundations,review,31
+change,1,Logic and foundations,Kernel and library foundations,test,3
+change,1,Logic and foundations,Kernel and library foundations,train,56
+change,1,Logic and foundations,Kernel and library foundations,validation,1
+change,1,Logic and foundations,Logic and equality,test,2
+change,1,Logic and foundations,Logic and equality,train,2
+change,1,Logic and foundations,Logic and equality,validation,3
+change,1,Mathematics,Natural numbers and arithmetic,reference,8
+change,1,Theorem proving,Elaboration and type inference,review,3
+change,1,Theorem proving,Lean language regression cases,review,3
+change,1,Theorem proving,Tactics and simplification,reference,1
+change,1,Theorem proving,Tactics and simplification,review,14
+change,1,Theorem proving,Worked examples and tutorials,reference,19
+change,1,Theorem proving,Worked examples and tutorials,review,2
+change,1,Theorem proving,Worked examples and tutorials,train,2
+change,1,Theorem proving,Worked examples and tutorials,validation,1
+change,2,Abstract algebra,Algebraic structures,reference,465
+change,2,Abstract algebra,Algebraic structures,review,20
+change,2,Abstract algebra,Algebraic structures,test,4
+change,2,Abstract algebra,Algebraic structures,train,29
+change,2,Abstract algebra,Algebraic structures,validation,2
+change,2,Analysis,Limits and sequences,reference,138
+change,2,Analysis,Limits and sequences,review,3
+change,2,Analysis,Limits and sequences,test,1
+change,2,Analysis,Limits and sequences,train,11
+change,2,Analysis,Limits and sequences,validation,3
+change,2,Category theory,Categories and functors,review,5
+change,2,Computer science,Data types and structures,reference,193
+change,2,Computer science,Data types and structures,review,41
+change,2,Computer science,Data types and structures,test,1
+change,2,Computer science,Data types and structures,train,40
+change,2,Computer science,Data types and structures,validation,1
+change,2,Homotopy type theory,Algebra in type theory,reference,96
+change,2,Homotopy type theory,Categories and groupoids,reference,65
+change,2,Homotopy type theory,Categories and groupoids,train,1
+change,2,Homotopy type theory,Colimits and higher inductive constructions,reference,23
+change,2,Homotopy type theory,Colimits and higher inductive constructions,train,6
+change,2,Homotopy type theory,Colimits and higher inductive constructions,validation,1
+change,2,Homotopy type theory,Other homotopy type theory,reference,11
+change,2,Homotopy type theory,"Paths, equivalence and univalence",reference,31
+change,2,Homotopy type theory,Pointed types and fibers,reference,4
+change,2,Homotopy type theory,Pointed types and fibers,train,1
+change,2,Homotopy type theory,Proof methods,review,2
+change,2,Homotopy type theory,Quotients and inductive types,reference,14
+change,2,Homotopy type theory,Quotients and inductive types,train,1
+change,2,Homotopy type theory,Spaces and homotopy groups,reference,48
+change,2,Homotopy type theory,Spaces and homotopy groups,review,1
+change,2,Homotopy type theory,Spaces and homotopy groups,test,1
+change,2,Homotopy type theory,Spaces and homotopy groups,train,1
+change,2,Homotopy type theory,Truncation and homotopy levels,reference,8
+change,2,Homotopy type theory,Type formers and basic types,reference,23
+change,2,Logic and foundations,Dependent and inductive types,reference,15
+change,2,Logic and foundations,Dependent and inductive types,review,12
+change,2,Logic and foundations,Dependent and inductive types,test,1
+change,2,Logic and foundations,Dependent and inductive types,train,20
+change,2,Logic and foundations,Dependent and inductive types,validation,2
+change,2,Logic and foundations,Kernel and library foundations,reference,4
+change,2,Logic and foundations,Kernel and library foundations,validation,1
+change,2,Logic and foundations,Logic and equality,reference,286
+change,2,Logic and foundations,Logic and equality,review,68
+change,2,Logic and foundations,Logic and equality,test,6
+change,2,Logic and foundations,Logic and equality,train,87
+change,2,Logic and foundations,Logic and equality,validation,5
+change,2,Mathematics,Integers and rational numbers,reference,83
+change,2,Mathematics,Integers and rational numbers,review,4
+change,2,Mathematics,Integers and rational numbers,train,2
+change,2,Mathematics,Integers and rational numbers,validation,2
+change,2,Mathematics,Natural numbers and arithmetic,reference,580
+change,2,Mathematics,Natural numbers and arithmetic,review,21
+change,2,Mathematics,Natural numbers and arithmetic,test,3
+change,2,Mathematics,Natural numbers and arithmetic,train,26
+change,2,Mathematics,"Sets, relations and order",reference,195
+change,2,Mathematics,"Sets, relations and order",review,10
+change,2,Mathematics,"Sets, relations and order",train,57
+change,2,Mathematics,"Sets, relations and order",validation,2
+change,2,Number theory,Primes and divisibility,reference,29
+change,2,Theorem proving,Diagnostics and regression cases,review,4
+change,2,Theorem proving,Elaboration and type inference,review,7
+change,2,Theorem proving,Lean language regression cases,review,37
+change,2,Theorem proving,Library code and other examples,reference,18
+change,2,Theorem proving,Library code and other examples,review,6
+change,2,Theorem proving,Library code and other examples,test,1
+change,2,Theorem proving,Library code and other examples,train,15
+change,2,Theorem proving,Tactics and simplification,review,20
+change,2,Theorem proving,Tactics and simplification,train,11
+name,1,Abstract algebra,Algebraic structures,reference,9
+name,1,Computer science,Data types and structures,reference,33
+name,1,Computer science,Data types and structures,review,1
+name,1,Computer science,Data types and structures,test,2
+name,1,Computer science,Data types and structures,train,1
+name,1,Computer science,Data types and structures,validation,1
+name,1,Logic and foundations,Dependent and inductive types,reference,17
+name,1,Logic and foundations,Dependent and inductive types,test,1
+name,1,Logic and foundations,Dependent and inductive types,train,1
+name,1,Logic and foundations,Kernel and library foundations,reference,240
+name,1,Logic and foundations,Kernel and library foundations,review,37
+name,1,Logic and foundations,Kernel and library foundations,test,13
+name,1,Logic and foundations,Kernel and library foundations,train,202
+name,1,Logic and foundations,Kernel and library foundations,validation,13
+name,1,Logic and foundations,Logic and equality,reference,1
+name,1,Logic and foundations,Logic and equality,review,17
+name,1,Logic and foundations,Logic and equality,test,8
+name,1,Logic and foundations,Logic and equality,train,12
+name,1,Logic and foundations,Logic and equality,validation,10
+name,1,Mathematics,Natural numbers and arithmetic,reference,114
+name,1,Mathematics,Natural numbers and arithmetic,review,14
+name,1,Mathematics,Natural numbers and arithmetic,test,3
+name,1,Mathematics,Natural numbers and arithmetic,train,21
+name,1,Mathematics,Natural numbers and arithmetic,validation,4
+name,1,Mathematics,"Sets, relations and order",reference,4
+name,1,Mathematics,"Sets, relations and order",review,1
+name,1,Mathematics,"Sets, relations and order",train,8
+name,1,Mathematics,"Sets, relations and order",validation,1
+name,1,Number theory,Primes and divisibility,reference,44
+name,1,Theorem proving,Diagnostics and regression cases,review,2
+name,1,Theorem proving,Elaboration and type inference,review,13
+name,1,Theorem proving,Lean language regression cases,review,24
+name,1,Theorem proving,Tactics and simplification,reference,3
+name,1,Theorem proving,Tactics and simplification,review,52
+name,1,Theorem proving,Worked examples and tutorials,reference,52
+name,1,Theorem proving,Worked examples and tutorials,review,8
+name,1,Theorem proving,Worked examples and tutorials,test,5
+name,1,Theorem proving,Worked examples and tutorials,train,16
+name,1,Theorem proving,Worked examples and tutorials,validation,4
+name,2,Abstract algebra,Algebraic structures,reference,1792
+name,2,Abstract algebra,Algebraic structures,review,119
+name,2,Abstract algebra,Algebraic structures,test,47
+name,2,Abstract algebra,Algebraic structures,train,341
+name,2,Abstract algebra,Algebraic structures,validation,40
+name,2,Analysis,Limits and sequences,reference,746
+name,2,Analysis,Limits and sequences,review,93
+name,2,Analysis,Limits and sequences,test,17
+name,2,Analysis,Limits and sequences,train,106
+name,2,Analysis,Limits and sequences,validation,22
+name,2,Category theory,Categories and functors,review,38
+name,2,Computer science,Data types and structures,reference,942
+name,2,Computer science,Data types and structures,review,86
+name,2,Computer science,Data types and structures,test,33
+name,2,Computer science,Data types and structures,train,232
+name,2,Computer science,Data types and structures,validation,34
+name,2,Homotopy type theory,Algebra in type theory,reference,125
+name,2,Homotopy type theory,Algebra in type theory,review,2
+name,2,Homotopy type theory,Algebra in type theory,train,1
+name,2,Homotopy type theory,Algebra in type theory,validation,2
+name,2,Homotopy type theory,Categories and groupoids,reference,87
+name,2,Homotopy type theory,Categories and groupoids,review,5
+name,2,Homotopy type theory,Categories and groupoids,test,2
+name,2,Homotopy type theory,Categories and groupoids,train,7
+name,2,Homotopy type theory,Categories and groupoids,validation,1
+name,2,Homotopy type theory,Colimits and higher inductive constructions,reference,125
+name,2,Homotopy type theory,Colimits and higher inductive constructions,review,5
+name,2,Homotopy type theory,Colimits and higher inductive constructions,test,1
+name,2,Homotopy type theory,Colimits and higher inductive constructions,train,26
+name,2,Homotopy type theory,Colimits and higher inductive constructions,validation,9
+name,2,Homotopy type theory,Homological constructions,reference,3
+name,2,Homotopy type theory,Other homotopy type theory,reference,67
+name,2,Homotopy type theory,Other homotopy type theory,review,16
+name,2,Homotopy type theory,Other homotopy type theory,test,3
+name,2,Homotopy type theory,Other homotopy type theory,train,17
+name,2,Homotopy type theory,Other homotopy type theory,validation,5
+name,2,Homotopy type theory,"Paths, equivalence and univalence",reference,42
+name,2,Homotopy type theory,"Paths, equivalence and univalence",test,1
+name,2,Homotopy type theory,"Paths, equivalence and univalence",train,16
+name,2,Homotopy type theory,Pointed types and fibers,reference,30
+name,2,Homotopy type theory,Pointed types and fibers,train,8
+name,2,Homotopy type theory,Pointed types and fibers,validation,1
+name,2,Homotopy type theory,Proof methods,review,4
+name,2,Homotopy type theory,Quotients and inductive types,reference,47
+name,2,Homotopy type theory,Quotients and inductive types,train,7
+name,2,Homotopy type theory,Spaces and homotopy groups,reference,66
+name,2,Homotopy type theory,Spaces and homotopy groups,review,5
+name,2,Homotopy type theory,Spaces and homotopy groups,test,4
+name,2,Homotopy type theory,Spaces and homotopy groups,train,10
+name,2,Homotopy type theory,Truncation and homotopy levels,reference,71
+name,2,Homotopy type theory,Truncation and homotopy levels,train,2
+name,2,Homotopy type theory,Type formers and basic types,reference,181
+name,2,Homotopy type theory,Type formers and basic types,review,2
+name,2,Homotopy type theory,Type formers and basic types,test,4
+name,2,Homotopy type theory,Type formers and basic types,train,28
+name,2,Homotopy type theory,Type formers and basic types,validation,5
+name,2,Logic and foundations,Dependent and inductive types,reference,101
+name,2,Logic and foundations,Dependent and inductive types,review,21
+name,2,Logic and foundations,Dependent and inductive types,test,5
+name,2,Logic and foundations,Dependent and inductive types,train,50
+name,2,Logic and foundations,Dependent and inductive types,validation,7
+name,2,Logic and foundations,Kernel and library foundations,reference,31
+name,2,Logic and foundations,Kernel and library foundations,train,2
+name,2,Logic and foundations,Kernel and library foundations,validation,1
+name,2,Logic and foundations,Logic and equality,reference,470
+name,2,Logic and foundations,Logic and equality,review,79
+name,2,Logic and foundations,Logic and equality,test,34
+name,2,Logic and foundations,Logic and equality,train,325
+name,2,Logic and foundations,Logic and equality,validation,32
+name,2,Mathematics,Integers and rational numbers,reference,794
+name,2,Mathematics,Integers and rational numbers,review,24
+name,2,Mathematics,Integers and rational numbers,test,20
+name,2,Mathematics,Integers and rational numbers,train,85
+name,2,Mathematics,Integers and rational numbers,validation,15
+name,2,Mathematics,Natural numbers and arithmetic,reference,1066
+name,2,Mathematics,Natural numbers and arithmetic,review,82
+name,2,Mathematics,Natural numbers and arithmetic,test,42
+name,2,Mathematics,Natural numbers and arithmetic,train,334
+name,2,Mathematics,Natural numbers and arithmetic,validation,34
+name,2,Mathematics,"Sets, relations and order",reference,780
+name,2,Mathematics,"Sets, relations and order",review,22
+name,2,Mathematics,"Sets, relations and order",test,8
+name,2,Mathematics,"Sets, relations and order",train,186
+name,2,Mathematics,"Sets, relations and order",validation,13
+name,2,Number theory,Primes and divisibility,reference,142
+name,2,Number theory,Primes and divisibility,review,4
+name,2,Number theory,Primes and divisibility,train,11
+name,2,Theorem proving,Diagnostics and regression cases,review,43
+name,2,Theorem proving,Elaboration and type inference,review,14
+name,2,Theorem proving,Lean language regression cases,review,237
+name,2,Theorem proving,Library code and other examples,reference,205
+name,2,Theorem proving,Library code and other examples,review,15
+name,2,Theorem proving,Library code and other examples,test,16
+name,2,Theorem proving,Library code and other examples,train,82
+name,2,Theorem proving,Library code and other examples,validation,16
+name,2,Theorem proving,Module system,review,1
+name,2,Theorem proving,Tactics and simplification,review,190
+name,2,Theorem proving,Tactics and simplification,train,22
+name,2,Theorem proving,Worked examples and tutorials,reference,32

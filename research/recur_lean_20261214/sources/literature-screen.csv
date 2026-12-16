@@ -1,0 +1,270 @@
+arxiv_id,link,title,published,search_topics
+2608.14221,https://arxiv.org/abs/2608.14221,MathForm: Scaling Mathematical Autoformalization with Knowledge Retrieval and Verification-Guided Refinement,2026-08-14,auto
+2406.01940,https://arxiv.org/abs/2406.01940,Process-Driven Autoformalization in Lean 4,2024-06-04,auto
+2608.29270,https://arxiv.org/abs/2608.29270,SHADOWBENCH: Toward Reliable Automatic Evaluation of Semantic Alignment in Autoformalization,2026-09-05,auto
+2611.33165,https://arxiv.org/abs/2611.33165,AutoformBench: A Lean Formalization Benchmark for Advanced Mathematics,2026-10-04,auto|conjectures|kernel
+2510.24592,https://arxiv.org/abs/2510.24592,ReForm: Reflective Autoformalization with Prospective Bounded Sequence Optimization,2025-10-28,auto
+2406.06555,https://arxiv.org/abs/2406.06555,An Evaluation Benchmark for Autoformalization in Lean4,2024-06-01,auto
+2506.10903,https://arxiv.org/abs/2506.10903,Beyond Gold Standards: Epistemic Ensemble of LLM Judges for Formal Mathematical Reasoning,2025-06-12,auto
+2205.12615,https://arxiv.org/abs/2205.12615,Autoformalization with Large Language Models,2022-05-25,auto
+2606.14867,https://arxiv.org/abs/2606.14867,Evaluating the Robustness of Proof Autoformalization in Lean 4,2026-06-12,auto
+2410.10878,https://arxiv.org/abs/2410.10878,Herald: A Natural Language Annotated Lean 4 Dataset,2024-10-09,auto
+2508.04440,https://arxiv.org/abs/2508.04440,StepFun-Formalizer: Unlocking the Autoformalization Potential of LLMs through Knowledge-Reasoning Fusion,2025-08-06,auto
+2507.11275,https://arxiv.org/abs/2507.11275,FMC: Formalization of Natural Language Mathematical Competition Problems,2025-07-15,auto
+2510.15981,https://arxiv.org/abs/2510.15981,ProofFlow: A Dependency Graph Approach to Faithful Proof Autoformalization,2025-10-13,auto
+2406.07222,https://arxiv.org/abs/2406.07222,Improving Autoformalization using Type Checking,2024-06-11,auto
+2510.06857,https://arxiv.org/abs/2510.06857,Autoformalizer with Tool Feedback,2025-10-08,auto
+2405.14333,https://arxiv.org/abs/2405.14333,DeepSeek-Prover: Advancing Theorem Proving in LLMs through Large-Scale Synthetic Data,2024-05-23,auto|conjectures|counter|lean|retrieval|rsi2
+2608.10916,https://arxiv.org/abs/2608.10916,FaithformBench: Benchmarking Faithfulness of Mathematical Chain-of-Thought Autoformalisation,2026-08-11,auto
+2302.12433,https://arxiv.org/abs/2302.12433,ProofNet: Autoformalizing and Formally Proving Undergraduate-Level Mathematics,2023-02-24,auto
+2309.16042,https://arxiv.org/abs/2309.16042,Towards Best Practices of Activation Patching in Language Models: Metrics and Methods,2023-09-27,causal
+2606.09899,https://arxiv.org/abs/2606.09899,When Attribution Patching Lies: Diagnosis and a Second-Order Correction,2026-11-05,causal
+2311.17030,https://arxiv.org/abs/2311.17030,Is This the Subspace You Are Looking for? An Interpretability Illusion for Subspace Activation Patching,2023-11-28,causal
+2404.15255,https://arxiv.org/abs/2404.15255,How to use and interpret activation patching,2024-04-23,causal
+2602.16698,https://arxiv.org/abs/2602.16698,Causality is Key for Interpretability Claims to Generalise,2026-02-18,causal
+2601.21996,https://arxiv.org/abs/2601.21996,Mechanistic Data Attribution: Tracing the Training Origins of Interpretable LLM Units,2026-01-29,causal
+2305.08950,https://arxiv.org/abs/2305.08950,Causal Analysis for Robust Interpretability of Neural Networks,2023-05-15,causal
+2605.02234,https://arxiv.org/abs/2605.02234,Bucketing the Good Apples: A Method for Diagnosing and Improving Causal Abstraction,2026-05-04,causal
+2509.08592,https://arxiv.org/abs/2509.08592,Interpretability as Alignment: Making Internal Understanding a Design Principle,2025-09-10,causal
+2605.31156,https://arxiv.org/abs/2605.31156,TabCausal: Pretraining Across Causal Environments for Tabular Causal Discovery,2026-05-29,causal
+2602.04718,https://arxiv.org/abs/2602.04718,Towards Isolated Interventions via Almost Orthogonal Features in Language Models,2026-07-25,causal
+2403.00745,https://arxiv.org/abs/2403.00745,AtP*: An efficient and scalable method for localizing LLM behaviour to components,2024-03-01,causal
+2605.26029,https://arxiv.org/abs/2605.26029,CausaLab: A Scalable Environment for Interactive Causal Discovery Toward AI Scientists,2026-05-28,causal
+2504.13151,https://arxiv.org/abs/2504.13151,MIB: A Mechanistic Interpretability Benchmark,2025-06-09,causal
+2508.21258,https://arxiv.org/abs/2508.21258,RelP: Faithful and Efficient Circuit Discovery via Relevance Patching,2025-08-28,causal
+2605.09169,https://arxiv.org/abs/2605.09169,Prediction Bottlenecks Don't Discover Causal Structure (But Here's What They Actually Do),2026-05-09,causal
+2601.14004,https://arxiv.org/abs/2601.14004,"Locate, Steer, and Improve: A Practical Survey of Actionable Mechanistic Interpretability in Large Language Models",2026-01-20,causal
+2609.25366,https://arxiv.org/abs/2609.25366,From Decorative to Load-Bearing: Task Difficulty Shapes the Causal Role of Chain-of-Thought,2026-09-21,causal
+2510.15940,https://arxiv.org/abs/2510.15940,Lean Finder: Semantic Search for Mathlib That Understands User Intents,2025-10-08,conjectures|lean|retrieval
+2502.00212,https://arxiv.org/abs/2502.00212,STP: Self-play LLM Theorem Provers with Iterative Conjecturing and Proving,2025-01-31,conjectures|counter|curric|lean|rsi|rsi2
+2605.13171,https://arxiv.org/abs/2605.13171,Formal Conjectures: An Open and Evolving Benchmark for Verified Discovery in Mathematics,2026-05-13,conjectures
+2507.23726,https://arxiv.org/abs/2507.23726,Seed-Prover: Deep and Broad Reasoning for Automated Theorem Proving,2025-07-31,conjectures|lean|rsi|rsi2
+2407.03203,https://arxiv.org/abs/2407.03203,TheoremLlama: Transforming General-Purpose LLMs into Lean4 Experts,2024-07-03,conjectures|counter|retrieval
+2306.15626,https://arxiv.org/abs/2306.15626,LeanDojo: Theorem Proving with Retrieval-Augmented Language Models,2023-06-27,conjectures|counter|lean|retrieval|rsi|rsi2
+2502.17925,https://arxiv.org/abs/2502.17925,LeanProgress: Guiding Search for Neural Theorem Proving via Proof Progress Prediction,2025-02-25,conjectures|counter|kernel|lean|retrieval|rsi
+2404.12534,https://arxiv.org/abs/2404.12534,Lean Copilot: Large Language Models as Copilots for Theorem Proving in Lean,2024-04-18,conjectures|counter|kernel|lean|retrieval|rsi|rsi2
+2606.12594,https://arxiv.org/abs/2606.12594,Pythagoras-Prover: Advancing Efficient Formal Proving via Augmented Lean Formalisation,2026-06-10,conjectures|kernel|lean|retrieval|rsi
+2407.10040,https://arxiv.org/abs/2407.10040,Lean-STaR: Learning to Interleave Thinking and Proving,2024-07-14,conjectures|curric|lean|retrieval|rsi|rsi2
+2605.13137,https://arxiv.org/abs/2605.13137,LeanSearch v2: Global Premise Retrieval for Lean 4 Theorem Proving,2026-05-14,conjectures|retrieval
+2503.03205,https://arxiv.org/abs/2503.03205,MA-LoT: Multi-Agent Lean-based Long Chain-of-Thought Reasoning enhances Formal Theorem Proving,2025-03-05,conjectures|lean
+2505.05758,https://arxiv.org/abs/2505.05758,APOLLO: Automated LLM and Lean Collaboration for Advanced Formal Reasoning,2025-05-09,conjectures|counter|lean
+2508.14644,https://arxiv.org/abs/2508.14644,LeanGeo: Formalizing Competitional Geometry problems in Lean,2025-08-20,conjectures|lean|retrieval
+2102.06203,https://arxiv.org/abs/2102.06203,Proof Artifact Co-training for Theorem Proving with Language Models,2021-02-11,conjectures|curric|lean|retrieval|rsi|rsi2
+2312.14188,https://arxiv.org/abs/2312.14188,Enhancing Neural Theorem Proving through Data Augmentation and Dynamic Sampling Method,2023-12-20,conjectures|counter|lean|retrieval|rsi|rsi2
+2502.10454,https://arxiv.org/abs/2502.10454,"One Example Shown, Many Concepts Known! Counterexample-Driven Conceptual Reasoning in Mathematical LLMs",2025-02-12,counter
+2605.22763,https://arxiv.org/abs/2605.22763,Advancing Mathematics Research with AI-Driven Formal Proof Search,2026-05-21,counter
+2509.22819,https://arxiv.org/abs/2509.22819,Hilbert: Recursively Building Formal Proofs with Informal Reasoning,2025-09-26,counter
+2512.17260,https://arxiv.org/abs/2512.17260,Seed-Prover 1.5: Mastering Undergraduate-Level Theorem Proving via Learning from Experience,2025-12-19,counter|rsi2
+2607.07779,https://arxiv.org/abs/2607.07779,From Solvers to Research: Large Language Model-Driven Formal Mathematics at the Research Frontier,2026-12-09,counter|retrieval
+2309.15806,https://arxiv.org/abs/2309.15806,Lyra: Orchestrating Dual Correction in Automated Theorem Proving,2023-09-27,counter
+2410.15700,https://arxiv.org/abs/2410.15700,InternLM2.5-StepProver: Advancing Automated Theorem Proving via Expert Iteration on Large-Scale LEAN Problems,2024-10-21,counter|curric|rsi2
+2510.02335,https://arxiv.org/abs/2510.02335,FormalML: A Benchmark for Evaluating Formal Subgoal Completion in Machine Learning Theory,2025-09-26,counter
+2506.17104,https://arxiv.org/abs/2506.17104,Towards Advanced Mathematical Reasoning for LLMs via First-Order Logic Theorem Proving,2025-06-20,counter
+2512.09758,https://arxiv.org/abs/2512.09758,Towards Language Model Guided TLA+ Proof Automation,2026-02-28,counter
+2604.20209,https://arxiv.org/abs/2604.20209,Scaling Self-Play with Self-Guidance,2026-04-22,curric|rsi2
+2410.06209,https://arxiv.org/abs/2410.06209,LeanAgent: Lifelong Learning for Formal Theorem Proving,2024-10-08,curric|retrieval
+2505.14970,https://arxiv.org/abs/2505.14970,Self-Evolving Curriculum for LLM Reasoning,2025-05-20,curric
+2609.13997,https://arxiv.org/abs/2609.13997,Unlocking the Unsolvable: Teacher-Guided Curriculum for Data-Efficient RLVR,2026-09-12,curric
+2601.18778,https://arxiv.org/abs/2601.18778,Teaching Models to Teach Themselves: Reasoning at the Edge of Learnability,2026-01-26,curric
+2605.22074,https://arxiv.org/abs/2605.22074,From Reasoning Chains to Verifiable Subproblems: Curriculum Reinforcement Learning Enables Credit Assignment for LLM Reasoning,2026-05-21,curric
+2505.08364,https://arxiv.org/abs/2505.08364,Learning Like Humans: Advancing LLM Reasoning Capabilities via Adaptive Difficulty Curriculum Learning and Expert-Guided Self-Reformulation,2025-05-13,curric
+2601.17473,https://arxiv.org/abs/2601.17473,LeanTutor: Towards a Verified AI Mathematical Proof Tutor,2026-01-24,curric
+2509.25004,https://arxiv.org/abs/2509.25004,CLPO: Curriculum Learning meets Policy Optimization for LLM Reasoning,2025-09-29,curric
+2603.15255,https://arxiv.org/abs/2603.15255,SAGE: Multi-Agent Self-Evolution for LLM Reasoning,2026-03-16,curric|rsi2
+2609.00768,https://arxiv.org/abs/2609.00768,DiagEvo: Diagnosis-Guided Self-Evolution via Hierarchical Error Memory,2026-09-01,curric
+2504.19162,https://arxiv.org/abs/2504.19162,SPC: Evolving Self-Play Critic via Adversarial Games for LLM Reasoning,2025-04-27,curric|rsi2
+2003.04664,https://arxiv.org/abs/2003.04664,Automatic Curriculum Learning For Deep RL: A Short Survey,2020-03-10,curric
+2502.14565,https://arxiv.org/abs/2502.14565,ReVISE: Learning to Refine at Test-Time via Intrinsic Self-Verification,2025-02-20,curric
+2611.12293,https://arxiv.org/abs/2611.12293,Depth as a Candidate Source: Portfolio Allocation for Recurrent Test-Time Scaling in Large Language Models,2026-11-09,depth|stop
+2605.26733,https://arxiv.org/abs/2605.26733,Stabilizing Recurrent Dynamics for Test-Time Scalable Latent Reasoning in Looped Language Models,2026-05-26,depth
+2502.05171,https://arxiv.org/abs/2502.05171,Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach,2025-02-07,depth
+2602.07845,https://arxiv.org/abs/2602.07845,Recurrent-Depth VLA: Implicit Test-Time Compute Scaling of Vision-Language-Action Models via Latent Iterative Reasoning,2026-02-08,depth|stop
+2507.02199,https://arxiv.org/abs/2507.02199,Latent Chain-of-Thought? Decoding the Depth-Recurrent Transformer,2025-07-02,depth|loop
+2505.13308,https://arxiv.org/abs/2505.13308,Seek in the Dark: Reasoning via Test-Time Instance-Level Policy Gradient in Latent Space,2025-05-19,depth|jepa
+2609.01924,https://arxiv.org/abs/2609.01924,Looped Transformers under the Jacobian Lens: Does the Global Workspace Survive Recurrence?,2026-09-01,depth|memory
+2509.24771,https://arxiv.org/abs/2509.24771,LatentEvolve: Self-Evolving Test-Time Scaling in Latent Space,2025-09-29,depth
+2510.00355,https://arxiv.org/abs/2510.00355,Hierarchical Reasoning Models: Perspectives and Misconceptions,2025-09-30,depth
+2610.23036,https://arxiv.org/abs/2610.23036,"Towards Looped Models Done Right, Part I: Topology, Input Injection, Recurrent-State Design",2026-10-16,depth
+2507.06829,https://arxiv.org/abs/2507.06829,Adaptive Termination for Multi-round Parallel Reasoning: An Universal Semantic Entropy-Guided Framework,2025-07-09,depth
+2508.18132,https://arxiv.org/abs/2508.18132,Test-Time Scaling Strategies for Generative Retrieval in Multimodal Conversational Recommendations,2025-08-25,depth
+2502.01567,https://arxiv.org/abs/2502.01567,Scalable Language Models with Posterior Inference of Latent Thought Vectors,2025-02-03,depth
+2608.15062,https://arxiv.org/abs/2608.15062,Gated Recurrent Transformers: Expressive Depth through Recurrent Modulation,2026-08-26,depth|loop
+2510.14961,https://arxiv.org/abs/2510.14961,Efficient Parallel Samplers for Recurrent-Depth Models and Their Connection to Diffusion Language Models,2025-10-16,depth|loop
+2511.19333,https://arxiv.org/abs/2511.19333,Learning to Reason: Training LLMs with GPT-OSS or DeepSeek R1 Reasoning Traces,2025-11-24,depth
+2510.07745,https://arxiv.org/abs/2510.07745,Parallel Test-Time Scaling for Latent Reasoning Models,2025-10-09,depth
+2608.11233,https://arxiv.org/abs/2608.11233,"Retrofitting Recurrent Depth into a Pretrained Language Model: Installation, Extrapolation, Transfer, and Retention at Two Parameter Budgets",2026-07-31,depth
+2510.03255,https://arxiv.org/abs/2510.03255,SciTS: Scientific Time Series Understanding and Generation with LLMs,2025-09-26,fern
+2402.02370,https://arxiv.org/abs/2402.02370,AutoTimes: Autoregressive Time Series Forecasters via Large Language Models,2024-02-04,fern
+2411.18506,https://arxiv.org/abs/2411.18506,LLM-ABBA: Understanding time series via symbolic approximation,2024-11-27,fern
+2602.14200,https://arxiv.org/abs/2602.14200,TS-Haystack: A Multi-Scale Retrieval Benchmark for Time Series Language Models,2026-02-15,fern
+2608.22761,https://arxiv.org/abs/2608.22761,Don't Repeat Yourself: Stopping Verbatim Loops at Sampling Time,2026-08-24,fern
+2502.01922,https://arxiv.org/abs/2502.01922,LAST SToP For Modeling Asynchronous Time Series,2025-02-04,fern
+2611.24576,https://arxiv.org/abs/2611.24576,Late Entry in Looped Language Models,2026-11-18,fern
+2608.18171,https://arxiv.org/abs/2608.18171,Looped Language Models Improve Compositional Tool Calling,2026-08-17,fern
+2404.18543,https://arxiv.org/abs/2404.18543,Time Machine GPT,2024-04-29,fern
+2611.09502,https://arxiv.org/abs/2611.09502,TimeOmni-Live: Continuous & Live Time Series Understanding with Long-Term Memory,2026-11-06,fern
+2509.22360,https://arxiv.org/abs/2509.22360,CHRONOBERG: Capturing Language Evolution and Temporal Awareness in Foundation Models,2025-09-26,fern
+2312.13401,https://arxiv.org/abs/2312.13401,Time is Encoded in the Weights of Finetuned Language Models,2023-12-20,fern
+2310.07820,https://arxiv.org/abs/2310.07820,Large Language Models Are Zero-Shot Time Series Forecasters,2023-10-11,fern
+2404.16563,https://arxiv.org/abs/2404.16563,Evaluating Large Language Models on Time Series Feature Understanding: A Comprehensive Taxonomy and Benchmark,2024-04-25,fern
+2512.02892,https://arxiv.org/abs/2512.02892,Fast-Decoding Diffusion Language Models via Progress-Aware Confidence Schedules,2025-12-02,fern
+2510.02410,https://arxiv.org/abs/2510.02410,OpenTSLM: Time-Series Language Models for Reasoning over Multivariate Medical Text- and Time-Series Data,2025-10-02,fern
+2202.03829,https://arxiv.org/abs/2202.03829,TimeLMs: Diachronic Language Models from Twitter,2022-02-08,fern
+2402.16797,https://arxiv.org/abs/2402.16797,Set the Clock: Temporal Alignment of Pretrained Language Models,2024-02-26,fern
+2610.35556,https://arxiv.org/abs/2610.35556,LoopFold: Parallelizing Recurrent Depth in Looped Transformers,2026-10-26,fernp
+2605.18797,https://arxiv.org/abs/2605.18797,Simply Stabilizing the Loop via Fully Looped Transformer,2026-05-25,fernp
+2604.21215,https://arxiv.org/abs/2604.21215,The Recurrent Transformer: Greater Effective Depth and Efficient Decoding,2026-04-23,fernp|memory
+2612.11533,https://arxiv.org/abs/2612.11533,LoopMax: Aggressive Speculative Decoding for Looped Transformers,2026-12-07,fernp|memory
+2602.11698,https://arxiv.org/abs/2602.11698,SpiralFormer: Looped Transformers Can Learn Hierarchical Dependencies via Multi-Resolution Recursion,2026-02-12,fernp|loop
+2611.16265,https://arxiv.org/abs/2611.16265,Rectified Looped Transformer,2026-11-13,fernp|loop
+2610.01153,https://arxiv.org/abs/2610.01153,Looping Beyond Twice: A Scalable Recipe for Looped Mixture-of-Experts,2026-10-01,fernp
+2612.03418,https://arxiv.org/abs/2612.03418,LoopD: Diffusion Drafting for Looped Language Models,2026-12-02,fernp
+2609.37379,https://arxiv.org/abs/2609.37379,Looped Transformers as Optimizers,2026-09-29,fernp
+2604.12946,https://arxiv.org/abs/2604.12946,Parcae: Scaling Laws For Stable Looped Language Models,2026-04-14,fernp
+2410.01405,https://arxiv.org/abs/2410.01405,On Expressive Power of Looped Transformers: Theoretical Analysis and Enhancement via Timestep Encoding,2024-10-02,fernp
+2609.15160,https://arxiv.org/abs/2609.15160,T-LoopFormer: Token-Level Elastic-Depth Looped Transformers for Latent Reasoning with Dynamic Routing,2026-09-25,fernp|memory
+2609.17184,https://arxiv.org/abs/2609.17184,LoopSpec: Pipelined Self-Speculative Decoding for Looped Transformers,2026-09-15,fernp|loop
+2606.04678,https://arxiv.org/abs/2606.04678,Test-Time Compute Scaling for ASR with Depth-Conditioned Looped Transformers,2026-06-03,fernp
+2607.13491,https://arxiv.org/abs/2607.13491,DeepLoop: Depth Scaling for Looped Transformers,2026-07-15,fernp
+2605.23872,https://arxiv.org/abs/2605.23872,Training-Free Looped Transformers,2026-05-22,fernp
+2611.40037,https://arxiv.org/abs/2611.40037,Meet the Future Halfway: Foresight-Guided Speculative Decoding for Looped Transformers,2026-11-29,fernp
+2611.37814,https://arxiv.org/abs/2611.37814,Rectifying Latent Dynamics inside Looped Transformers,2026-11-27,fernp|loop
+2401.03129,https://arxiv.org/abs/2401.03129,Examining Forgetting in Continual Pre-training of Aligned Large Language Models,2024-01-06,forget
+2404.16789,https://arxiv.org/abs/2404.16789,Continual Learning of Large Language Models: A Comprehensive Survey,2024-04-25,forget
+2504.01241,https://arxiv.org/abs/2504.01241,Catastrophic Forgetting in LLMs: A Comparative Analysis Across Language Tasks,2025-04-01,forget
+2504.07097,https://arxiv.org/abs/2504.07097,Sculpting Subspaces: Constrained Full Fine-Tuning in LLMs for Continual Learning,2025-04-09,forget
+2211.08161,https://arxiv.org/abs/2211.08161,An Investigation of the Combination of Rehearsal and Knowledge Distillation in Continual Learning for Spoken Language Understanding,2022-11-15,forget
+2308.08747,https://arxiv.org/abs/2308.08747,An Empirical Study of Catastrophic Forgetting in Large Language Models During Continual Fine-tuning,2025-01-05,forget
+2305.00316,https://arxiv.org/abs/2305.00316,The Ideal Continual Learner: An Agent That Never Forgets,2023-04-29,forget
+2510.18874,https://arxiv.org/abs/2510.18874,Retaining by Doing: The Role of On-Policy Data in Mitigating Forgetting,2026-06-26,forget
+2203.17269,https://arxiv.org/abs/2203.17269,A Closer Look at Rehearsal-Free Continual Learning,2022-03-31,forget
+2505.17496,https://arxiv.org/abs/2505.17496,Analyzing Mitigation Strategies for Catastrophic Forgetting in End-to-End Training of Spoken Language Models,2025-05-23,forget
+2506.16574,https://arxiv.org/abs/2506.16574,Weight Factorization and Centralization for Continual Learning in Speech Recognition,2025-06-19,forget
+2605.26097,https://arxiv.org/abs/2605.26097,"Forgetting in Language Models: Capacity, Optimization, and Self-Generated Replay",2026-05-25,forget
+2207.04543,https://arxiv.org/abs/2207.04543,Challenging Common Assumptions about Catastrophic Forgetting,2022-07-10,forget
+2610.12602,https://arxiv.org/abs/2610.12602,Self-Preservation in Language Models,2026-10-08,forget
+2508.04676,https://arxiv.org/abs/2508.04676,GeRe: Towards Efficient Anti-Forgetting in Continual Learning of LLM via General Samples Replay,2025-08-06,forget
+2508.08275,https://arxiv.org/abs/2508.08275,MLLM-CBench:A Comprehensive Benchmark for Continual Instruction Tuning of Multimodal LLMs with Chain-of-Thought Reasoning Analysis,2025-07-31,forget
+2610.22293,https://arxiv.org/abs/2610.22293,Towards Continual Learning: Mitigating Forgetting With Subspace Tuning,2026-10-15,forget
+2601.18699,https://arxiv.org/abs/2601.18699,Mechanistic Analysis of Catastrophic Forgetting in Large Language Models During Continual Fine-tuning,2026-01-26,forget
+2512.19171,https://arxiv.org/abs/2512.19171,JEPA-Reasoner: Decoupling Latent Reasoning from Token Generation,2025-12-22,jepa
+2611.40377,https://arxiv.org/abs/2611.40377,StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models,2026-12-07,jepa
+2607.23531,https://arxiv.org/abs/2607.23531,The JEPA Paradox in Language: The Geometry of Linguistic Alternatives,2026-07-26,jepa|jepa2
+2511.21581,https://arxiv.org/abs/2511.21581,Learning When to Stop: Adaptive Latent Reasoning via Reinforcement Learning,2025-11-26,jepa
+2605.03245,https://arxiv.org/abs/2605.03245,Text-Conditional JEPA for Learning Semantically Rich Visual Representations,2026-05-05,jepa
+2604.04902,https://arxiv.org/abs/2604.04902,Are Latent Reasoning Models Easily Interpretable?,2026-04-06,jepa
+2506.14373,https://arxiv.org/abs/2506.14373,Discrete JEPA: Learning Discrete Token Representations without Reconstruction,2025-06-22,jepa
+2505.16782,https://arxiv.org/abs/2505.16782,Reasoning Beyond Language: A Comprehensive Survey on Latent Chain-of-Thought Reasoning,2025-05-22,jepa
+2510.15522,https://arxiv.org/abs/2510.15522,Latent Reasoning in LLMs as a Vocabulary-Space Superposition,2025-10-17,jepa
+2610.25296,https://arxiv.org/abs/2610.25296,World Model Interpretability: From Decoding Representations to Understanding Latent Worlds,2026-10-18,jepa
+2505.18454,https://arxiv.org/abs/2505.18454,Hybrid Latent Reasoning via Reinforcement Learning,2025-05-24,jepa
+2510.02312,https://arxiv.org/abs/2510.02312,KaVa: Latent Reasoning via Compressed KV-Cache Distillation,2025-10-02,jepa
+2502.03275,https://arxiv.org/abs/2502.03275,Token Assorted: Mixing Latent and Text Tokens for Improved Language Model Reasoning,2025-02-05,jepa
+2610.36877,https://arxiv.org/abs/2610.36877,GUI-JEPA: Candidate-Conditioned JEPA Latents as a Fast Action Policy for Mobile GUI Agents,2026-10-27,jepa
+2601.21598,https://arxiv.org/abs/2601.21598,Beyond Imitation: Reinforcement Learning for Active Latent Planning,2026-01-29,jepa
+2512.21711,https://arxiv.org/abs/2512.21711,Do Latent Tokens Think? A Causal and Adversarial Analysis of Chain-of-Continuous-Thought,2025-12-25,jepa
+2511.17354,https://arxiv.org/abs/2511.17354,DSeq-JEPA: Discriminative Sequential Joint-Embedding Predictive Architecture,2025-11-21,jepa
+2405.17767,https://arxiv.org/abs/2405.17767,Linguistic Collapse: Neural Collapse in (Large) Language Models,2024-05-28,jepa2
+1611.01462,https://arxiv.org/abs/1611.01462,Tying Word Vectors and Word Classifiers: A Loss Framework for Language Modeling,2016-11-04,jepa2
+2601.03385,https://arxiv.org/abs/2601.03385,SIGMA: Scalable Spectral Insights for LLM Model Collapse,2026-03-23,jepa2
+2410.02223,https://arxiv.org/abs/2410.02223,EmbedLLM: Learning Compact Representations of Large Language Models,2024-10-03,jepa2
+2605.15394,https://arxiv.org/abs/2605.15394,Representation Without Reward: A JEPA Audit for LLM Fine-Tuning,2026-05-14,jepa2
+2510.05949,https://arxiv.org/abs/2510.05949,Gaussian Embeddings: How JEPAs Secretly Learn Your Data Density,2025-10-07,jepa2
+2511.01588,https://arxiv.org/abs/2511.01588,"Explore More, Learn Better: Parallel MLLM Embeddings under Mutual Information Minimization",2025-11-03,jepa2
+2209.15007,https://arxiv.org/abs/2209.15007,Understanding Collapse in Non-Contrastive Siamese Representation Learning,2022-11-02,jepa2
+2602.09040,https://arxiv.org/abs/2602.09040,Soft Clustering Anchors for Self-Supervised Speech Representation Learning in Joint Embedding Prediction Architectures,2026-01-30,jepa2
+2402.14522,https://arxiv.org/abs/2402.14522,Towards Unified Task Embeddings Across Multiple Models: Bridging the Gap for Prompt-Based Large Language Models and Beyond,2024-02-22,jepa2
+2607.01455,https://arxiv.org/abs/2607.01455,Token Geometry,2026-07-15,jepa2
+2606.07524,https://arxiv.org/abs/2606.07524,ABLE: Representing and Mapping LLMs via Attribution-Based Large-model Embedding,2026-08-29,jepa2
+2110.09348,https://arxiv.org/abs/2110.09348,Understanding Dimensional Collapse in Contrastive Self-supervised Learning,2022-04-23,jepa2
+2602.00217,https://arxiv.org/abs/2602.00217,Dispersion Loss Counteracts Embedding Condensation and Improves Generalization in Small Language Models,2026-01-30,jepa2
+2305.02309,https://arxiv.org/abs/2305.02309,CodeGen2: Lessons for Training LLMs on Programming and Natural Languages,2023-05-03,jepa2
+2411.05036,https://arxiv.org/abs/2411.05036,"From Word Vectors to Multimodal Embeddings: Techniques, Applications, and Future Directions For Large Language Models",2024-11-06,jepa2
+2410.10814,https://arxiv.org/abs/2410.10814,Your Mixture-of-Experts LLM Is Secretly an Embedding Model For Free,2024-10-14,jepa2
+2403.14064,https://arxiv.org/abs/2403.14064,"Lean4Lean: Verifying a Typechecker for Lean, in Lean",2025-09-14,kernel
+2505.14929,https://arxiv.org/abs/2505.14929,Lean-auto: An Interface between Lean 4 and Automated Theorem Provers,2025-05-20,kernel
+2612.08225,https://arxiv.org/abs/2612.08225,The Riemann Proof Atlas: organising a distributed human audit of a Lean 4 development that targets Mathlib's Riemann hypothesis,2026-12-04,kernel
+2605.16407,https://arxiv.org/abs/2605.16407,Proof-Carrying Certificates for LLM Pipelines: A Trust-Boundary Architecture,2026-05-13,kernel
+2605.30106,https://arxiv.org/abs/2605.30106,A Rust-to-Lean Verification Pipeline with AI Provers: An Experience Report,2026-05-28,kernel
+2505.13938,https://arxiv.org/abs/2505.13938,CLEVER: A Curated Benchmark for Formally Verified Code Generation,2025-05-20,kernel
+2606.01356,https://arxiv.org/abs/2606.01356,A Formally Verified Library of Mathematical Finance in Lean 4,2026-05-31,kernel
+2611.37742,https://arxiv.org/abs/2611.37742,ProofVMM: A Maturity Model for Auditing Lean Proofs,2026-11-27,kernel
+2506.10998,https://arxiv.org/abs/2506.10998,Towards Automated Formal Verification of Backend Systems with LLMs,2025-04-13,kernel
+2506.04592,https://arxiv.org/abs/2506.04592,Safe: Enhancing Mathematical Reasoning in Large Language Models via Retrospective Step-aware Formal Verification,2025-06-05,kernel
+2610.17697,https://arxiv.org/abs/2610.17697,LeanPRM: Lean-Grounded Process Supervision for Natural Language Proof Verification,2026-10-13,kernel
+2507.08649,https://arxiv.org/abs/2507.08649,Leanabell-Prover-V2: Verifier-integrated Reasoning for Formal Theorem Proving via Reinforcement Learning,2025-07-11,kernel|rsi|rsi2
+2607.22511,https://arxiv.org/abs/2607.22511,"CausalSmith: A Formally Grounded, Self-Improving Agentic Framework for Automated Research in Causal Inference",2026-09-15,kernel
+2606.20068,https://arxiv.org/abs/2606.20068,Process-Verified Reinforcement Learning for Theorem Proving via Lean,2026-06-18,kernel
+2410.16429,https://arxiv.org/abs/2410.16429,"Pantograph: A Machine-to-Machine Interaction Interface for Advanced Theorem Proving, High Level Reasoning, and Data Extraction in Lean 4",2024-10-21,lean|retrieval
+2605.11905,https://arxiv.org/abs/2605.11905,Rethinking Supervision Granularity: Segment-Level Learning for LLM-Based Theorem Proving,2026-05-12,lean
+2605.17283,https://arxiv.org/abs/2605.17283,OProver: A Unified Framework for Agentic Formal Theorem Proving,2026-05-17,lean|rsi|rsi2
+2410.13224,https://arxiv.org/abs/2410.13224,Proof Flow: Preliminary Study on Generative Flow Network Language Model Tuning for Formal Reasoning,2024-10-17,lean
+2602.11451,https://arxiv.org/abs/2602.11451,LoopFormer: Elastic-Depth Looped Transformers for Latent Reasoning via Shortcut Modulation,2026-02-11,loop
+2502.17416,https://arxiv.org/abs/2502.17416,Reasoning with Latent Thoughts: On the Power of Looped Transformers,2025-02-24,loop
+2601.10242,https://arxiv.org/abs/2601.10242,Loop as a Bridge: Can Looped Transformers Truly Link Representation Space and Natural Language Outputs?,2026-01-15,loop
+2607.10110,https://arxiv.org/abs/2607.10110,Looped State-Space Language Models with Adaptive Exit-State Selection,2026-07-11,loop|stop
+2608.03624,https://arxiv.org/abs/2608.03624,LoopMTP: A looped transformer guided by latent multi-token prediction,2026-08-04,loop
+2604.07822,https://arxiv.org/abs/2604.07822,"Loop, Think, & Generalize: Implicit Reasoning in Recurrent-Depth Transformers",2026-04-09,loop
+2309.08646,https://arxiv.org/abs/2309.08646,Cure the headache of Transformers via Collinear Constrained Attention,2023-09-15,loop
+2609.27373,https://arxiv.org/abs/2609.27373,Attention Routing Stabilizes Early: Working-Set Inference for Recurrent Language Models,2026-09-27,loop
+2609.36636,https://arxiv.org/abs/2609.36636,What Makes Recurrence Effective in Looped Language Models?,2026-09-29,loop
+2609.38426,https://arxiv.org/abs/2609.38426,LoopVL: Recurrent Visual Intelligence,2026-09-29,loop
+2607.08186,https://arxiv.org/abs/2607.08186,Hidden Decoding at Scale: Latent Computation Scaling for Large Language Models,2026-07-09,loop
+2611.13378,https://arxiv.org/abs/2611.13378,Looping Deeper Without Growing the KV Cache: Recurrent Depth for Causal Encoder-Decoders,2026-11-09,memory
+2605.07721,https://arxiv.org/abs/2605.07721,Memory-Efficient Looped Transformer: Decoupling Compute from Memory in Looped Language Models,2026-05-08,memory
+2604.22782,https://arxiv.org/abs/2604.22782,Stochastic KV Routing: Enabling Adaptive Depth-Wise Cache Sharing,2026-04-03,memory
+2611.24301,https://arxiv.org/abs/2611.24301,LoopCache: Accelerating Long-Context Self-Speculative Decoding for Looped Transformers,2026-11-18,memory
+2610.10381,https://arxiv.org/abs/2610.10381,ResidualQuant: KV Cache Quantization for Looped Transformers with 2-Bit Residuals,2026-10-07,memory
+2611.39694,https://arxiv.org/abs/2611.39694,Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents,2026-11-29,memory
+2510.24824,https://arxiv.org/abs/2510.24824,Parallel Loop Transformer for Efficient Test-Time Computation Scaling,2025-10-28,memory
+2609.29812,https://arxiv.org/abs/2609.29812,FlashLoop: Fast and Memory-Efficient Looped Transformers via Lazy Updates,2026-09-24,memory
+2610.02383,https://arxiv.org/abs/2610.02383,The Surprising Effectiveness of Shared Memory in Looped Transformers,2026-10-01,memory
+2610.33360,https://arxiv.org/abs/2610.33360,LSTM-Style Looped Transformers with Shared KV Caches,2026-10-23,memory
+2611.05304,https://arxiv.org/abs/2611.05304,LoopVQ: Sub 1-bit KV Cache Quantization for Looped Transformers,2026-11-03,memory
+2607.15456,https://arxiv.org/abs/2607.15456,Looped Latent Attention: Cross-Loop KV Compression for Looped Transformers,2026-07-24,memory
+2612.15467,https://arxiv.org/abs/2612.15467,MixLoop: Mixed-Depth Serving of Looped Language Models via Model-System Co-Design,2026-12-09,memory|stop
+2601.11471,https://arxiv.org/abs/2601.11471,Low-Rank Key Value Attention,2026-04-07,memory
+2501.13959,https://arxiv.org/abs/2501.13959,Assisting Mathematical Formalization with A Learning-based Premise Retriever,2025-01-21,retrieval
+2502.03438,https://arxiv.org/abs/2502.03438,BFS-Prover: Scalable Best-First Tree Search for LLM-based Automatic Theorem Proving,2025-02-05,retrieval
+2205.11491,https://arxiv.org/abs/2205.11491,HyperTree Proof Search for Neural Theorem Proving,2022-05-23,retrieval
+2602.02990,https://arxiv.org/abs/2602.02990,Learning to Repair Lean Proofs from Compiler Feedback,2026-02-03,rsi
+2505.20613,https://arxiv.org/abs/2505.20613,REAL-Prover: Retrieval Augmented Lean Prover for Mathematical Reasoning,2025-05-27,rsi
+2610.21881,https://arxiv.org/abs/2610.21881,Learning Lean Feedback for Efficient Proof-Candidate Evaluation on GPUs,2026-10-15,rsi
+2502.13137,https://arxiv.org/abs/2502.13137,Theorem Prover as a Judge for Synthetic Data Generation,2025-02-18,rsi
+2504.06122,https://arxiv.org/abs/2504.06122,Leanabell-Prover: Posttraining Scaling in Formal Reasoning,2025-04-08,rsi|rsi2
+2402.06457,https://arxiv.org/abs/2402.06457,V-STaR: Training Verifiers for Self-Taught Reasoners,2024-02-09,rsi
+2610.11605,https://arxiv.org/abs/2610.11605,NanoProof: Open and Efficient Automated Theorem Proving in Lean 4,2026-10-08,rsi
+2512.18160,https://arxiv.org/abs/2512.18160,"Propose, Solve, Verify: Self-Play Through Formal Verification",2025-12-20,rsi2
+2603.21065,https://arxiv.org/abs/2603.21065,LongCat-Flash-Prover: Advancing Native Formal Reasoning via Agentic Tool-Integrated Reinforcement Learning,2026-03-22,rsi2
+2607.20519,https://arxiv.org/abs/2607.20519,Adaptive Depth in Looped Transformers: Diagnosing Learned Halting Gates and Trajectory Readouts,2026-07-08,stop
+2604.18396,https://arxiv.org/abs/2604.18396,River-LLM: Large Language Model Seamless Exit Based on KV Share,2026-04-20,stop
+2204.03276,https://arxiv.org/abs/2204.03276,PALBERT: Teaching ALBERT to Ponder,2022-04-07,stop
+2310.05424,https://arxiv.org/abs/2310.05424,Fast and Robust Early-Exiting Framework for Autoregressive Language Models with Synchronized Parallel Decoding,2023-10-09,stop
+2512.14036,https://arxiv.org/abs/2512.14036,DTRec: Learning Dynamic Reasoning Trajectories for Sequential Recommendation,2025-12-16,stop
+2605.17672,https://arxiv.org/abs/2605.17672,Stop When Reasoning Converges: Semantic-Preserving Early Exit for Reasoning Models,2026-05-17,stop
+2603.23701,https://arxiv.org/abs/2603.23701,The Diminishing Returns of Early-Exit Decoding in Modern LLMs,2026-03-24,stop
+2609.03379,https://arxiv.org/abs/2609.03379,RecurTrace: Adaptive Latent Reasoning with Loop-Time Memory,2026-09-10,stop
+2211.11152,https://arxiv.org/abs/2211.11152,You Need Multiple Exiting: Dynamic Early Exiting for Accelerating Unified Vision Language Model,2022-11-21,stop
+2601.21582,https://arxiv.org/abs/2601.21582,Depth-Recurrent Attention Mixtures: Giving Latent Reasoning the Attention it Deserves,2026-01-29,stop
+2510.13876,https://arxiv.org/abs/2510.13876,What Layers When: Learning to Skip Compute in LLMs with Residual Gates,2025-10-13,stop
+2410.12513,https://arxiv.org/abs/2410.12513,FiRST: Finetuning Router-Selective Transformers for Input-Adaptive Latency Reduction,2024-10-16,stop
+2512.11847,https://arxiv.org/abs/2512.11847,"Tiny Recursive Models on ARC-AGI-1: Inductive Biases, Identity Conditioning, and Test-Time Compute",2026-01-08,stop
+2610.15106,https://arxiv.org/abs/2610.15106,RELAGRAM: Recursive Latent Graph Model for the Capacitated Vehicle Routing Problem,2026-10-10,stop
+2403.05523,https://arxiv.org/abs/2403.05523,Beyond Finite Data: Towards Data-free Out-of-distribution Generalization via Extrapolation,2024-03-08,transfer
+2609.31996,https://arxiv.org/abs/2609.31996,Can Circuit Alignment Predict OOD Generalization?,2026-09-25,transfer
+2506.18880,https://arxiv.org/abs/2506.18880,"OMEGA: Can LLMs Reason Outside the Box in Math? Evaluating Exploratory, Compositional, and Transformative Generalization",2025-06-23,transfer
+2609.09264,https://arxiv.org/abs/2609.09264,StochBench: A Domain-Specific Benchmark for Stochastic Processes in Lean,2026-09-08,transfer
+2606.09276,https://arxiv.org/abs/2606.09276,ERBench: A Benchmark and Testsuite for Equation Discovery Algorithms,2026-06-08,transfer
+2606.13782,https://arxiv.org/abs/2606.13782,MA-ProofBench: A Two-Tiered Evaluation of LLMs for Theorem Proving in Mathematical Analysis,2026-06-11,transfer
+2204.08040,https://arxiv.org/abs/2204.08040,NICO++: Towards Better Benchmarking for Domain Generalization,2022-04-17,transfer
+2604.23712,https://arxiv.org/abs/2604.23712,OptProver: Bridging Olympiad and Optimization through Continual Training in Formal Theorem Proving,2026-04-28,transfer
+2307.11108,https://arxiv.org/abs/2307.11108,Flatness-Aware Minimization for Domain Generalization,2023-07-20,transfer
+2409.19774,https://arxiv.org/abs/2409.19774,Crafting Distribution Shifts for Validation and Training in Single Source Domain Generalization,2024-09-29,transfer
+2104.09937,https://arxiv.org/abs/2104.09937,Gradient Matching for Domain Generalization,2021-04-20,transfer
+2511.02872,https://arxiv.org/abs/2511.02872,FATE: A Formal Benchmark Series for Frontier Algebra of Multiple Difficulty Levels,2026-03-08,transfer
+2305.01134,https://arxiv.org/abs/2305.01134,PGrad: Learning Principal Gradients For Domain Generalization,2023-05-02,transfer
+2010.15285,https://arxiv.org/abs/2010.15285,Intrinsic Sliced Wasserstein Distances for Comparing Collections of Probability Distributions on Manifolds and Graphs,2020-10-28,transfer
+2503.19202,https://arxiv.org/abs/2503.19202,Benchmarking Object Detectors under Real-World Distribution Shifts in Satellite Imagery,2025-03-24,transfer
+2106.03721,https://arxiv.org/abs/2106.03721,OoD-Bench: Quantifying and Understanding Two Dimensions of Out-of-Distribution Generalization,2021-06-07,transfer
+2403.06392,https://arxiv.org/abs/2403.06392,Towards Robust Out-of-Distribution Generalization Bounds via Sharpness,2024-03-11,transfer
+2508.02208,https://arxiv.org/abs/2508.02208,Proof2Hybrid: Automatic Mathematical Benchmark Synthesis for Proof-Centric Problems,2025-08-04,transfer

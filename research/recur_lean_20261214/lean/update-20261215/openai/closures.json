@@ -1,0 +1,74 @@
+{
+ "Main": {
+  "target": "OAI.NumberTheory.Beal.Main",
+  "modules": 923,
+  "beal": 653,
+  "before": 266,
+  "includes_prior_ABC": 7,
+  "other_mathlib": 372,
+  "max_shortest_depth": 16,
+  "marker_modules": {},
+  "bytes": 8659170,
+  "source_lines": 176129
+ },
+ "Beal": {
+  "target": "OAI.NumberTheory.Beal.GCD",
+  "modules": 924,
+  "beal": 654,
+  "before": 266,
+  "includes_prior_ABC": 7,
+  "other_mathlib": 373,
+  "max_shortest_depth": 17,
+  "marker_modules": {},
+  "bytes": 8661066,
+  "source_lines": 176178
+ },
+ "Fermat": {
+  "target": "OAI.NumberTheory.Beal.FermatLastTheorem",
+  "modules": 925,
+  "beal": 655,
+  "before": 266,
+  "includes_prior_ABC": 7,
+  "other_mathlib": 374,
+  "max_shortest_depth": 18,
+  "marker_modules": {},
+  "bytes": 8662599,
+  "source_lines": 176218
+ },
+ "ABC": {
+  "target": "OAI.NumberTheory.ABC.Main",
+  "modules": 507,
+  "beal": 0,
+  "before": 507,
+  "includes_prior_ABC": 239,
+  "other_mathlib": 278,
+  "max_shortest_depth": 13,
+  "marker_modules": {},
+  "bytes": 4127582,
+  "source_lines": 104499
+ },
+ "ERH": {
+  "target": "OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures",
+  "modules": 1081,
+  "beal": 0,
+  "before": 1081,
+  "includes_prior_ABC": 0,
+  "other_mathlib": 437,
+  "max_shortest_depth": 25,
+  "marker_modules": {},
+  "bytes": 8190240,
+  "source_lines": 199784
+ },
+ "EffectiveABC": {
+  "target": "OAI.NumberTheory.ABC.Effective.Main",
+  "modules": 569,
+  "beal": 0,
+  "before": 569,
+  "includes_prior_ABC": 289,
+  "other_mathlib": 296,
+  "max_shortest_depth": 14,
+  "marker_modules": {},
+  "bytes": 4640061,
+  "source_lines": 117320
+ }
+}

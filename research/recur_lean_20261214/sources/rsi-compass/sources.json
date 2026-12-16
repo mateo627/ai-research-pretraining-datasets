@@ -1,0 +1,145 @@
+{
+  "checked": "2026-12-15",
+  "research": "Recalculation of aggregates, no independent trial reproduction",
+  "gh": [
+    {
+      "repo": "hypervolve-ai/rsi-compass",
+      "commit": "00e8ae5f1a7087c909fd7343215ca272b1e0c40f",
+      "created": "2026-12-15T13:41:33Z",
+      "files": [
+        {
+          "path": "README.md",
+          "sha1": "28b626b15be6fefc74d6f227b8af1302ce5f3d87",
+          "url": "https://github.com/hypervolve-ai/rsi-compass/blob/00e8ae5f1a7087c909fd7343215ca272b1e0c40f/README.md"
+        },
+        {
+          "path": "LICENSE",
+          "sha1": "8539d4c47ee6f9519067d61ccdd091d2f5d58983",
+          "url": "https://github.com/hypervolve-ai/rsi-compass/blob/00e8ae5f1a7087c909fd7343215ca272b1e0c40f/LICENSE"
+        },
+        {
+          "path": "leaderboard/README.md",
+          "sha1": "c75f6f2012c598de2b888e3a52b04e50b005b4bc",
+          "url": "https://github.com/hypervolve-ai/rsi-compass/blob/00e8ae5f1a7087c909fd7343215ca272b1e0c40f/leaderboard/README.md"
+        },
+        {
+          "path": "docs/design/leaderboard.md",
+          "sha1": "31aed4f09f82281773e6e0b6aedf99a10ec0f9fd",
+          "url": "https://github.com/hypervolve-ai/rsi-compass/blob/00e8ae5f1a7087c909fd7343215ca272b1e0c40f/docs/design/leaderboard.md"
+        },
+        {
+          "path": "leaderboard/site/data.js",
+          "sha1": "b821c9d9ef3294d553b39094cd27f397ec02fd05",
+          "url": "https://github.com/hypervolve-ai/rsi-compass/blob/00e8ae5f1a7087c909fd7343215ca272b1e0c40f/leaderboard/site/data.js"
+        },
+        {
+          "path": "leaderboard/site/data.json",
+          "sha1": "43bbbcac8dc0f243fd7254e2fc3f4e670117d741",
+          "url": "https://github.com/hypervolve-ai/rsi-compass/blob/00e8ae5f1a7087c909fd7343215ca272b1e0c40f/leaderboard/site/data.json"
+        },
+        {
+          "path": "docs/design/skills-evolve.md",
+          "sha1": "5e2ebfc515fccc0f88552c9b3667d6a0a413a325",
+          "url": "https://github.com/hypervolve-ai/rsi-compass/blob/00e8ae5f1a7087c909fd7343215ca272b1e0c40f/docs/design/skills-evolve.md"
+        },
+        {
+          "path": "leaderboard/entries/evolution/claude-code__glm-5.3-flash__skills-evolve.json",
+          "sha1": "61aef92539cda45bc4a1c7e19a2143f44a65332b",
+          "url": "https://github.com/hypervolve-ai/rsi-compass/blob/00e8ae5f1a7087c909fd7343215ca272b1e0c40f/leaderboard/entries/evolution/claude-code__glm-5.3-flash__skills-evolve.json"
+        },
+        {
+          "path": "leaderboard/entries/evolution/claude-code__glm-5.3-flash__hyperagents.json",
+          "sha1": "9ad6cfc6ea0b3d026c8760b64af67dcc6134212d",
+          "url": "https://github.com/hypervolve-ai/rsi-compass/blob/00e8ae5f1a7087c909fd7343215ca272b1e0c40f/leaderboard/entries/evolution/claude-code__glm-5.3-flash__hyperagents.json"
+        },
+        {
+          "path": "leaderboard/entries/evolution/claude-code__glm-5.3-flash__hill-climb.json",
+          "sha1": "f7d763aaad149f29207c1498110896b0c6d18cce",
+          "url": "https://github.com/hypervolve-ai/rsi-compass/blob/00e8ae5f1a7087c909fd7343215ca272b1e0c40f/leaderboard/entries/evolution/claude-code__glm-5.3-flash__hill-climb.json"
+        }
+      ]
+    },
+    {
+      "repo": "facebookresearch/HyperAgents",
+      "commit": "59a68f672dfb92c74aeb7e61535d776fb36e172d",
+      "created": "2026-04-14T19:07:47Z",
+      "files": [
+        {
+          "path": "README.md",
+          "sha1": "4c1cdae02ac15eff11c948356cf7e8b5d8c657ee",
+          "url": "https://github.com/facebookresearch/HyperAgents/blob/59a68f672dfb92c74aeb7e61535d776fb36e172d/README.md"
+        },
+        {
+          "path": "LICENSE.md",
+          "sha1": "66539cfe5acae95af3f1c5fd079f235a038aa9e6",
+          "url": "https://github.com/facebookresearch/HyperAgents/blob/59a68f672dfb92c74aeb7e61535d776fb36e172d/LICENSE.md"
+        },
+        {
+          "path": "generate_loop.py",
+          "sha1": "d8fdcd7a95012ec882b44f367741ec370ce493b8",
+          "url": "https://github.com/facebookresearch/HyperAgents/blob/59a68f672dfb92c74aeb7e61535d776fb36e172d/generate_loop.py"
+        },
+        {
+          "path": "meta_agent.py",
+          "sha1": "3cd4572c8c495d21b28d9b87e95d1ca04aae584e",
+          "url": "https://github.com/facebookresearch/HyperAgents/blob/59a68f672dfb92c74aeb7e61535d776fb36e172d/meta_agent.py"
+        },
+        {
+          "path": "task_agent.py",
+          "sha1": "37982565a7d0f8a3d2b3de2bb09e439b4f89bb66",
+          "url": "https://github.com/facebookresearch/HyperAgents/blob/59a68f672dfb92c74aeb7e61535d776fb36e172d/task_agent.py"
+        },
+        {
+          "path": "run_meta_agent.py",
+          "sha1": "d250647fc1fbc307589ea18c98d8f44636b46696",
+          "url": "https://github.com/facebookresearch/HyperAgents/blob/59a68f672dfb92c74aeb7e61535d776fb36e172d/run_meta_agent.py"
+        }
+      ]
+    }
+  ],
+  "HF": {
+    "kind": "dataset",
+    "id": "hypervolve-ai/rsi-compass-assets",
+    "uri": "hf://datasets/hypervolve-ai/rsi-compass-assets",
+    "url": "https://huggingface.co/datasets/hypervolve-ai/rsi-compass-assets",
+    "sha": "a59b43686e279bf094fb84580cb4c4d35b24f647",
+    "gated": "auto",
+    "lastModified": "2026-12-15T08:42:13.000Z",
+    "license": "other",
+    "usedStorage": 38070710207
+  },
+  "compared": [
+    {
+      "p": "leaderboard/entries/evolution/claude-code__glm-5.3-flash__skills-evolve.json",
+      "sha": "61aef92539cda45bc4a1c7e19a2143f44a65332b",
+      "n": 31,
+      "d": []
+    },
+    {
+      "p": "leaderboard/entries/evolution/claude-code__glm-5.3-flash__hyperagents.json",
+      "sha": "9ad6cfc6ea0b3d026c8760b64af67dcc6134212d",
+      "n": 62,
+      "d": []
+    },
+    {
+      "p": "leaderboard/entries/evolution/claude-code__glm-5.3-flash__hill-climb.json",
+      "sha": "f7d763aaad149f29207c1498110896b0c6d18cce",
+      "n": 62,
+      "d": []
+    }
+  ],
+  "pdf": [
+    {
+      "arxiv": "2612.18769v1",
+      "sha256": "d69ff752ea1bb8613477ffbdcbd8068714ca5c64d285adde233313a730ddcbbd"
+    },
+    {
+      "arxiv": "2603.19461v2",
+      "sha256": "ad3e7ec49f316e0feb00e9994785b618308e47ea5c3ed53b90cd4642d3af2619"
+    }
+  ],
+  "datajs": {
+    "url": "https://hypervolve-ai.github.io/rsi-compass/data.js?v=37",
+    "sha256": "bd42369499b37d210676914ee1011cf66e9d59b598aaeb4b9ac984913aee20ea"
+  }
+}

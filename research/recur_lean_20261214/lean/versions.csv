@@ -1,0 +1,10 @@
+collection,version,dataset_or_selection_count,unit,items
+Datasets,Tag 0.1,1,Records,281
+Datasets,Lean 2,1,Records,250
+Datasets,Lean 3,1,Records,47598
+Datasets,Lean 4,192,Records,2835249
+Datasets,Early or unconfirmed,2,Records,88668
+Training,Lean 4,4,Training examples,5793218
+Sources,Lean 3,2,Lean files,28
+Sources,Lean 4,203,Lean files,43021
+Sources,Early or unconfirmed,8,Lean files,59

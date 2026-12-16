@@ -1,0 +1,34 @@
+[
+  {
+    "major": 3,
+    "repository": "phanerozoic/Lean3-Mathlib",
+    "revision": "437daf394fc1caa474f84bdc56ba5b807fa8c919",
+    "path": "data/train-00000-of-00001.parquet",
+    "bytes": 16358681,
+    "sha256": "542b265c9dcc33e9944aa43ee90346bdd2615d9c2252f03dde97b104c46c1f5b",
+    "source_commit": "65a1391a0106c9204fe45bc73a039f056558cb83",
+    "rows": 124644,
+    "names": 124589,
+    "unique_names": 124539,
+    "paths": 3186,
+    "matched_paths": 3186,
+    "rows_missing_path": 0,
+    "url": "https://huggingface.co/datasets/phanerozoic/Lean3-Mathlib/tree/437daf394fc1caa474f84bdc56ba5b807fa8c919"
+  },
+  {
+    "major": 4,
+    "repository": "phanerozoic/Lean4-Mathlib",
+    "revision": "f17915ed50d1bdeb2e12cf05e005f73a60e71bce",
+    "path": "data/train-00000-of-00001.parquet",
+    "bytes": 32514723,
+    "sha256": "6aada04a71a16c697032cbee83fd868acfe697a6273d934491db96df8587e50b",
+    "source_commit": "b9f14353520df73472ae3825fb53f86559a01319",
+    "rows": 232431,
+    "names": 232379,
+    "unique_names": 232337,
+    "paths": 7815,
+    "matched_paths": 7815,
+    "rows_missing_path": 0,
+    "url": "https://huggingface.co/datasets/phanerozoic/Lean4-Mathlib/tree/f17915ed50d1bdeb2e12cf05e005f73a60e71bce"
+  }
+]

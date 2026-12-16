@@ -1,0 +1,134 @@
+{
+  "bao": {
+    "context": 190,
+    "coverage_all": 190,
+    "coverage_lean": 11,
+    "lean_steps": 16,
+    "license": "cc-by-4.0",
+    "negative_controls": 3,
+    "publisher_ledger_checks": 28,
+    "repository": "callensxavier/autoevolve-bao-cosmology-reproductions",
+    "revision": "5984da7f494d7076136ee4bbb0f9f117ad72a1ac",
+    "sha256": {
+      "archive": "6832307a02b7de9fc238b3e21442e0781fba77e200af967b88c71a6d179b1217",
+      "episodes": "24ef9baa6c931a3c5728bf6bd36f5fb6264a28b37de00b62b10a7447fb3a336c"
+    },
+    "study_sizes": {
+      "bao_bbn_h0": 62,
+      "desi_dr2_bao": 77,
+      "eboss_vs_desi": 67
+    },
+    "toolchain": "leanprover/lean4:v4.34.0-rc2"
+  },
+  "docs": {
+    "review": 6375,
+    "source_lines": 116940,
+    "sources": 89,
+    "subdomains": 50,
+    "unambiguous_or_review": 89365
+  },
+  "ecolib": {
+    "benchmark_commit": "9de5080fdb67c803303b3a30d825a3a24ad01d35",
+    "benchmark_rows": 449,
+    "conjecture_modules": 48,
+    "linked_modules": 81,
+    "linked_names": 457,
+    "modules": 159,
+    "other": 615,
+    "overlap": {
+      "Name and signature": 419,
+      "Name only": 1,
+      "No direct match": 1,
+      "Signature only": 28
+    },
+    "release": "0.24.0",
+    "revision": "eb12a59aad283a813c39bc58658819ca623f1501",
+    "stated": 2009,
+    "stated_in_stored": 56
+  },
+  "litlib": {
+    "coordinates": 565,
+    "header_kinds": {
+      "class": 571
+    },
+    "labels": 571,
+    "missing_page": 3,
+    "next_headers": 571,
+    "works": 61
+  },
+  "metrics": {
+    "additional_audit_files": 43,
+    "kinds": {
+      "abbrev": 29,
+      "constructor": 37,
+      "def": 1581,
+      "projection": 207,
+      "structure": 37,
+      "theorem": 8689
+    },
+    "lean": "Lean 4.34.0",
+    "local_compilation": false,
+    "repo": "LeanEconomics/LeanEconometrics",
+    "reports": 43,
+    "revision": "add3c5525ccec9f0c140209510cce2e29a31853d",
+    "rows": 10580,
+    "source_hashes_checked": 826,
+    "toolchain_verified": true,
+    "totals": {
+      "MET22B": 5706,
+      "MET22F": 1801,
+      "MET22H": 3073
+    }
+  },
+  "minif2f": {
+    "also_matching_type": 346,
+    "common_name": 479,
+    "reviewed_by": "Exact identifier. NFC and collapsed whitespace for type text after comments and identifier removal. No semantic inference.",
+    "test": 244,
+    "test_only": {
+      "ap_train": 221,
+      "both_names": 211,
+      "either_name": 240,
+      "either_text": 236,
+      "pile_name_train": 230,
+      "pile_text_train": 180
+    },
+    "total": 488,
+    "valid": 244
+  },
+  "proof_pile": {
+    "absent_by_directory": {
+      "meta": 6,
+      "tactic": 159
+    },
+    "by_project": {
+      "lftcm": 71,
+      "liquid": 392,
+      "mathlib": 2460,
+      "mathzoo": 516,
+      "perfectoid": 66,
+      "sphere-eversion": 62
+    },
+    "by_split": {
+      "dev": 76,
+      "test": 109,
+      "train": 3382
+    },
+    "compressed_bytes": 10888750285,
+    "embedded": 118,
+    "input_records": 2128397,
+    "lean_records": 3567,
+    "normalized_cross_split_groups": 1,
+    "repo": "hoskinson-center/proof-pile",
+    "revision": "490b980249446f2f3bd2df3a8cf085d0f2de240a",
+    "statuses": {
+      "candidate": 118,
+      "earlier": 3448,
+      "older prefix": 1
+    },
+    "transforms": {
+      "identity": 3565,
+      "universal newlines": 2
+    }
+  }
+}

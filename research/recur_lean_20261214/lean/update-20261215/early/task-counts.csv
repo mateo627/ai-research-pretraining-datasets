@@ -1,0 +1,5 @@
+task,lineage,distinct,added,train,validation,test,review,reference,related_to_earlier
+name,1,1012,495,261,33,32,169,517,180
+name,2,11424,3479,1898,237,237,1107,7945,1249
+change,1,298,123,60,5,5,53,175,64
+change,2,2935,606,308,19,18,261,2329,154

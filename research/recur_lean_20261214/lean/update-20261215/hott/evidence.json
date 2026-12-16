@@ -1,0 +1,19 @@
+[
+  {
+    "repository": "fpvandoorn/leansnippets",
+    "head": "5ec1352319428e2fee2f6feadd7d162f7a08b444",
+    "readme": "attribution/1/README.md",
+    "version_evidence": [
+      "You need to have [Lean 2](https://github.com/leanprover/lean2) to run this code. If the files do not compile with your version of Lean, try the following:"
+    ]
+  },
+  {
+    "repository": "cmu-phil/Spectral",
+    "head": "3b078f5f1de251637decf04bd3fc8aa01930a6b3",
+    "readme": "attribution/4/README.md",
+    "version_evidence": [
+      "Formalization project of the CMU HoTT group to formalize the Serre spectral sequence in Lean 2.",
+      "+ You will need a working version of Lean 2. Installation instructions for Lean 2 can be found [here](https://github.com/leanprover/lean2)."
+    ]
+  }
+]

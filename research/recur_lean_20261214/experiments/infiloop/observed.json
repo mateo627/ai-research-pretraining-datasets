@@ -1,0 +1,1965 @@
+{
+ "comparisons": {
+  "decay": {
+   "18": {
+    "both": 18,
+    "change": -0.20833333,
+    "gained": 0,
+    "lost": 5,
+    "n": 24,
+    "neither": 1,
+    "paired_board_bootstrap95": [
+     -0.375,
+     -0.04166667
+    ]
+   },
+   "36": {
+    "both": 19,
+    "change": -0.16666667,
+    "gained": 0,
+    "lost": 4,
+    "n": 24,
+    "neither": 1,
+    "paired_board_bootstrap95": [
+     -0.33333333,
+     -0.04166667
+    ]
+   },
+   "72": {
+    "both": 20,
+    "change": -0.125,
+    "gained": 0,
+    "lost": 3,
+    "n": 24,
+    "neither": 1,
+    "paired_board_bootstrap95": [
+     -0.25,
+     0.0
+    ]
+   },
+   "reference": {
+    "accuracy_curve": [
+     0,
+     0,
+     4,
+     9,
+     10,
+     13,
+     16,
+     16,
+     16,
+     16,
+     19,
+     20,
+     21,
+     21,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23
+    ],
+    "any_blank_regression_per_board": {
+     "k": 1,
+     "mean": 0.04166667,
+     "n": 24,
+     "wilson95": [
+      0.00739346,
+      0.20241806
+     ]
+    },
+    "change36to72": {
+     "both": 23,
+     "change": 0.0,
+     "gained": 0,
+     "lost": 0,
+     "n": 24,
+     "neither": 1,
+     "paired_board_bootstrap95": [
+      0,
+      0
+     ]
+    },
+    "correct_blank_regressions": {
+     "ever_lost": 8,
+     "fraction": 0.00608365,
+     "initially_correct": 1315,
+     "wrong_at_end": 2
+    },
+    "ever_solved": {
+     "k": 23,
+     "mean": 0.95833333,
+     "n": 24,
+     "wilson95": [
+      0.79758194,
+      0.99260654
+     ]
+    },
+    "first_solved_median": 6,
+    "first_then_lost": [],
+    "fixed_endpoint_retention": {
+     "k": 23,
+     "mean": 1.0,
+     "n": 23,
+     "wilson95": [
+      0.85688338,
+      1
+     ]
+    },
+    "repeated_error_ranks": [],
+    "stayed_solved_36_after_first": {
+     "k": 23,
+     "mean": 1.0,
+     "n": 23,
+     "wilson95": [
+      0.85688338,
+      1
+     ]
+    },
+    "stayed_solved_all_steps": {
+     "k": 23,
+     "mean": 1.0,
+     "n": 23,
+     "wilson95": [
+      0.85688338,
+      1
+     ]
+    },
+    "steps": {
+     "1": {
+      "clue_errors": 484,
+      "correct_blanks": 149,
+      "exact": {
+       "k": 0,
+       "mean": 0.0,
+       "n": 24,
+       "wilson95": [
+        0.0,
+        0.1379762
+       ]
+      },
+      "layers": 26,
+      "legal": {
+       "k": 0,
+       "mean": 0.0,
+       "n": 24,
+       "wilson95": [
+        0.0,
+        0.1379762
+       ]
+      }
+     },
+     "18": {
+      "clue_errors": 0,
+      "correct_blanks": 1322,
+      "exact": {
+       "k": 23,
+       "mean": 0.95833333,
+       "n": 24,
+       "wilson95": [
+        0.79758194,
+        0.99260654
+       ]
+      },
+      "layers": 468,
+      "legal": {
+       "k": 23,
+       "mean": 0.95833333,
+       "n": 24,
+       "wilson95": [
+        0.79758194,
+        0.99260654
+       ]
+      }
+     },
+     "36": {
+      "clue_errors": 0,
+      "correct_blanks": 1315,
+      "exact": {
+       "k": 23,
+       "mean": 0.95833333,
+       "n": 24,
+       "wilson95": [
+        0.79758194,
+        0.99260654
+       ]
+      },
+      "layers": 936,
+      "legal": {
+       "k": 23,
+       "mean": 0.95833333,
+       "n": 24,
+       "wilson95": [
+        0.79758194,
+        0.99260654
+       ]
+      }
+     },
+     "72": {
+      "clue_errors": 0,
+      "correct_blanks": 1314,
+      "exact": {
+       "k": 23,
+       "mean": 0.95833333,
+       "n": 24,
+       "wilson95": [
+        0.79758194,
+        0.99260654
+       ]
+      },
+      "layers": 1872,
+      "legal": {
+       "k": 23,
+       "mean": 0.95833333,
+       "n": 24,
+       "wilson95": [
+        0.79758194,
+        0.99260654
+       ]
+      }
+     }
+    }
+   }
+  },
+  "fp32": {
+   "18": {
+    "both": 7,
+    "change": 0.0,
+    "gained": 0,
+    "lost": 0,
+    "n": 8,
+    "neither": 1,
+    "paired_board_bootstrap95": [
+     0,
+     0
+    ]
+   },
+   "36": {
+    "both": 7,
+    "change": 0.0,
+    "gained": 0,
+    "lost": 0,
+    "n": 8,
+    "neither": 1,
+    "paired_board_bootstrap95": [
+     0,
+     0
+    ]
+   },
+   "72": {
+    "both": 7,
+    "change": 0.0,
+    "gained": 0,
+    "lost": 0,
+    "n": 8,
+    "neither": 1,
+    "paired_board_bootstrap95": [
+     0,
+     0
+    ]
+   },
+   "reference": {
+    "accuracy_curve": [
+     0,
+     0,
+     2,
+     4,
+     4,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7
+    ],
+    "any_blank_regression_per_board": {
+     "k": 1,
+     "mean": 0.125,
+     "n": 8,
+     "wilson95": [
+      0.02241749,
+      0.47088818
+     ]
+    },
+    "change36to72": {
+     "both": 7,
+     "change": 0.0,
+     "gained": 0,
+     "lost": 0,
+     "n": 8,
+     "neither": 1,
+     "paired_board_bootstrap95": [
+      0,
+      0
+     ]
+    },
+    "correct_blank_regressions": {
+     "ever_lost": 8,
+     "fraction": 0.01932367,
+     "initially_correct": 414,
+     "wrong_at_end": 2
+    },
+    "ever_solved": {
+     "k": 7,
+     "mean": 0.875,
+     "n": 8,
+     "wilson95": [
+      0.52911182,
+      0.97758251
+     ]
+    },
+    "first_solved_median": 4,
+    "first_then_lost": [],
+    "fixed_endpoint_retention": {
+     "k": 7,
+     "mean": 1.0,
+     "n": 7,
+     "wilson95": [
+      0.64566956,
+      1
+     ]
+    },
+    "repeated_error_ranks": [],
+    "stayed_solved_36_after_first": {
+     "k": 7,
+     "mean": 1.0,
+     "n": 7,
+     "wilson95": [
+      0.64566956,
+      1
+     ]
+    },
+    "stayed_solved_all_steps": {
+     "k": 7,
+     "mean": 1.0,
+     "n": 7,
+     "wilson95": [
+      0.64566956,
+      1
+     ]
+    },
+    "steps": {
+     "1": {
+      "clue_errors": 166,
+      "correct_blanks": 51,
+      "exact": {
+       "k": 0,
+       "mean": 0.0,
+       "n": 8,
+       "wilson95": [
+        0,
+        0.32440756
+       ]
+      },
+      "layers": 26,
+      "legal": {
+       "k": 0,
+       "mean": 0.0,
+       "n": 8,
+       "wilson95": [
+        0,
+        0.32440756
+       ]
+      }
+     },
+     "18": {
+      "clue_errors": 0,
+      "correct_blanks": 421,
+      "exact": {
+       "k": 7,
+       "mean": 0.875,
+       "n": 8,
+       "wilson95": [
+        0.52911182,
+        0.97758251
+       ]
+      },
+      "layers": 468,
+      "legal": {
+       "k": 7,
+       "mean": 0.875,
+       "n": 8,
+       "wilson95": [
+        0.52911182,
+        0.97758251
+       ]
+      }
+     },
+     "36": {
+      "clue_errors": 0,
+      "correct_blanks": 414,
+      "exact": {
+       "k": 7,
+       "mean": 0.875,
+       "n": 8,
+       "wilson95": [
+        0.52911182,
+        0.97758251
+       ]
+      },
+      "layers": 936,
+      "legal": {
+       "k": 7,
+       "mean": 0.875,
+       "n": 8,
+       "wilson95": [
+        0.52911182,
+        0.97758251
+       ]
+      }
+     },
+     "72": {
+      "clue_errors": 0,
+      "correct_blanks": 413,
+      "exact": {
+       "k": 7,
+       "mean": 0.875,
+       "n": 8,
+       "wilson95": [
+        0.52911182,
+        0.97758251
+       ]
+      },
+      "layers": 1872,
+      "legal": {
+       "k": 7,
+       "mean": 0.875,
+       "n": 8,
+       "wilson95": [
+        0.52911182,
+        0.97758251
+       ]
+      }
+     }
+    }
+   }
+  },
+  "last": {
+   "18": {
+    "both": 0,
+    "change": -0.95833333,
+    "gained": 0,
+    "lost": 23,
+    "n": 24,
+    "neither": 1,
+    "paired_board_bootstrap95": [
+     -1.0,
+     -0.875
+    ]
+   },
+   "36": {
+    "both": 0,
+    "change": -0.95833333,
+    "gained": 0,
+    "lost": 23,
+    "n": 24,
+    "neither": 1,
+    "paired_board_bootstrap95": [
+     -1.0,
+     -0.875
+    ]
+   },
+   "72": {
+    "both": 0,
+    "change": -0.95833333,
+    "gained": 0,
+    "lost": 23,
+    "n": 24,
+    "neither": 1,
+    "paired_board_bootstrap95": [
+     -1.0,
+     -0.875
+    ]
+   },
+   "reference": {
+    "accuracy_curve": [
+     0,
+     0,
+     4,
+     9,
+     10,
+     13,
+     16,
+     16,
+     16,
+     16,
+     19,
+     20,
+     21,
+     21,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23,
+     23
+    ],
+    "any_blank_regression_per_board": {
+     "k": 1,
+     "mean": 0.04166667,
+     "n": 24,
+     "wilson95": [
+      0.00739346,
+      0.20241806
+     ]
+    },
+    "change36to72": {
+     "both": 23,
+     "change": 0.0,
+     "gained": 0,
+     "lost": 0,
+     "n": 24,
+     "neither": 1,
+     "paired_board_bootstrap95": [
+      0,
+      0
+     ]
+    },
+    "correct_blank_regressions": {
+     "ever_lost": 8,
+     "fraction": 0.00608365,
+     "initially_correct": 1315,
+     "wrong_at_end": 2
+    },
+    "ever_solved": {
+     "k": 23,
+     "mean": 0.95833333,
+     "n": 24,
+     "wilson95": [
+      0.79758194,
+      0.99260654
+     ]
+    },
+    "first_solved_median": 6,
+    "first_then_lost": [],
+    "fixed_endpoint_retention": {
+     "k": 23,
+     "mean": 1.0,
+     "n": 23,
+     "wilson95": [
+      0.85688338,
+      1
+     ]
+    },
+    "repeated_error_ranks": [],
+    "stayed_solved_36_after_first": {
+     "k": 23,
+     "mean": 1.0,
+     "n": 23,
+     "wilson95": [
+      0.85688338,
+      1
+     ]
+    },
+    "stayed_solved_all_steps": {
+     "k": 23,
+     "mean": 1.0,
+     "n": 23,
+     "wilson95": [
+      0.85688338,
+      1
+     ]
+    },
+    "steps": {
+     "1": {
+      "clue_errors": 484,
+      "correct_blanks": 149,
+      "exact": {
+       "k": 0,
+       "mean": 0.0,
+       "n": 24,
+       "wilson95": [
+        0.0,
+        0.1379762
+       ]
+      },
+      "layers": 26,
+      "legal": {
+       "k": 0,
+       "mean": 0.0,
+       "n": 24,
+       "wilson95": [
+        0.0,
+        0.1379762
+       ]
+      }
+     },
+     "18": {
+      "clue_errors": 0,
+      "correct_blanks": 1322,
+      "exact": {
+       "k": 23,
+       "mean": 0.95833333,
+       "n": 24,
+       "wilson95": [
+        0.79758194,
+        0.99260654
+       ]
+      },
+      "layers": 468,
+      "legal": {
+       "k": 23,
+       "mean": 0.95833333,
+       "n": 24,
+       "wilson95": [
+        0.79758194,
+        0.99260654
+       ]
+      }
+     },
+     "36": {
+      "clue_errors": 0,
+      "correct_blanks": 1315,
+      "exact": {
+       "k": 23,
+       "mean": 0.95833333,
+       "n": 24,
+       "wilson95": [
+        0.79758194,
+        0.99260654
+       ]
+      },
+      "layers": 936,
+      "legal": {
+       "k": 23,
+       "mean": 0.95833333,
+       "n": 24,
+       "wilson95": [
+        0.79758194,
+        0.99260654
+       ]
+      }
+     },
+     "72": {
+      "clue_errors": 0,
+      "correct_blanks": 1314,
+      "exact": {
+       "k": 23,
+       "mean": 0.95833333,
+       "n": 24,
+       "wilson95": [
+        0.79758194,
+        0.99260654
+       ]
+      },
+      "layers": 1872,
+      "legal": {
+       "k": 23,
+       "mean": 0.95833333,
+       "n": 24,
+       "wilson95": [
+        0.79758194,
+        0.99260654
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "extended": {
+  "ever_unsolved_after72": 0,
+  "last_complete": 960,
+  "observations": {
+   "144": {
+    "k": 7,
+    "mean": 0.875,
+    "n": 8,
+    "wilson95": [
+     0.52911182,
+     0.97758251
+    ]
+   },
+   "18": {
+    "k": 7,
+    "mean": 0.875,
+    "n": 8,
+    "wilson95": [
+     0.52911182,
+     0.97758251
+    ]
+   },
+   "288": {
+    "k": 7,
+    "mean": 0.875,
+    "n": 8,
+    "wilson95": [
+     0.52911182,
+     0.97758251
+    ]
+   },
+   "36": {
+    "k": 7,
+    "mean": 0.875,
+    "n": 8,
+    "wilson95": [
+     0.52911182,
+     0.97758251
+    ]
+   },
+   "480": {
+    "k": 7,
+    "mean": 0.875,
+    "n": 8,
+    "wilson95": [
+     0.52911182,
+     0.97758251
+    ]
+   },
+   "72": {
+    "k": 7,
+    "mean": 0.875,
+    "n": 8,
+    "wilson95": [
+     0.52911182,
+     0.97758251
+    ]
+   },
+   "720": {
+    "k": 7,
+    "mean": 0.875,
+    "n": 8,
+    "wilson95": [
+     0.52911182,
+     0.97758251
+    ]
+   },
+   "960": {
+    "k": 7,
+    "mean": 0.875,
+    "n": 8,
+    "wilson95": [
+     0.52911182,
+     0.97758251
+    ]
+   }
+  },
+  "transitions": {
+   "144": {
+    "both": 7,
+    "change": 0.0,
+    "gained": 0,
+    "lost": 0,
+    "n": 8,
+    "neither": 1,
+    "paired_board_bootstrap95": [
+     0,
+     0
+    ]
+   },
+   "288": {
+    "both": 7,
+    "change": 0.0,
+    "gained": 0,
+    "lost": 0,
+    "n": 8,
+    "neither": 1,
+    "paired_board_bootstrap95": [
+     0,
+     0
+    ]
+   },
+   "960": {
+    "both": 7,
+    "change": 0.0,
+    "gained": 0,
+    "lost": 0,
+    "n": 8,
+    "neither": 1,
+    "paired_board_bootstrap95": [
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "independent_unit": "board",
+ "modes": {
+  "decay": {
+   "accuracy_curve": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    5,
+    6,
+    8,
+    10,
+    10,
+    13,
+    13,
+    13,
+    14,
+    14,
+    16,
+    18,
+    18,
+    18,
+    18,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "any_blank_regression_per_board": {
+    "k": 5,
+    "mean": 0.20833333,
+    "n": 24,
+    "wilson95": [
+     0.09244825,
+     0.40470453
+    ]
+   },
+   "carried_state_bytes_per_board": 397700,
+   "change36to72": {
+    "both": 19,
+    "change": 0.04166667,
+    "gained": 1,
+    "lost": 0,
+    "n": 24,
+    "neither": 4,
+    "paired_board_bootstrap95": [
+     0.0,
+     0.125
+    ]
+   },
+   "checksums": {
+    "decay_00.json": "c4024b5161001a52b60c368e6877c3b37fbf5b6a69ff3e29b443176c3e4764a5",
+    "decay_08.json": "95bf844da5a68c165187ac293c615a858f2c534c9ec884de78ac34d7dc5e9429",
+    "decay_16.json": "f84b92e3d823cd6ec5e62af2ebb33bf3d621ad5b3b309af5b785fa68d8e31b88"
+   },
+   "correct_blank_regressions": {
+    "ever_lost": 73,
+    "fraction": 0.06093489,
+    "initially_correct": 1198,
+    "wrong_at_end": 18
+   },
+   "cpu_seconds_for_entire_files": 252.1485,
+   "ever_solved": {
+    "k": 20,
+    "mean": 0.83333333,
+    "n": 24,
+    "wilson95": [
+     0.64146929,
+     0.93321324
+    ]
+   },
+   "first_solved_median": 11.0,
+   "first_then_lost": [],
+   "fixed_endpoint_retention": {
+    "k": 19,
+    "mean": 1.0,
+    "n": 19,
+    "wilson95": [
+     0.83182078,
+     1
+    ]
+   },
+   "repeated_error_ranks": [],
+   "stayed_solved_36_after_first": {
+    "k": 19,
+    "mean": 1.0,
+    "n": 19,
+    "wilson95": [
+     0.83182078,
+     1
+    ]
+   },
+   "stayed_solved_all_steps": {
+    "k": 19,
+    "mean": 1.0,
+    "n": 19,
+    "wilson95": [
+     0.83182078,
+     1
+    ]
+   },
+   "steps": {
+    "1": {
+     "clue_errors": 466,
+     "correct_blanks": 149,
+     "exact": {
+      "k": 0,
+      "mean": 0.0,
+      "n": 24,
+      "wilson95": [
+       0.0,
+       0.1379762
+      ]
+     },
+     "layers": 26,
+     "legal": {
+      "k": 0,
+      "mean": 0.0,
+      "n": 24,
+      "wilson95": [
+       0.0,
+       0.1379762
+      ]
+     }
+    },
+    "18": {
+     "clue_errors": 0,
+     "correct_blanks": 1167,
+     "exact": {
+      "k": 18,
+      "mean": 0.75,
+      "n": 24,
+      "wilson95": [
+       0.55100556,
+       0.88000634
+      ]
+     },
+     "layers": 468,
+     "legal": {
+      "k": 18,
+      "mean": 0.75,
+      "n": 24,
+      "wilson95": [
+       0.55100556,
+       0.88000634
+      ]
+     }
+    },
+    "36": {
+     "clue_errors": 0,
+     "correct_blanks": 1198,
+     "exact": {
+      "k": 19,
+      "mean": 0.79166667,
+      "n": 24,
+      "wilson95": [
+       0.59529547,
+       0.90755175
+      ]
+     },
+     "layers": 936,
+     "legal": {
+      "k": 19,
+      "mean": 0.79166667,
+      "n": 24,
+      "wilson95": [
+       0.59529547,
+       0.90755175
+      ]
+     }
+    },
+    "72": {
+     "clue_errors": 0,
+     "correct_blanks": 1226,
+     "exact": {
+      "k": 20,
+      "mean": 0.83333333,
+      "n": 24,
+      "wilson95": [
+       0.64146929,
+       0.93321324
+      ]
+     },
+     "layers": 1872,
+     "legal": {
+      "k": 20,
+      "mean": 0.83333333,
+      "n": 24,
+      "wilson95": [
+       0.64146929,
+       0.93321324
+      ]
+     }
+    }
+   }
+  },
+  "fp32": {
+   "accuracy_curve": [
+    0,
+    0,
+    2,
+    4,
+    4,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "any_blank_regression_per_board": {
+    "k": 1,
+    "mean": 0.125,
+    "n": 8,
+    "wilson95": [
+     0.02241749,
+     0.47088818
+    ]
+   },
+   "carried_state_bytes_per_board": 596356,
+   "change36to72": {
+    "both": 7,
+    "change": 0.0,
+    "gained": 0,
+    "lost": 0,
+    "n": 8,
+    "neither": 1,
+    "paired_board_bootstrap95": [
+     0,
+     0
+    ]
+   },
+   "checksums": {
+    "fp32_00.json": "42daf964e957c6f23a59920668d284da81f95fabc5577ec5de055eb8806ab8be"
+   },
+   "correct_blank_regressions": {
+    "ever_lost": 9,
+    "fraction": 0.02163462,
+    "initially_correct": 416,
+    "wrong_at_end": 4
+   },
+   "cpu_seconds_for_entire_files": 160.551,
+   "ever_solved": {
+    "k": 7,
+    "mean": 0.875,
+    "n": 8,
+    "wilson95": [
+     0.52911182,
+     0.97758251
+    ]
+   },
+   "first_solved_median": 4,
+   "first_then_lost": [],
+   "fixed_endpoint_retention": {
+    "k": 7,
+    "mean": 1.0,
+    "n": 7,
+    "wilson95": [
+     0.64566956,
+     1
+    ]
+   },
+   "repeated_error_ranks": [],
+   "stayed_solved_36_after_first": {
+    "k": 7,
+    "mean": 1.0,
+    "n": 7,
+    "wilson95": [
+     0.64566956,
+     1
+    ]
+   },
+   "stayed_solved_all_steps": {
+    "k": 7,
+    "mean": 1.0,
+    "n": 7,
+    "wilson95": [
+     0.64566956,
+     1
+    ]
+   },
+   "steps": {
+    "1": {
+     "clue_errors": 166,
+     "correct_blanks": 51,
+     "exact": {
+      "k": 0,
+      "mean": 0.0,
+      "n": 8,
+      "wilson95": [
+       0,
+       0.32440756
+      ]
+     },
+     "layers": 26,
+     "legal": {
+      "k": 0,
+      "mean": 0.0,
+      "n": 8,
+      "wilson95": [
+       0,
+       0.32440756
+      ]
+     }
+    },
+    "18": {
+     "clue_errors": 0,
+     "correct_blanks": 414,
+     "exact": {
+      "k": 7,
+      "mean": 0.875,
+      "n": 8,
+      "wilson95": [
+       0.52911182,
+       0.97758251
+      ]
+     },
+     "layers": 468,
+     "legal": {
+      "k": 7,
+      "mean": 0.875,
+      "n": 8,
+      "wilson95": [
+       0.52911182,
+       0.97758251
+      ]
+     }
+    },
+    "36": {
+     "clue_errors": 0,
+     "correct_blanks": 416,
+     "exact": {
+      "k": 7,
+      "mean": 0.875,
+      "n": 8,
+      "wilson95": [
+       0.52911182,
+       0.97758251
+      ]
+     },
+     "layers": 936,
+     "legal": {
+      "k": 7,
+      "mean": 0.875,
+      "n": 8,
+      "wilson95": [
+       0.52911182,
+       0.97758251
+      ]
+     }
+    },
+    "72": {
+     "clue_errors": 0,
+     "correct_blanks": 414,
+     "exact": {
+      "k": 7,
+      "mean": 0.875,
+      "n": 8,
+      "wilson95": [
+       0.52911182,
+       0.97758251
+      ]
+     },
+     "layers": 1872,
+     "legal": {
+      "k": 7,
+      "mean": 0.875,
+      "n": 8,
+      "wilson95": [
+       0.52911182,
+       0.97758251
+      ]
+     }
+    }
+   }
+  },
+  "full": {
+   "accuracy_curve": [
+    0,
+    3,
+    14,
+    36,
+    45,
+    55,
+    63,
+    64,
+    65,
+    69,
+    73,
+    74,
+    75,
+    75,
+    77,
+    77,
+    77,
+    79,
+    79,
+    79,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    81,
+    81,
+    81,
+    81,
+    82,
+    82,
+    82,
+    82,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    84,
+    84,
+    84,
+    84,
+    84,
+    84,
+    84,
+    84,
+    84,
+    84,
+    84,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    86,
+    86,
+    86,
+    86
+   ],
+   "any_blank_regression_per_board": {
+    "k": 14,
+    "mean": 0.14583333,
+    "n": 96,
+    "wilson95": [
+     0.08890206,
+     0.23001815
+    ]
+   },
+   "carried_state_bytes_per_board": 397700,
+   "change36to72": {
+    "both": 80,
+    "change": 0.0625,
+    "gained": 6,
+    "lost": 0,
+    "n": 96,
+    "neither": 10,
+    "paired_board_bootstrap95": [
+     0.02083333,
+     0.11458333
+    ]
+   },
+   "checksums": {
+    "full_00.json": "f087fd73c856e75f225c15094ba215b096951123e7613764ada002d99d21f194",
+    "full_08.json": "4cdf5840d454de5b3a04feccd94aeffde8bce39fa5e3b99f6bb600d5f648aab7",
+    "full_16.json": "b4441ce68470cfa9db66ced65c31369f30c7f5952b40c84379384eacd48e1602",
+    "full_24.json": "2299e198e9a01331b44adf3c117a6266840799b2bb8b02e10bee1e2b45c5c7c4",
+    "full_32.json": "1d610525c1e654f351fb250f2b8c6a59d38f83d9f05d1397b904e3efeb8afe6e",
+    "full_40.json": "f30c1bd607b40b2ddc3af079c566214a8a0398a65edd51b0826335987a72119e",
+    "full_48.json": "4228ac1674b65e398d89321f41a61b18cd5887c9beb75b3d8020f8406c51d3e5",
+    "full_56.json": "cca6840849b2d0b9ce2cf33aa51afb1bf07077728e78259dd64869b75ca5280f",
+    "full_64.json": "e90acfb206a7d28005c6cdf72c3df7c472a1002466bfce31d72c6f69b53cc6c3",
+    "full_72.json": "091a264f8898e44c602326366dd14938edb28f0ac19a6c4c74339c90fe198e25",
+    "full_80.json": "6f540a7f853405dbe424d1206e0a76c35330e105c824f324cb76f62deee204a3",
+    "full_88.json": "5551e6a078d95ddb974b96969ab7caf7ddec7aa0bd20911f8cb14ae9952977d1"
+   },
+   "correct_blank_regressions": {
+    "ever_lost": 161,
+    "fraction": 0.03290415,
+    "initially_correct": 4893,
+    "wrong_at_end": 38
+   },
+   "cpu_seconds_for_entire_files": 2022.4908,
+   "ever_solved": {
+    "k": 86,
+    "mean": 0.89583333,
+    "n": 96,
+    "wilson95": [
+     0.81877836,
+     0.94242847
+    ]
+   },
+   "first_solved_median": 5.0,
+   "first_then_lost": [],
+   "fixed_endpoint_retention": {
+    "k": 80,
+    "mean": 1.0,
+    "n": 80,
+    "wilson95": [
+     0.95418187,
+     1.0
+    ]
+   },
+   "repeated_error_ranks": [],
+   "stayed_solved_36_after_first": {
+    "k": 80,
+    "mean": 1.0,
+    "n": 80,
+    "wilson95": [
+     0.95418187,
+     1.0
+    ]
+   },
+   "stayed_solved_all_steps": {
+    "k": 80,
+    "mean": 1.0,
+    "n": 80,
+    "wilson95": [
+     0.95418187,
+     1.0
+    ]
+   },
+   "steps": {
+    "1": {
+     "clue_errors": 1958,
+     "correct_blanks": 593,
+     "exact": {
+      "k": 0,
+      "mean": 0.0,
+      "n": 96,
+      "wilson95": [
+       0.0,
+       0.03847559
+      ]
+     },
+     "layers": 26,
+     "legal": {
+      "k": 0,
+      "mean": 0.0,
+      "n": 96,
+      "wilson95": [
+       0.0,
+       0.03847559
+      ]
+     }
+    },
+    "18": {
+     "clue_errors": 0,
+     "correct_blanks": 4850,
+     "exact": {
+      "k": 79,
+      "mean": 0.82291667,
+      "n": 96,
+      "wilson95": [
+       0.73458959,
+       0.88639492
+      ]
+     },
+     "layers": 468,
+     "legal": {
+      "k": 79,
+      "mean": 0.82291667,
+      "n": 96,
+      "wilson95": [
+       0.73458959,
+       0.88639492
+      ]
+     }
+    },
+    "36": {
+     "clue_errors": 0,
+     "correct_blanks": 4893,
+     "exact": {
+      "k": 80,
+      "mean": 0.83333333,
+      "n": 96,
+      "wilson95": [
+       0.7462901,
+       0.89472618
+      ]
+     },
+     "layers": 936,
+     "legal": {
+      "k": 80,
+      "mean": 0.83333333,
+      "n": 96,
+      "wilson95": [
+       0.7462901,
+       0.89472618
+      ]
+     }
+    },
+    "72": {
+     "clue_errors": 0,
+     "correct_blanks": 5041,
+     "exact": {
+      "k": 86,
+      "mean": 0.89583333,
+      "n": 96,
+      "wilson95": [
+       0.81877836,
+       0.94242847
+      ]
+     },
+     "layers": 1872,
+     "legal": {
+      "k": 86,
+      "mean": 0.89583333,
+      "n": 96,
+      "wilson95": [
+       0.81877836,
+       0.94242847
+      ]
+     }
+    }
+   }
+  },
+  "last": {
+   "accuracy_curve": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "any_blank_regression_per_board": {
+    "k": 24,
+    "mean": 1.0,
+    "n": 24,
+    "wilson95": [
+     0.8620238,
+     1
+    ]
+   },
+   "carried_state_bytes_per_board": 397700,
+   "change36to72": {
+    "both": 0,
+    "change": 0.0,
+    "gained": 0,
+    "lost": 0,
+    "n": 24,
+    "neither": 24,
+    "paired_board_bootstrap95": [
+     0,
+     0
+    ]
+   },
+   "checksums": {
+    "last_00.json": "baff1e1ed6d9b1669431f2020d0882cd2346ead7553e1abe3394f11dee552a40",
+    "last_08.json": "b293021344cbbc2be7af2a0a345e38bff264993184798a9ed971cc23d0ece973",
+    "last_16.json": "39f4687684681d8a7232f668c66add7066bc96629fdc07891649baf933ba2d6e"
+   },
+   "correct_blank_regressions": {
+    "ever_lost": 550,
+    "fraction": 0.80174927,
+    "initially_correct": 686,
+    "wrong_at_end": 183
+   },
+   "cpu_seconds_for_entire_files": 245.745,
+   "ever_solved": {
+    "k": 0,
+    "mean": 0.0,
+    "n": 24,
+    "wilson95": [
+     0.0,
+     0.1379762
+    ]
+   },
+   "first_solved_median": null,
+   "first_then_lost": [],
+   "fixed_endpoint_retention": {
+    "k": 0,
+    "mean": null,
+    "n": 0,
+    "wilson95": null
+   },
+   "repeated_error_ranks": [],
+   "stayed_solved_36_after_first": {
+    "k": 0,
+    "mean": null,
+    "n": 0,
+    "wilson95": null
+   },
+   "stayed_solved_all_steps": {
+    "k": 0,
+    "mean": null,
+    "n": 0,
+    "wilson95": null
+   },
+   "steps": {
+    "1": {
+     "clue_errors": 483,
+     "correct_blanks": 149,
+     "exact": {
+      "k": 0,
+      "mean": 0.0,
+      "n": 24,
+      "wilson95": [
+       0.0,
+       0.1379762
+      ]
+     },
+     "layers": 26,
+     "legal": {
+      "k": 0,
+      "mean": 0.0,
+      "n": 24,
+      "wilson95": [
+       0.0,
+       0.1379762
+      ]
+     }
+    },
+    "18": {
+     "clue_errors": 2,
+     "correct_blanks": 652,
+     "exact": {
+      "k": 0,
+      "mean": 0.0,
+      "n": 24,
+      "wilson95": [
+       0.0,
+       0.1379762
+      ]
+     },
+     "layers": 468,
+     "legal": {
+      "k": 0,
+      "mean": 0.0,
+      "n": 24,
+      "wilson95": [
+       0.0,
+       0.1379762
+      ]
+     }
+    },
+    "36": {
+     "clue_errors": 1,
+     "correct_blanks": 686,
+     "exact": {
+      "k": 0,
+      "mean": 0.0,
+      "n": 24,
+      "wilson95": [
+       0.0,
+       0.1379762
+      ]
+     },
+     "layers": 936,
+     "legal": {
+      "k": 0,
+      "mean": 0.0,
+      "n": 24,
+      "wilson95": [
+       0.0,
+       0.1379762
+      ]
+     }
+    },
+    "72": {
+     "clue_errors": 0,
+     "correct_blanks": 720,
+     "exact": {
+      "k": 0,
+      "mean": 0.0,
+      "n": 24,
+      "wilson95": [
+       0.0,
+       0.1379762
+      ]
+     },
+     "layers": 1872,
+     "legal": {
+      "k": 0,
+      "mean": 0.0,
+      "n": 24,
+      "wilson95": [
+       0.0,
+       0.1379762
+      ]
+     }
+    }
+   }
+  }
+ },
+ "replicates": 20000,
+ "restarts": {
+  "accepted": {
+   "k": 7,
+   "mean": 0.875,
+   "n": 8,
+   "wilson95": [
+    0.52911182,
+    0.97758251
+   ]
+  },
+  "active_settings": 39,
+  "attempts": [
+   2,
+   39,
+   5,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "cpu_seconds": 1839.7791,
+  "exact": {
+   "k": 7,
+   "mean": 0.875,
+   "n": 8,
+   "wilson95": [
+    0.52911182,
+    0.97758251
+   ]
+  },
+  "layers": [
+   480,
+   251496,
+   1704,
+   192,
+   192,
+   192,
+   192,
+   192
+  ],
+  "mean_layers": 31830.0,
+  "total_layers": 254640,
+  "unresolved": [
+   1
+  ]
+ },
+ "sample_hash": "574e4711418c6ad980bec618d2873fa80171a472097817d8f381277ae548e232",
+ "seed": 261011570
+}

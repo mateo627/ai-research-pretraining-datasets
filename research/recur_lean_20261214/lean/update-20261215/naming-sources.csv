@@ -1,0 +1,24 @@
+generation,version,repo,commit,commit_date,version_evidence,occurrences,selected_files,upstream
+1,0.1,leanprover/lean3,71b8b6408e99bc2a45fdd5df43dc1ecbf343af28,2013-08-31,Build version,0,0,https://github.com/leanprover/lean3/tree/71b8b6408e99bc2a45fdd5df43dc1ecbf343af28
+1,0.1,leanprover/lean3,96dcd003c61b869a1b43b7f91eb2c46a3a7be4b1,2013-10-31,Build version,0,4,https://github.com/leanprover/lean3/tree/96dcd003c61b869a1b43b7f91eb2c46a3a7be4b1
+1,0.1,leanprover/lean3,cd3bbb1ebf66f04e82a9853670e05635c76bcc44,2013-12-31,Build version,0,14,https://github.com/leanprover/lean3/tree/cd3bbb1ebf66f04e82a9853670e05635c76bcc44
+1,0.1,leanprover/lean3,fddaa7bc3a992783c0a3c70549fd314ceb4e4d49,2014-02-11,Build version,592,40,https://github.com/leanprover/lean3/tree/fddaa7bc3a992783c0a3c70549fd314ceb4e4d49
+1,0.1,leanprover/lean3,0c1674ab705418ed3d5317ce87d8a7a12b1747f1,2014-03-12,Build version,666,49,https://github.com/leanprover/lean3/tree/0c1674ab705418ed3d5317ce87d8a7a12b1747f1
+1,0.1,leanprover/lean3,05e209568f348b371c0015693adff7cabacd9d8e,2014-05-09,Build version,666,49,https://github.com/leanprover/lean3/tree/05e209568f348b371c0015693adff7cabacd9d8e
+1,0.1,leanprover/lean3,982de5fd4b2f7047877426994e815849733085e4,2014-06-16,Build version,670,50,https://github.com/leanprover/lean3/tree/982de5fd4b2f7047877426994e815849733085e4
+2,0.2.0,leanprover/lean2,cecabbb401cce610a19d018ecb5b568087969943,2014-12-26,Build version,1523,125,https://github.com/leanprover/lean2/tree/cecabbb401cce610a19d018ecb5b568087969943
+2,0.2.0,leanprover/lean2,de369a0a0a0181a884ee6485a8ae1f487613816d,2015-05-01,Build version,2252,188,https://github.com/leanprover/lean2/tree/de369a0a0a0181a884ee6485a8ae1f487613816d
+2,0.2.0,leanprover/lean2,352a906ba2d7fb3c344eace99a969e486ea091c2,2015-09-12,Build version,4782,275,https://github.com/leanprover/lean2/tree/352a906ba2d7fb3c344eace99a969e486ea091c2
+2,0.2.0,leanprover/lean2,994815bc7793f5765beb693c82341cf01d20d807,2016-02-15,Build version,6360,321,https://github.com/leanprover/lean2/tree/994815bc7793f5765beb693c82341cf01d20d807
+2,0.2.0,leanprover/lean2,3941cc18390b3a36bf356bc7527ee518b1490bf2,2016-06-04,Build version,6988,352,https://github.com/leanprover/lean2/tree/3941cc18390b3a36bf356bc7527ee518b1490bf2
+2,0.2.0,leanprover/lean2,7596ea285e3611266125faf2fa1b117c06a1f481,2016-11-02,Build version,7115,362,https://github.com/leanprover/lean2/tree/7596ea285e3611266125faf2fa1b117c06a1f481
+2,2 (README),akreuzer/feteke-lean,d030101b3ab2aa4155c2aa1a84021e833da3a497,2017-03-30,Project README,15,3,https://github.com/akreuzer/feteke-lean/tree/d030101b3ab2aa4155c2aa1a84021e833da3a497
+2,0.2.0,leanprover/lean2,34dbd6c3ae612186b8f0f80d12fbf5ae7a059ec9,2017-07-22,Build version,7214,363,https://github.com/leanprover/lean2/tree/34dbd6c3ae612186b8f0f80d12fbf5ae7a059ec9
+2,2 (README),avigad/Spectral,6e2d8807f467e9662bace347bdfcaed593cba147,2017-08-21,Project README,146,52,https://github.com/avigad/Spectral/tree/6e2d8807f467e9662bace347bdfcaed593cba147
+2,0.2.0,leanprover/lean2,8072fdf9a0b31abb9d43ab894d7a858639e20ed7,2018-10-01,Build version,7232,365,https://github.com/leanprover/lean2/tree/8072fdf9a0b31abb9d43ab894d7a858639e20ed7
+2,2 (README),fpvandoorn/Spectral,366ca4bf560413efdfee3d64a6073fa97ec3dbf8,2019-01-11,Project README,181,71,https://github.com/fpvandoorn/Spectral/tree/366ca4bf560413efdfee3d64a6073fa97ec3dbf8
+3,3.0.0,leanprover/lean3,dae1c9dac28d1db1865ae2b1b3a39408b8ee5504,2017-01-19,Build version,1296,161,https://github.com/leanprover/lean3/tree/dae1c9dac28d1db1865ae2b1b3a39408b8ee5504
+3,3.32.1,robertylewis/mathematica_examples,e317381c49db032accef2a92e7650d029952ad76,2021-09-17,Package manifest,3,7,https://github.com/robertylewis/mathematica_examples/tree/e317381c49db032accef2a92e7650d029952ad76
+3,3.4.2,kim-em/lean-category-theory,1f2bff331a6b1e79fa51df7a843b7ae5383c4160,2023-09-21,Package manifest,13,36,https://github.com/kim-em/lean-category-theory/tree/1f2bff331a6b1e79fa51df7a843b7ae5383c4160
+3,3.51.1,leanprover-community/lean,f91b574c40ad862c5134d48995ad083fe48e4cd4,2023-10-12,Build version,1226,180,https://github.com/leanprover-community/lean/tree/f91b574c40ad862c5134d48995ad083fe48e4cd4
+4,4.36.0,leanprover/lean4,611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9,,Build version and Git tree checked against compiler release,42861,2416,https://github.com/leanprover/lean4/tree/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
