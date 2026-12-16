@@ -36,12 +36,36 @@
       "validation": "resolve before acquisition"
     },
     {
+      "source": "openai/math",
+      "category": "formal",
+      "url": "https://github.com/openai/math",
+      "revision": "d8a83e95f2784780115951f4e26343f0de305676",
+      "fork_status": "not_forked",
+      "validation": "Verified public Git history, refs and HEAD tree. See configs/formal_sources.json. Check licenses, formal targets and per-declaration axioms separately."
+    },
+    {
+      "source": "anthropics/formal-math",
+      "category": "formal",
+      "url": "https://github.com/anthropics/formal-math",
+      "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "fork_status": "not_forked",
+      "validation": "Verified public Git history, refs and HEAD tree. See configs/formal_sources.json. Check licenses, formal targets and per-declaration axioms separately."
+    },
+    {
+      "source": "google-deepmind/formal-conjectures",
+      "category": "formal",
+      "url": "https://github.com/google-deepmind/formal-conjectures",
+      "revision": "e7cc25ef7907e85531f9d50f775cf9f341359c46",
+      "fork_status": "not_forked",
+      "validation": "Verified public Git history, refs and HEAD tree. See configs/formal_sources.json. Problem statements can contain unfinished proofs. Keep them out of verified proof data."
+    },
+    {
       "source": "google-deepmind/formal-papers",
       "category": "formal",
       "url": "https://github.com/google-deepmind/formal-papers",
-      "revision": null,
+      "revision": "6fbdced1be1cb1154052f19f5ca64052e32dc819",
       "fork_status": "not_forked",
-      "validation": "resolve before acquisition"
+      "validation": "Verified public Git history, refs and HEAD tree. See configs/formal_sources.json. Check licenses, formal targets and per-declaration axioms separately."
     },
     {
       "source": "lean-dojo/LeanDojo",

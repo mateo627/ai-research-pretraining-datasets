@@ -252,7 +252,7 @@
       "notes": "Audit custom axioms, sorryAx, dependencies and semantic fidelity.",
       "license_hint": "Review repository and source-paper licenses",
       "license_review": "pending",
-      "revision": null,
+      "revision": "6fbdced1be1cb1154052f19f5ca64052e32dc819",
       "raw_data_status": "not_downloaded"
     },
     {

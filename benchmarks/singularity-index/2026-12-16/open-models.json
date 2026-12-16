@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-16",
+  "models": [
+    {
+      "id": "deepseek-v4.1-flash-1214",
+      "lab": "deepseek",
+      "lower90": 162.05,
+      "omit_one": {
+        "groups": 26,
+        "max_shift": 0.55,
+        "maximum": 163.97,
+        "minimum": 163.03,
+        "scored_groups": 26,
+        "worst_group": "bg-frontier-cs-2"
+      },
+      "published": 163.58,
+      "ranked": true,
+      "results": 26,
+      "shared_only": 161.7,
+      "shared_results": 17,
+      "upper90": 165.0
+    },
+    {
+      "id": "inkling-2-mini",
+      "lab": "thinking-machines",
+      "lower90": 150.75,
+      "omit_one": {
+        "groups": 36,
+        "max_shift": 0.36,
+        "maximum": 152.47,
+        "minimum": 151.77,
+        "scored_groups": 36,
+        "worst_group": "epoch-simpleqa-verified"
+      },
+      "published": 152.11,
+      "ranked": true,
+      "results": 36,
+      "shared_only": 151.9,
+      "shared_results": 17,
+      "upper90": 153.45
+    }
+  ],
+  "shared_benchmarks": [
+    "aa-critpt-v2",
+    "aa-critpt-v2-hard",
+    "aa-gdp-pdf",
+    "aa-hle-diamond",
+    "aa-omniscience-v1-1-accuracy",
+    "blind-hard",
+    "frontiermemory-v1.2",
+    "gamefeel-re-v1.5.3",
+    "vals-code-migration-v1.1",
+    "vals-excel-modeling-v1.1",
+    "vals-finance-agent-v2.1",
+    "vals-finance-index",
+    "vals-harvey-legal-agent",
+    "vals-index-v2",
+    "vals-legal-research",
+    "vals-tax-agent",
+    "vals-vibe-code-v1-1-1"
+  ]
+}

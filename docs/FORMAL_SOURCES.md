@@ -1,0 +1,29 @@
+# Formal mathematics sources
+
+The [16 December 2026 inventory](../configs/formal_sources.json) pins 46 public repositories. It records the default branch, commit, tree, number of reachable commits and a digest of all advertised branch and tag refs. Across these repositories, Git advertised 99 branch heads and 26 tags. The four primary entries also appear in [the upstream registry](../UPSTREAM_REPOSITORIES.json).
+
+| Source | Pinned commit | Scope |
+| --- | --- | --- |
+| [OpenAI Math](https://github.com/openai/math) | [d8a83e95](https://github.com/openai/math/commit/d8a83e95f2784780115951f4e26343f0de305676) | The merge of [PR 9](https://github.com/openai/math/pull/9) has the same file tree as the reviewed PR head. |
+| [Anthropic Formal Math](https://github.com/anthropics/formal-math) | [6bb031d7](https://github.com/anthropics/formal-math/commit/6bb031d7ecd6f25331359cd20e5d4333f389da9b) | All tracked branches and tags match the earlier snapshot. |
+| [Google DeepMind Formal Papers](https://github.com/google-deepmind/formal-papers) | [6fbdced1](https://github.com/google-deepmind/formal-papers/commit/6fbdced1be1cb1154052f19f5ca64052e32dc819) | The central repository and 42 time-based repositories match the earlier snapshot. The 42 pins are listed individually. |
+| [Google DeepMind Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) | [e7cc25ef](https://github.com/google-deepmind/formal-conjectures/commit/e7cc25ef7907e85531f9d50f775cf9f341359c46) | Nine commits since the [BSD reference point](https://github.com/google-deepmind/formal-conjectures/compare/6d4b1f312c615f635929deee443bc13ca01d6110...e7cc25ef7907e85531f9d50f775cf9f341359c46). |
+
+## What changed
+
+**OpenAI.** Both [the PR head](https://github.com/openai/math/commit/b114a055eff859a44125453ac48797b1e16702db) and the merge point to Git tree `10bec7c9ae370a59b5ba05ada2f4cabc77687e1a`. Keep the original revision on existing verification records. The merge changes history without creating a second copy of any training example.
+
+**Google DeepMind.** The Formal Conjectures update changed nine Lean files and the authors list. Four new files cover the van Dam–Haemers conjecture, Erdős problems 117 and 635, and Open Quantum Problem 18. Other changes concern the weak monotone variant of Erdős 357, a boundary case in 837, references to proofs for 1085 and non-inner automorphisms, and the definition of the number of distinct prime divisors of a group order. A link to an external proof requires its own verification. Keep conjecture statements and unfinished proofs out of verified training pairs.
+
+## Check for drift
+
+Run from the repository root using Python 3.10 or newer. The first command validates the inventory and the cross-references to the registries offline. The second queries public GitHub refs with Git and reports any changes, including changes to branches other than the default branch.
+
+```sh
+python scripts/check_formal_sources.py
+python scripts/check_formal_sources.py --live
+```
+
+The live check is read-only. It returns a nonzero exit code for changed or unreachable sources. An unavailable repository has its own status. The digest includes HEAD, all branch heads and all tags. An annotated tag contributes its own object ID once. The comparison excludes pull request refs and peeled copies of annotated tags.
+
+The archive audit checked the Git objects, branch and tag refs, commit counts and root trees. A matching revision establishes source identity. Lean verification also requires the pinned dependencies, the declaration's exact type and an audit of its transitive axioms. Verify the statement against the paper before using a formal result as evidence for a mathematical claim. Project license review and training approval remain separate.
