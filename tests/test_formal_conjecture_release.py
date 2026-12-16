@@ -23,8 +23,9 @@ class FormalConjectureReleaseTests(unittest.TestCase):
         audit, certs = checks.validate()
         pins = read(ROOT / "configs" / "formal_sources.json")["repositories"]
         pin, = [p for p in pins if p["source"] == audit["source"]]
-        self.assertEqual(pin["revision"], audit["commit"])
-        self.assertEqual(len(certs), 19)
+        self.assertEqual(pin["revision"], audit["unchanged_at"])
+        self.assertEqual(audit["commit"], "e7cc25ef7907e85531f9d50f775cf9f341359c46")
+        self.assertEqual(len(certs), 23)
         names = {t["name"] for f in audit["files"] for t in f["theorems"]
                  if t["result"] == "local"}
         self.assertEqual(names, {
@@ -38,6 +39,39 @@ class FormalConjectureReleaseTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         return Path(shutil.copytree(RELEASE, Path(tmp.name) / "release"))
+
+    def test_external_proofs_correspond_to_four_original_holes(self):
+        audit, certs = checks.validate()
+        bridged = {t["name"]: t for f in audit["files"] for t in f["theorems"]
+                   if t["result"] == "external"}
+        self.assertEqual(set(bridged), set(checks.BRIDGES))
+        self.assertTrue(all("sorryAx" in t["source_axioms"] for t in bridged.values()))
+        self.assertEqual({t["proof_name"] for t in bridged.values()}, {c["name"] for c in certs[19:]})
+        self.assertEqual([c["universes"] for c in certs[19:]], [0, 0, 1, 1])
+
+    def test_wrong_proof_namespace_is_detected(self):
+        root = self.copy_release()
+        audit = read(root / "audit.json")
+        row = next(r for f in audit["files"] for r in f["theorems"] if r["result"] == "external")
+        row["proof_name"] = "Other." + row["proof_name"]
+        (root / "audit.json").write_text(json.dumps(audit), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Invalid proof link"):
+            checks.validate(root)
+
+    def test_changed_third_party_proof_revision_is_detected(self):
+        root = self.copy_release()
+        audit = read(root / "audit.json")
+        row = next(r for r in audit["modules"] if r["module"] == "PalGaschutz")
+        row["revision"] = "f" * 40
+        (root / "audit.json").write_text(json.dumps(audit), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Wrong proof revision"):
+            checks.validate(root)
+
+    def test_missing_external_license_is_detected(self):
+        root = self.copy_release()
+        (root / "Erdos1085" / "LICENSE").write_text("", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Changed license"):
+            checks.validate(root)
 
     def test_edit_to_lean_file_is_detected(self):
         root = self.copy_release()

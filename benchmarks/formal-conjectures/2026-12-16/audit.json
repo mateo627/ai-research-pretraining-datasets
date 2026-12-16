@@ -1,5 +1,5 @@
 {
-  "format": 1,
+  "format": 2,
   "source": "google-deepmind/formal-conjectures",
   "commit": "e7cc25ef7907e85531f9d50f775cf9f341359c46",
   "baseline": "6d4b1f312c615f635929deee443bc13ca01d6110",
@@ -9,7 +9,8 @@
   "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "scope": "evaluation_only",
   "results": {
-    "unfilled": 35,
+    "unfilled": 31,
+    "external": 4,
     "upstream": 16,
     "local": 3
   },
@@ -46,7 +47,9 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "result": "unfilled"
+          "result": "external",
+          "proof_name": "Erdos1085.erdos_1085.variants.lower_d2",
+          "module": "Erdos1085.LowerD2"
         },
         {
           "name": "Erdos1085.erdos_1085.variants.upper_d2",
@@ -90,7 +93,9 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "result": "unfilled"
+          "result": "external",
+          "proof_name": "Erdos1085.erdos_1085.variants.lower_d4_lenz",
+          "module": "Erdos1085.LowerD4Lenz"
         },
         {
           "name": "Erdos1085.erdos_1085.variants.upper_d4_erdos",
@@ -591,7 +596,9 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "result": "unfilled"
+          "result": "external",
+          "proof_name": "PalGaschutz.gaschutz_non_inner_p_power_automorphism",
+          "module": "PalGaschutz"
         },
         {
           "name": "NonInnerAutomorphism.gaschutz_hasNonInnerAut_of_card_gt_prime",
@@ -602,7 +609,9 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "result": "unfilled"
+          "result": "external",
+          "proof_name": "PalGaschutz.gaschutz_hasNonInnerAut_of_card_gt_prime",
+          "module": "PalGaschutz"
         },
         {
           "name": "NonInnerAutomorphism.abdollahi_class_two_non_inner_order_p",
@@ -739,8 +748,129 @@
       "upstream_blob": null,
       "lean_exit": 0,
       "leanchecker_exit": 0
+    },
+    {
+      "module": "FormalConjecturesForMathlib.Geometry.Euclidean",
+      "sha256": "c3c0615b00271717acd12d0b294e54bd7b1b8b5b3d63b482d3822d0bdb923ed8",
+      "imports": [],
+      "upstream_file": "FormalConjecturesForMathlib/Geometry/Euclidean.lean",
+      "upstream_blob": "928880b71b4fee557a0833ec35e08990cc734bb8",
+      "repository": "google-deepmind/formal-conjectures",
+      "revision": "e7cc25ef7907e85531f9d50f775cf9f341359c46",
+      "upstream_sha256": "c3c0615b00271717acd12d0b294e54bd7b1b8b5b3d63b482d3822d0bdb923ed8",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "FormalConjecturesForMathlib.Geometry.Metric",
+      "sha256": "19bc6dea9a6d1f571855878cb5b03bbde405e0b2b4186c0ae9d3d427db3e5d29",
+      "imports": [],
+      "upstream_file": "FormalConjecturesForMathlib/Geometry/Metric.lean",
+      "upstream_blob": "e6ddd4d5a20c9d4fb51566f99eb698e73c83a0e3",
+      "repository": "google-deepmind/formal-conjectures",
+      "revision": "e7cc25ef7907e85531f9d50f775cf9f341359c46",
+      "upstream_sha256": "19bc6dea9a6d1f571855878cb5b03bbde405e0b2b4186c0ae9d3d427db3e5d29",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "Erdos1085.Defs",
+      "sha256": "60591ba681fbe0138ac5c6467aee716eea9bc4d55ec2a108a0563e3cbc46e934",
+      "imports": [
+        "FormalConjecturesForMathlib.Geometry.Euclidean"
+      ],
+      "upstream_file": "Erdos1085/Defs.lean",
+      "upstream_blob": "8e60038a365eac8918de08b3f65a355fec44e088",
+      "repository": "BeaconLight-Research/palomar-erdos-1085",
+      "revision": "8482a3e2da5a0a25f77283475a01d1fdf9fc0bf5",
+      "upstream_sha256": "d265fae6def34bbd4a764f411f06dfb00284f3d9501f5405cc5c2b6572bd00d8",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "Erdos1085.LowerD2",
+      "sha256": "be3b0dfc0871faa2d4d2bb2a72b9fb74e94948d74b5af517edcf11cdafc45651",
+      "imports": [
+        "Erdos1085.Defs"
+      ],
+      "upstream_file": "Erdos1085/LowerD2.lean",
+      "upstream_blob": "bc3c0035fe35eee73dd707cb80b2941bd21a6fb2",
+      "repository": "BeaconLight-Research/palomar-erdos-1085",
+      "revision": "8482a3e2da5a0a25f77283475a01d1fdf9fc0bf5",
+      "upstream_sha256": "b0a3f2108a3f9897045a7b69763ad2a13344fd0f0b1eda32c290d5a87b03fe00",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "Erdos1085.LowerD4Lenz",
+      "sha256": "ddb923c6819926a2ffb1ea3a0eabe57f14fd980bc4c129a07bde58a0b113a51f",
+      "imports": [
+        "Erdos1085.Defs"
+      ],
+      "upstream_file": "Erdos1085/LowerD4Lenz.lean",
+      "upstream_blob": "515a52f07be5d55569d44edc46f2d1361b1b5de1",
+      "repository": "BeaconLight-Research/palomar-erdos-1085",
+      "revision": "8482a3e2da5a0a25f77283475a01d1fdf9fc0bf5",
+      "upstream_sha256": "ddb923c6819926a2ffb1ea3a0eabe57f14fd980bc4c129a07bde58a0b113a51f",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "PalGaschutz",
+      "sha256": "37bf96e60ff5d7c0af22c1ffbdbaa2d0cee7b2c16b389dfe604b6f8f65545339",
+      "imports": [],
+      "upstream_file": "Solution.lean",
+      "upstream_blob": "8e328010e23e9674ce096e57edf402a18470b405",
+      "repository": "alpalbayrak91-boop/gaschutz-non-inner-automorphism-palomar",
+      "revision": "cd2e1b10951332cc0f533d8eee903f7e3f3f5f07",
+      "upstream_sha256": "e6690b5a82cd073bc23f130121d025b20e4981917d1044dfc4b87260cf4207c2",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "CheckFC02",
+      "sha256": "08bcc15286a5e72a0a5fa335fde322f36d79fe97143717743cdb48e0d4cdcc37",
+      "imports": [
+        "FormalConjecturesForMathlib.Geometry.Euclidean",
+        "FormalConjecturesForMathlib.Geometry.Metric",
+        "Erdos1085.LowerD2",
+        "Erdos1085.LowerD4Lenz",
+        "PalGaschutz"
+      ],
+      "upstream_file": null,
+      "upstream_blob": null,
+      "repository": null,
+      "revision": null,
+      "upstream_sha256": null,
+      "lean_exit": 0,
+      "leanchecker_exit": 0
     }
   ],
-  "certificates_sha256": "f1e80a67c9eadda5205496cb1d4c3688af4ff032eba432b632655b4273523c76",
-  "fresh_kernel": null
+  "certificates_sha256": "e2ae462daea1e1a23378d88fba4dcfe8f484fdd0ace328898eb1b862bc554fbb",
+  "fresh_kernel": null,
+  "unchanged_at": "a7990fd952c136995473b4196aeb42fbe4eed81b",
+  "proof_repositories": {
+    "BeaconLight-Research/palomar-erdos-1085": {
+      "entry": "PALOMAR-2026-12-11-000002",
+      "commit": "8482a3e2da5a0a25f77283475a01d1fdf9fc0bf5",
+      "upstream_lean": "4.35.0",
+      "author": "Drew Garman",
+      "license": "MIT",
+      "license_path": "Erdos1085/LICENSE",
+      "license_sha256": "e9736474fcb9f0d08f74286bb0ecd5f965209f75a7af37ea8c7788ad8afe0068"
+    },
+    "alpalbayrak91-boop/gaschutz-non-inner-automorphism-palomar": {
+      "entry": "PALOMAR-2026-12-16-000028",
+      "commit": "cd2e1b10951332cc0f533d8eee903f7e3f3f5f07",
+      "upstream_lean": "4.37.0-rc1",
+      "author": "Alp Albayrak",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE-GASCHUTZ",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  },
+  "checks": {
+    "CheckFC01": 19,
+    "CheckFC02": 4
+  }
 }

@@ -302,5 +302,69 @@
     ],
     "universes": 1,
     "kernel_defeq": true
+  },
+  {
+    "name": "Erdos1085.erdos_1085.variants.lower_d2",
+    "test": "RecurDeepMindErdos1085.erdos_1085.variants.lower_d2",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 0,
+    "kernel_defeq": true
+  },
+  {
+    "name": "Erdos1085.erdos_1085.variants.lower_d4_lenz",
+    "test": "RecurDeepMindErdos1085.erdos_1085.variants.lower_d4_lenz",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 0,
+    "kernel_defeq": true
+  },
+  {
+    "name": "PalGaschutz.gaschutz_non_inner_p_power_automorphism",
+    "test": "RecurDeepMindNonInnerAutomorphism.gaschutz_non_inner_p_power_automorphism",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 1,
+    "kernel_defeq": true
+  },
+  {
+    "name": "PalGaschutz.gaschutz_hasNonInnerAut_of_card_gt_prime",
+    "test": "RecurDeepMindNonInnerAutomorphism.gaschutz_hasNonInnerAut_of_card_gt_prime",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 1,
+    "kernel_defeq": true
   }
 ]
