@@ -15,6 +15,10 @@ The [16 December 2026 inventory](../configs/formal_sources.json) pins 46 public 
 
 **Google DeepMind.** The Formal Conjectures update changed nine Lean files and the authors list. Four new files cover the van Dam–Haemers conjecture, Erdős problems 117 and 635, and Open Quantum Problem 18. Other changes concern the weak monotone variant of Erdős 357, a boundary case in 837, references to proofs for 1085 and non-inner automorphisms, and the definition of the number of distinct prime divisors of a group order. A link to an external proof requires its own verification. Keep conjecture statements and unfinished proofs out of verified training pairs.
 
+## Lean results for the changed Google files
+
+[The declaration audit](../benchmarks/formal-conjectures/2026-12-16/README.md) covers 54 theorem statements in the nine changed Lean files. Sixteen had complete proofs. Three [local proofs for Erdős 635](../benchmarks/formal-conjectures/2026-12-16/FcCases635.lean) now cover part II and two variants. All 19 have matching types and standard axiom dependencies in Lean 4.36. The other 35 remain unfilled in this evaluation.
+
 ## Check for drift
 
 Run from the repository root using Python 3.10 or newer. The first command validates the inventory and the cross-references to the registries offline. The second queries public GitHub refs with Git and reports any changes, including changes to branches other than the default branch.

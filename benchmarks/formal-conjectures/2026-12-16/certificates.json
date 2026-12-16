@@ -1,0 +1,306 @@
+[
+  {
+    "name": "Erdos117.one_le_card_of_isAbelianCover",
+    "test": "Erdos117.referenceFC0",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 1,
+    "kernel_defeq": true
+  },
+  {
+    "name": "Erdos117.hasAbelianCover_one_of_commute",
+    "test": "Erdos117.referenceFC1",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 1,
+    "kernel_defeq": true
+  },
+  {
+    "name": "Erdos117.commute_all_of_no_noncommuting_gt_one",
+    "test": "Erdos117.referenceFC2",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 1,
+    "kernel_defeq": true
+  },
+  {
+    "name": "Erdos117.commute_all_of_no_noncommuting_gt_two",
+    "test": "Erdos117.referenceFC3",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 1,
+    "kernel_defeq": true
+  },
+  {
+    "name": "Erdos117.card_noncommuting_le_abelianCover",
+    "test": "Erdos117.referenceFC4",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 1,
+    "kernel_defeq": true
+  },
+  {
+    "name": "Erdos117.erdos117H_one",
+    "test": "Erdos117.referenceFC5",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 0,
+    "kernel_defeq": true
+  },
+  {
+    "name": "Erdos117.erdos117H_two",
+    "test": "Erdos117.referenceFC6",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 0,
+    "kernel_defeq": true
+  },
+  {
+    "name": "Erdos635.card_le_maxCard",
+    "test": "Erdos635.referenceFC7",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 0,
+    "kernel_defeq": true
+  },
+  {
+    "name": "Erdos635.maxCard_le",
+    "test": "Erdos635.referenceFC8",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 0,
+    "kernel_defeq": true
+  },
+  {
+    "name": "Erdos635.erdos_635.parts.ii",
+    "test": "Erdos635.referenceFC9",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 0,
+    "kernel_defeq": true
+  },
+  {
+    "name": "Erdos635.erdos_635.variants.t_eq_one",
+    "test": "Erdos635.referenceFC10",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 0,
+    "kernel_defeq": true
+  },
+  {
+    "name": "Erdos635.erdos_635.variants.logarithmic_lower_bound",
+    "test": "Erdos635.referenceFC11",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 0,
+    "kernel_defeq": true
+  },
+  {
+    "name": "OpenQuantumProblem18.partialTranspose_partialTranspose",
+    "test": "OpenQuantumProblem18.referenceFC12",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 2,
+    "kernel_defeq": true
+  },
+  {
+    "name": "OpenQuantumProblem18.IsHermitian.partialTranspose",
+    "test": "OpenQuantumProblem18.referenceFC13",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 2,
+    "kernel_defeq": true
+  },
+  {
+    "name": "NonInnerAutomorphism.hasNonInnerAut_commGroup_iff",
+    "test": "NonInnerAutomorphism.referenceFC14",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 1,
+    "kernel_defeq": true
+  },
+  {
+    "name": "NonInnerAutomorphism.nonInner_orderOf_eq_prime_iff",
+    "test": "NonInnerAutomorphism.referenceFC15",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 1,
+    "kernel_defeq": true
+  },
+  {
+    "name": "NonInnerAutomorphism.hasNonInnerAut_klein_four",
+    "test": "NonInnerAutomorphism.referenceFC16",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 0,
+    "kernel_defeq": true
+  },
+  {
+    "name": "Group.numPrimeDivisors_of_subsingleton",
+    "test": "Group.referenceFC17",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 1,
+    "kernel_defeq": true
+  },
+  {
+    "name": "Group.largestPrimeDivisor_of_subsingleton",
+    "test": "Group.referenceFC18",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 1,
+    "kernel_defeq": true
+  }
+]

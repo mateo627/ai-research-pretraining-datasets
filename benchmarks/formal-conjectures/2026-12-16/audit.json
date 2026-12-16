@@ -1,0 +1,746 @@
+{
+  "format": 1,
+  "source": "google-deepmind/formal-conjectures",
+  "commit": "e7cc25ef7907e85531f9d50f775cf9f341359c46",
+  "baseline": "6d4b1f312c615f635929deee443bc13ca01d6110",
+  "upstream_lean": "4.34.1",
+  "lean": "4.36.0",
+  "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "scope": "evaluation_only",
+  "results": {
+    "unfilled": 35,
+    "upstream": 16,
+    "local": 3
+  },
+  "files": [
+    {
+      "file": "FormalConjectures/Arxiv/2309.09788/VanDamHaemersConjecture.lean",
+      "blob": "4e6fd3b78eff6d6cd69c429421e8388bf513b0c2",
+      "sha256": "b81cfadeefaf0ce775efd8d048c5c7517578fbfe66ffbcbde1601ce1a8d16605",
+      "theorems": [
+        {
+          "name": "Arxiv.«2309.09788».van_dam_haemers_conjecture",
+          "line": 59,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        }
+      ]
+    },
+    {
+      "file": "FormalConjectures/ErdosProblems/1085.lean",
+      "blob": "83a1c148761458facbaaa7fb7d8e722d65857141",
+      "sha256": "a85dc031599456212d729dad882d4353db6107a002aebc48dae49d41a3221e61",
+      "theorems": [
+        {
+          "name": "Erdos1085.erdos_1085.variants.lower_d2",
+          "line": 47,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos1085.erdos_1085.variants.upper_d2",
+          "line": 55,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos1085.erdos_1085.variants.lower_d3",
+          "line": 60,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos1085.erdos_1085.variants.upper_d3",
+          "line": 66,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos1085.erdos_1085.variants.lower_d4_lenz",
+          "line": 75,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos1085.erdos_1085.variants.upper_d4_erdos",
+          "line": 83,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos1085.erdos_1085.variants.upper_lower_d5_odd",
+          "line": 92,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        }
+      ]
+    },
+    {
+      "file": "FormalConjectures/ErdosProblems/117.lean",
+      "blob": "d9ea742668d351e14de4fe705a932ba59b2b7b97",
+      "sha256": "87a6f111eb677ea1ba7aa52501bf2d1cdc1934225d70c12e313402016e18539b",
+      "theorems": [
+        {
+          "name": "Erdos117.one_le_card_of_isAbelianCover",
+          "line": 70,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream"
+        },
+        {
+          "name": "Erdos117.hasAbelianCover_one_of_commute",
+          "line": 77,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream"
+        },
+        {
+          "name": "Erdos117.commute_all_of_no_noncommuting_gt_one",
+          "line": 88,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream"
+        },
+        {
+          "name": "Erdos117.commute_all_of_no_noncommuting_gt_two",
+          "line": 107,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream"
+        },
+        {
+          "name": "Erdos117.card_noncommuting_le_abelianCover",
+          "line": 155,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream"
+        },
+        {
+          "name": "Erdos117.erdos117H_one",
+          "line": 168,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream"
+        },
+        {
+          "name": "Erdos117.erdos117H_two",
+          "line": 186,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream"
+        },
+        {
+          "name": "Erdos117.erdos_117",
+          "line": 210,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos117.erdos_117.variants.lecomte_exact",
+          "line": 219,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos117.erdos_117.variants.lecomte_small",
+          "line": 228,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        }
+      ]
+    },
+    {
+      "file": "FormalConjectures/ErdosProblems/357.lean",
+      "blob": "1932ed3de67877903d64f68c65688b58c60ca05f",
+      "sha256": "e303280db9ea5eb2d2be03c87394c24e5a47551c491792df63d3eaee4b0357e0",
+      "theorems": [
+        {
+          "name": "Erdos357.erdos_357.parts.i",
+          "line": 51,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos357.erdos_357.parts.ii.bigO_version",
+          "line": 71,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos357.erdos_357.parts.ii.bigO_version_symm",
+          "line": 81,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos357.erdos_357.parts.ii.bigTheta_version",
+          "line": 91,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos357.erdos_357.parts.ii.littleO_version",
+          "line": 101,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos357.erdos_357.parts.ii.littleO_version_symm",
+          "line": 111,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos357.erdos_357.variants.weisenberg",
+          "line": 121,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos357.erdos_357.variants.infinite_set_lower_density",
+          "line": 128,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos357.erdos_357.variants.infinite_set_density",
+          "line": 135,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos357.erdos_357.variants.infinite_set_sum",
+          "line": 144,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos357.erdos_357.variants.hegyvari",
+          "line": 159,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos357.erdos_357.variants.monotone.parts.i",
+          "line": 179,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos357.erdos_357.variants.monotone.parts.ii.bigO_version",
+          "line": 189,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos357.erdos_357.variants.monotone.parts.ii.bigO_version_symm",
+          "line": 200,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos357.erdos_357.variants.monotone.parts.ii.bigTheta_version",
+          "line": 212,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos357.erdos_357.variants.monotone.parts.ii.littleO_version",
+          "line": 223,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos357.erdos_357.variants.monotone.parts.ii.littleO_version_symm",
+          "line": 234,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        }
+      ]
+    },
+    {
+      "file": "FormalConjectures/ErdosProblems/635.lean",
+      "blob": "0358c124bda0a72d79e27169b5c05f74c0020e5c",
+      "sha256": "738a51cd10cba2da7e1cfe3069acc6d7cb39a34368e4c11774eee3ebc8cd6f42",
+      "theorems": [
+        {
+          "name": "Erdos635.card_le_maxCard",
+          "line": 48,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream"
+        },
+        {
+          "name": "Erdos635.maxCard_le",
+          "line": 56,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream"
+        },
+        {
+          "name": "Erdos635.erdos_635.parts.i",
+          "line": 70,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos635.erdos_635.parts.ii",
+          "line": 81,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "local"
+        },
+        {
+          "name": "Erdos635.erdos_635.variants.t_eq_one",
+          "line": 95,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "local"
+        },
+        {
+          "name": "Erdos635.erdos_635.variants.logarithmic_lower_bound",
+          "line": 104,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "local"
+        }
+      ]
+    },
+    {
+      "file": "FormalConjectures/ErdosProblems/837.lean",
+      "blob": "25154faad55468ca5d40daadc116497d1b833afe",
+      "sha256": "fc87fab587646f1ce72d7ede4968dd3e4293bb4eacd569baafcc97c943d2034f",
+      "theorems": [
+        {
+          "name": "Erdos837.erdos_837",
+          "line": 55,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        }
+      ]
+    },
+    {
+      "file": "FormalConjectures/OpenQuantumProblems/18.lean",
+      "blob": "c4308a59a279aca88f0da219e0db33738a35c0b0",
+      "sha256": "b502017c8195aaf66ae89105a6b934f46b7d2c3baca563eeae2537ae4932fa36",
+      "theorems": [
+        {
+          "name": "OpenQuantumProblem18.partialTranspose_partialTranspose",
+          "line": 61,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream"
+        },
+        {
+          "name": "OpenQuantumProblem18.IsHermitian.partialTranspose",
+          "line": 69,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream"
+        },
+        {
+          "name": "OpenQuantumProblem18.qubit_binegativity",
+          "line": 82,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        }
+      ]
+    },
+    {
+      "file": "FormalConjectures/Wikipedia/NonInnerAutomorphism.lean",
+      "blob": "3639581c7110d9996b03c4a4e8bd823e4aedbd0c",
+      "sha256": "ad075f5a3b8de77d72de26d6c7f92106e42f3e73d4061d0ad0955ef0cebaaec9",
+      "theorems": [
+        {
+          "name": "NonInnerAutomorphism.hasNonInnerAut_commGroup_iff",
+          "line": 53,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream"
+        },
+        {
+          "name": "NonInnerAutomorphism.nonInner_orderOf_eq_prime_iff",
+          "line": 70,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream"
+        },
+        {
+          "name": "NonInnerAutomorphism.hasNonInnerAut_klein_four",
+          "line": 81,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream"
+        },
+        {
+          "name": "NonInnerAutomorphism.gaschutz_non_inner_p_power_automorphism",
+          "line": 94,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "NonInnerAutomorphism.gaschutz_hasNonInnerAut_of_card_gt_prime",
+          "line": 105,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "NonInnerAutomorphism.abdollahi_class_two_non_inner_order_p",
+          "line": 114,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "NonInnerAutomorphism.berkovich_non_inner_automorphism_order_p",
+          "line": 127,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        }
+      ]
+    },
+    {
+      "file": "FormalConjecturesForMathlib/GroupTheory/PrimeDivisors.lean",
+      "blob": "6a6054520b038aceaf9c40de606d9d9ef90dd370",
+      "sha256": "fce9a363605ec19b00503b4abdcf45c4514906f48c14c585ce0308faf1128f6f",
+      "theorems": [
+        {
+          "name": "Group.numPrimeDivisors_of_subsingleton",
+          "line": 48,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream"
+        },
+        {
+          "name": "Group.largestPrimeDivisor_of_subsingleton",
+          "line": 52,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream"
+        }
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "module": "Fc117",
+      "sha256": "2e380bd33af046424db3f5d1ad96186e524f86a8d763bcc6fa079f81760ce2f4",
+      "imports": [],
+      "upstream_file": "FormalConjectures/ErdosProblems/117.lean",
+      "upstream_blob": "d9ea742668d351e14de4fe705a932ba59b2b7b97",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "Fc635",
+      "sha256": "b358938ca08b209d73de7b13849a047c666799a796422492f7e7b05a7b2c7e10",
+      "imports": [],
+      "upstream_file": "FormalConjectures/ErdosProblems/635.lean",
+      "upstream_blob": "0358c124bda0a72d79e27169b5c05f74c0020e5c",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "FcQuantum18",
+      "sha256": "5452a476c874161106ea3cee95f926a414dbb279fec1409cd94000534be90c2a",
+      "imports": [],
+      "upstream_file": "FormalConjectures/OpenQuantumProblems/18.lean",
+      "upstream_blob": "c4308a59a279aca88f0da219e0db33738a35c0b0",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "FcNonInner",
+      "sha256": "4254c9a8d6fc493e518eaa8e607b7129401b44d35d1cdbbc7ff7f419963c473f",
+      "imports": [],
+      "upstream_file": "FormalConjectures/Wikipedia/NonInnerAutomorphism.lean",
+      "upstream_blob": "3639581c7110d9996b03c4a4e8bd823e4aedbd0c",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "FormalConjecturesForMathlib.Data.Nat.MaxPrimeFac",
+      "sha256": "95bb6ce2d7100f46881914ef341668dd7978bfa4f85f3f1aaa6ec61d83fe96b2",
+      "imports": [],
+      "upstream_file": "FormalConjecturesForMathlib/Data/Nat/MaxPrimeFac.lean",
+      "upstream_blob": "c0b1aac1239345b4e76460e311b3079a3a898dff",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "FormalConjecturesForMathlib.GroupTheory.PrimeDivisors",
+      "sha256": "4e46f9acde48ebb8349f9b61b6d44e88add2f1c682179f1d521ba435c4364708",
+      "imports": [
+        "FormalConjecturesForMathlib.Data.Nat.MaxPrimeFac"
+      ],
+      "upstream_file": "FormalConjecturesForMathlib/GroupTheory/PrimeDivisors.lean",
+      "upstream_blob": "6a6054520b038aceaf9c40de606d9d9ef90dd370",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "FcCases635",
+      "sha256": "6b3a1288de04d1479fcd030071fda607748b1c58690d19d20b8f66ac234507a9",
+      "imports": [
+        "Fc635"
+      ],
+      "upstream_file": null,
+      "upstream_blob": null,
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "CheckFC01",
+      "sha256": "d4811cef62ca1b6808069df23026617fde95b5076ca42c53095224a8fbb4fd00",
+      "imports": [
+        "Fc117",
+        "Fc635",
+        "FcQuantum18",
+        "FcNonInner",
+        "FormalConjecturesForMathlib.GroupTheory.PrimeDivisors",
+        "FcCases635"
+      ],
+      "upstream_file": null,
+      "upstream_blob": null,
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    }
+  ],
+  "certificates_sha256": "f1e80a67c9eadda5205496cb1d4c3688af4ff032eba432b632655b4273523c76",
+  "fresh_kernel": null
+}
