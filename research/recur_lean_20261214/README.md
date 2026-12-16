@@ -4,7 +4,7 @@
 
 ## Current evidence
 
-- [Sleep and recurrent depth](sources/sleep-loop/PLAN.md) · [Cache study](sources/sleep-loop/PLAN-CACHE.md). Compare three ways to split six block applications between prediction and memory refinement, then test selective updates and 4-bit storage.
+- [Sleep and recurrent depth](sources/sleep-loop/RESULTS.md). Three causal passes per window beat both alternatives on all four text seeds at a fixed six-pass budget. Packing the final cache used one sixth of its original space and added 11% to CPU time in this prototype.
 - [InfiLoop Sudoku results](experiments/infiloop/RESULTS.md). On 96 boards, the number solved rose from 80 to 86 between cycles 36 and 72. All 80 stayed solved throughout that interval.
 - [FormalGen chain audit](sources/formalgen/README.md). The 59,653 counted chains include 46,180 with formal evidence for a starting state and 13,473 with external numerical checks.
 - [Model and team scaling](sources/anthropic-scaling/README.md). Recompute five public charts and separate time to a target from the speedup of the resulting training step.

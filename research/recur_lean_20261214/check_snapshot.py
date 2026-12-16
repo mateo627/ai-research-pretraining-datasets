@@ -5,6 +5,7 @@ import hashlib
 import json
 import subprocess
 import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -229,6 +230,14 @@ def validate():
     assert values == read_json("experiments/edits/results/independent")
     assert values["scores"] == 507904 and values["counts"]["correct"] == 193
     print("Lean replay metadata, paired predictions and primary effects reconcile.")
+
+    experiment = HERE / "sources/sleep-loop"
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run([sys.executable, "-B", str(experiment / "analyze.py"),
+                        "--input", str(experiment / "evidence"), "--output", tmp], check=True)
+        for name in ("runs.csv", "paired.csv", "scores.csv", "cache.csv", "evidence.sha256"):
+            assert (Path(tmp) / name).read_bytes() == (experiment / "tables" / name).read_bytes()
+    print("All 120 training records and 36 cache panels reproduce the published tables.")
 
     leads = rows("sources/literature-screen")
     assert len(leads) == len({r["arxiv_id"] for r in leads}) == 269
