@@ -19,7 +19,7 @@ The [following three commits](https://github.com/google-deepmind/formal-conjectu
 
 ## Lean results for the changed Google files
 
-[The declaration audit](../benchmarks/formal-conjectures/2026-12-16/README.md) covers 54 theorem statements in the first nine changed Lean files. Sixteen had complete proofs. Three [local proofs for Erdős 635](../benchmarks/formal-conjectures/2026-12-16/FcCases635.lean) now cover part II and two variants. [Four independent proofs](../benchmarks/formal-conjectures/2026-12-16/README.md#four-external-proofs) cover two lower bounds from Erdős 1085 and two group-theoretic results of Gaschütz. Lean 4.36 verified the statement types and axiom dependencies of all 23. This leaves 31 unfilled in the evaluation.
+The [declaration audit](../benchmarks/formal-conjectures/2026-12-16/README.md) covers all **80 declarations** in the 13 changed Lean files. Thirty had complete proofs. The three [local proofs for Erdős 635](../benchmarks/formal-conjectures/2026-12-16/FcCases635.lean) cover part II and two variants. [Six other projects](../benchmarks/formal-conjectures/2026-12-16/README.md#nine-external-proofs) supplied nine proofs for Erdős 1085, Gaschütz, Erdős 80, graph packing and special cases of Casas–Alvero. All 42 passed Lean 4.36 type, axiom and module checks. The [catalog](../benchmarks/formal-conjectures/2026-12-16/statements.csv) lists the remaining 38 as unfilled and reserves every entry for evaluation.
 
 ## Check for drift
 

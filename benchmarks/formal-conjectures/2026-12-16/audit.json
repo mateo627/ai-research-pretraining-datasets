@@ -1,7 +1,7 @@
 {
-  "format": 2,
+  "format": 3,
   "source": "google-deepmind/formal-conjectures",
-  "commit": "e7cc25ef7907e85531f9d50f775cf9f341359c46",
+  "commit": "a7990fd952c136995473b4196aeb42fbe4eed81b",
   "baseline": "6d4b1f312c615f635929deee443bc13ca01d6110",
   "upstream_lean": "4.34.1",
   "lean": "4.36.0",
@@ -9,9 +9,9 @@
   "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "scope": "evaluation_only",
   "results": {
-    "unfilled": 31,
-    "external": 4,
-    "upstream": 16,
+    "unfilled": 38,
+    "external": 9,
+    "upstream": 30,
     "local": 3
   },
   "files": [
@@ -31,7 +31,9 @@
           ],
           "result": "unfilled"
         }
-      ]
+      ],
+      "domain": "Graph theory",
+      "subdomain": "Spectral graph theory"
     },
     {
       "file": "FormalConjectures/ErdosProblems/1085.lean",
@@ -119,7 +121,9 @@
           ],
           "result": "unfilled"
         }
-      ]
+      ],
+      "domain": "Geometry",
+      "subdomain": "Unit distances"
     },
     {
       "file": "FormalConjectures/ErdosProblems/117.lean",
@@ -134,7 +138,8 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "result": "upstream"
+          "result": "upstream",
+          "module": "Fc117"
         },
         {
           "name": "Erdos117.hasAbelianCover_one_of_commute",
@@ -144,7 +149,8 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "result": "upstream"
+          "result": "upstream",
+          "module": "Fc117"
         },
         {
           "name": "Erdos117.commute_all_of_no_noncommuting_gt_one",
@@ -154,7 +160,8 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "result": "upstream"
+          "result": "upstream",
+          "module": "Fc117"
         },
         {
           "name": "Erdos117.commute_all_of_no_noncommuting_gt_two",
@@ -164,7 +171,8 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "result": "upstream"
+          "result": "upstream",
+          "module": "Fc117"
         },
         {
           "name": "Erdos117.card_noncommuting_le_abelianCover",
@@ -174,7 +182,8 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "result": "upstream"
+          "result": "upstream",
+          "module": "Fc117"
         },
         {
           "name": "Erdos117.erdos117H_one",
@@ -184,7 +193,8 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "result": "upstream"
+          "result": "upstream",
+          "module": "Fc117"
         },
         {
           "name": "Erdos117.erdos117H_two",
@@ -194,7 +204,8 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "result": "upstream"
+          "result": "upstream",
+          "module": "Fc117"
         },
         {
           "name": "Erdos117.erdos_117",
@@ -229,7 +240,9 @@
           ],
           "result": "unfilled"
         }
-      ]
+      ],
+      "domain": "Group theory",
+      "subdomain": "Abelian covers"
     },
     {
       "file": "FormalConjectures/ErdosProblems/357.lean",
@@ -423,7 +436,9 @@
           ],
           "result": "unfilled"
         }
-      ]
+      ],
+      "domain": "Number theory",
+      "subdomain": "Consecutive sums"
     },
     {
       "file": "FormalConjectures/ErdosProblems/635.lean",
@@ -438,7 +453,8 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "result": "upstream"
+          "result": "upstream",
+          "module": "Fc635"
         },
         {
           "name": "Erdos635.maxCard_le",
@@ -448,7 +464,8 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "result": "upstream"
+          "result": "upstream",
+          "module": "Fc635"
         },
         {
           "name": "Erdos635.erdos_635.parts.i",
@@ -470,7 +487,8 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "result": "local"
+          "result": "local",
+          "module": "FcCases635"
         },
         {
           "name": "Erdos635.erdos_635.variants.t_eq_one",
@@ -481,7 +499,8 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "result": "local"
+          "result": "local",
+          "module": "FcCases635"
         },
         {
           "name": "Erdos635.erdos_635.variants.logarithmic_lower_bound",
@@ -492,9 +511,12 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "result": "local"
+          "result": "local",
+          "module": "FcCases635"
         }
-      ]
+      ],
+      "domain": "Number theory",
+      "subdomain": "Extremal divisibility"
     },
     {
       "file": "FormalConjectures/ErdosProblems/837.lean",
@@ -512,7 +534,9 @@
           ],
           "result": "unfilled"
         }
-      ]
+      ],
+      "domain": "Combinatorics",
+      "subdomain": "Extremal hypergraphs"
     },
     {
       "file": "FormalConjectures/OpenQuantumProblems/18.lean",
@@ -527,7 +551,8 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "result": "upstream"
+          "result": "upstream",
+          "module": "FcQuantum18"
         },
         {
           "name": "OpenQuantumProblem18.IsHermitian.partialTranspose",
@@ -537,7 +562,8 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "result": "upstream"
+          "result": "upstream",
+          "module": "FcQuantum18"
         },
         {
           "name": "OpenQuantumProblem18.qubit_binegativity",
@@ -550,7 +576,9 @@
           ],
           "result": "unfilled"
         }
-      ]
+      ],
+      "domain": "Quantum information",
+      "subdomain": "Qubit binegativity"
     },
     {
       "file": "FormalConjectures/Wikipedia/NonInnerAutomorphism.lean",
@@ -565,7 +593,8 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "result": "upstream"
+          "result": "upstream",
+          "module": "FcNonInner"
         },
         {
           "name": "NonInnerAutomorphism.nonInner_orderOf_eq_prime_iff",
@@ -575,7 +604,8 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "result": "upstream"
+          "result": "upstream",
+          "module": "FcNonInner"
         },
         {
           "name": "NonInnerAutomorphism.hasNonInnerAut_klein_four",
@@ -585,7 +615,8 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "result": "upstream"
+          "result": "upstream",
+          "module": "FcNonInner"
         },
         {
           "name": "NonInnerAutomorphism.gaschutz_non_inner_p_power_automorphism",
@@ -635,7 +666,9 @@
           ],
           "result": "unfilled"
         }
-      ]
+      ],
+      "domain": "Group theory",
+      "subdomain": "Automorphisms of finite p-groups"
     },
     {
       "file": "FormalConjecturesForMathlib/GroupTheory/PrimeDivisors.lean",
@@ -650,7 +683,8 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "result": "upstream"
+          "result": "upstream",
+          "module": "FormalConjecturesForMathlib.GroupTheory.PrimeDivisors"
         },
         {
           "name": "Group.largestPrimeDivisor_of_subsingleton",
@@ -660,9 +694,342 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "result": "upstream"
+          "result": "upstream",
+          "module": "FormalConjecturesForMathlib.GroupTheory.PrimeDivisors"
         }
-      ]
+      ],
+      "domain": "Group theory",
+      "subdomain": "Prime divisors of group orders"
+    },
+    {
+      "file": "FormalConjectures/ErdosProblems/80.lean",
+      "blob": "276f4f452da9f174e88e0956b0561b53dbbbdd4e",
+      "sha256": "3869ad82f7b5bf725cdf739ab14f71d453390943ec32d54bfa1aac3a4c672903",
+      "theorems": [
+        {
+          "name": "Erdos80.erdos_80.parts.i",
+          "line": 88,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "external",
+          "proof_name": "Erdos80Books.erdos_80_parts_i",
+          "module": "Pal80Solution"
+        },
+        {
+          "name": "Erdos80.erdos_80.parts.ii",
+          "line": 99,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "Erdos80.bookNumber_eq_zero_iff",
+          "line": 107,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream",
+          "module": "Fc80"
+        },
+        {
+          "name": "Erdos80.bookNumber_bot",
+          "line": 113,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream",
+          "module": "Fc80"
+        },
+        {
+          "name": "Erdos80.everyEdgeInTriangle_bot",
+          "line": 119,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream",
+          "module": "Fc80"
+        }
+      ],
+      "domain": "Graph theory",
+      "subdomain": "Extremal triangle counts"
+    },
+    {
+      "file": "FormalConjectures/Paper/BollobasEldridgeCatlinConjecture.lean",
+      "blob": "b7521457e291da43ed1fe09629cc325c9b7e6d81",
+      "sha256": "84b1a28a0bc40260ee71650158dae0ab90f194315f6736ef454b97498f02ef8e",
+      "theorems": [
+        {
+          "name": "BollobasEldridgeCatlinConjecture.bollobas_eldridge_catlin_conjecture",
+          "line": 62,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "BollobasEldridgeCatlinConjecture.bollobas_eldridge_catlin_conjecture.variants.sauer_spencer",
+          "line": 77,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "external",
+          "proof_name": "PalPacking.bollobas_eldridge_catlin_conjecture.variants.sauer_spencer",
+          "module": "PalPacking"
+        },
+        {
+          "name": "BollobasEldridgeCatlinConjecture.bollobas_eldridge_catlin_conjecture.variants.maxDegree_le_two",
+          "line": 91,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "BollobasEldridgeCatlinConjecture.bollobas_eldridge_catlin_conjecture.variants.maxDegree_three_large_n",
+          "line": 107,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "BollobasEldridgeCatlinConjecture.Packs.symm",
+          "line": 115,
+          "source_axioms": [
+            "Quot.sound"
+          ],
+          "result": "upstream",
+          "module": "FcBEC"
+        },
+        {
+          "name": "BollobasEldridgeCatlinConjecture.packs_bot",
+          "line": 122,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream",
+          "module": "FcBEC"
+        },
+        {
+          "name": "BollobasEldridgeCatlinConjecture.bollobas_eldridge_catlin_conjecture.variants.edgeless",
+          "line": 131,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream",
+          "module": "FcBEC"
+        }
+      ],
+      "domain": "Graph theory",
+      "subdomain": "Graph packing"
+    },
+    {
+      "file": "FormalConjectures/Paper/CasasAlvero.lean",
+      "blob": "733b00e908fc45fd810589642c27e708d9da5c7e",
+      "sha256": "058a7ebd660349cf577d68aa38268f9d1ad253d8e6de728ae92c47cf5ebf42f1",
+      "theorems": [
+        {
+          "name": "CasasAlvero.HasCasasAlveroPropᵣ.hasCasasAlveroProp",
+          "line": 67,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream",
+          "module": "FcCasas"
+        },
+        {
+          "name": "CasasAlvero.HasCasasAlveroProp.map_iff",
+          "line": 75,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream",
+          "module": "FcCasas"
+        },
+        {
+          "name": "CasasAlvero.hasCasasAlveroProp_iffᵣ",
+          "line": 80,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream",
+          "module": "FcCasas"
+        },
+        {
+          "name": "CasasAlvero.casas_alvero_iffᵣ",
+          "line": 94,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream",
+          "module": "FcCasas"
+        },
+        {
+          "name": "CasasAlvero.casas_alvero_conjecture",
+          "line": 125,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "CasasAlvero.casas_alvero.prime_power",
+          "line": 138,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "external",
+          "proof_name": "PalCasasPrime.casas_alvero.prime_power",
+          "module": "PalCasasPrime"
+        },
+        {
+          "name": "CasasAlvero.casas_alvero.double_prime_power",
+          "line": 151,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "external",
+          "proof_name": "PalCasasPrime.casas_alvero.double_prime_power",
+          "module": "PalCasasPrime"
+        },
+        {
+          "name": "CasasAlvero.casas_alvero.positive_char_counterexample",
+          "line": 169,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "external",
+          "proof_name": "PalCounter.casas_alvero.positive_char_counterexample",
+          "module": "PalCounter.Counterexample"
+        }
+      ],
+      "domain": "Algebra",
+      "subdomain": "Polynomials and Hasse derivatives"
+    },
+    {
+      "file": "FormalConjectures/Paper/ConjugacyClassSizes.lean",
+      "blob": "abb81c14a54e224a3cd14e5a5eab519eee117b30",
+      "sha256": "6f645b51d574cca660e00f497fe6ec8533c649970216aa702d14a55dbc8a16df",
+      "theorems": [
+        {
+          "name": "ConjugacyClassSizes.hasDistinctConjClassSizes_iff",
+          "line": 70,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream",
+          "module": "FcMarkel"
+        },
+        {
+          "name": "ConjugacyClassSizes.hasDistinctConjClassSizes_of_subsingleton",
+          "line": 79,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream",
+          "module": "FcMarkel"
+        },
+        {
+          "name": "ConjugacyClassSizes.trivial_center_of_hasDistinctConjClassSizes",
+          "line": 91,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream",
+          "module": "FcMarkel"
+        },
+        {
+          "name": "ConjugacyClassSizes.hasDistinctConjClassSizes_perm_fin_three",
+          "line": 121,
+          "source_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "upstream",
+          "module": "FcMarkel"
+        },
+        {
+          "name": "ConjugacyClassSizes.conjClassSizes_iff_sym_three",
+          "line": 137,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        },
+        {
+          "name": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable",
+          "line": 149,
+          "source_axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "unfilled"
+        }
+      ],
+      "domain": "Group theory",
+      "subdomain": "Conjugacy classes"
     }
   ],
   "modules": [
@@ -673,7 +1040,10 @@
       "upstream_file": "FormalConjectures/ErdosProblems/117.lean",
       "upstream_blob": "d9ea742668d351e14de4fe705a932ba59b2b7b97",
       "lean_exit": 0,
-      "leanchecker_exit": 0
+      "leanchecker_exit": 0,
+      "repository": "google-deepmind/formal-conjectures",
+      "revision": "a7990fd952c136995473b4196aeb42fbe4eed81b",
+      "upstream_sha256": "87a6f111eb677ea1ba7aa52501bf2d1cdc1934225d70c12e313402016e18539b"
     },
     {
       "module": "Fc635",
@@ -682,7 +1052,10 @@
       "upstream_file": "FormalConjectures/ErdosProblems/635.lean",
       "upstream_blob": "0358c124bda0a72d79e27169b5c05f74c0020e5c",
       "lean_exit": 0,
-      "leanchecker_exit": 0
+      "leanchecker_exit": 0,
+      "repository": "google-deepmind/formal-conjectures",
+      "revision": "a7990fd952c136995473b4196aeb42fbe4eed81b",
+      "upstream_sha256": "738a51cd10cba2da7e1cfe3069acc6d7cb39a34368e4c11774eee3ebc8cd6f42"
     },
     {
       "module": "FcQuantum18",
@@ -691,7 +1064,10 @@
       "upstream_file": "FormalConjectures/OpenQuantumProblems/18.lean",
       "upstream_blob": "c4308a59a279aca88f0da219e0db33738a35c0b0",
       "lean_exit": 0,
-      "leanchecker_exit": 0
+      "leanchecker_exit": 0,
+      "repository": "google-deepmind/formal-conjectures",
+      "revision": "a7990fd952c136995473b4196aeb42fbe4eed81b",
+      "upstream_sha256": "b502017c8195aaf66ae89105a6b934f46b7d2c3baca563eeae2537ae4932fa36"
     },
     {
       "module": "FcNonInner",
@@ -700,7 +1076,10 @@
       "upstream_file": "FormalConjectures/Wikipedia/NonInnerAutomorphism.lean",
       "upstream_blob": "3639581c7110d9996b03c4a4e8bd823e4aedbd0c",
       "lean_exit": 0,
-      "leanchecker_exit": 0
+      "leanchecker_exit": 0,
+      "repository": "google-deepmind/formal-conjectures",
+      "revision": "a7990fd952c136995473b4196aeb42fbe4eed81b",
+      "upstream_sha256": "ad075f5a3b8de77d72de26d6c7f92106e42f3e73d4061d0ad0955ef0cebaaec9"
     },
     {
       "module": "FormalConjecturesForMathlib.Data.Nat.MaxPrimeFac",
@@ -709,7 +1088,10 @@
       "upstream_file": "FormalConjecturesForMathlib/Data/Nat/MaxPrimeFac.lean",
       "upstream_blob": "c0b1aac1239345b4e76460e311b3079a3a898dff",
       "lean_exit": 0,
-      "leanchecker_exit": 0
+      "leanchecker_exit": 0,
+      "repository": "google-deepmind/formal-conjectures",
+      "revision": "a7990fd952c136995473b4196aeb42fbe4eed81b",
+      "upstream_sha256": "95bb6ce2d7100f46881914ef341668dd7978bfa4f85f3f1aaa6ec61d83fe96b2"
     },
     {
       "module": "FormalConjecturesForMathlib.GroupTheory.PrimeDivisors",
@@ -720,7 +1102,10 @@
       "upstream_file": "FormalConjecturesForMathlib/GroupTheory/PrimeDivisors.lean",
       "upstream_blob": "6a6054520b038aceaf9c40de606d9d9ef90dd370",
       "lean_exit": 0,
-      "leanchecker_exit": 0
+      "leanchecker_exit": 0,
+      "repository": "google-deepmind/formal-conjectures",
+      "revision": "a7990fd952c136995473b4196aeb42fbe4eed81b",
+      "upstream_sha256": "fce9a363605ec19b00503b4abdcf45c4514906f48c14c585ce0308faf1128f6f"
     },
     {
       "module": "FcCases635",
@@ -756,7 +1141,7 @@
       "upstream_file": "FormalConjecturesForMathlib/Geometry/Euclidean.lean",
       "upstream_blob": "928880b71b4fee557a0833ec35e08990cc734bb8",
       "repository": "google-deepmind/formal-conjectures",
-      "revision": "e7cc25ef7907e85531f9d50f775cf9f341359c46",
+      "revision": "a7990fd952c136995473b4196aeb42fbe4eed81b",
       "upstream_sha256": "c3c0615b00271717acd12d0b294e54bd7b1b8b5b3d63b482d3822d0bdb923ed8",
       "lean_exit": 0,
       "leanchecker_exit": 0
@@ -768,7 +1153,7 @@
       "upstream_file": "FormalConjecturesForMathlib/Geometry/Metric.lean",
       "upstream_blob": "e6ddd4d5a20c9d4fb51566f99eb698e73c83a0e3",
       "repository": "google-deepmind/formal-conjectures",
-      "revision": "e7cc25ef7907e85531f9d50f775cf9f341359c46",
+      "revision": "a7990fd952c136995473b4196aeb42fbe4eed81b",
       "upstream_sha256": "19bc6dea9a6d1f571855878cb5b03bbde405e0b2b4186c0ae9d3d427db3e5d29",
       "lean_exit": 0,
       "leanchecker_exit": 0
@@ -844,11 +1229,225 @@
       "upstream_sha256": null,
       "lean_exit": 0,
       "leanchecker_exit": 0
+    },
+    {
+      "module": "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Clique",
+      "sha256": "fb8ad946714cd35fc818cbec09acca93eb3592147c5857c284985f6220e9902c",
+      "imports": [],
+      "upstream_file": "FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Clique.lean",
+      "upstream_blob": "87c7c61387b7d4fe30ec884b88ad7202f006bd21",
+      "repository": "google-deepmind/formal-conjectures",
+      "revision": "a7990fd952c136995473b4196aeb42fbe4eed81b",
+      "upstream_sha256": "fb8ad946714cd35fc818cbec09acca93eb3592147c5857c284985f6220e9902c",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "FormalConjecturesForMathlib.Analysis.Asymptotics.Basic",
+      "sha256": "575587f1e453476ac68dd3939614f70be912084a150a3a7803089ba72dbe4c30",
+      "imports": [],
+      "upstream_file": "FormalConjecturesForMathlib/Analysis/Asymptotics/Basic.lean",
+      "upstream_blob": "b35c05ceb64b72b098ddc01bdb9d90f813773b59",
+      "repository": "google-deepmind/formal-conjectures",
+      "revision": "a7990fd952c136995473b4196aeb42fbe4eed81b",
+      "upstream_sha256": "575587f1e453476ac68dd3939614f70be912084a150a3a7803089ba72dbe4c30",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "Fc80",
+      "sha256": "e07f2dc53d5293ca782d3375656032eef15c80e510f6f35ba17f24963c853aa8",
+      "imports": [
+        "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Clique",
+        "FormalConjecturesForMathlib.Analysis.Asymptotics.Basic"
+      ],
+      "upstream_file": "FormalConjectures/ErdosProblems/80.lean",
+      "upstream_blob": "276f4f452da9f174e88e0956b0561b53dbbbdd4e",
+      "repository": "google-deepmind/formal-conjectures",
+      "revision": "a7990fd952c136995473b4196aeb42fbe4eed81b",
+      "upstream_sha256": "3869ad82f7b5bf725cdf739ab14f71d453390943ec32d54bfa1aac3a4c672903",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "FcBEC",
+      "sha256": "ffc220804492d92d074419225b3be36145e8d9df5a59cc1abcd18ef62441cdb7",
+      "imports": [],
+      "upstream_file": "FormalConjectures/Paper/BollobasEldridgeCatlinConjecture.lean",
+      "upstream_blob": "b7521457e291da43ed1fe09629cc325c9b7e6d81",
+      "repository": "google-deepmind/formal-conjectures",
+      "revision": "a7990fd952c136995473b4196aeb42fbe4eed81b",
+      "upstream_sha256": "84b1a28a0bc40260ee71650158dae0ab90f194315f6736ef454b97498f02ef8e",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "FcCasas",
+      "sha256": "c047eeb303246d2a4207f83314366f51aa2a3ff8741ca4c6d6ff706083868681",
+      "imports": [],
+      "upstream_file": "FormalConjectures/Paper/CasasAlvero.lean",
+      "upstream_blob": "733b00e908fc45fd810589642c27e708d9da5c7e",
+      "repository": "google-deepmind/formal-conjectures",
+      "revision": "a7990fd952c136995473b4196aeb42fbe4eed81b",
+      "upstream_sha256": "058a7ebd660349cf577d68aa38268f9d1ad253d8e6de728ae92c47cf5ebf42f1",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "FcMarkel",
+      "sha256": "5ddacab49d9f5fdf6d6ea6a93598e786aa100d4744c60a08baddc020aec0a4e5",
+      "imports": [],
+      "upstream_file": "FormalConjectures/Paper/ConjugacyClassSizes.lean",
+      "upstream_blob": "abb81c14a54e224a3cd14e5a5eab519eee117b30",
+      "repository": "google-deepmind/formal-conjectures",
+      "revision": "a7990fd952c136995473b4196aeb42fbe4eed81b",
+      "upstream_sha256": "6f645b51d574cca660e00f497fe6ec8533c649970216aa702d14a55dbc8a16df",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "Erdos80Books.Basic",
+      "sha256": "5040c994d085fe29cd145e4e9c40ac81530629eb34bbf547331cecbb203b5b19",
+      "imports": [],
+      "upstream_file": "Erdos80Books/Basic.lean",
+      "upstream_blob": "5f33343ae23eaaf41c104c37e4fdc386448c77f0",
+      "repository": "nyapicom/erdos80-books",
+      "revision": "183e09574ef78698bcb6ebf122024bab07c2e0cb",
+      "upstream_sha256": "0ae5c19907d5c76bfee788e56e361a11312a160473e83f5e9bc10340c7d793fe",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "Erdos80Books.Counting",
+      "sha256": "c3d222670f66a0d0b3aa40ebb56c8839e4790f4523369af8c65be4870c0bf5a4",
+      "imports": [],
+      "upstream_file": "Erdos80Books/Counting.lean",
+      "upstream_blob": "613e8bc39e9f6c57cb32dcd8f20707b670d167ac",
+      "repository": "nyapicom/erdos80-books",
+      "revision": "183e09574ef78698bcb6ebf122024bab07c2e0cb",
+      "upstream_sha256": "9536f6e1627972a1e51c1a07f4cd90e6cb5e809f9614499e5da498ad2cf39900",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "Erdos80Books.Proof",
+      "sha256": "130ea7dc7c0885e5cc27995b2c9f20a11a45f6d3dcc2958dd4408df19bffea34",
+      "imports": [
+        "Erdos80Books.Basic",
+        "Erdos80Books.Counting"
+      ],
+      "upstream_file": "Erdos80Books/Proof.lean",
+      "upstream_blob": "3dab2d13512f28d12cfebc85dc2562e20494bff8",
+      "repository": "nyapicom/erdos80-books",
+      "revision": "183e09574ef78698bcb6ebf122024bab07c2e0cb",
+      "upstream_sha256": "dd431b376b12b76c79848c09e98c98748acd05613ee6e5afe7e5ded414b320b6",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "Pal80Imports",
+      "sha256": "e5a0d35f55071276150a6b663ee6f678f93d6c19722311465ed5d3b6b3890b11",
+      "imports": [
+        "Erdos80Books.Basic",
+        "Erdos80Books.Counting",
+        "Erdos80Books.Proof"
+      ],
+      "upstream_file": "Erdos80Books.lean",
+      "upstream_blob": "dbe0618fdfd0586d55aceb0c407316cbc06cc344",
+      "repository": "nyapicom/erdos80-books",
+      "revision": "183e09574ef78698bcb6ebf122024bab07c2e0cb",
+      "upstream_sha256": "447f71bdd95d11f162e86ea38dd30c44a31e08caee8c127d65fdbfd98b592f08",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "Pal80Solution",
+      "sha256": "34dcd46288a441b22508f99cbd4d40d57921edc4cfbb8e70e487805de63e2cd6",
+      "imports": [
+        "Pal80Imports"
+      ],
+      "upstream_file": "Solution.lean",
+      "upstream_blob": "7523869c5662447c556c634c86a94fcd1d8baed3",
+      "repository": "nyapicom/erdos80-books",
+      "revision": "183e09574ef78698bcb6ebf122024bab07c2e0cb",
+      "upstream_sha256": "040a1ed81975ac823f9ef4037e32e6ed46d4abadfdbc1873045b0679e443768a",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "PalPacking",
+      "sha256": "60d8d13ec8a69b8f40316da19dc82da9f93d7748d0e6735b4c68c62be1440048",
+      "imports": [],
+      "upstream_file": "FCPalomar/SauerSpencer/Solution.lean",
+      "upstream_blob": "560daf44c70ea1d95cf37312e3175385807a877d",
+      "repository": "VictorLiwentao/fc-palomar-proofs",
+      "revision": "b452164b17ccd6ed00110e9610a3cc023611d326",
+      "upstream_sha256": "55f55e3157d080e8de1a9e00c28400324d944ff76509968bcee7856bf7153c27",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "PalCasasPrime",
+      "sha256": "1eedfb2a4cf48f4603a4f5167a7e214196fd8b2180d8112a86829200852cef36",
+      "imports": [],
+      "upstream_file": "FormalConjecturesProofs/CasasAlveroFC.lean",
+      "upstream_blob": "17287235769eb6d68a386de9d3e98fdffa1a0ba9",
+      "repository": "ChironTheCentaur/formal-conjectures-proofs",
+      "revision": "552bee2e566a8321f057abaec9b8db381177a40c",
+      "upstream_sha256": "620ad9aae896c7c84ea68219f3fd8b4fef31006d669e917f07a625c5f0b33aab",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "PalCounter.Defs",
+      "sha256": "184d44de1c6f6f9b5dfcdb5fd5db30f996c87233b999c33fee7258ba0e334dc9",
+      "imports": [],
+      "upstream_file": "CasasAlvero/Defs.lean",
+      "upstream_blob": "42b198d35fc83433cb0ec67ff4658af32b7383cb",
+      "repository": "yooeonwoo/casas-alvero-lean",
+      "revision": "f73d9ed237c4411922628a9a533c1895023e2e69",
+      "upstream_sha256": "5f022e04a2cd716549fe8e991740bfd3778c2d8debbdf83d2271ec2fbbeec21d",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "PalCounter.Counterexample",
+      "sha256": "fba551de4ac2c9472a0d8e99af9c680ab5dc3a75907903bebdf6b23f35de3578",
+      "imports": [
+        "PalCounter.Defs"
+      ],
+      "upstream_file": "CasasAlvero/Counterexample.lean",
+      "upstream_blob": "342b516ad10fcf19e9b2b46a796ad11a3c0b23b3",
+      "repository": "yooeonwoo/casas-alvero-lean",
+      "revision": "f73d9ed237c4411922628a9a533c1895023e2e69",
+      "upstream_sha256": "40901734f2390f90c96b02906d95629d77a6b1310835725bf9e826837c50d24c",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "CheckFC03",
+      "sha256": "7b97509caaa828311ee87d033a0fe746c3e390d48e617e696f5dd3b2dff80c34",
+      "imports": [
+        "Fc80",
+        "FcBEC",
+        "FcCasas",
+        "FcMarkel",
+        "Pal80Solution",
+        "PalCasasPrime",
+        "PalCounter.Counterexample",
+        "PalPacking"
+      ],
+      "upstream_file": null,
+      "upstream_blob": null,
+      "repository": null,
+      "revision": null,
+      "upstream_sha256": null,
+      "lean_exit": 0,
+      "leanchecker_exit": 0
     }
   ],
-  "certificates_sha256": "e2ae462daea1e1a23378d88fba4dcfe8f484fdd0ace328898eb1b862bc554fbb",
+  "certificates_sha256": "4809dd2f94a40c66d9885a29f5fdd5dd613d2d7d66291bcc30bf26eb54e1c4c8",
   "fresh_kernel": null,
-  "unchanged_at": "a7990fd952c136995473b4196aeb42fbe4eed81b",
   "proof_repositories": {
     "BeaconLight-Research/palomar-erdos-1085": {
       "entry": "PALOMAR-2026-12-11-000002",
@@ -865,12 +1464,52 @@
       "upstream_lean": "4.37.0-rc1",
       "author": "Alp Albayrak",
       "license": "Apache-2.0",
-      "license_path": "LICENSE-GASCHUTZ",
+      "license_path": "LICENSE-APACHE-1",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "nyapicom/erdos80-books": {
+      "entry": "PALOMAR-2026-12-16-000003",
+      "commit": "183e09574ef78698bcb6ebf122024bab07c2e0cb",
+      "upstream_lean": "4.36.0",
+      "author": "nyapicom",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE-APACHE-1",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "VictorLiwentao/fc-palomar-proofs": {
+      "entry": "PALOMAR-2026-11-14-000010",
+      "commit": "b452164b17ccd6ed00110e9610a3cc023611d326",
+      "upstream_lean": "4.35.0",
+      "author": "Wentao Li",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE-APACHE-2",
+      "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "ChironTheCentaur/formal-conjectures-proofs": {
+      "entry": "PALOMAR-2026-12-04-000085",
+      "commit": "552bee2e566a8321f057abaec9b8db381177a40c",
+      "upstream_lean": "4.35.0",
+      "author": "Skyler Niedzielski",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE-APACHE-2",
+      "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "yooeonwoo/casas-alvero-lean": {
+      "entry": "PALOMAR-2026-11-30-000002",
+      "commit": "f73d9ed237c4411922628a9a533c1895023e2e69",
+      "upstream_lean": "4.35.0-rc2",
+      "author": "Eonwoo Yoo (yooeonwoo)",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE-APACHE-1",
       "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
     }
   },
   "checks": {
     "CheckFC01": 19,
-    "CheckFC02": 4
-  }
+    "CheckFC02": 4,
+    "CheckFC03": 19
+  },
+  "initial_commit": "e7cc25ef7907e85531f9d50f775cf9f341359c46",
+  "terms_sha256": "fc1a4cbb401f9341568b3df1c6c5b7029c6ce109185e214de96453050b33c2c4",
+  "statements_sha256": "6b4c6d9f9fa6622f2a23bc2a526e86d7827ffa62cae3f5053811e127f374a232"
 }

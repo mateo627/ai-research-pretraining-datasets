@@ -366,5 +366,305 @@
     ],
     "universes": 1,
     "kernel_defeq": true
+  },
+  {
+    "name": "Erdos80Books.erdos_80_parts_i",
+    "test": "Erdos80.checkedSource0",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 0,
+    "kernel_defeq": true
+  },
+  {
+    "name": "Erdos80.bookNumber_eq_zero_iff",
+    "test": "Erdos80.checkedSource1",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 1,
+    "kernel_defeq": true
+  },
+  {
+    "name": "Erdos80.bookNumber_bot",
+    "test": "Erdos80.checkedSource2",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 0,
+    "kernel_defeq": true
+  },
+  {
+    "name": "Erdos80.everyEdgeInTriangle_bot",
+    "test": "Erdos80.checkedSource3",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 0,
+    "kernel_defeq": true
+  },
+  {
+    "name": "PalPacking.bollobas_eldridge_catlin_conjecture.variants.sauer_spencer",
+    "test": "BollobasEldridgeCatlinConjecture.checkedSource4",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 0,
+    "kernel_defeq": true
+  },
+  {
+    "name": "BollobasEldridgeCatlinConjecture.Packs.symm",
+    "test": "BollobasEldridgeCatlinConjecture.checkedSource5",
+    "axioms": [
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "Quot.sound"
+    ],
+    "universes": 1,
+    "kernel_defeq": true
+  },
+  {
+    "name": "BollobasEldridgeCatlinConjecture.packs_bot",
+    "test": "BollobasEldridgeCatlinConjecture.checkedSource6",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 1,
+    "kernel_defeq": true
+  },
+  {
+    "name": "BollobasEldridgeCatlinConjecture.bollobas_eldridge_catlin_conjecture.variants.edgeless",
+    "test": "BollobasEldridgeCatlinConjecture.checkedSource7",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 0,
+    "kernel_defeq": true
+  },
+  {
+    "name": "CasasAlvero.HasCasasAlveroPropᵣ.hasCasasAlveroProp",
+    "test": "CasasAlvero.checkedSource8",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 1,
+    "kernel_defeq": true
+  },
+  {
+    "name": "CasasAlvero.HasCasasAlveroProp.map_iff",
+    "test": "CasasAlvero.checkedSource9",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 2,
+    "kernel_defeq": true
+  },
+  {
+    "name": "CasasAlvero.hasCasasAlveroProp_iffᵣ",
+    "test": "CasasAlvero.checkedSource10",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 1,
+    "kernel_defeq": true
+  },
+  {
+    "name": "CasasAlvero.casas_alvero_iffᵣ",
+    "test": "CasasAlvero.checkedSource11",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 1,
+    "kernel_defeq": true
+  },
+  {
+    "name": "PalCasasPrime.casas_alvero.prime_power",
+    "test": "CasasAlvero.checkedSource12",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 1,
+    "kernel_defeq": true
+  },
+  {
+    "name": "PalCasasPrime.casas_alvero.double_prime_power",
+    "test": "CasasAlvero.checkedSource13",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 1,
+    "kernel_defeq": true
+  },
+  {
+    "name": "PalCounter.casas_alvero.positive_char_counterexample",
+    "test": "CasasAlvero.checkedSource14",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 1,
+    "kernel_defeq": true
+  },
+  {
+    "name": "ConjugacyClassSizes.hasDistinctConjClassSizes_iff",
+    "test": "ConjugacyClassSizes.checkedSource15",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 1,
+    "kernel_defeq": true
+  },
+  {
+    "name": "ConjugacyClassSizes.hasDistinctConjClassSizes_of_subsingleton",
+    "test": "ConjugacyClassSizes.checkedSource16",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 1,
+    "kernel_defeq": true
+  },
+  {
+    "name": "ConjugacyClassSizes.trivial_center_of_hasDistinctConjClassSizes",
+    "test": "ConjugacyClassSizes.checkedSource17",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 1,
+    "kernel_defeq": true
+  },
+  {
+    "name": "ConjugacyClassSizes.hasDistinctConjClassSizes_perm_fin_three",
+    "test": "ConjugacyClassSizes.checkedSource18",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "test_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "universes": 0,
+    "kernel_defeq": true
   }
 ]
