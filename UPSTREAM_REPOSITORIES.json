@@ -55,7 +55,7 @@
       "source": "google-deepmind/formal-conjectures",
       "category": "formal",
       "url": "https://github.com/google-deepmind/formal-conjectures",
-      "revision": "a7990fd952c136995473b4196aeb42fbe4eed81b",
+      "revision": "3398ce7d03baf15a42d6c7b022ba0d7d003138d5",
       "fork_status": "not_forked",
       "validation": "Verified public Git history, refs and HEAD tree. See configs/formal_sources.json. Problem statements can contain unfinished proofs. Keep them out of verified proof data."
     },

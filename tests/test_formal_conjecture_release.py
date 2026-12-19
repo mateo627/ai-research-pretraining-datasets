@@ -23,7 +23,10 @@ class FormalConjectureReleaseTests(unittest.TestCase):
         audit, certs = checks.validate()
         pins = read(ROOT / "configs" / "formal_sources.json")["repositories"]
         pin, = [p for p in pins if p["source"] == audit["source"]]
-        self.assertEqual(pin["revision"], audit["commit"])
+        current = read(RELEASE.parent / "2026-12-19" / "snapshot.json")
+        self.assertEqual(audit["commit"], "a7990fd952c136995473b4196aeb42fbe4eed81b")
+        self.assertEqual(current["previous"], audit["commit"])
+        self.assertEqual(pin["revision"], current["revision"])
         self.assertEqual(audit["initial_commit"], "e7cc25ef7907e85531f9d50f775cf9f341359c46")
         self.assertEqual(len(certs), 42)
         names = {t["name"] for f in audit["files"] for t in f["theorems"]

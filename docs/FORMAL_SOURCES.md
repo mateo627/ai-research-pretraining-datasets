@@ -1,15 +1,21 @@
 # Formal mathematics sources
 
-The [16 December 2026 inventory](../configs/formal_sources.json) pins 46 public repositories. It records the default branch, commit, tree, number of reachable commits and a digest of all advertised branch and tag refs. Across these repositories, Git advertised 99 branch heads and 26 tags. The four primary entries also appear in [the upstream registry](../UPSTREAM_REPOSITORIES.json).
+The [19 December 2026 inventory](../configs/formal_sources.json) pins 46 public repositories. It records the default branch, commit, tree, number of reachable commits and a digest of all advertised branch and tag refs. Across these repositories, Git advertised 99 branch heads and 26 tags. The four primary entries also appear in [the upstream registry](../UPSTREAM_REPOSITORIES.json).
 
 | Source | Pinned commit | Scope |
 | --- | --- | --- |
 | [OpenAI Math](https://github.com/openai/math) | [d8a83e95](https://github.com/openai/math/commit/d8a83e95f2784780115951f4e26343f0de305676) | The merge of [PR 9](https://github.com/openai/math/pull/9) has the same file tree as the reviewed PR head. |
 | [Anthropic Formal Math](https://github.com/anthropics/formal-math) | [6bb031d7](https://github.com/anthropics/formal-math/commit/6bb031d7ecd6f25331359cd20e5d4333f389da9b) | All tracked branches and tags match the earlier snapshot. |
 | [Google DeepMind Formal Papers](https://github.com/google-deepmind/formal-papers) | [6fbdced1](https://github.com/google-deepmind/formal-papers/commit/6fbdced1be1cb1154052f19f5ca64052e32dc819) | The central repository and 42 time-based repositories match the earlier snapshot. The 42 pins are listed individually. |
-| [Google DeepMind Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) | [a7990fd9](https://github.com/google-deepmind/formal-conjectures/commit/a7990fd952c136995473b4196aeb42fbe4eed81b) | Twelve commits since the [BSD reference point](https://github.com/google-deepmind/formal-conjectures/compare/6d4b1f312c615f635929deee443bc13ca01d6110...a7990fd952c136995473b4196aeb42fbe4eed81b). |
+| [Google DeepMind Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) | [3398ce7d](https://github.com/google-deepmind/formal-conjectures/commit/3398ce7d03baf15a42d6c7b022ba0d7d003138d5) | [121 commits since December 16](https://github.com/google-deepmind/formal-conjectures/compare/a7990fd952c136995473b4196aeb42fbe4eed81b...3398ce7d03baf15a42d6c7b022ba0d7d003138d5) affect 197 files. |
 
-## What changed
+## December 19 source audit
+
+Only Formal Conjectures changed among the 46 pinned repositories. Its [change audit](../benchmarks/formal-conjectures/2026-12-19/README.md) tracks 193 changed Lean files and 288 local dependencies. All 481 modules compiled with Lean 4.37.0 after changes to 16 files. The patch is confined to the audit package.
+
+For the 822 public theorem declarations in the changed files, the dependency audit found 269 with standard axioms, 552 using an admission and one with a native computation assumption. These counts describe the compiled source files only. A citation to a separate proof does not change a source declaration's dependencies. All rows remain reserved for evaluation.
+
+## December 16 source history
 
 **OpenAI.** Both [the PR head](https://github.com/openai/math/commit/b114a055eff859a44125453ac48797b1e16702db) and the merge point to Git tree `10bec7c9ae370a59b5ba05ada2f4cabc77687e1a`. Keep the original revision on existing verification records. The merge changes history without creating a second copy of any training example.
 
