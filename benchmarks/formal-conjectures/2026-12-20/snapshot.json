@@ -292,23 +292,26 @@
       "FormalConjecturesForMathlib/Economics/LotteryUtility.lean",
       "FormalConjecturesForMathlib/Economics/PlanarScreening.lean",
       "FormalConjecturesForMathlib/Geometry/2d.lean"
+    ],
+    [
+      "FormalConjectures/ErdosProblems/508.lean"
     ]
   ],
-  "commits": 161,
+  "commits": 162,
   "lean": "4.37.0",
   "lean_commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
   "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
   "previous": "a7990fd952c136995473b4196aeb42fbe4eed81b",
-  "revision": "e688457d92e4b8e29c5b1d9929df72c01d00191a",
+  "revision": "ecc6eb8fff91580c0a16ad135adae1d1323b2c35",
   "scope": "evaluation_only",
   "sha256": {
     "Inspect.lean.in": "a1fa2279a552f3a9c9c3ab6e7dd7a55733fa0c530313a5cece53305a7cbe6b62",
     "compatibility.patch": "39e11d574e348417a27b93afdc1e1ed9cfe9308123c07953254628042f966deb",
-    "modules.tsv": "b68309fe2e6be951fbb505878e2935199049aea0203aadb0a3fae6e9562ad91d",
-    "paths.tsv": "1e6a02f561279b25c89ada8cd727fd8735a196bf2547f7952fd330a617158bd9",
-    "targets.tsv": "8c14e6d213cebf42d94a86524af62e652b3a1e01a6f6db0aee02fdc404c3661f"
+    "modules.tsv": "b198e9646b7a914e81933a158c3d52be6caa58b1a710709d0ac51aad6b11fe67",
+    "paths.tsv": "661f313e5da196c1bebab2f850355db014a1b42e90f1a871b35929f89ddfb66b",
+    "targets.tsv": "4be6d5aafe695315509f4292e49710c7214f6368a0d935dddf971d56179ad07b"
   },
   "source": "google-deepmind/formal-conjectures",
-  "tree": "786cdc97ed35552977310739e55a297f5f025012",
+  "tree": "19cc5e1644d1bc9b735413f34f6a3162880d13d1",
   "upstream_lean": "4.34.1"
 }

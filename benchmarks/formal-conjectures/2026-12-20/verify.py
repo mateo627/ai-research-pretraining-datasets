@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 SOURCE = "google-deepmind/formal-conjectures"
 PREVIOUS = "a7990fd952c136995473b4196aeb42fbe4eed81b"
-CURRENT = "e688457d92e4b8e29c5b1d9929df72c01d00191a"
+CURRENT = "ecc6eb8fff91580c0a16ad135adae1d1323b2c35"
 
 
 def check(condition, detail):
@@ -56,7 +56,7 @@ def validate(root=HERE, check_inventory=True):
     doc = read(root / "snapshot.json")
     check((doc["source"], doc["previous"], doc["revision"], doc["scope"]) ==
           (SOURCE, PREVIOUS, CURRENT, "evaluation_only"), "Incorrect source, revision or role")
-    check(doc["commits"] == 161, "Incorrect commit count")
+    check(doc["commits"] == 162, "Incorrect commit count")
     check(doc["lean"] == "4.37.0" and doc["upstream_lean"] == "4.34.1", "Incorrect toolchain")
     check(doc["lean_commit"] == "8ace68f13a4e75a6379035dc8cb6366221ca8c1d"
           and doc["mathlib"] == "b19a33db3379b26e9dd8e640ee93c4f0548fca0a", "Incorrect pins")
@@ -67,7 +67,7 @@ def validate(root=HERE, check_inventory=True):
     paths = by_path(rows(root / "paths.tsv"))
     modules = by_path(rows(root / "modules.tsv"))
     targets = rows(root / "targets.tsv")
-    check(Counter(r["change"] for r in paths.values()) == {"M": 164, "A": 105}, "Change counts")
+    check(Counter(r["change"] for r in paths.values()) == {"M": 165, "A": 105}, "Change counts")
     for path, row in paths.items():
         check(bool(row["before"]) == (row["change"] == "M"), "Missing prior Git object")
         check(row["after"] != row["before"], "Unchanged object listed as a change")
@@ -77,8 +77,8 @@ def validate(root=HERE, check_inventory=True):
         check(re.fullmatch("[0-9a-f]{64}", row["sha256"]), f"Malformed hash for {path}")
     changed = {p for p in paths if p.endswith(".lean")}
     erdos = {p for p in changed if re.fullmatch(r"FormalConjectures/ErdosProblems/\d+\.lean", p)}
-    check(len(erdos) == 118 and sum(paths[p]["change"] == "A" for p in erdos) == 28, "Erdős counts")
-    check(len(changed) == 265 and len(modules) == 557 and changed <= modules.keys(), "Module counts")
+    check(len(erdos) == 119 and sum(paths[p]["change"] == "A" for p in erdos) == 28, "Erdős counts")
+    check(len(changed) == 266 and len(modules) == 558 and changed <= modules.keys(), "Module counts")
     ports = set()
     for i, (path, row) in enumerate(modules.items(), 1):
         check(row["order"] == str(i) and row["built"] == "Pass", f"Build order or status at {path}")
@@ -101,7 +101,7 @@ def validate(root=HERE, check_inventory=True):
         check(r["path"] in changed and r["compiled_line"].isdigit(), "Wrong declaration location")
         check(r["role"] == "evaluation_only", "Wrong data split")
         check(classify(r["axioms"].split()) == r["status"], f'Incorrect axiom label for {r["name"]}')
-    check(Counter(r["status"] for r in targets) == {"standard": 430, "admitted": 900, "extra": 1},
+    check(Counter(r["status"] for r in targets) == {"standard": 431, "admitted": 905, "extra": 1},
           "Axiom totals")
     check([r["name"] for r in targets if r["status"] == "extra"] == ["Erdos829.sumRep_cubes_taxicab"],
           "Wrong extra dependency")
@@ -129,7 +129,7 @@ def git_audit(repo, doc, paths, modules):
 
     check(git("rev-parse", CURRENT + "^{tree}").decode().strip() == doc["tree"], "Wrong root tree")
     git("merge-base", "--is-ancestor", PREVIOUS, CURRENT)
-    check(int(git("rev-list", "--count", PREVIOUS + ".." + CURRENT)) == 161, "History mismatch")
+    check(int(git("rev-list", "--count", PREVIOUS + ".." + CURRENT)) == 162, "History mismatch")
 
     def objects(revision):
         result = {}
@@ -205,7 +205,7 @@ if __name__ == "__main__":
     parser.add_argument("--sources", type=Path, help="Directory of the corresponding compatible sources")
     args = parser.parse_args()
     info, delta, build_order, catalog = validate()
-    print("Verified 269 paths, 557 build records and 1,331 evaluation targets.")
+    print("Verified 270 paths, 558 build records and 1,337 evaluation targets.")
     if args.git:
         git_audit(args.git, info, delta, build_order)
         print("Compared both Git trees and all archived source hashes.")

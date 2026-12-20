@@ -14,11 +14,22 @@ TEXT = (f"ref: refs/heads/main\tHEAD\n{A}\tHEAD\n{B}\trefs/tags/v1\n"
 class FormalSourceTests(unittest.TestCase):
     def test_primary_and_period_repositories(self):
         data = fs.validate()
-        self.assertEqual(len(data), 46)
-        self.assertEqual(sum(x["branches"] for x in data), 99)
+        self.assertEqual(len(data), 47)
+        self.assertEqual(sum(x["branches"] for x in data), 100)
         self.assertEqual(sum(x["tags"] for x in data), 26)
         self.assertEqual(sum(x["source"].startswith("google-deepmind/formal-papers")
                              for x in data), 43)
+
+    def test_anthropic_repositories_have_independent_pins(self):
+        records = {r["source"]: r for r in fs.validate() if r["source"].startswith("anthropics/")}
+        math = records["anthropics/formal-math"]
+        fermat = records["anthropics/fermats-last-theorem"]
+        self.assertTrue(records.keys() <= fs.PRIMARY)
+        self.assertEqual((math["branches"], math["tags"]), (14, 1))
+        self.assertEqual((fermat["branches"], fermat["tags"], fermat["reachable_commits"]), (1, 0, 3))
+        self.assertEqual(fermat["revision"], "6e837e75355538c7f80bab5b956861e86c4eacc2")
+        self.assertNotEqual(fermat["tree"], math["tree"])
+        self.assertNotEqual(fermat["refs_sha256"], math["refs_sha256"])
 
     def test_annotated_tag(self):
         result = fs.advertised(TEXT)

@@ -1330,3 +1330,9 @@ EuclideanGeometry.isConvexPolygon_three_iff_affineIndependent	FormalConjecturesF
 EuclideanGeometry.isConvexPolygon_triangle	FormalConjecturesForMathlib/Geometry/2d.lean	199	No subject tag		Unclassified	standard	propext Classical.choice Quot.sound	evaluation_only
 EuclideanGeometry.triangle_area_eq_det	FormalConjecturesForMathlib/Geometry/2d.lean	207	No subject tag		Unclassified	standard	propext Classical.choice Quot.sound	evaluation_only
 Set.IsIsoscelesFree.mono	FormalConjecturesForMathlib/Geometry/2d.lean	284	No subject tag		Unclassified	standard	propext Classical.choice Quot.sound	evaluation_only
+Erdos508.HadwigerNelsonProblem	FormalConjectures/ErdosProblems/508.lean	62	Convex and discrete geometry	52	research open	admitted	propext sorryAx Classical.choice Quot.sound	evaluation_only
+Erdos508.HadwigerNelsonAtLeastFive	FormalConjectures/ErdosProblems/508.lean	74	Convex and discrete geometry	52	research solved	admitted	propext sorryAx Classical.choice Quot.sound	evaluation_only
+Erdos508.HadwigerNelsonAtLeastSix	FormalConjectures/ErdosProblems/508.lean	86	Convex and discrete geometry	52	research solved	admitted	propext sorryAx Classical.choice Quot.sound	evaluation_only
+Erdos508.HadwigerNelsonAtLeast4	FormalConjectures/ErdosProblems/508.lean	97	Combinatorics	05	research solved	admitted	propext sorryAx Classical.choice Quot.sound	evaluation_only
+Erdos508.HadwigerNelsonAtMostSeven	FormalConjectures/ErdosProblems/508.lean	114	Convex and discrete geometry	52	textbook	admitted	propext sorryAx Classical.choice Quot.sound	evaluation_only
+Erdos508.HadwigerNelsonAtLeastThree	FormalConjectures/ErdosProblems/508.lean	122	Combinatorics	05	textbook	standard	propext Classical.choice Quot.sound	evaluation_only

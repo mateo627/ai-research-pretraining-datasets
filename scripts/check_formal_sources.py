@@ -10,8 +10,8 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-PRIMARY = {"openai/math", "anthropics/formal-math", "google-deepmind/formal-papers",
-           "google-deepmind/formal-conjectures"}
+PRIMARY = {"openai/math", "anthropics/formal-math", "anthropics/fermats-last-theorem",
+           "google-deepmind/formal-papers", "google-deepmind/formal-conjectures"}
 
 
 def read(name):

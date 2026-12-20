@@ -52,10 +52,18 @@
       "validation": "Verified public Git history, refs and HEAD tree. See configs/formal_sources.json. Check licenses, formal targets and per-declaration axioms separately."
     },
     {
+      "source": "anthropics/fermats-last-theorem",
+      "category": "formal",
+      "url": "https://github.com/anthropics/fermats-last-theorem",
+      "revision": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+      "fork_status": "not_forked",
+      "validation": "Verified public Git history, refs and HEAD tree. See configs/formal_sources.json. Check licenses, formal targets and per-declaration axioms separately."
+    },
+    {
       "source": "google-deepmind/formal-conjectures",
       "category": "formal",
       "url": "https://github.com/google-deepmind/formal-conjectures",
-      "revision": "e688457d92e4b8e29c5b1d9929df72c01d00191a",
+      "revision": "ecc6eb8fff91580c0a16ad135adae1d1323b2c35",
       "fork_status": "not_forked",
       "validation": "Verified public Git history, refs and HEAD tree. See configs/formal_sources.json. Problem statements can contain unfinished proofs. Keep them out of verified proof data."
     },

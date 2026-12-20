@@ -19,10 +19,13 @@ class FormalConjectureUpdateTests(unittest.TestCase):
         metadata, changes, modules, declarations = checks.validate()
         self.assertEqual(metadata["previous"], checks.PREVIOUS)
         self.assertEqual(metadata["revision"], checks.CURRENT)
-        self.assertEqual((len(changes), len(modules), len(declarations)), (269, 557, 1331))
+        self.assertEqual((len(changes), len(modules), len(declarations)), (270, 558, 1337))
         status = {r["name"]: r["status"] for r in declarations}
         self.assertEqual(status["Erdos635.erdos_635.variants.t_eq_one"], "standard")
         self.assertEqual(status["Erdos635.erdos_635.parts.i"], "admitted")
+        self.assertEqual(status["Erdos508.HadwigerNelsonAtLeastThree"], "standard")
+        self.assertEqual(status["Erdos508.HadwigerNelsonAtLeast4"], "admitted")
+        self.assertEqual(status["Erdos508.HadwigerNelsonProblem"], "admitted")
         self.assertEqual(status["Erdos829.sumRep_cubes_taxicab"], "extra")
         self.assertTrue(all(row["role"] == "evaluation_only" for row in declarations))
 
