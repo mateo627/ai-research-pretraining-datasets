@@ -15,6 +15,8 @@ Source registry, reproducible corpus acquisition tooling, and full experimental 
 - `UPSTREAM_REPOSITORIES.json`: GitHub projects for source acquisition and optional forks.
 - `scripts/acquire.py`: inspect remote metadata, plan bounded downloads, and acquire explicitly approved files at pinned revisions.
 - `scripts/fork_upstreams.py`: optional GitHub CLI fork workflow (public upstreams may produce public forks; dry run by default).
+- [Singularity Index](docs/SINGULARITY_INDEX.md) checks the published model scores and compares models on shared tests.
+- [Formal mathematics repositories](docs/FORMAL_SOURCES.md) pins OpenAI Math, Anthropic Formal Math and 44 Google DeepMind repositories.
 - [AutoRLBench](docs/AUTORLBENCH.md) evaluates agents on diagnosis and repair of recorded RL runs. Start with the [contribution guide](https://thinking-space.ai/AutoRLBench/contribute.html) or validate the pinned public tasks locally without an accelerator.
 - [F02-MC-01 matched-compute evaluation](scripts/f02_mc01/README.md) compares R=2, R=4 and adaptive proof search under common GPU time, wall time and estimated FLOP budgets. It includes offline checks and a local Lean runner.
 - [RECUR-JEPA · RJ-02B](recur_jepa/README.md) compares raw statements, proof-state tokens, Lean expression trees and dependency graphs in a local CPU experiment. It includes a fixture check and a separate Lean 4.34.1 replay.
