@@ -1,0 +1,373 @@
+--- a/FormalConjecturesForMathlib/RepresentationTheory/Homological/ContCohomology/Sha.lean
++++ b/FormalConjecturesForMathlib/RepresentationTheory/Homological/ContCohomology/Sha.lean
+@@ -21,92 +21,4 @@
+ -/
+ module
+ 
+-public import Mathlib.FieldTheory.IsSepClosed
+-public import Mathlib.FieldTheory.AbsoluteGaloisGroup
+-public import Mathlib.RepresentationTheory.Homological.ContCohomology.Functoriality
+-
+-/-!
+-# The Tate–Shafarevich group of a Galois module
+-
+-This file defines a general notion of a *Tate–Shafarevich group* of a Galois module (i.e. an abelian
+-group `A` equipped with a continuous action of the absolute Galois group `G_K` of a field `K`), as
+-the intersection of the kernels of the maps `Hⁿ(G_K, A) → Hⁿ(G_Kᵥ, A)`, induced by the map
+-`G_Kᵥ → G_K`, where `Kᵥ` is a field extension of `K` for each `v` in an arbitrary indexing set `V`.
+-
+-These definitions were introduced in Mathlib by Edison Xie and David Kurniadi Angdinata's
+-[pull request #43529](https://github.com/leanprover-community/mathlib4/pull/43529).
+-They are absent from this repository's Mathlib `v4.33.1` dependency. The added code is copied
+-verbatim from `Mathlib.RepresentationTheory.Homological.ContCohomology.Sha` at commit
+-`a4c43ae1f99cb19aabfa62308b3ea75a340e470f`, except that `Mathlib.FieldTheory.AbsoluteGaloisGroup`
+-is replaced by this repository's copy, which supplies `Field.absoluteGaloisGroup.map`.
+-
+-## Main definitions
+-
+-* `ContinuousCohomology.tateShafarevich`: the Tate–Shafarevich group of a Galois module.
+-
+-## TODOs
+-
+-* Add a notation for `ContinuousCohomology.tateShafarevich`.
+-* Prove that `ContinuousCohomology.tateShafarevich` of a discrete Galois module is torsion.
+-* Define the classical Tate–Shafarevich group in `Mathlib/AlgebraicGeometry/EllipticCurve`.
+-
+-## Implementation notes
+-
+-Mathematicians seem to use "Tate–Shafarevich group" in at least three distinct contexts. They have
+-in common the set-up that `K` is a global field, `A` is a discrete `G_K`-module, `V` is the set of
+-places of `K`, and `Kᵥ` is the completion of `K` at a place `v` in `V`.
+-
+-The first context is when `A` is finite. This is used, for example, in the statement of global
+-Poitou-Tate duality. In this theorem, the Tate–Shafarevich group is defined exactly as in this file.
+-It agrees with Definition 8.6.2 of [Neukirch–Schmidt–Wingberg].
+-
+-The second context is when `A` is the `Kˢ`-valued points of a group scheme `J` such as an abelian
+-variety. Then the Tate–Shafarevich group is usually defined as the intersection of the kernels of
+-the maps `H¹(G_K, J(Kˢ)) → H¹(G_Kᵥ, J(Kᵥˢ))`. Note that in particular the module changes as well as
+-the group, so technically this is not quite what is happening in this definition. However the
+-inclusion `H¹(G_Kᵥ, J(Kᵥˢ)) → H¹(G_Kᵥ, J(Kˢ))` is an isomorphism by the Greenberg approximation
+-theorem, so the definition in this file is still mathematically correct.
+-See Remark I.3.10 of [Milne].
+-
+-The third context is when `A` is the quotient of a `p`-adic `G_K`-module by a `G_K`-invariant
+-lattice, which is different from the definition in this PR. See Section 1 of [Flach].
+-
+-## References
+-
+-* [Neukirch–Schmidt–Wingberg, *Cohomology of Number Fields*](https://link.springer.com/book/10.1007/978-3-540-37889-1)
+-* [Milne, *Arithmetic Duality Theorems*](https://www.jmilne.org/math/Books/ADTnot.pdf)
+-* [Flach, *A finiteness theorem for the symmetric square of an elliptic curve*](https://link.springer.com/article/10.1007/BF01232029)
+--/
+-
+-@[expose] public section
+-
+-universe u v
+-
+-variable {K : Type u} {V : Type v} [Field K] (f : V → Type u) [∀ v, Field (f v)]
+-  [∀ v, Algebra K (f v)] (A : TopRep ℤ (Field.absoluteGaloisGroup K)) (n : ℕ)
+-
+-open CategoryTheory
+-
+-namespace ContinuousCohomology
+-
+-/-- The Tate–Shafarevich group of a Galois module. -/
+-@[simps!]
+-noncomputable def tateShafarevich : AddSubgroup (continuousCohomology n A) :=
+-  ⨅ v, (map (Field.absoluteGaloisGroup.map (algebraMap K (f v))) (𝟙 _) n).hom.toAddMonoidHom.ker
+-
+-lemma tateShafarevich_eq_iInf : tateShafarevich f A n =
+-    ⨅ v : V, (ContinuousCohomology.map
+-      (Field.absoluteGaloisGroup.map (algebraMap K (f v))) (𝟙 _) n).hom.toAddMonoidHom.ker := rfl
+-
+-lemma tateShafarevich_eq_ker_pi : tateShafarevich f A n =
+-    (AddMonoidHom.pi fun v : V ↦ (ContinuousCohomology.map
+-      (Field.absoluteGaloisGroup.map (algebraMap K (f v))) (𝟙 _) n).hom.toAddMonoidHom).ker := by
+-  ext; simp [tateShafarevich_eq_iInf, funext_iff]
+-
+-@[simp]
+-lemma mem_tateShafarevich (x : continuousCohomology n A) : x ∈ tateShafarevich f A n ↔
+-    ∀ v : V, (ContinuousCohomology.map
+-      (Field.absoluteGaloisGroup.map (algebraMap K (f v))) (𝟙 _) n).hom x = 0 := by
+-  simp [tateShafarevich_eq_iInf]
+-
+-end ContinuousCohomology
++public import Mathlib.RepresentationTheory.Homological.ContCohomology.Sha
+--- a/FormalConjecturesForMathlib/AlgebraicGeometry/VectorBundle.lean
++++ b/FormalConjecturesForMathlib/AlgebraicGeometry/VectorBundle.lean
+@@ -18,6 +18,7 @@
+ public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Free
+ public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
+ public import Mathlib.CategoryTheory.Sites.CoversTop.Basic
++public import Mathlib.SetTheory.Cardinal.Finite
+ 
+ @[expose] public section
+ 
+--- a/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Chordal.lean
++++ b/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Chordal.lean
+@@ -55,7 +55,7 @@
+   · simp only [Finset.mem_image, mem_edgeFinset]
+     rintro s ⟨e, he, rfl⟩
+     induction e using Sym2.ind with
+-    | h a b =>
++    | mk a b =>
+       rw [mem_edgeSet] at he
+       rw [Sym2.toFinset_mk_eq, Finset.card_pair he.ne, Finset.coe_pair]
+       exact ⟨le_rfl, isClique_pair.mpr (fun _ => he)⟩
+@@ -70,7 +70,7 @@
+     intro e he e' _ h
+     simp only [mem_edgeFinset, Finset.mem_coe] at he
+     induction e using Sym2.ind with
+-    | h a b =>
++    | mk a b =>
+       have hab := (mem_edgeSet G).mp he
+       have ha : a ∈ e'.toFinset := by rw [← h]; simp
+       have hb : b ∈ e'.toFinset := by rw [← h]; simp
+--- a/FormalConjecturesForMathlib/Combinatorics/StableMarriage.lean
++++ b/FormalConjecturesForMathlib/Combinatorics/StableMarriage.lean
+@@ -21,6 +21,7 @@
+ public import Mathlib.MeasureTheory.Constructions.Pi
+ public import Mathlib.Probability.Distributions.Uniform
+ public import Mathlib.Probability.ProbabilityMassFunction.Integrals
++public import Mathlib.Probability.ProbabilityMassFunction.Constructions
+ 
+ @[expose] public section
+ 
+@@ -77,7 +78,9 @@
+ 
+ /-- The uniform probability mass function on preference profiles. -/
+ noncomputable def uniformProfile (n : ℕ) : PMF (Profile n) :=
+-  PMF.uniformOfFintype (Profile n)
++  PMF.ofFintype (fun _ => (Fintype.card (Profile n) : ENNReal)⁻¹) (by
++    simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
++    exact ENNReal.mul_inv_cancel (by exact_mod_cast Fintype.card_ne_zero) (by simp))
+ 
+ /-- The expected number of stable matchings under the uniform profile distribution. -/
+ noncomputable def expectedNumStableMatchings (n : ℕ) : ℝ :=
+--- a/FormalConjecturesForMathlib/Combinatorics/StableMarriage/Unbalanced.lean
++++ b/FormalConjecturesForMathlib/Combinatorics/StableMarriage/Unbalanced.lean
+@@ -70,7 +70,9 @@
+ 
+ /-- The joint law of independent uniform rankings on both sides. -/
+ noncomputable def uniformProfile (n m : ℕ) : PMF (Profile n m) :=
+-  PMF.uniformOfFintype (Profile n m)
++  PMF.ofFintype (fun _ => (Fintype.card (Profile n m) : ENNReal)⁻¹) (by
++    simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
++    exact ENNReal.mul_inv_cancel (by exact_mod_cast Fintype.card_ne_zero) (by simp))
+ 
+ /-- The first moment of the number of stable matchings. -/
+ noncomputable def expectedNumStableMatchings (n m : ℕ) : ℝ :=
+--- a/FormalConjecturesForMathlib/Data/Nat/Squarefree.lean
++++ b/FormalConjecturesForMathlib/Data/Nat/Squarefree.lean
+@@ -105,6 +105,8 @@
+   Nat.mul_div_eq_iff_dvd.2 n.squarefreePart_dvd
+ 
+ theorem squarefree_infinite : Set.Infinite { n : ℕ | Squarefree n } :=
+-  Set.Infinite.mono (fun _ hp ↦ hp.squarefree) Nat.infinite_setOfPred_prime
++  Nat.infinite_setOfPred_prime.mono (by
++    intro p hp
++    exact Nat.Prime.squarefree hp)
+ 
+ end Nat
+--- a/FormalConjecturesForMathlib/Economics/PlanarScreening.lean
++++ b/FormalConjecturesForMathlib/Economics/PlanarScreening.lean
+@@ -62,7 +62,7 @@
+   {x ∈ closure X | gradientWithin u (closure X) x = q}
+ 
+ /-- The allocation fiber containing the type $x$ in the closed domain. -/
+-def leaf (X : Set Plane) (u : Plane → ℝ) (x : Plane) : Set Plane :=
++noncomputable def leaf (X : Set Plane) (u : Plane → ℝ) (x : Plane) : Set Plane :=
+   allocationFiber X u (gradientWithin u (closure X) x)
+ 
+ /-- The customization region $\Omega_2$ consists of types in the closed domain that are the
+--- a/FormalConjecturesForMathlib/GroupTheory/DerivedLength.lean
++++ b/FormalConjecturesForMathlib/GroupTheory/DerivedLength.lean
+@@ -24,20 +24,20 @@
+ # Derived length
+ 
+ `Group.derivedLength G` is the length of the derived series of `G`: the least `k` with
+-`derivedSeries G k = ⊥`, which exists exactly when `G` is solvable (`Group.IsSolvable`).
++`Subgroup.derivedSeries G k = ⊥`, which exists exactly when `G` is solvable (`Group.IsSolvable`).
+ -/
+ 
+ namespace Group
+ 
+ variable (G : Type*) [Group G]
+ 
+-/-- The derived length of `G`: the least `k` with `derivedSeries G k = ⊥`. It is `0` if there is
++/-- The derived length of `G`: the least `k` with `Subgroup.derivedSeries G k = ⊥`. It is `0` if there is
+ none, that is, if `G` is not solvable. -/
+-noncomputable def derivedLength : ℕ := sInf {k : ℕ | derivedSeries G k = ⊥}
++noncomputable def derivedLength : ℕ := sInf {k : ℕ | Subgroup.derivedSeries G k = ⊥}
+ 
+ 
+ theorem derivedLength_of_not_isSolvable (h : ¬ IsSolvable G) : derivedLength G = 0 := by
+-  have : {k : ℕ | derivedSeries G k = ⊥} = ∅ :=
++  have : {k : ℕ | Subgroup.derivedSeries G k = ⊥} = ∅ :=
+     Set.eq_empty_of_forall_notMem fun k hk => h ⟨⟨k, hk⟩⟩
+   simp [derivedLength, this]
+ 
+@@ -45,16 +45,19 @@
+   Nat.sInf_eq_zero.mpr (Or.inl (by simpa using Subgroup.eq_bot_of_subsingleton ⊤))
+ 
+ example [IsSimpleGroup G] : derivedLength G = 1 ↔ IsMulCommutative G := by
+-  rw [←commutator_eq_bot_iff, derivedLength, ←derivedSeries_one]
++  rw [←commutator_eq_bot_iff, derivedLength, ←Subgroup.derivedSeries_one]
+   refine ⟨fun hk => ?_, fun hk => ?_⟩
+-  · change 1 ∈ {k : ℕ | derivedSeries G k = ⊥}
++  · change 1 ∈ {k : ℕ | Subgroup.derivedSeries G k = ⊥}
+     rw [←hk]
+     apply Nat.sInf_mem (by grind [Nat.nonempty_of_pos_sInf])
+   · apply le_antisymm
+-    · apply Nat.sInf_le
+-      grind
++    · exact Nat.sInf_le (s := {k : ℕ | Subgroup.derivedSeries G k = ⊥}) hk
+     · by_contra! h
+-      change 1 ∈ {k : ℕ | derivedSeries G k = ⊥} at hk
+-      grind [ Nat.sInf_eq_zero, derivedSeries_zero, top_ne_bot]
++      change 1 ∈ {k : ℕ | Subgroup.derivedSeries G k = ⊥} at hk
++      have h0 : sInf {k : ℕ | Subgroup.derivedSeries G k = ⊥} = 0 := by omega
++      have hbot := Nat.sInf_mem (Set.nonempty_of_mem hk)
++      rw [h0] at hbot
++      change Subgroup.derivedSeries G 0 = ⊥ at hbot
++      simpa using hbot
+ 
+ end Group
+--- a/FormalConjecturesForMathlib/NumberTheory/ArithmeticFunction/PrimeSeries.lean
++++ b/FormalConjecturesForMathlib/NumberTheory/ArithmeticFunction/PrimeSeries.lean
+@@ -37,7 +37,7 @@
+ namespace ArithmeticFunction
+ 
+ /-- The number of distinct prime factors is the cardinality of `Nat.primeFactors`. -/
+-lemma cardDistinctFactors_eq_card_primeFactors (m : ℕ) : (ω m) = m.primeFactors.card := by
++lemma cardDistinctFactors_eq_card_primeFactors_auxFC (m : ℕ) : (ω m) = m.primeFactors.card := by
+   rw [ArithmeticFunction.cardDistinctFactors_apply, Nat.primeFactors, List.card_toFinset]
+ 
+ /-- The term `primeDivTerm m p` is `(1 / 2) ^ m` when `p` is a prime dividing the positive
+@@ -65,7 +65,7 @@
+     obtain ⟨h1, h2, -⟩ := Nat.mem_primeFactors.mp hp
+     simp [primeDivTerm, h1, h2, hm]
+   rw [Finset.sum_congr rfl this, Finset.sum_const, nsmul_eq_mul,
+-    cardDistinctFactors_eq_card_primeFactors]
++    cardDistinctFactors_eq_card_primeFactors_auxFC]
+   simp [div_eq_mul_inv]
+ 
+ /-- Summing `primeDivTerm m p` over `m` for a prime `p` gives `1 / (2 ^ p - 1)`. -/
+@@ -123,7 +123,7 @@
+     simp only
+     rw [tsum_primeDivTerm_right, one_div, inv_pow, pow_one, div_eq_mul_inv]
+     have : (ω m : ℝ) ≤ m := by
+-      rw [cardDistinctFactors_eq_card_primeFactors]
++      rw [cardDistinctFactors_eq_card_primeFactors_auxFC]
+       have hsub : m.primeFactors ⊆ Finset.Icc 1 m := by
+         intro p hp
+         obtain ⟨h1, h2, h3⟩ := Nat.mem_primeFactors.mp hp
+--- a/FormalConjecturesForMathlib/NumberTheory/AutomorphicForm/BorelJacquet.lean
++++ b/FormalConjecturesForMathlib/NumberTheory/AutomorphicForm/BorelJacquet.lean
+@@ -200,8 +200,13 @@
+ the character is an ideal of finite codimension annihilating it. -/
+ lemma IsZFinite.of_forall_smul_eq_algHom_smul [Module k M] (χ : Z →ₐ[k] k) {m : M}
+     (h : ∀ z, z • m = χ z • m) : IsZFinite k Z m :=
+-  ⟨RingHom.ker χ, FiniteDimensional.of_injective (Ideal.kerLiftAlg χ).toLinearMap
+-    (Ideal.kerLiftAlg_injective χ), fun z hz => by rw [h z, RingHom.mem_ker.mp hz, zero_smul]⟩
++  by
++    refine ⟨RingHom.ker χ.toRingHom, ?_, ?_⟩
++    · apply FiniteDimensional.of_injective (Ideal.kerLiftAlg χ).toLinearMap
++      exact Ideal.kerLiftAlg_injective χ
++    · intro z hz
++      change χ z = 0 at hz
++      rw [h z, hz, zero_smul]
+ 
+ /-- A constant family with `Z`-finite value is `Z`-finite, with the same ideal. -/
+ protected lemma IsZFinite.pi_const {ι : Type*} {m₀ : M} (h : IsZFinite k Z m₀) :
+--- a/FormalConjecturesForMathlib/NumberTheory/Divisors.lean
++++ b/FormalConjecturesForMathlib/NumberTheory/Divisors.lean
+@@ -47,7 +47,6 @@
+         (show Nat.nth (· ∈ n.divisors) 0 ≠ 0 by rw [nth_divisors_zero hn]; omega) hfin))
+       (by rw [nth_divisors_zero hn]; omega)) hi
+ 
+-instance instDecidablePerfect (n : ℕ) : Decidable n.Perfect :=
+-  inferInstanceAs (Decidable (_ ∧ _))
++-- Nat.instDecidablePerfect is provided by Mathlib 4.36.
+ 
+ end Nat
+--- a/FormalConjecturesForMathlib/NumberTheory/NumberField/Quadratic.lean
++++ b/FormalConjecturesForMathlib/NumberTheory/NumberField/Quadratic.lean
+@@ -26,7 +26,7 @@
+ /-- Any `QuadraticAlgebra ℚ a b` that is a field is automatically a quadratic extension
+ of `ℚ`, i.e., a degree-2 extension. Combined with `IsQuadraticField.instNumberField`,
+ this gives `NumberField (QuadraticAlgebra ℚ a b)` for free. -/
+-instance QuadraticAlgebra.instIsQuadraticExtension (a b : ℚ) [Fact (∀ r : ℚ, r ^ 2 ≠ a + b * r)] :
++instance QuadraticAlgebra.instIsQuadraticExtensionFC (a b : ℚ) [Fact (∀ r : ℚ, r ^ 2 ≠ a + b * r)] :
+     IsQuadraticExtension ℚ (QuadraticAlgebra ℚ a b) where
+   finrank_eq_two' := QuadraticAlgebra.finrank_eq_two a b
+ 
+--- a/FormalConjectures/Arxiv/2607.03582/LpRogersShephard.lean
++++ b/FormalConjectures/Arxiv/2607.03582/LpRogersShephard.lean
+@@ -36,7 +36,7 @@
+ 
+ open MeasureTheory Real
+ 
+-open scoped EuclideanGeometry
++open scoped EuclideanGeometry Pointwise
+ 
+ namespace Arxiv.«2607.03582»
+ 
+--- a/FormalConjectures/OEIS/103662.lean
++++ b/FormalConjectures/OEIS/103662.lean
+@@ -66,9 +66,11 @@
+ 
+ @[category test, AMS 11]
+ theorem a_2 : a 2 = 4 := by
+-  norm_num[a]
+-  delta IsValidZerolessPower
+-  exact (congr_arg) (.^2) (IsLeast.csInf_eq ⟨.symm (by norm_num), fun and=>And.left⟩)
++  have hleast : IsLeast { b | IsValidZerolessPower 2 b } 2 := by
++    refine ⟨?_, fun b hb => hb.1⟩
++    norm_num [IsValidZerolessPower]
++  simp only [a, hleast.csInf_eq]
++  norm_num
+ 
+ @[category test, AMS 11]
+ theorem a_3 : a 3 = 8 := by
+--- a/FormalConjectures/Paper/OneTwoThreeConjecture.lean
++++ b/FormalConjectures/Paper/OneTwoThreeConjecture.lean
+@@ -116,7 +116,7 @@
+     rw [mem_incidenceFinset, Finset.mem_singleton]
+     refine ⟨fun ⟨he, hv⟩ => ?_, fun he => ?_⟩
+     · induction e with
+-      | h a b =>
++      | mk a b =>
+         rw [mem_edgeSet, completeGraph_eq_top, top_adj] at he
+         fin_cases a <;> fin_cases b <;> first | exact absurd rfl he | rfl | exact Sym2.eq_swap
+     · subst he
+--- a/FormalConjectures/Wikipedia/ArtinTitsGroup.lean
++++ b/FormalConjectures/Wikipedia/ArtinTitsGroup.lean
+@@ -94,10 +94,13 @@
+   have h1 : ∀ x : FreeGroup (Fin 0), x = 1 := fun x =>
+     FreeGroup.induction_on x rfl (fun i => Fin.elim0 i) (fun i _ => Fin.elim0 i)
+       fun _ _ hx hy => by rw [hx, hy, one_mul]
+-  have : Subsingleton (FreeGroup (Fin 0)) := ⟨fun x y => (h1 x).trans (h1 y).symm⟩
++  letI : Subsingleton (FreeGroup (Fin 0)) := ⟨fun x y => (h1 x).trans (h1 y).symm⟩
+   have : Subsingleton (ofMatrix M) := by
+     unfold ofMatrix PresentedGroup
+-    infer_instance
++    constructor
++    intro x y
++    induction x, y using Quotient.inductionOn₂ with
++    | _ a b => rw [h1 a, h1 b]
+   intro g hg
+   exact False.elim (hg (Subsingleton.elim g 1))
+ 
+--- a/FormalConjectures/Wikipedia/SidorenkoConjecture.lean
++++ b/FormalConjectures/Wikipedia/SidorenkoConjecture.lean
+@@ -673,7 +673,7 @@
+   intro e he
+   rw [mem_edgeFinset] at he
+   induction e with
+-  | h u v =>
++  | mk u v =>
+     rw [mem_edgeSet] at he
+     exact H.ne_of_adj he (Subsingleton.elim u v)
+ 

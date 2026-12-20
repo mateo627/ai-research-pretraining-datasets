@@ -1,23 +1,29 @@
 # Formal mathematics sources
 
-The [19 December 2026 inventory](../configs/formal_sources.json) pins 46 public repositories. It records the default branch, commit, tree, number of reachable commits and a digest of all advertised branch and tag refs. Across these repositories, Git advertised 99 branch heads and 26 tags. The four primary entries also appear in [the upstream registry](../UPSTREAM_REPOSITORIES.json).
+The [20 December 2026 inventory](../configs/formal_sources.json) pins 46 public repositories. It records the default branch, commit, tree, number of reachable commits and a digest of all advertised branch and tag refs. Across these repositories, Git advertised 99 branch heads and 26 tags. The four primary entries also appear in [the upstream registry](../UPSTREAM_REPOSITORIES.json).
 
 | Source | Pinned commit | Scope |
 | --- | --- | --- |
-| [OpenAI Math](https://github.com/openai/math) | [d8a83e95](https://github.com/openai/math/commit/d8a83e95f2784780115951f4e26343f0de305676) | The merge of [PR 9](https://github.com/openai/math/pull/9) has the same file tree as the reviewed PR head. |
-| [Anthropic Formal Math](https://github.com/anthropics/formal-math) | [6bb031d7](https://github.com/anthropics/formal-math/commit/6bb031d7ecd6f25331359cd20e5d4333f389da9b) | All tracked branches and tags match the earlier snapshot. |
+| [OpenAI Math](https://github.com/openai/math) | [25d68c07](https://github.com/openai/math/commit/25d68c071b4859f800ddbe07a3d51f37830104d2) | The [December 19 release](https://github.com/openai/math/pull/10) adds four papers and six formal targets. |
+| [Anthropic Formal Math](https://github.com/anthropics/formal-math) | [6bb031d7](https://github.com/anthropics/formal-math/commit/6bb031d7ecd6f25331359cd20e5d4333f389da9b) | All 14 branch heads and the tag match the December 19 snapshot. |
 | [Google DeepMind Formal Papers](https://github.com/google-deepmind/formal-papers) | [6fbdced1](https://github.com/google-deepmind/formal-papers/commit/6fbdced1be1cb1154052f19f5ca64052e32dc819) | The central repository and 42 time-based repositories match the earlier snapshot. The 42 pins are listed individually. |
-| [Google DeepMind Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) | [3398ce7d](https://github.com/google-deepmind/formal-conjectures/commit/3398ce7d03baf15a42d6c7b022ba0d7d003138d5) | [121 commits since December 16](https://github.com/google-deepmind/formal-conjectures/compare/a7990fd952c136995473b4196aeb42fbe4eed81b...3398ce7d03baf15a42d6c7b022ba0d7d003138d5) affect 197 files. |
+| [Google DeepMind Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) | [e688457d](https://github.com/google-deepmind/formal-conjectures/commit/e688457d92e4b8e29c5b1d9929df72c01d00191a) | [161 commits since December 16](https://github.com/google-deepmind/formal-conjectures/compare/a7990fd952c136995473b4196aeb42fbe4eed81b...e688457d92e4b8e29c5b1d9929df72c01d00191a) affect 269 files. |
+
+## December 20 source audit
+
+Two of the 46 repositories changed. The [Google change audit](../benchmarks/formal-conjectures/2026-12-20/README.md) covers the full interval from December 16. The latest 40 commits touched 75 Lean files, including 22 in the Erdős collection. Of 1,331 named public theorem declarations over the full interval, 430 have only standard axioms, 900 depend on an admission and one depends on a native computation assumption. All 557 modules in the build passed under Lean 4.37.0, including 17 files with local compatibility edits. These records are for evaluation only.
+
+OpenAI added 23,600 Lean files and revised 28. The [scope of release 386](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/386.md) matters when interpreting the six targets. For elliptic curves over the rationals, the rank statement leaves the leading coefficient formula open. The results for function fields and divisors have their own hypotheses. The challenge files contain admissions by design. The solution modules require separate proof checks before any change in training status.
 
 ## December 19 source audit
 
-Only Formal Conjectures changed among the 46 pinned repositories. Its [change audit](../benchmarks/formal-conjectures/2026-12-19/README.md) tracks 193 changed Lean files and 288 local dependencies. All 481 modules compiled with Lean 4.37.0 after changes to 16 files. The patch is confined to the audit package.
+Between the December 16 and 19 snapshots, only Formal Conjectures changed among the 46 pinned repositories. Its [change audit](../benchmarks/formal-conjectures/2026-12-19/README.md) tracks 193 changed Lean files and 288 local dependencies. All 481 modules compiled with Lean 4.37.0 after changes to 16 files. The patch is confined to the audit package.
 
 For the 822 public theorem declarations in the changed files, the dependency audit found 269 with standard axioms, 552 using an admission and one with a native computation assumption. These counts describe the compiled source files only. A citation to a separate proof does not change a source declaration's dependencies. All rows remain reserved for evaluation.
 
 ## December 16 source history
 
-**OpenAI.** Both [the PR head](https://github.com/openai/math/commit/b114a055eff859a44125453ac48797b1e16702db) and the merge point to Git tree `10bec7c9ae370a59b5ba05ada2f4cabc77687e1a`. Keep the original revision on existing verification records. The merge changes history without creating a second copy of any training example.
+**OpenAI.** For [PR 9](https://github.com/openai/math/pull/9), both [the PR head](https://github.com/openai/math/commit/b114a055eff859a44125453ac48797b1e16702db) and the merge point to Git tree `10bec7c9ae370a59b5ba05ada2f4cabc77687e1a`. Keep the original revision on existing verification records. The merge changes history without creating a second copy of any training example.
 
 **Google DeepMind.** The first nine Formal Conjectures commits changed nine Lean files and the authors list. Four new files cover the van Dam–Haemers conjecture, Erdős problems 117 and 635, and Open Quantum Problem 18. Other changes concern the weak monotone variant of Erdős 357, a boundary case in 837, references to proofs for 1085 and non-inner automorphisms, and the definition of the number of distinct prime divisors of a group order. A link to an external proof requires its own verification. Keep conjecture statements and unfinished proofs out of verified training pairs.
 

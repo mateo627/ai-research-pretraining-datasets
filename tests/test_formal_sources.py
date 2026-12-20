@@ -15,7 +15,7 @@ class FormalSourceTests(unittest.TestCase):
     def test_primary_and_period_repositories(self):
         data = fs.validate()
         self.assertEqual(len(data), 46)
-        self.assertEqual(sum(x["branches"] for x in data), 121)
+        self.assertEqual(sum(x["branches"] for x in data), 99)
         self.assertEqual(sum(x["tags"] for x in data), 26)
         self.assertEqual(sum(x["source"].startswith("google-deepmind/formal-papers")
                              for x in data), 43)

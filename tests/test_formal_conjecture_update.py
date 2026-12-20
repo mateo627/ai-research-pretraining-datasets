@@ -1,4 +1,4 @@
-"""Regression tests for the December 19 Google Formal Conjectures update."""
+"""Regression tests for the December 20 Google Formal Conjectures update."""
 import hashlib
 import importlib.util
 import json
@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE = ROOT / "benchmarks" / "formal-conjectures" / "2026-12-19"
+RELEASE = ROOT / "benchmarks" / "formal-conjectures" / "2026-12-20"
 SPEC = importlib.util.spec_from_file_location("fc_update", RELEASE / "verify.py")
 checks = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(checks)
@@ -19,12 +19,29 @@ class FormalConjectureUpdateTests(unittest.TestCase):
         metadata, changes, modules, declarations = checks.validate()
         self.assertEqual(metadata["previous"], checks.PREVIOUS)
         self.assertEqual(metadata["revision"], checks.CURRENT)
-        self.assertEqual((len(changes), len(modules), len(declarations)), (197, 481, 822))
+        self.assertEqual((len(changes), len(modules), len(declarations)), (269, 557, 1331))
         status = {r["name"]: r["status"] for r in declarations}
         self.assertEqual(status["Erdos635.erdos_635.variants.t_eq_one"], "standard")
         self.assertEqual(status["Erdos635.erdos_635.parts.i"], "admitted")
         self.assertEqual(status["Erdos829.sumRep_cubes_taxicab"], "extra")
         self.assertTrue(all(row["role"] == "evaluation_only" for row in declarations))
+
+    def test_solved_tag_does_not_certify_a_proof(self):
+        _, _, _, rows = checks.validate()
+        target, = [r for r in rows if r["name"] == "Erdos338.erdos_338.variants.bounded_by_order"]
+        self.assertEqual(target["category"], "research solved")
+        self.assertEqual(target["status"], "admitted")
+        self.assertIn("sorryAx", target["axioms"].split())
+
+    def test_archived_release(self):
+        old = RELEASE.parent / "2026-12-19"
+        spec = importlib.util.spec_from_file_location("fc_previous", old / "verify.py")
+        previous = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(previous)
+        metadata, paths, modules, targets = previous.validate(check_inventory=False)
+        self.assertEqual(metadata["previous"], checks.PREVIOUS)
+        self.assertEqual(metadata["revision"], "3398ce7d03baf15a42d6c7b022ba0d7d003138d5")
+        self.assertEqual((len(paths), len(modules), len(targets)), (197, 481, 822))
 
     def alter(self, name, old, new):
         tmp = tempfile.TemporaryDirectory()
