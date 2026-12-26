@@ -13,7 +13,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from recur_jepa.rj03 import __main__ as cli, panel, verify
+from recur.rj03 import __main__ as cli, panel, verify
 
 
 CASES = panel.generate()
@@ -109,7 +109,7 @@ class MultiStepPanel(unittest.TestCase):
 @unittest.skipUnless(importlib.util.find_spec("numpy"), "requires NumPy")
 class MultiStepModel(unittest.TestCase):
     def test_tied_gradients(self):
-        from recur_jepa.rj03 import model as m
+        from recur.rj03 import model as m
         import numpy as np
 
         cases = [c for c in CASES if c.split == "early"][:4]
@@ -126,7 +126,7 @@ class MultiStepModel(unittest.TestCase):
             np.testing.assert_allclose(grad, estimate, atol=1e-8, rtol=1e-5)
 
     def test_fixed_rule_feedback_and_order(self):
-        from recur_jepa.rj03 import experiment as exp
+        from recur.rj03 import experiment as exp
         import numpy as np
 
         w = np.array([0., 6., 0., 0., 6., 0.])

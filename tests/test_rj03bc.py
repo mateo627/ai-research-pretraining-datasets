@@ -10,8 +10,8 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from recur_jepa.rj03 import panel, verify
-from recur_jepa.rj03bc import __main__ as cli, panels
+from recur.rj03 import panel, verify
+from recur.rj03bc import __main__ as cli, panels
 
 
 class Graphs(unittest.TestCase):
@@ -56,7 +56,7 @@ class Graphs(unittest.TestCase):
 class Scoring(unittest.TestCase):
     def test_exit_and_fallback(self):
         import numpy as np
-        from recur_jepa.rj03bc import rj03b as b
+        from recur.rj03bc import rj03b as b
         # Both options remain tied on the second case. The first pair meets
         # the threshold exactly, then the reversed preference must be ignored.
         scores = np.array([[[0, .25], [.5, .5]], [[1., 0], [.5, .5]]])
@@ -74,8 +74,8 @@ class Scoring(unittest.TestCase):
 
     def test_stability_without_budget_input(self):
         import numpy as np
-        from recur_jepa.rj03 import model
-        from recur_jepa.rj03bc import rj03c as c
+        from recur.rj03 import model
+        from recur.rj03bc import rj03c as c
         s = panels.generate(False)["transfer"][0].state
         inputs = model.encode([s, panels.replace(s, budget=999)])
         w = np.array([0.,6.,0.,0.,6.,0.])
@@ -90,8 +90,8 @@ class Scoring(unittest.TestCase):
         np.testing.assert_array_equal(strict,[0,1,0])
 
     def test_separate_modes_and_tamper(self):
-        from recur_jepa.rj03bc import experiment as e
-        from recur_jepa.rj03 import model
+        from recur.rj03bc import experiment as e
+        from recur.rj03 import model
         groups = panels.generate(False)
         weights = {"joint/continue/17":model.initial(17)}
         for label, expected, missing in [("B","exit_0.10","absorb"), ("C","absorb","exit_0.10")]:
