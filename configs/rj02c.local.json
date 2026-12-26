@@ -1,0 +1,13 @@
+{
+  "seed": 2026,
+  "families": 128,
+  "width": 256,
+  "latent": 48,
+  "epochs": 40,
+  "batch_pairs": 128,
+  "learning_rate": 0.003,
+  "ema": 0.99,
+  "alignment": 0.35,
+  "spread": 0.2,
+  "timeout_seconds": 180
+}

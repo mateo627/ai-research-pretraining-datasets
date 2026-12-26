@@ -1,0 +1,2 @@
+# RJ-02C shares RJ-02B's NumPy-only CPU environment.
+-r requirements-rj02b.txt
