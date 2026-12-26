@@ -1,13 +1,41 @@
-# AI Research Pretraining Datasets & B200 Lean 4 Formal-Proving Lab
+# Lean 4 proof search and pretraining datasets
 
-Source registry, reproducible corpus acquisition tooling, and full experimental record for mathematical pretraining, Lean 4 formal theorem proving (`F01`, `F02-REC`), Blackwell B200 kernel verification (`FSV-LKV-01`, `Nanoda`), and 47-track evaluation forensics.
+This repository collects source records, acquisition tools and experiments on training and evaluating Lean 4 provers. I ran the F01 training study on one NVIDIA B200. The scorecards separate proofs found on the first try from those found with more attempts.
 
-> **Start with the consolidated technical report:** **[`EXPERIMENTS_REPORT.md`](EXPERIMENTS_REPORT.md)**
-> - **F01 (`Qwen2.5-1.5B`, `13.26 h` B200):** `2 → 45/244 (18.44%, 22.5×)` on `miniF2F-v2s` (`SFT→EI1 p = 0.000066`), `0 → 11/327 (3.36%)` OOD multi-step `all327`, `1,780` verified harvested proofs, `59/59` final solutions independently replayed (`118/118`, `0` forbidden axioms).
-> - **F02-REC (`InfiLoop + STARS + LoRA`, `+0.051%` params):** `51/244` peak (`55/244` 3-depth union), documented honestly alongside audited confounders (`top_k=0/50`, `grad_norm` collapse, `convex_norm_bound` counterexample in $\mathbb{R}$) and exact repair plan.
-> - **Verification & Forensics:** `FSV-LKV-01` V1 PASS on B200 (`121/121` KIR negatives, `496/496` PTX, `4,800` live TMA descriptors), `Nanoda 0.4.17` (`8/8` controls, `884 checks/s`), `99.88%` Mathlib `.olean` extraction, 6 procedural depth families (`0/288` trivial closures), and 47-track evaluation + scorer forensics (`BigO +9.07 pp` vs `GSM8K -10.20 pp`; `-0.22 pp` clean balance).
+[Read the technical report](EXPERIMENTS_REPORT.md) &nbsp; / &nbsp; [Recompute the results](docs/RECUR_RSI_FEEDBACK.md#L42-L88) &nbsp; / &nbsp; [Browse the dataset registry](DATASET_REGISTRY.json)
 
-**This repository is a catalogue, experimental record, and acquisition pipeline—not a mirror of raw third-party corpora.** All third-party data remains at its original source until acquired locally after review. No third-party license or access terms are waived by inclusion.
+[![F01 on miniF2F-v2s. Across three iterations, first attempts solved 27, 32 and 35 of 244 problems. With up to four attempts, the totals were 40, 42 and 45.](docs/figures/f01.svg)](docs/RECUR_RSI_FEEDBACK.md#L42-L88)
+
+## What the experiments found
+
+| Study | Result | How to interpret it |
+|---|---|---|
+| F01, Qwen2.5-1.5B | From 2 to 45 of 244 miniF2F-v2s problems in up to four attempts. The final score was 18.44%, a 22.5× increase. On the separate multi-step `all327` set the count rose from 0 to 11 (3.36%). | The run used 13.26 B200 hours. The supervised-to-first-iteration comparison had `p = 0.000066`. Of nine new first-attempt wins at EI3, seven had already been solved through sampling at EI1. |
+| F02-REC, InfiLoop with STARS and LoRA | The recurrent model added 0.051% parameters and peaked at 51/244. Pooling three depths covered 55/244. | Different `top_k` settings (0 and 50), a collapse in gradient norms and a counterexample to `convex_norm_bound` over the reals limit the claim. The [matched-compute plan](scripts/f02_mc01/README.md) specifies the next comparison. |
+| Proof verification | The pipeline harvested 1,780 verified proofs. All 59 final solutions passed independent replay, with 118 checks and no forbidden axioms. | The experiment report separates harvesting, final solutions and replay checks. |
+
+<details>
+<summary>Kernel verification, extraction and evaluation audits</summary>
+
+- FSV-LKV-01 V1 passed on B200 with 121/121 KIR negatives, 496/496 PTX checks and 4,800 live TMA descriptors.
+- Nanoda 0.4.17 passed 8/8 controls at 884 checks per second. Mathlib `.olean` extraction reached 99.88%.
+- Across six procedural depth families, 0 of 288 cases closed trivially.
+- The 47-track evaluation and scorer audit found a gain of 9.07 percentage points on BigO and a drop of 10.20 points on GSM8K. The clean balance was −0.22 points.
+
+</details>
+
+## Explore the experiments
+
+Each interactive report includes its underlying data and runs in a browser. Open a link below or download an [offline HTML file](research/recur/2026-12-14/reports/).
+
+| Question | What you can change |
+|---|---|
+| [Which signal makes the ball move?](https://mateocaff.com/notes/gate.html) | Swap the gate or lamp signal and compare 15 frozen models. |
+| [Does the predictor use names or logic?](https://mateocaff.com/notes/predictor.html) | Hold the variables fixed, change the expression and compare readouts. |
+| [When should proof search stop?](https://mateocaff.com/notes/loops.html) | Vary the loop limit and exit threshold on the RJ-03 panels. |
+| [Does looping reduce cost?](https://mateocaff.com/notes/compute.html) | Compare hypothetical training budgets and the cost of a successful run. |
+
+The catalogue records upstream sources. Acquire data locally after reviewing the terms for each dataset. Third-party licenses and access restrictions still apply.
 
 ## Start here
 
