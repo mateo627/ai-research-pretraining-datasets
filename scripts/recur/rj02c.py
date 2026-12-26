@@ -1,4 +1,4 @@
-"""Local formal equivariance experiment. Invoke with python -m scripts.recur_jepa.rj02c."""
+"""Local formal equivariance experiment. Invoke with python -m scripts.recur.rj02c."""
 import argparse
 import json
 import math

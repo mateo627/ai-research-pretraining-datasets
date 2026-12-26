@@ -10,12 +10,12 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from scripts.recur_jepa import equivariance as eq, rj02c
+from scripts.recur import equivariance as eq, rj02c
 
 if find_spec("numpy") is not None:
     import numpy as np
-    from scripts.recur_jepa import latent
-    from scripts.recur_jepa import evaluate_equivariance as metrics
+    from scripts.recur import latent
+    from scripts.recur import evaluate_equivariance as metrics
 
 
 def info(name):

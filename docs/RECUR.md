@@ -1,4 +1,4 @@
-# RECUR-JEPA · RJ-02B
+# RECUR · RJ-02B
 
 The next experiment, [RJ-02C Formal Equivariance](RJ02C.md), adds a learned encoder, a moving-average teacher and explicit Lean equivalence certificates. It runs independently of RJ-02B outputs.
 
@@ -18,7 +18,7 @@ Use an existing Python environment or create one. On Windows PowerShell, use the
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-rj02b.txt
-.\.venv\Scripts\python.exe -m scripts.recur_jepa.rj02b smoke
+.\.venv\Scripts\python.exe -m scripts.recur.rj02b smoke
 ```
 
 On Linux or macOS, run these commands.
@@ -27,7 +27,7 @@ On Linux or macOS, run these commands.
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements-rj02b.txt
-python -m scripts.recur_jepa.rj02b smoke
+python -m scripts.recur.rj02b smoke
 ```
 
 Use that same Python executable for all commands below. No CUDA, Mathlib, historical proofs or private checkpoints are needed. The experiment runs offline with NumPy and a local [Lean](https://lean-lang.org/install/) 4.34.1 installation. If using elan, install the pinned toolchain once with `elan toolchain install leanprover/lean4:v4.34.1`. Point the current shell at it. An existing standalone binary also works with `--lean`.
@@ -47,9 +47,9 @@ Run a small real Lean test first. It uses eight declarations with both action ty
 $env:ELAN_TOOLCHAIN = "leanprover/lean4:v4.34.1"
 $env:RJ02B_LEAN = (Get-Command lean -CommandType Application).Source
 lean --version
-.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_recur_jepa.py -v
-.\.venv\Scripts\python.exe -m scripts.recur_jepa.rj02b prepare
-.\.venv\Scripts\python.exe -m scripts.recur_jepa.rj02b run --lean "$env:RJ02B_LEAN"
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_recur.py -v
+.\.venv\Scripts\python.exe -m scripts.recur.rj02b prepare
+.\.venv\Scripts\python.exe -m scripts.recur.rj02b run --lean "$env:RJ02B_LEAN"
 ```
 
 **Linux or macOS**
@@ -58,12 +58,12 @@ lean --version
 export ELAN_TOOLCHAIN=leanprover/lean4:v4.34.1
 export RJ02B_LEAN="$(command -v lean)"
 lean --version
-python -m unittest discover -s tests -p test_recur_jepa.py -v
-python -m scripts.recur_jepa.rj02b prepare
-python -m scripts.recur_jepa.rj02b run --lean "$RJ02B_LEAN"
+python -m unittest discover -s tests -p test_recur.py -v
+python -m scripts.recur.rj02b prepare
+python -m scripts.recur.rj02b run --lean "$RJ02B_LEAN"
 ```
 
-Each mode creates its own directory. For a retry, supply a new path such as `--out runs/rj02b-run-02`. Each full run regenerates the source from [the configuration](../configs/rj02b.local.json) and [the probe](../scripts/recur_jepa/Probe.lean). It never executes edits in a previous output directory. A missing or mismatched Lean installation stops the run before creating outputs. On compilation failure inspect `batch_*.jsonl` and `*.stderr`. Timeouts, unexpected goals, missing theorem receipts and inconsistent replays stop scoring. A completed run has `summary.json`.
+Each mode creates its own directory. For a retry, supply a new path such as `--out runs/rj02b-run-02`. Each full run regenerates the source from [the configuration](../configs/rj02b.local.json) and [the probe](../scripts/recur/Probe.lean). It never executes edits in a previous output directory. A missing or mismatched Lean installation stops the run before creating outputs. On compilation failure inspect `batch_*.jsonl` and `*.stderr`. Timeouts, unexpected goals, missing theorem receipts and inconsistent replays stop scoring. A completed run has `summary.json`.
 
 ## What is held constant
 
@@ -94,7 +94,7 @@ Start with `summary.json`. Only `kind = lean_controlled` is eligible for a proof
 - **Primary endpoint** — `verified_at_1` counts held-out selections whose exact script passed Lean. Divide by `test_cases` for the rate. The runner scores against the prechecked two-script table. This is a closed-choice task. A constant action gets 50%. The separate `structural_rule_rate` is a hand-coded parent-only reference that directly matches the type of `h` with the two options.
 - **Prediction** — `assignment_credit` compares the predicted pair with the true successor pair in the correct and reversed order, giving a tie half credit. `mean_successor_cosine` measures absolute agreement. True successors enter these diagnostics only after selection at test time.
 - **Sensitivity** — `changed_h_both_correct` and `reversed_options_both_correct` require both members of a controlled pair to succeed. See `by_task` for separate results.
-- **Subgoal alignment** — When A and B trade places, the action slot for the same subgoal flips. For each pair with fixed `h`, compare cosine similarity across opposite slots (same formula) with similarity across the same slot (different formula). `alignment.margin` is the mean difference, including mistakes and abstentions, counting each pair once. A constant embedding can have matched cosine 1 and margin 0. A positive margin alone does not establish correct predictions. This diagnostic adapts the matched-ray versus opposite-meridian comparison in [360°-JEPA, Table 7](https://deepcybo-physai.github.io/360-JEPA/360-JEPA.pdf) to action permutations. It does not change the training objective.
+- **Subgoal alignment** — When A and B trade places, the action slot for the same subgoal flips. For each pair with fixed `h`, compare cosine similarity across opposite slots (same formula) with similarity across the same slot (different formula). `alignment.margin` is the mean difference, including mistakes and abstentions, counting each pair once. A constant embedding can have matched cosine 1 and margin 0. A positive margin alone does not establish correct predictions. This diagnostic adapts the matched-ray versus opposite-meridian comparison in [360°-RECUR, Table 7](https://deepcybo-physai.github.io/360-%4A%45%50%41/360-%4A%45%50%41.pdf) to action permutations. It does not change the training objective.
 - **Intervention** — Rank output coordinates by mean squared change when reversing options on training cases. Patch the top 10% (rounded down) of both predictions from the order-reversed donor, normalize again and rerun the same readout. Count both directions only for held-out pairs originally solved on both sides. Compare the donor-choice flip rate with 32 seeded random masks of equal size, which can overlap the top set. Check `eligible` before interpreting `excess_flip`. Zero eligible observations yield null effects. This measures a causal effect at the readout. Coordinates depend on the chosen hash basis and do not identify a neural circuit.
 - **Uncertainty** — `paired_vs_raw` gives each view's selection-rate difference from raw and the 2.5th and 97.5th percentiles from 2,000 paired resamples of held-out families. These descriptive intervals condition on one fitted model and split. They do not cover training variability or adjust for multiple comparisons.
 

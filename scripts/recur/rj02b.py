@@ -1,4 +1,4 @@
-"""Run from the repository root with python -m scripts.recur_jepa.rj02b."""
+"""Run from the repository root with python -m scripts.recur.rj02b."""
 from __future__ import annotations
 
 import argparse
