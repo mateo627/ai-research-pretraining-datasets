@@ -18,7 +18,7 @@ Use an existing Python environment or create one. On Windows PowerShell, use the
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-rj02b.txt
-.\.venv\Scripts\python.exe -m scripts.recur.rj02b smoke
+.\.venv\Scripts\python.exe -m scripts.rsi.rj02b smoke
 ```
 
 On Linux or macOS, run these commands.
@@ -27,7 +27,7 @@ On Linux or macOS, run these commands.
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements-rj02b.txt
-python -m scripts.recur.rj02b smoke
+python -m scripts.rsi.rj02b smoke
 ```
 
 Use that same Python executable for all commands below. No CUDA, Mathlib, historical proofs or private checkpoints are needed. The experiment runs offline with NumPy and a local [Lean](https://lean-lang.org/install/) 4.34.1 installation. If using elan, install the pinned toolchain once with `elan toolchain install leanprover/lean4:v4.34.1`. Point the current shell at it. An existing standalone binary also works with `--lean`.
@@ -48,8 +48,8 @@ $env:ELAN_TOOLCHAIN = "leanprover/lean4:v4.34.1"
 $env:RJ02B_LEAN = (Get-Command lean -CommandType Application).Source
 lean --version
 .\.venv\Scripts\python.exe -m unittest discover -s tests -p test_recur.py -v
-.\.venv\Scripts\python.exe -m scripts.recur.rj02b prepare
-.\.venv\Scripts\python.exe -m scripts.recur.rj02b run --lean "$env:RJ02B_LEAN"
+.\.venv\Scripts\python.exe -m scripts.rsi.rj02b prepare
+.\.venv\Scripts\python.exe -m scripts.rsi.rj02b run --lean "$env:RJ02B_LEAN"
 ```
 
 **Linux or macOS**
@@ -59,11 +59,11 @@ export ELAN_TOOLCHAIN=leanprover/lean4:v4.34.1
 export RJ02B_LEAN="$(command -v lean)"
 lean --version
 python -m unittest discover -s tests -p test_recur.py -v
-python -m scripts.recur.rj02b prepare
-python -m scripts.recur.rj02b run --lean "$RJ02B_LEAN"
+python -m scripts.rsi.rj02b prepare
+python -m scripts.rsi.rj02b run --lean "$RJ02B_LEAN"
 ```
 
-Each mode creates its own directory. For a retry, supply a new path such as `--out runs/rj02b-run-02`. Each full run regenerates the source from [the configuration](../configs/rj02b.local.json) and [the probe](../scripts/recur/Probe.lean). It never executes edits in a previous output directory. A missing or mismatched Lean installation stops the run before creating outputs. On compilation failure inspect `batch_*.jsonl` and `*.stderr`. Timeouts, unexpected goals, missing theorem receipts and inconsistent replays stop scoring. A completed run has `summary.json`.
+Each mode creates its own directory. For a retry, supply a new path such as `--out runs/rj02b-run-02`. Each full run regenerates the source from [the configuration](../configs/rj02b.local.json) and [the probe](../scripts/rsi/Probe.lean). It never executes edits in a previous output directory. A missing or mismatched Lean installation stops the run before creating outputs. On compilation failure inspect `batch_*.jsonl` and `*.stderr`. Timeouts, unexpected goals, missing theorem receipts and inconsistent replays stop scoring. A completed run has `summary.json`.
 
 ## What is held constant
 

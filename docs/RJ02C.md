@@ -18,8 +18,8 @@ Use Python 3.10+ and the RJ-02B environment if available. For a fresh setup on W
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-rj02c.txt
-.\.venv\Scripts\python.exe -m scripts.recur.rj02c smoke
-.\.venv\Scripts\python.exe -m scripts.recur.rj02c smoke --full-fixture
+.\.venv\Scripts\python.exe -m scripts.rsi.rj02c smoke
+.\.venv\Scripts\python.exe -m scripts.rsi.rj02c smoke --full-fixture
 ```
 
 On Linux or macOS use these commands.
@@ -28,8 +28,8 @@ On Linux or macOS use these commands.
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements-rj02c.txt
-python -m scripts.recur.rj02c smoke
-python -m scripts.recur.rj02c smoke --full-fixture
+python -m scripts.rsi.rj02c smoke
+python -m scripts.rsi.rj02c smoke --full-fixture
 ```
 
 Both commands above use Python fixtures. Only `run` enables verified counts. Install [Lean](https://lean-lang.org/install/) 4.34.1 locally for `check` and `run`. With elan, install that toolchain once using `elan toolchain install leanprover/lean4:v4.34.1`. Alternatively pass `--lean` with the path to a standalone executable. The runner does not install software. After setup it runs offline.
@@ -39,10 +39,10 @@ Both commands above use Python fixtures. Only `run` enables verified counts. Ins
 ```powershell
 $env:ELAN_TOOLCHAIN = "leanprover/lean4:v4.34.1"
 lean --version
-.\.venv\Scripts\python.exe -m scripts.recur.rj02c prepare
-.\.venv\Scripts\python.exe -m scripts.recur.rj02c check
+.\.venv\Scripts\python.exe -m scripts.rsi.rj02c prepare
+.\.venv\Scripts\python.exe -m scripts.rsi.rj02c check
 if ($LASTEXITCODE -eq 0) {
-    .\.venv\Scripts\python.exe -m scripts.recur.rj02c run
+    .\.venv\Scripts\python.exe -m scripts.rsi.rj02c run
 }
 ```
 
@@ -51,8 +51,8 @@ if ($LASTEXITCODE -eq 0) {
 ```sh
 export ELAN_TOOLCHAIN=leanprover/lean4:v4.34.1
 lean --version
-python -m scripts.recur.rj02c prepare
-python -m scripts.recur.rj02c check && python -m scripts.recur.rj02c run
+python -m scripts.rsi.rj02c prepare
+python -m scripts.rsi.rj02c check && python -m scripts.rsi.rj02c run
 ```
 
 | Mode | Default directory under `runs/` | Work performed |
@@ -79,13 +79,13 @@ Each original has goal `A ∨ B`. The hypothesis `h` supplies one option and a s
 | `fold` | Wrap the options in a transparent definition | Preserve slot |
 | `composition` | Apply all six together, exclusively on test families | Swap left and right |
 
-The [generator](../scripts/recur/equivariance.py) emits one theorem per family, orientation and view. Each theorem proves both mapped subgoals equivalent under the binder correspondence and constructs the induced equivalence of the two disjunctions. It checks the tactic and exact-witness continuation for each possible witness. `change` checks the residual goal up to definitional equality. `fail_if_success` checks that the opposite choice fails with the same continuation. Another continuation could succeed. The two replays use fresh Lean processes and require a separate empty `#print axioms` report for each declaration.
+The [generator](../scripts/rsi/equivariance.py) emits one theorem per family, orientation and view. Each theorem proves both mapped subgoals equivalent under the binder correspondence and constructs the induced equivalence of the two disjunctions. It checks the tactic and exact-witness continuation for each possible witness. `change` checks the residual goal up to definitional equality. `fail_if_success` checks that the opposite choice fails with the same continuation. Another continuation could succeed. The two replays use fresh Lean processes and require a separate empty `#print axioms` report for each declaration.
 
 The default seed 2026 selects 128 distinct ordered tree and connective patterns. Every fourth family is held out. The 96 training families provide 2,304 pairs (two orientations × two witnesses × six variants). The 32 test families provide 896 pairs, including **128 composition pairs**. Each pair shares a source with other transformations. Uncertainty is grouped by family. This is syntactic family separation, with shared logic and rewriting rules across splits.
 
 ## Models and controls
 
-The [student](../scripts/recur/latent.py) encodes hashed token positions for the two visible disjuncts, ordered context and proposed tactics. A 256-to-48 tanh encoder feeds two linear action heads. The teacher encodes the expected residual formula for each action using the EMA encoder with decay 0.99. A shared variance floor and off-diagonal covariance penalty act on student encodings of parents and formulas. All arms have 16,896 trainable parameters, the same initialization, training-only centering, batches, 40 epochs and 720 Adam steps. Inspect `training.json` for the realized losses and update counts.
+The [student](../scripts/rsi/latent.py) encodes hashed token positions for the two visible disjuncts, ordered context and proposed tactics. A 256-to-48 tanh encoder feeds two linear action heads. The teacher encodes the expected residual formula for each action using the EMA encoder with decay 0.99. A shared variance floor and off-diagonal covariance penalty act on student encodings of parents and formulas. All arms have 16,896 trainable parameters, the same initialization, training-only centering, batches, 40 epochs and 720 Adam steps. Inspect `training.json` for the realized losses and update counts.
 
 Write `P` for both views' predicted successor embeddings, `Y` for the stopped teacher targets and `T` for exchanging views and permuting slots according to the correspondence. All arms use the local loss `MSE(P,Y)`. For the four augmented arms the objective is 65% local and 35% auxiliary. The spread penalty has weight 0.2 in every arm.
 
