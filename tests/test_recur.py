@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from scripts.recur import cases, probe, rj02b, verify, views
+from scripts.rsi import cases, probe, rj02b, verify, views
 
 
 def messages(case):
