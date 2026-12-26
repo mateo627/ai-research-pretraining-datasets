@@ -1,0 +1,118 @@
+{
+  "circuits": {
+    "hashes": 500,
+    "retries": 1,
+    "specifications": 392,
+    "studies": 3
+  },
+  "early": {
+    "distinct_input_hashes": 1850,
+    "input_groups": 508,
+    "inputs_with_multiple_outputs": 437,
+    "legacy_distinct_cases": 3394
+  },
+  "integer_multiplication": {
+    "claims": 71,
+    "declarations": 134,
+    "source_references": 171,
+    "values": 70
+  },
+  "rdf": {
+    "aliases": [],
+    "catalog_total": 278,
+    "lean": "Volland/rdf-lean",
+    "prior_revision": "b36fcef6e0e7b3fa901b7dc77a0e2814c09d6f90",
+    "revision": "7519d94d199119259e2a935b43904c1a4df13b14",
+    "selected": 254,
+    "toolchain": "leanprover/lean4:v4.37.0-rc1",
+    "unchanged": 24,
+    "w3c": "w3c/rdf-tests",
+    "w3c_revision": "5a757a566e106f930935714f77ed818a96070d16",
+    "w3c_verified": 367
+  },
+  "releases": {
+    "added_cases": 2257,
+    "additional_locations": 12829,
+    "combined": {
+      "groups": 2611,
+      "size_largest": 43,
+      "split_counts": {
+        "development": 847,
+        "test": 843,
+        "train": 6645
+      }
+    },
+    "direct_matches": 83800,
+    "distinct_cases": 5041,
+    "prior_locations": 70971,
+    "release_only_groups": 999,
+    "tags": 131
+  },
+  "statistics": {
+    "links": 859,
+    "projects": 6,
+    "results": 355
+  },
+  "tensor": {
+    "edition_sizes": {
+      "GitHub": {
+        "bytes": 5831264789,
+        "files": 6349,
+        "goals": 169,
+        "native_decide_files": 150
+      },
+      "Hugging Face": {
+        "bytes": 5874213028,
+        "files": 6509,
+        "goals": 174,
+        "native_decide_files": 150
+      }
+    },
+    "entry_checks": 900,
+    "framework": {
+      "hub": "gxyang/TensorLean",
+      "hub_revision": "85c07ce242ff1142a8d162be62b5bb31a9d14633",
+      "repository": "TensorLean/TensorLean",
+      "revision": "6d255d5dcb2ecf30fdbe3d6a91edb3d5ff33c6a2",
+      "submodule": "948dc9e985b96bd908e6a716c627393b2a728504"
+    },
+    "github": {
+      "name": "TensorLean/TensorLean.proof",
+      "revision": "948dc9e985b96bd908e6a716c627393b2a728504",
+      "url": "https://github.com/TensorLean/TensorLean.proof/tree/948dc9e985b96bd908e6a716c627393b2a728504"
+    },
+    "huggingface": {
+      "name": "gxyang/TensorLean.proof",
+      "revision": "c4a3b9df481e0ae8cf3659c0cab18d15aa4c7cf6",
+      "url": "https://huggingface.co/datasets/gxyang/TensorLean.proof/tree/c4a3b9df481e0ae8cf3659c0cab18d15aa4c7cf6"
+    },
+    "lexical_native_decide_count": 3206,
+    "lexical_native_decide_files": 154,
+    "source_version": "Lean 4.34.1",
+    "union": {
+      "bytes": 5886126837,
+      "files": 6558,
+      "lfs_objects": 83,
+      "release_membership": {
+        "Both": 6300,
+        "GitHub only": 8,
+        "GitHub version": 41,
+        "Hugging Face only": 168,
+        "Hugging Face version": 41
+      }
+    }
+  },
+  "verifier": {
+    "changed_results": 12,
+    "changed_types": 8,
+    "name": "yugeshsarikonda/mathai-false-lean-reports",
+    "revision": "f83c9db8e1f19a4b63e8e5362f1ca8089c984beb",
+    "selected": {
+      "alternative_decide": 9,
+      "literal": 1284,
+      "missing": 184,
+      "skipped_import": 1
+    },
+    "url": "https://github.com/yugeshsarikonda/mathai-false-lean-reports/tree/f83c9db8e1f19a4b63e8e5362f1ca8089c984beb"
+  }
+}

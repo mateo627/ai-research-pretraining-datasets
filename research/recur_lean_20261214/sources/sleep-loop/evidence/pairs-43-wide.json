@@ -1,0 +1,184 @@
+{
+ "design": {
+  "task": "pairs",
+  "design": "wide",
+  "config": {
+   "a": 2,
+   "s": 0,
+   "memory": true,
+   "write": true,
+   "value": true,
+   "inject": true,
+   "sandwich": true,
+   "experts": false,
+   "distinct": false,
+   "wide": true
+  },
+  "seed": 43,
+  "steps": 1536,
+  "b": 16,
+  "d": 48,
+  "files": {
+   "tasks.py": "2d9cc1d37b88abb8c2bc20d3aba2c89a63b6830c2a3c6b754ba8409a0cbbfd27",
+   "blocks.py": "2bd6a1b821bc5a6d93ecebb20df628511cb8b862ce4cf59c8b787aac5859981a",
+   "run.py": "d7a16254e22213b24ab77e63d819ccfce2a7328b2fb79d5c172cd99dfad3b050"
+  },
+  "version": "2.8.0+cpu",
+  "python": "3.12.14"
+ },
+ "train_cpu": 26.249524526000016,
+ "train_wall": 37.095775716006756,
+ "grad_peak": 4.533325672149658,
+ "grad_mean": 0.23144379891272138,
+ "clipped": 74,
+ "account": {
+  "parameters": 47137,
+  "one_attention": 9216,
+  "all_feedforward": 18432,
+  "active_feedforward": 18432,
+  "extra_attention": 0,
+  "inactive_cache_gates": 9312,
+  "applications": 4
+ },
+ "train_stream": "b3800b140bd7fce19e8cfcc52ded817e101f782049c4c55358fda3424054b630",
+ "trace": [
+  {
+   "i": 1,
+   "nll": 3.6795201301574707,
+   "acc": 0.0546875,
+   "grad": 0.8647810220718384
+  },
+  {
+   "i": 128,
+   "nll": 2.791144371032715,
+   "acc": 0.10546875,
+   "grad": 0.6652934551239014
+  },
+  {
+   "i": 256,
+   "nll": 2.2313122749328613,
+   "acc": 0.296875,
+   "grad": 0.9795966744422913
+  },
+  {
+   "i": 384,
+   "nll": 0.016818827018141747,
+   "acc": 1.0,
+   "grad": 0.06415058672428131
+  },
+  {
+   "i": 512,
+   "nll": 0.005419986322522163,
+   "acc": 1.0,
+   "grad": 0.03894392400979996
+  },
+  {
+   "i": 640,
+   "nll": 0.0013326293556019664,
+   "acc": 1.0,
+   "grad": 0.006644824054092169
+  },
+  {
+   "i": 768,
+   "nll": 0.00031473685521632433,
+   "acc": 1.0,
+   "grad": 0.0010466596577316523
+  },
+  {
+   "i": 896,
+   "nll": 0.00010998809011653066,
+   "acc": 1.0,
+   "grad": 0.00036434546927921474
+  },
+  {
+   "i": 1024,
+   "nll": 0.0001314331020694226,
+   "acc": 1.0,
+   "grad": 0.001556564588099718
+  },
+  {
+   "i": 1152,
+   "nll": 7.019899203442037e-05,
+   "acc": 1.0,
+   "grad": 0.000465990073280409
+  },
+  {
+   "i": 1280,
+   "nll": 4.960439036949538e-05,
+   "acc": 1.0,
+   "grad": 0.0003341532137710601
+  },
+  {
+   "i": 1408,
+   "nll": 3.2391057175118476e-05,
+   "acc": 1.0,
+   "grad": 0.00019889669783879071
+  },
+  {
+   "i": 1536,
+   "nll": 1.913233609229792e-05,
+   "acc": 1.0,
+   "grad": 9.49692985159345e-05
+  }
+ ],
+ "test": {
+  "n": 2048,
+  "loss": 1.9361758136264562e-05,
+  "acc": 1.0,
+  "full_acc": 1.0,
+  "all_loss": 1.9704510068489778e-05,
+  "first_loss": 1.9361758136264562e-05,
+  "tail_loss": 2.0047262000714994e-05,
+  "mean_batch_proposal_rms": 1.4438623189926147,
+  "peak_proposal_rms": 2.2335617542266846,
+  "mean_batch_state_rms": 0.9234956502914429,
+  "peak_state_rms": 0.9913374781608582,
+  "loads": []
+ },
+ "dev": {
+  "n": 512,
+  "loss": 1.8430575539407634e-05,
+  "acc": 1.0,
+  "full_acc": 1.0,
+  "all_loss": 1.8862428184454605e-05,
+  "first_loss": 1.8430575539407634e-05,
+  "tail_loss": 1.9294280829501576e-05,
+  "mean_batch_proposal_rms": 1.4442129135131836,
+  "peak_proposal_rms": 2.1871931552886963,
+  "mean_batch_state_rms": 0.9241138100624084,
+  "peak_state_rms": 0.9912660121917725,
+  "loads": []
+ },
+ "extra_lengths": {
+  "4": {
+   "n": 2048,
+   "loss": 1.829263999834907e-05,
+   "acc": 1.0,
+   "full_acc": 1.0,
+   "all_loss": 1.918744199242567e-05,
+   "first_loss": 1.829263999834907e-05,
+   "tail_loss": 2.008224398650227e-05,
+   "mean_batch_proposal_rms": 1.4559156894683838,
+   "peak_proposal_rms": 2.2294905185699463,
+   "mean_batch_state_rms": 0.9208583831787109,
+   "peak_state_rms": 0.990538477897644,
+   "loads": []
+  },
+  "12": {
+   "n": 2048,
+   "loss": 4.3045470817917875e-05,
+   "acc": 1.0,
+   "full_acc": 1.0,
+   "all_loss": 4.5824444506010566e-05,
+   "first_loss": 4.3045470817917875e-05,
+   "tail_loss": 4.8603418194103264e-05,
+   "mean_batch_proposal_rms": 1.4374666213989258,
+   "peak_proposal_rms": 2.24495267868042,
+   "mean_batch_state_rms": 0.9248504638671875,
+   "peak_state_rms": 0.9910011887550354,
+   "loads": []
+  }
+ },
+ "extra_depths": {},
+ "checkpoint": "7b53b28a9ae241ff56c37f034b148dc1c098d66c7756d84d89ef7ee9d250b0f6"
+}

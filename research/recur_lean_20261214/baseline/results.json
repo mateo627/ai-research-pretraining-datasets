@@ -1,0 +1,829 @@
+{
+  "budget": {
+    "actions_per_state": 2,
+    "attempts_per_state": 1,
+    "batch": 64,
+    "constant_choice": 0.5,
+    "dense_macs_per_forward": 36352,
+    "epochs": 48,
+    "examples_seen": 36864,
+    "hidden": 64,
+    "input_width": 512,
+    "learning_rate": 0.004,
+    "paired_test_cases": 64,
+    "parameters": 36728,
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "symbolic_choice": 1.0,
+    "test_families": [
+      "And-Or-L",
+      "And-Or-R",
+      "Iff-Imp-L",
+      "Iff-Imp-R",
+      "Imp-Iff-L",
+      "Imp-Iff-R",
+      "Or-And-L",
+      "Or-And-R"
+    ],
+    "test_states": 128,
+    "training_families": [
+      "And-And-L",
+      "And-And-R",
+      "And-Iff-L",
+      "And-Iff-R",
+      "And-Imp-L",
+      "And-Imp-R",
+      "Iff-And-L",
+      "Iff-And-R",
+      "Iff-Iff-L",
+      "Iff-Iff-R",
+      "Iff-Or-L",
+      "Iff-Or-R",
+      "Imp-And-L",
+      "Imp-And-R",
+      "Imp-Imp-L",
+      "Imp-Imp-R",
+      "Imp-Or-L",
+      "Imp-Or-R",
+      "Or-Iff-L",
+      "Or-Iff-R",
+      "Or-Imp-L",
+      "Or-Imp-R",
+      "Or-Or-L",
+      "Or-Or-R"
+    ],
+    "training_transitions": 768,
+    "updates": 576
+  },
+  "compiler": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "evidence": "lean_replay",
+  "rejected_alternatives": 512,
+  "runs": [
+    {
+      "arm": "predict",
+      "both_in_pair": 0.828125,
+      "by_edit": {
+        "hypothesis": {
+          "controlled_effect": 0.2861328125,
+          "successor_top1": 0.7890625,
+          "top1": 0.875
+        },
+        "order": {
+          "controlled_effect": 0.556640625,
+          "successor_top1": 0.859375,
+          "top1": 0.953125
+        }
+      },
+      "by_family": {
+        "And-Or-L": 1.0,
+        "And-Or-R": 0.8125,
+        "Iff-Imp-L": 0.875,
+        "Iff-Imp-R": 0.9375,
+        "Imp-Iff-L": 0.875,
+        "Imp-Iff-R": 0.9375,
+        "Or-And-L": 1.0,
+        "Or-And-R": 0.875
+      },
+      "controlled_effect": 0.42138671875,
+      "correct": 117,
+      "donor_base": 0.0859375,
+      "donor_patch": 0.625,
+      "donor_sham": 0.20361328125,
+      "seed": 17,
+      "successor_mse": 0.027097836136817932,
+      "successor_top1": 0.82421875,
+      "switch": 0.828125,
+      "ties": 0,
+      "top1": 0.9140625,
+      "view": "raw"
+    },
+    {
+      "arm": "direct",
+      "both_in_pair": 0.34375,
+      "by_family": {
+        "And-Or-L": 0.5625,
+        "And-Or-R": 0.5,
+        "Iff-Imp-L": 0.625,
+        "Iff-Imp-R": 0.5,
+        "Imp-Iff-L": 0.6875,
+        "Imp-Iff-R": 0.75,
+        "Or-And-L": 0.625,
+        "Or-And-R": 0.5
+      },
+      "correct": 76,
+      "seed": 17,
+      "switch": 0.5,
+      "ties": 0,
+      "top1": 0.59375,
+      "view": "raw"
+    },
+    {
+      "arm": "predict",
+      "both_in_pair": 0.765625,
+      "by_edit": {
+        "hypothesis": {
+          "controlled_effect": 0.361328125,
+          "successor_top1": 0.8125,
+          "top1": 0.890625
+        },
+        "order": {
+          "controlled_effect": 0.3876953125,
+          "successor_top1": 0.8203125,
+          "top1": 0.875
+        }
+      },
+      "by_family": {
+        "And-Or-L": 0.8125,
+        "And-Or-R": 0.9375,
+        "Iff-Imp-L": 0.8125,
+        "Iff-Imp-R": 0.875,
+        "Imp-Iff-L": 0.8125,
+        "Imp-Iff-R": 0.9375,
+        "Or-And-L": 1.0,
+        "Or-And-R": 0.875
+      },
+      "controlled_effect": 0.37451171875,
+      "correct": 113,
+      "donor_base": 0.1171875,
+      "donor_patch": 0.59375,
+      "donor_sham": 0.21923828125,
+      "seed": 29,
+      "successor_mse": 0.027481917291879654,
+      "successor_top1": 0.81640625,
+      "switch": 0.765625,
+      "ties": 0,
+      "top1": 0.8828125,
+      "view": "raw"
+    },
+    {
+      "arm": "direct",
+      "both_in_pair": 0.328125,
+      "by_family": {
+        "And-Or-L": 0.5625,
+        "And-Or-R": 0.625,
+        "Iff-Imp-L": 0.5,
+        "Iff-Imp-R": 0.625,
+        "Imp-Iff-L": 0.5,
+        "Imp-Iff-R": 0.625,
+        "Or-And-L": 0.625,
+        "Or-And-R": 0.5
+      },
+      "correct": 73,
+      "seed": 29,
+      "switch": 0.515625,
+      "ties": 0,
+      "top1": 0.5703125,
+      "view": "raw"
+    },
+    {
+      "arm": "predict",
+      "both_in_pair": 0.890625,
+      "by_edit": {
+        "hypothesis": {
+          "controlled_effect": 0.341796875,
+          "successor_top1": 0.8515625,
+          "top1": 0.90625
+        },
+        "order": {
+          "controlled_effect": 0.505859375,
+          "successor_top1": 0.9296875,
+          "top1": 0.984375
+        }
+      },
+      "by_family": {
+        "And-Or-L": 0.9375,
+        "And-Or-R": 1.0,
+        "Iff-Imp-L": 0.9375,
+        "Iff-Imp-R": 1.0,
+        "Imp-Iff-L": 0.875,
+        "Imp-Iff-R": 0.9375,
+        "Or-And-L": 0.9375,
+        "Or-And-R": 0.9375
+      },
+      "controlled_effect": 0.423828125,
+      "correct": 121,
+      "donor_base": 0.0546875,
+      "donor_patch": 0.578125,
+      "donor_sham": 0.154296875,
+      "seed": 43,
+      "successor_mse": 0.026300987228751183,
+      "successor_top1": 0.890625,
+      "switch": 0.890625,
+      "ties": 0,
+      "top1": 0.9453125,
+      "view": "raw"
+    },
+    {
+      "arm": "direct",
+      "both_in_pair": 0.515625,
+      "by_family": {
+        "And-Or-L": 0.625,
+        "And-Or-R": 0.625,
+        "Iff-Imp-L": 0.6875,
+        "Iff-Imp-R": 0.625,
+        "Imp-Iff-L": 0.5,
+        "Imp-Iff-R": 0.75,
+        "Or-And-L": 0.8125,
+        "Or-And-R": 0.625
+      },
+      "correct": 84,
+      "seed": 43,
+      "switch": 0.71875,
+      "ties": 0,
+      "top1": 0.65625,
+      "view": "raw"
+    },
+    {
+      "arm": "predict",
+      "both_in_pair": 0.390625,
+      "by_edit": {
+        "hypothesis": {
+          "controlled_effect": 0.0966796875,
+          "successor_top1": 0.5703125,
+          "top1": 0.59375
+        },
+        "order": {
+          "controlled_effect": 0.2626953125,
+          "successor_top1": 0.7109375,
+          "top1": 0.6875
+        }
+      },
+      "by_family": {
+        "And-Or-L": 0.875,
+        "And-Or-R": 0.5,
+        "Iff-Imp-L": 0.875,
+        "Iff-Imp-R": 0.8125,
+        "Imp-Iff-L": 0.5,
+        "Imp-Iff-R": 0.4375,
+        "Or-And-L": 0.625,
+        "Or-And-R": 0.5
+      },
+      "controlled_effect": 0.1796875,
+      "correct": 82,
+      "donor_base": 0.359375,
+      "donor_patch": 0.5703125,
+      "donor_sham": 0.390625,
+      "seed": 17,
+      "successor_mse": 0.10500436276197433,
+      "successor_top1": 0.640625,
+      "switch": 0.5,
+      "ties": 0,
+      "top1": 0.640625,
+      "view": "tokens"
+    },
+    {
+      "arm": "direct",
+      "both_in_pair": 0.25,
+      "by_family": {
+        "And-Or-L": 0.625,
+        "And-Or-R": 0.375,
+        "Iff-Imp-L": 0.6875,
+        "Iff-Imp-R": 0.5,
+        "Imp-Iff-L": 0.5625,
+        "Imp-Iff-R": 0.5,
+        "Or-And-L": 0.5625,
+        "Or-And-R": 0.5
+      },
+      "correct": 69,
+      "seed": 17,
+      "switch": 0.421875,
+      "ties": 0,
+      "top1": 0.5390625,
+      "view": "tokens"
+    },
+    {
+      "arm": "predict",
+      "both_in_pair": 0.359375,
+      "by_edit": {
+        "hypothesis": {
+          "controlled_effect": 0.0751953125,
+          "successor_top1": 0.609375,
+          "top1": 0.625
+        },
+        "order": {
+          "controlled_effect": 0.154296875,
+          "successor_top1": 0.6171875,
+          "top1": 0.671875
+        }
+      },
+      "by_family": {
+        "And-Or-L": 0.75,
+        "And-Or-R": 0.5,
+        "Iff-Imp-L": 0.75,
+        "Iff-Imp-R": 0.8125,
+        "Imp-Iff-L": 0.5,
+        "Imp-Iff-R": 0.75,
+        "Or-And-L": 0.6875,
+        "Or-And-R": 0.4375
+      },
+      "controlled_effect": 0.11474609375,
+      "correct": 83,
+      "donor_base": 0.3515625,
+      "donor_patch": 0.515625,
+      "donor_sham": 0.40087890625,
+      "seed": 29,
+      "successor_mse": 0.10464579612016678,
+      "successor_top1": 0.61328125,
+      "switch": 0.421875,
+      "ties": 0,
+      "top1": 0.6484375,
+      "view": "tokens"
+    },
+    {
+      "arm": "direct",
+      "both_in_pair": 0.234375,
+      "by_family": {
+        "And-Or-L": 0.6875,
+        "And-Or-R": 0.4375,
+        "Iff-Imp-L": 0.625,
+        "Iff-Imp-R": 0.5625,
+        "Imp-Iff-L": 0.5,
+        "Imp-Iff-R": 0.4375,
+        "Or-And-L": 0.5625,
+        "Or-And-R": 0.625
+      },
+      "correct": 71,
+      "seed": 29,
+      "switch": 0.359375,
+      "ties": 0,
+      "top1": 0.5546875,
+      "view": "tokens"
+    },
+    {
+      "arm": "predict",
+      "both_in_pair": 0.375,
+      "by_edit": {
+        "hypothesis": {
+          "controlled_effect": 0.150390625,
+          "successor_top1": 0.6015625,
+          "top1": 0.640625
+        },
+        "order": {
+          "controlled_effect": 0.21484375,
+          "successor_top1": 0.65625,
+          "top1": 0.640625
+        }
+      },
+      "by_family": {
+        "And-Or-L": 0.625,
+        "And-Or-R": 0.5625,
+        "Iff-Imp-L": 0.75,
+        "Iff-Imp-R": 0.75,
+        "Imp-Iff-L": 0.75,
+        "Imp-Iff-R": 0.6875,
+        "Or-And-L": 0.5625,
+        "Or-And-R": 0.4375
+      },
+      "controlled_effect": 0.1826171875,
+      "correct": 82,
+      "donor_base": 0.359375,
+      "donor_patch": 0.578125,
+      "donor_sham": 0.3955078125,
+      "seed": 43,
+      "successor_mse": 0.10670358687639236,
+      "successor_top1": 0.62890625,
+      "switch": 0.46875,
+      "ties": 0,
+      "top1": 0.640625,
+      "view": "tokens"
+    },
+    {
+      "arm": "direct",
+      "both_in_pair": 0.234375,
+      "by_family": {
+        "And-Or-L": 0.4375,
+        "And-Or-R": 0.4375,
+        "Iff-Imp-L": 0.5625,
+        "Iff-Imp-R": 0.625,
+        "Imp-Iff-L": 0.625,
+        "Imp-Iff-R": 0.4375,
+        "Or-And-L": 0.625,
+        "Or-And-R": 0.6875
+      },
+      "correct": 71,
+      "seed": 43,
+      "switch": 0.359375,
+      "ties": 0,
+      "top1": 0.5546875,
+      "view": "tokens"
+    },
+    {
+      "arm": "predict",
+      "both_in_pair": 0.4375,
+      "by_edit": {
+        "hypothesis": {
+          "controlled_effect": 0.19140625,
+          "successor_top1": 0.671875,
+          "top1": 0.703125
+        },
+        "order": {
+          "controlled_effect": 0.244140625,
+          "successor_top1": 0.7578125,
+          "top1": 0.65625
+        }
+      },
+      "by_family": {
+        "And-Or-L": 0.875,
+        "And-Or-R": 0.8125,
+        "Iff-Imp-L": 0.5625,
+        "Iff-Imp-R": 0.5,
+        "Imp-Iff-L": 0.5,
+        "Imp-Iff-R": 0.5625,
+        "Or-And-L": 0.75,
+        "Or-And-R": 0.875
+      },
+      "controlled_effect": 0.2177734375,
+      "correct": 87,
+      "donor_base": 0.3203125,
+      "donor_patch": 0.5859375,
+      "donor_sham": 0.3681640625,
+      "seed": 17,
+      "successor_mse": 0.09883572161197662,
+      "successor_top1": 0.71484375,
+      "switch": 0.515625,
+      "ties": 0,
+      "top1": 0.6796875,
+      "view": "ast"
+    },
+    {
+      "arm": "direct",
+      "both_in_pair": 0.1875,
+      "by_family": {
+        "And-Or-L": 0.6875,
+        "And-Or-R": 0.4375,
+        "Iff-Imp-L": 0.375,
+        "Iff-Imp-R": 0.4375,
+        "Imp-Iff-L": 0.5,
+        "Imp-Iff-R": 0.4375,
+        "Or-And-L": 0.625,
+        "Or-And-R": 0.5625
+      },
+      "correct": 65,
+      "seed": 17,
+      "switch": 0.359375,
+      "ties": 0,
+      "top1": 0.5078125,
+      "view": "ast"
+    },
+    {
+      "arm": "predict",
+      "both_in_pair": 0.328125,
+      "by_edit": {
+        "hypothesis": {
+          "controlled_effect": 0.1220703125,
+          "successor_top1": 0.6953125,
+          "top1": 0.59375
+        },
+        "order": {
+          "controlled_effect": 0.119140625,
+          "successor_top1": 0.8046875,
+          "top1": 0.6875
+        }
+      },
+      "by_family": {
+        "And-Or-L": 0.8125,
+        "And-Or-R": 0.6875,
+        "Iff-Imp-L": 0.5625,
+        "Iff-Imp-R": 0.5625,
+        "Imp-Iff-L": 0.5,
+        "Imp-Iff-R": 0.5625,
+        "Or-And-L": 0.6875,
+        "Or-And-R": 0.75
+      },
+      "controlled_effect": 0.12060546875,
+      "correct": 82,
+      "donor_base": 0.359375,
+      "donor_patch": 0.4921875,
+      "donor_sham": 0.37158203125,
+      "seed": 29,
+      "successor_mse": 0.09976693242788315,
+      "successor_top1": 0.75,
+      "switch": 0.375,
+      "ties": 0,
+      "top1": 0.640625,
+      "view": "ast"
+    },
+    {
+      "arm": "direct",
+      "both_in_pair": 0.3125,
+      "by_family": {
+        "And-Or-L": 0.625,
+        "And-Or-R": 0.5,
+        "Iff-Imp-L": 0.3125,
+        "Iff-Imp-R": 0.5625,
+        "Imp-Iff-L": 0.5,
+        "Imp-Iff-R": 0.4375,
+        "Or-And-L": 0.6875,
+        "Or-And-R": 0.625
+      },
+      "correct": 68,
+      "seed": 29,
+      "switch": 0.5625,
+      "ties": 0,
+      "top1": 0.53125,
+      "view": "ast"
+    },
+    {
+      "arm": "predict",
+      "both_in_pair": 0.453125,
+      "by_edit": {
+        "hypothesis": {
+          "controlled_effect": 0.1259765625,
+          "successor_top1": 0.6640625,
+          "top1": 0.65625
+        },
+        "order": {
+          "controlled_effect": 0.328125,
+          "successor_top1": 0.703125,
+          "top1": 0.6875
+        }
+      },
+      "by_family": {
+        "And-Or-L": 0.6875,
+        "And-Or-R": 0.8125,
+        "Iff-Imp-L": 0.6875,
+        "Iff-Imp-R": 0.5,
+        "Imp-Iff-L": 0.5625,
+        "Imp-Iff-R": 0.6875,
+        "Or-And-L": 0.625,
+        "Or-And-R": 0.8125
+      },
+      "controlled_effect": 0.22705078125,
+      "correct": 86,
+      "donor_base": 0.328125,
+      "donor_patch": 0.578125,
+      "donor_sham": 0.35107421875,
+      "seed": 43,
+      "successor_mse": 0.09797302633523941,
+      "successor_top1": 0.68359375,
+      "switch": 0.5625,
+      "ties": 0,
+      "top1": 0.671875,
+      "view": "ast"
+    },
+    {
+      "arm": "direct",
+      "both_in_pair": 0.1875,
+      "by_family": {
+        "And-Or-L": 0.6875,
+        "And-Or-R": 0.4375,
+        "Iff-Imp-L": 0.1875,
+        "Iff-Imp-R": 0.4375,
+        "Imp-Iff-L": 0.4375,
+        "Imp-Iff-R": 0.375,
+        "Or-And-L": 0.6875,
+        "Or-And-R": 0.4375
+      },
+      "correct": 59,
+      "seed": 43,
+      "switch": 0.453125,
+      "ties": 0,
+      "top1": 0.4609375,
+      "view": "ast"
+    },
+    {
+      "arm": "predict",
+      "both_in_pair": 0.453125,
+      "by_edit": {
+        "hypothesis": {
+          "controlled_effect": 0.2705078125,
+          "successor_top1": 0.6015625,
+          "top1": 0.75
+        },
+        "order": {
+          "controlled_effect": 0.236328125,
+          "successor_top1": 0.6484375,
+          "top1": 0.671875
+        }
+      },
+      "by_family": {
+        "And-Or-L": 0.75,
+        "And-Or-R": 0.75,
+        "Iff-Imp-L": 0.75,
+        "Iff-Imp-R": 0.75,
+        "Imp-Iff-L": 0.625,
+        "Imp-Iff-R": 0.5,
+        "Or-And-L": 0.8125,
+        "Or-And-R": 0.75
+      },
+      "controlled_effect": 0.25341796875,
+      "correct": 91,
+      "donor_base": 0.2890625,
+      "donor_patch": 0.59375,
+      "donor_sham": 0.34033203125,
+      "seed": 17,
+      "successor_mse": 0.09536202996969223,
+      "successor_top1": 0.625,
+      "switch": 0.484375,
+      "ties": 0,
+      "top1": 0.7109375,
+      "view": "graph"
+    },
+    {
+      "arm": "direct",
+      "both_in_pair": 0.8125,
+      "by_family": {
+        "And-Or-L": 1.0,
+        "And-Or-R": 1.0,
+        "Iff-Imp-L": 0.875,
+        "Iff-Imp-R": 0.75,
+        "Imp-Iff-L": 0.8125,
+        "Imp-Iff-R": 0.875,
+        "Or-And-L": 0.9375,
+        "Or-And-R": 1.0
+      },
+      "correct": 116,
+      "seed": 17,
+      "switch": 0.8125,
+      "ties": 0,
+      "top1": 0.90625,
+      "view": "graph"
+    },
+    {
+      "arm": "predict",
+      "both_in_pair": 0.421875,
+      "by_edit": {
+        "hypothesis": {
+          "controlled_effect": 0.1376953125,
+          "successor_top1": 0.6953125,
+          "top1": 0.703125
+        },
+        "order": {
+          "controlled_effect": 0.2236328125,
+          "successor_top1": 0.640625,
+          "top1": 0.671875
+        }
+      },
+      "by_family": {
+        "And-Or-L": 0.6875,
+        "And-Or-R": 0.625,
+        "Iff-Imp-L": 0.75,
+        "Iff-Imp-R": 0.5,
+        "Imp-Iff-L": 0.5625,
+        "Imp-Iff-R": 0.625,
+        "Or-And-L": 0.9375,
+        "Or-And-R": 0.8125
+      },
+      "controlled_effect": 0.1806640625,
+      "correct": 88,
+      "donor_base": 0.3125,
+      "donor_patch": 0.5625,
+      "donor_sham": 0.3818359375,
+      "seed": 29,
+      "successor_mse": 0.09544292837381363,
+      "successor_top1": 0.66796875,
+      "switch": 0.46875,
+      "ties": 0,
+      "top1": 0.6875,
+      "view": "graph"
+    },
+    {
+      "arm": "direct",
+      "both_in_pair": 0.8125,
+      "by_family": {
+        "And-Or-L": 0.9375,
+        "And-Or-R": 1.0,
+        "Iff-Imp-L": 0.9375,
+        "Iff-Imp-R": 0.8125,
+        "Imp-Iff-L": 0.8125,
+        "Imp-Iff-R": 0.875,
+        "Or-And-L": 0.9375,
+        "Or-And-R": 0.9375
+      },
+      "correct": 116,
+      "seed": 29,
+      "switch": 0.8125,
+      "ties": 0,
+      "top1": 0.90625,
+      "view": "graph"
+    },
+    {
+      "arm": "predict",
+      "both_in_pair": 0.375,
+      "by_edit": {
+        "hypothesis": {
+          "controlled_effect": 0.162109375,
+          "successor_top1": 0.5859375,
+          "top1": 0.671875
+        },
+        "order": {
+          "controlled_effect": 0.138671875,
+          "successor_top1": 0.5625,
+          "top1": 0.65625
+        }
+      },
+      "by_family": {
+        "And-Or-L": 0.625,
+        "And-Or-R": 0.5,
+        "Iff-Imp-L": 0.625,
+        "Iff-Imp-R": 0.75,
+        "Imp-Iff-L": 0.5625,
+        "Imp-Iff-R": 0.75,
+        "Or-And-L": 0.6875,
+        "Or-And-R": 0.8125
+      },
+      "controlled_effect": 0.150390625,
+      "correct": 85,
+      "donor_base": 0.3359375,
+      "donor_patch": 0.546875,
+      "donor_sham": 0.396484375,
+      "seed": 43,
+      "successor_mse": 0.09927396476268768,
+      "successor_top1": 0.57421875,
+      "switch": 0.421875,
+      "ties": 0,
+      "top1": 0.6640625,
+      "view": "graph"
+    },
+    {
+      "arm": "direct",
+      "both_in_pair": 0.84375,
+      "by_family": {
+        "And-Or-L": 0.9375,
+        "And-Or-R": 1.0,
+        "Iff-Imp-L": 0.9375,
+        "Iff-Imp-R": 0.875,
+        "Imp-Iff-L": 0.8125,
+        "Imp-Iff-R": 0.8125,
+        "Or-And-L": 1.0,
+        "Or-And-R": 1.0
+      },
+      "correct": 118,
+      "seed": 43,
+      "switch": 0.84375,
+      "ties": 0,
+      "top1": 0.921875,
+      "view": "graph"
+    }
+  ],
+  "summary": {
+    "ast": {
+      "both_in_pair": 0.40625,
+      "controlled_effect": 0.1884765625,
+      "direct_top1": 0.5,
+      "donor_base": 0.3359375,
+      "donor_patch": 0.5520833333333334,
+      "donor_sham": 0.3636067708333333,
+      "family_bootstrap_95": [
+        0.08333333333333333,
+        0.24739583333333331
+      ],
+      "successor_top1": 0.7161458333333334,
+      "switch": 0.484375,
+      "top1": 0.6640625,
+      "top1_difference": 0.1640625
+    },
+    "graph": {
+      "both_in_pair": 0.4166666666666667,
+      "controlled_effect": 0.19482421875,
+      "direct_top1": 0.9114583333333334,
+      "donor_base": 0.3125,
+      "donor_patch": 0.5677083333333334,
+      "donor_sham": 0.3728841145833333,
+      "family_bootstrap_95": [
+        -0.27604166666666663,
+        -0.1796875
+      ],
+      "successor_top1": 0.6223958333333334,
+      "switch": 0.4583333333333333,
+      "top1": 0.6875,
+      "top1_difference": -0.22395833333333334
+    },
+    "raw": {
+      "both_in_pair": 0.828125,
+      "controlled_effect": 0.4065755208333333,
+      "direct_top1": 0.6067708333333334,
+      "donor_base": 0.0859375,
+      "donor_patch": 0.5989583333333334,
+      "donor_sham": 0.1923828125,
+      "family_bootstrap_95": [
+        0.2760416666666667,
+        0.3333984374999997
+      ],
+      "successor_top1": 0.84375,
+      "switch": 0.828125,
+      "top1": 0.9140625,
+      "top1_difference": 0.3072916666666667
+    },
+    "tokens": {
+      "both_in_pair": 0.375,
+      "controlled_effect": 0.15901692708333334,
+      "direct_top1": 0.5494791666666666,
+      "donor_base": 0.3567708333333333,
+      "donor_patch": 0.5546875,
+      "donor_sham": 0.3956705729166667,
+      "family_bootstrap_95": [
+        0.0078124999999999965,
+        0.1640625
+      ],
+      "successor_top1": 0.6276041666666666,
+      "switch": 0.4635416666666667,
+      "top1": 0.6432291666666666,
+      "top1_difference": 0.09375
+    }
+  },
+  "verified_statements": 512
+}

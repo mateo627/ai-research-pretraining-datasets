@@ -1,0 +1,1796 @@
+domain,subdomain,role,modules
+Algebra,Affine Cancellation,Challenge,1
+Algebra,Affine Cancellation,Library module,54
+Algebra,Affine Cancellation,Solution entry,1
+Algebra,Algebraic Obstruction,Library module,40
+Algebra,Arc Algebra,Library module,11
+Algebra,Auslander–Reiten theory,Challenge,1
+Algebra,Auslander–Reiten theory,Library module,731
+Algebra,Auslander–Reiten theory,Solution entry,1
+Algebra,Bigraded Complex,Library module,4
+Algebra,Bogomolov Pop,Challenge,1
+Algebra,Bogomolov Pop,Library module,4
+Algebra,Bogomolov Pop,Solution entry,1
+Algebra,Cohomology,Library module,1
+Algebra,Depth Five,Challenge,1
+Algebra,Depth Five,Library module,198
+Algebra,Depth Five,Solution entry,1
+Algebra,Determinantal,Challenge,2
+Algebra,Determinantal,Library module,55
+Algebra,Determinantal,Solution entry,2
+Algebra,Discrete moment problems,Library module,1
+Algebra,Divisor,Library module,2
+Algebra,Drinfeld,Challenge,1
+Algebra,Drinfeld,Library module,20
+Algebra,Drinfeld,Solution entry,1
+Algebra,Field Theory,Library module,3
+Algebra,Field theory · Algebraic Closure,Library module,1
+Algebra,Field theory · Roots Of Unity,Library module,1
+Algebra,Finite Tensor,Library module,52
+Algebra,Finitistic,Challenge,1
+Algebra,Finitistic,Library module,545
+Algebra,Finitistic,Solution entry,1
+Algebra,Finitistic Asymmetry,Challenge,1
+Algebra,Finitistic Asymmetry,Library module,41
+Algebra,Finitistic Asymmetry,Solution entry,1
+Algebra,Formal Group,Library module,29
+Algebra,Formula Hitting,Challenge,1
+Algebra,Formula Hitting,Library module,38
+Algebra,Formula Hitting,Solution entry,1
+Algebra,Foundations,Library module,2
+Algebra,Frobenius Obstruction,Library module,35
+Algebra,Graded,Library module,16
+Algebra,Group Ring,Challenge,1
+Algebra,Group Ring,Library module,123
+Algebra,Group Ring,Solution entry,1
+Algebra,Homology,Library module,22
+Algebra,Kaplansky conjectures,Challenge,1
+Algebra,Kaplansky conjectures,Library module,86
+Algebra,Kaplansky conjectures,Solution entry,1
+Algebra,Koszul Unshuffle,Library module,1
+Algebra,Laurent Series At Infinity,Library module,3
+Algebra,Local Ring,Library module,1
+Algebra,Marked Tensor,Library module,7
+Algebra,Module,Library module,1
+Algebra,Modules,Library module,3
+Algebra,Ordered States,Library module,2
+Algebra,Polynomial Chains,Library module,1
+Algebra,Polynomial encodings,Library module,1
+Algebra,Power Series,Library module,1
+Algebra,Ring,Library module,1
+Algebra,Ring Theory,Library module,2
+Algebra,Ring theory · Additive Polynomial,Library module,1
+Algebra,Ring theory · Bass Trace,Challenge,2
+Algebra,Ring theory · Bass Trace,Library module,71
+Algebra,Ring theory · Bass Trace,Solution entry,2
+Algebra,Ring theory · Derivation,Library module,1
+Algebra,Ring theory · Direct Finiteness,Challenge,2
+Algebra,Ring theory · Direct Finiteness,Library module,124
+Algebra,Ring theory · Direct Finiteness,Solution entry,2
+Algebra,Ring theory · Division Ring,Library module,1
+Algebra,Ring theory · Formal Group,Library module,5
+Algebra,Ring theory · Group Action,Library module,1
+Algebra,Ring theory · Henselian Pair,Library module,2
+Algebra,Ring theory · Interpolation,Library module,1
+Algebra,Ring theory · Jet Derivatives,Library module,1
+Algebra,Ring theory · Jet Span,Library module,1
+Algebra,Ring theory · Kurosh,Library module,20
+Algebra,Ring theory · Log Valuation,Library module,4
+Algebra,Ring theory · Multiplicity,Challenge,1
+Algebra,Ring theory · Multiplicity,Library module,277
+Algebra,Ring theory · Multiplicity,Solution entry,1
+Algebra,Ring theory · Tachikawa,Challenge,1
+Algebra,Ring theory · Tachikawa,Library module,30
+Algebra,Ring theory · Tachikawa,Solution entry,1
+Algebra,Ring theory · Truncated Jet,Library module,1
+Algebra,Ring theory · Truncated Jet Norm,Library module,1
+Algebra,Universal,Challenge,1
+Algebra,Universal,Library module,3
+Algebra,Universal,Solution entry,1
+Algebra,de Rham theory,Library module,2
+Algebraic geometry,Abelian Scheme,Library module,1901
+Algebraic geometry,Abelian Variety,Library module,37
+Algebraic geometry,Abhyankar Sathaye,Challenge,1
+Algebraic geometry,Abhyankar Sathaye,Library module,14
+Algebraic geometry,Abhyankar Sathaye,Solution entry,1
+Algebraic geometry,Albanese,Library module,43
+Algebraic geometry,Betti,Library module,13
+Algebraic geometry,Cartier Duality,Library module,1
+Algebraic geometry,Cartier Sections,Challenge,1
+Algebraic geometry,Cartier Sections,Library module,22
+Algebraic geometry,Cartier Sections,Solution entry,1
+Algebraic geometry,Character Varieties,Challenge,1
+Algebraic geometry,Character Varieties,Library module,90
+Algebraic geometry,Character Varieties,Solution entry,1
+Algebraic geometry,Closed Immersion,Library module,9
+Algebraic geometry,Cohomology,Library module,8
+Algebraic geometry,Commuting Derivations,Challenge,1
+Algebraic geometry,Commuting Derivations,Library module,20
+Algebraic geometry,Commuting Derivations,Solution entry,1
+Algebraic geometry,Comparison,Library module,962
+Algebraic geometry,Complex Groups,Library module,81
+Algebraic geometry,Complex Multiplication,Library module,599
+Algebraic geometry,Complex Point,Library module,19
+Algebraic geometry,Complex Points,Library module,73
+Algebraic geometry,Crystalline,Library module,790
+Algebraic geometry,Cycle,Library module,27
+Algebraic geometry,Cycle Class,Library module,1108
+Algebraic geometry,Cycles,Library module,42
+Algebraic geometry,Divisor Class,Library module,969
+Algebraic geometry,Divisors,Library module,1242
+Algebraic geometry,Etale Path Transport,Library module,1
+Algebraic geometry,Formal Geometry,Library module,510
+Algebraic geometry,Foundations,Library module,66
+Algebraic geometry,Group Schemes,Library module,39
+Algebraic geometry,Hilbert Scheme,Library module,1017
+Algebraic geometry,Hodge,Library module,7
+Algebraic geometry,Hodge conjecture,Library module,2205
+Algebraic geometry,Hodge conjecture for CM abelian varieties,Challenge,1
+Algebraic geometry,Hodge conjecture for CM abelian varieties,Challenge support,258
+Algebraic geometry,Hodge conjecture for CM abelian varieties,Solution entry,1
+Algebraic geometry,Intersection Theory,Library module,926
+Algebraic geometry,Isogenies,Library module,528
+Algebraic geometry,Lisse Representation,Library module,1
+Algebraic geometry,Log Kodaira,Challenge,1
+Algebraic geometry,Log Kodaira,Library module,16
+Algebraic geometry,Log Kodaira,Solution entry,1
+Algebraic geometry,Moduli of abelian varieties,Library module,5586
+Algebraic geometry,Numerical Dimension,Library module,51
+Algebraic geometry,Over,Library module,1
+Algebraic geometry,PEL Moduli,Library module,1311
+Algebraic geometry,Picard,Library module,1113
+Algebraic geometry,Plane Curves,Challenge,1
+Algebraic geometry,Plane Curves,Library module,116
+Algebraic geometry,Plane Curves,Solution entry,1
+Algebraic geometry,Projective,Library module,1
+Algebraic geometry,Quotients,Library module,439
+Algebraic geometry,Relative Triviality,Library module,17
+Algebraic geometry,Resolution,Library module,1183
+Algebraic geometry,Section Fields,Library module,16
+Algebraic geometry,Seshadri,Challenge,1
+Algebraic geometry,Seshadri,Library module,420
+Algebraic geometry,Seshadri,Solution entry,1
+Algebraic geometry,Sheaf Cohomology,Library module,518
+Algebraic geometry,Sheaves,Library module,1
+Algebraic geometry,Smooth,Library module,7
+Algebraic geometry,Smooth Morphisms,Library module,1
+Algebraic geometry,Stability,Library module,1
+Algebraic geometry,Stable Coordinate,Challenge,1
+Algebraic geometry,Stable Coordinate,Library module,117
+Algebraic geometry,Stable Coordinate,Solution entry,1
+Algebraic geometry,Stratification,Library module,6
+Algebraic geometry,Surface Cones,Challenge,1
+Algebraic geometry,Surface Cones,Library module,66
+Algebraic geometry,Surface Cones,Solution entry,1
+Algebraic geometry,Unlikely intersections · Zilber–Pink,Challenge,1
+Algebraic geometry,Unlikely intersections · Zilber–Pink,Library module,2357
+Algebraic geometry,Unlikely intersections · Zilber–Pink,Solution entry,1
+Algebraic geometry,Étale open immersions,Library module,1
+Analysis,Affine Bernstein,Challenge,1
+Analysis,Affine Bernstein,Library module,325
+Analysis,Affine Bernstein,Solution entry,1
+Analysis,Allen Cahn,Library module,53
+Analysis,Analysis,Library module,1
+Analysis,Analytic Complement,Library module,1
+Analysis,Analytic Continuation,Library module,1
+Analysis,Analytic Coordinate Sections,Library module,1
+Analysis,Analytic Fiber,Library module,1
+Analysis,Analytic Local Inverse,Library module,1
+Analysis,Analytic Path Avoidance,Library module,1
+Analysis,Analytic Plots,Library module,1
+Analysis,Analytic Rank,Library module,1
+Analysis,Analytic Retraction,Library module,1
+Analysis,Ancient Flat,Library module,333
+Analysis,Backward Intertwiners,Challenge,1
+Analysis,Backward Intertwiners,Library module,22
+Analysis,Backward Intertwiners,Solution entry,1
+Analysis,Bernoulli Cone,Challenge,1
+Analysis,Bernoulli Cone,Library module,90
+Analysis,Bernoulli Cone,Solution entry,1
+Analysis,Biholder Transport,Challenge,1
+Analysis,Biholder Transport,Library module,644
+Analysis,Biholder Transport,Solution entry,1
+Analysis,Block Shear,Library module,1
+Analysis,Bounded Basis,Library module,1
+Analysis,Bounded Hochschild,Challenge,1
+Analysis,Bounded Hochschild,Library module,357
+Analysis,Bounded Hochschild,Solution entry,1
+Analysis,Box Transport,Challenge,1
+Analysis,Box Transport,Library module,6
+Analysis,Box Transport,Solution entry,1
+Analysis,Brenier,Challenge,1
+Analysis,Brenier,Library module,88
+Analysis,Brenier,Solution entry,1
+Analysis,Brown Measure,Challenge,1
+Analysis,Brown Measure,Library module,20
+Analysis,Brown Measure,Solution entry,1
+Analysis,C Star Algebra,Challenge,1
+Analysis,C Star Algebra,Library module,24
+Analysis,C Star Algebra,Solution entry,1
+Analysis,C0 Absorption,Challenge,1
+Analysis,C0 Absorption,Library module,33
+Analysis,C0 Absorption,Solution entry,1
+Analysis,Calculus,Library module,136
+Analysis,Cardinal Interpolation,Library module,1
+Analysis,Character Criterion,Challenge,1
+Analysis,Character Criterion,Library module,61
+Analysis,Character Criterion,Solution entry,1
+Analysis,Circle Domains,Challenge,1
+Analysis,Circle Domains,Library module,2638
+Analysis,Circle Domains,Solution entry,1
+Analysis,Commutator,Challenge,1
+Analysis,Commutator,Library module,655
+Analysis,Commutator,Solution entry,1
+Analysis,Conductivity,Challenge,1
+Analysis,Conductivity,Library module,594
+Analysis,Conductivity,Solution entry,1
+Analysis,Cotype,Challenge,1
+Analysis,Cotype,Library module,124
+Analysis,Cotype,Solution entry,1
+Analysis,Coulomb Ionization,Challenge,1
+Analysis,Coulomb Ionization,Library module,606
+Analysis,Coulomb Ionization,Solution entry,1
+Analysis,Coulomb Radii,Challenge,1
+Analysis,Coulomb Radii,Library module,427
+Analysis,Coulomb Radii,Solution entry,1
+Analysis,Coulomb Transport,Challenge,1
+Analysis,Coulomb Transport,Library module,96
+Analysis,Coulomb Transport,Solution entry,1
+Analysis,Critical Values,Library module,1
+Analysis,Crouzeix,Challenge,1
+Analysis,Crouzeix,Library module,89
+Analysis,Crouzeix,Solution entry,1
+Analysis,Cuntz,Library module,15
+Analysis,Daugavet,Challenge,1
+Analysis,Daugavet,Library module,27
+Analysis,Daugavet,Solution entry,1
+Analysis,Diagonal Forms,Library module,1
+Analysis,Diamond Distortion,Challenge,1
+Analysis,Diamond Distortion,Library module,37
+Analysis,Diamond Distortion,Solution entry,1
+Analysis,Differential Forms,Library module,89
+Analysis,Direct Crouzeix,Challenge,1
+Analysis,Direct Crouzeix,Library module,41
+Analysis,Direct Crouzeix,Solution entry,1
+Analysis,Directed Metric,Library module,1
+Analysis,Disk Maximal,Challenge,1
+Analysis,Disk Maximal,Library module,29
+Analysis,Disk Maximal,Solution entry,1
+Analysis,Factor Generation,Challenge,1
+Analysis,Factor Generation,Library module,84
+Analysis,Factor Generation,Solution entry,1
+Analysis,Finite Factor,Challenge,1
+Analysis,Finite Factor,Library module,270
+Analysis,Finite Factor,Solution entry,1
+Analysis,Finite Mean,Library module,1
+Analysis,Flat Connection,Library module,1
+Analysis,Forest Space,Challenge,1
+Analysis,Forest Space,Library module,19
+Analysis,Forest Space,Solution entry,1
+Analysis,Foundations,Library module,2
+Analysis,Fourier,Challenge,1
+Analysis,Fourier,Library module,684
+Analysis,Fourier,Solution entry,1
+Analysis,Fourier Extension,Library module,14
+Analysis,Fourier L Log L,Challenge,1
+Analysis,Fourier L Log L,Library module,154
+Analysis,Fourier L Log L,Solution entry,1
+Analysis,Fredholm,Library module,5
+Analysis,Free Entropy,Challenge,1
+Analysis,Free Entropy,Library module,152
+Analysis,Free Entropy,Solution entry,1
+Analysis,Free Group Factor,Library module,27
+Analysis,Free Words,Library module,267
+Analysis,Function Simplex,Library module,1
+Analysis,Generic Tuples,Library module,1
+Analysis,Graded Unitary Matrices,Library module,1
+Analysis,Graph,Library module,1
+Analysis,Group Determinants,Challenge,1
+Analysis,Group Determinants,Library module,33
+Analysis,Group Determinants,Solution entry,1
+Analysis,Hard Sphere,Challenge,1
+Analysis,Hard Sphere,Library module,465
+Analysis,Hard Sphere,Solution entry,1
+Analysis,Harmonic,Library module,7
+Analysis,Henon Emden,Challenge,1
+Analysis,Henon Emden,Library module,95
+Analysis,Henon Emden,Solution entry,1
+Analysis,Herglotz,Library module,1
+Analysis,Hilbert,Library module,2
+Analysis,Hilbert Crouzeix,Challenge,1
+Analysis,Hilbert Crouzeix,Library module,6
+Analysis,Hilbert Crouzeix,Solution entry,1
+Analysis,Hodge Theory,Library module,247
+Analysis,Horizontal Matrix Disks,Library module,1
+Analysis,Hot Spots,Challenge,1
+Analysis,Hot Spots,Library module,30
+Analysis,Hot Spots,Solution entry,1
+Analysis,Hyperbolic Cones,Challenge,1
+Analysis,Hyperbolic Cones,Library module,101
+Analysis,Hyperbolic Cones,Solution entry,1
+Analysis,Hyperinvariant,Challenge,1
+Analysis,Hyperinvariant,Library module,7
+Analysis,Hyperinvariant,Solution entry,1
+Analysis,Incompressible Flow,Library module,1
+Analysis,Inner Product Space,Library module,1
+Analysis,Integral Means,Challenge,2
+Analysis,Integral Means,Library module,45
+Analysis,Integral Means,Solution entry,2
+Analysis,Interpolated Factors,Challenge,1
+Analysis,Interpolated Factors,Library module,49
+Analysis,Interpolated Factors,Solution entry,1
+Analysis,Irrational Rotation,Challenge,1
+Analysis,Irrational Rotation,Library module,932
+Analysis,Irrational Rotation,Solution entry,1
+Analysis,Jiang Su,Library module,348
+Analysis,KLS,Library module,21
+Analysis,Kadison Kastler,Challenge,1
+Analysis,Kadison Kastler,Library module,1830
+Analysis,Kadison Kastler,Solution entry,1
+Analysis,Kadison Similarity,Challenge,1
+Analysis,Kadison Similarity,Library module,538
+Analysis,Kadison Similarity,Solution entry,1
+Analysis,Kakeya,Library module,1
+Analysis,Kaplansky,Challenge,2
+Analysis,Kaplansky,Library module,70
+Analysis,Kaplansky,Solution entry,2
+Analysis,Laplacian Jets,Library module,1
+Analysis,Laughlin,Challenge,2
+Analysis,Laughlin,Library module,1277
+Analysis,Laughlin,Solution entry,2
+Analysis,Laughlin Fock,Challenge,1
+Analysis,Laughlin Fock,Library module,292
+Analysis,Laughlin Fock,Solution entry,1
+Analysis,Laughlin Gap,Challenge,1
+Analysis,Laughlin Gap,Library module,103
+Analysis,Laughlin Gap,Solution entry,1
+Analysis,Lieb Thirring,Challenge,1
+Analysis,Lieb Thirring,Library module,61
+Analysis,Lieb Thirring,Solution entry,1
+Analysis,Lienard Cycles,Challenge,1
+Analysis,Lienard Cycles,Library module,145
+Analysis,Lienard Cycles,Solution entry,1
+Analysis,Lipschitz,Library module,1
+Analysis,Lipschitz Equivalence,Challenge,1
+Analysis,Lipschitz Equivalence,Library module,59
+Analysis,Lipschitz Equivalence,Solution entry,1
+Analysis,Lipschitz Free,Challenge,2
+Analysis,Lipschitz Free,Library module,32
+Analysis,Lipschitz Free,Solution entry,2
+Analysis,Lipschitz Hilbert,Challenge,1
+Analysis,Lipschitz Hilbert,Library module,1909
+Analysis,Lipschitz Hilbert,Solution entry,1
+Analysis,Littlewood,Challenge,2
+Analysis,Littlewood,Library module,25
+Analysis,Littlewood,Solution entry,2
+Analysis,Local Flow,Library module,6
+Analysis,Lp Dimension,Challenge,1
+Analysis,Lp Dimension,Library module,44
+Analysis,Lp Dimension,Solution entry,1
+Analysis,Mahler,Challenge,2
+Analysis,Mahler,Library module,242
+Analysis,Mahler,Solution entry,2
+Analysis,Markov Type,Challenge,1
+Analysis,Markov Type,Library module,211
+Analysis,Markov Type,Solution entry,1
+Analysis,Mass Action,Challenge,1
+Analysis,Mass Action,Library module,70
+Analysis,Mass Action,Solution entry,1
+Analysis,Matrix,Library module,3
+Analysis,Matrix Boosts,Library module,1
+Analysis,Matrix Calculus,Library module,1
+Analysis,Matrix Connection,Library module,1
+Analysis,Matrix Derivatives,Library module,1
+Analysis,Matrix Norm,Library module,3
+Analysis,Matrix Scaling,Library module,10
+Analysis,Matrix Signing,Library module,553
+Analysis,Metric Entropy,Challenge,1
+Analysis,Metric Entropy,Library module,51
+Analysis,Metric Entropy,Solution entry,1
+Analysis,Modular Recovery,Challenge,1
+Analysis,Modular Recovery,Library module,26
+Analysis,Modular Recovery,Solution entry,1
+Analysis,Modular Theory,Library module,88
+Analysis,Multivariable Linear ODE,Library module,1
+Analysis,Mumford Shah,Library module,24
+Analysis,Mutually unbiased bases,Challenge,1
+Analysis,Mutually unbiased bases,Library module,3385
+Analysis,Mutually unbiased bases,Solution entry,1
+Analysis,Naimark,Challenge,1
+Analysis,Naimark,Library module,15
+Analysis,Naimark,Solution entry,1
+Analysis,Nash,Library module,15
+Analysis,Navier–Stokes equations,Library module,1
+Analysis,Nef Adjoint,Library module,2
+Analysis,Negligible Distance,Library module,1
+Analysis,Nodal Length,Challenge,1
+Analysis,Nodal Length,Library module,58
+Analysis,Nodal Length,Solution entry,1
+Analysis,Nonexpansive,Challenge,1
+Analysis,Nonexpansive,Library module,86
+Analysis,Nonexpansive,Solution entry,1
+Analysis,Normed,Library module,83
+Analysis,Nuclear Ultrapower,Challenge,1
+Analysis,Nuclear Ultrapower,Library module,38
+Analysis,Nuclear Ultrapower,Solution entry,1
+Analysis,Nuclearity,Library module,109
+Analysis,Numerical Range,Challenge,1
+Analysis,Numerical Range,Library module,47
+Analysis,Numerical Range,Solution entry,1
+Analysis,O Infinity,Library module,129
+Analysis,ODE,Library module,11
+Analysis,Operator Algebra,Library module,112
+Analysis,Partial differential equations,Library module,1548
+Analysis,Path Selection,Library module,58
+Analysis,Periodic Lattice,Library module,32
+Analysis,Periodic Smoothing,Library module,1
+Analysis,Permutation Matrix,Library module,1
+Analysis,Planar Endpoint,Library module,55
+Analysis,Planar Packing,Challenge,1
+Analysis,Planar Packing,Library module,561
+Analysis,Planar Packing,Solution entry,1
+Analysis,Plane Spectrum,Library module,19
+Analysis,Polynomial,Library module,1
+Analysis,Polynomial Patch,Library module,1
+Analysis,Positive Determinant,Library module,2
+Analysis,Prefix Radix,Library module,4
+Analysis,Product Spaces,Challenge,1
+Analysis,Product Spaces,Library module,21
+Analysis,Product Spaces,Solution entry,1
+Analysis,Pure Infiniteness,Library module,110
+Analysis,Pureness,Library module,581
+Analysis,Quantum,Challenge,2
+Analysis,Quantum,Library module,134
+Analysis,Quantum,Solution entry,2
+Analysis,Quantum Trace,Library module,1
+Analysis,Quasi Additive,Library module,1
+Analysis,Quasi Additive Pi,Library module,1
+Analysis,Quasitrace,Library module,7
+Analysis,RCD Heat,Library module,78
+Analysis,Real Germ,Library module,1
+Analysis,Real Slice,Library module,1
+Analysis,Recorder Radix,Library module,4
+Analysis,Recursive Potentials,Challenge,1
+Analysis,Recursive Potentials,Library module,11
+Analysis,Recursive Potentials,Solution entry,1
+Analysis,Relative Generation,Challenge,1
+Analysis,Relative Generation,Library module,8
+Analysis,Relative Generation,Solution entry,1
+Analysis,Riesz Rectifiability,Challenge,1
+Analysis,Riesz Rectifiability,Library module,823
+Analysis,Riesz Rectifiability,Solution entry,1
+Analysis,Rotation Weights,Challenge,1
+Analysis,Rotation Weights,Library module,50
+Analysis,Rotation Weights,Solution entry,1
+Analysis,Sard,Library module,5
+Analysis,Schwartz,Library module,1
+Analysis,Schwarz Zeros,Library module,1
+Analysis,Segment Lenses,Challenge,1
+Analysis,Segment Lenses,Library module,34
+Analysis,Segment Lenses,Solution entry,1
+Analysis,Separable Quotients,Challenge,1
+Analysis,Separable Quotients,Library module,75
+Analysis,Separable Quotients,Solution entry,1
+Analysis,Signed Disk,Challenge,1
+Analysis,Signed Disk,Library module,38
+Analysis,Signed Disk,Solution entry,1
+Analysis,Solenoidal Shears,Library module,1
+Analysis,Special Functions,Library module,2
+Analysis,Sphere Isometry,Challenge,1
+Analysis,Sphere Isometry,Library module,66
+Analysis,Sphere Isometry,Solution entry,1
+Analysis,Steinitz,Challenge,1
+Analysis,Steinitz,Library module,28
+Analysis,Steinitz,Solution entry,1
+Analysis,Strict Means,Challenge,1
+Analysis,Strict Means,Library module,93
+Analysis,Strict Means,Solution entry,1
+Analysis,Structural Crouzeix,Challenge,1
+Analysis,Structural Crouzeix,Library module,11
+Analysis,Structural Crouzeix,Solution entry,1
+Analysis,Submean Probes,Library module,1
+Analysis,Symmetric Domains,Challenge,1
+Analysis,Symmetric Domains,Library module,350
+Analysis,Symmetric Domains,Solution entry,1
+Analysis,Taylor Separation,Library module,1
+Analysis,Taylor Truncation,Library module,1
+Analysis,Tempered Distribution,Library module,1
+Analysis,Tensor Lp,Library module,1
+Analysis,Tensor Norm,Library module,1
+Analysis,Theta,Library module,3
+Analysis,Trace Cone,Challenge,1
+Analysis,Trace Cone,Library module,10
+Analysis,Trace Cone,Solution entry,1
+Analysis,Tracial Cohomology,Library module,44
+Analysis,Tracial Splitting,Challenge,1
+Analysis,Tracial Splitting,Library module,50
+Analysis,Tracial Splitting,Solution entry,1
+Analysis,Transversality,Library module,2
+Analysis,Tree Potential,Challenge,1
+Analysis,Tree Potential,Library module,45
+Analysis,Tree Potential,Solution entry,1
+Analysis,Triangular,Challenge,3
+Analysis,Triangular,Library module,273
+Analysis,Triangular,Solution entry,3
+Analysis,Triangular Hilbert,Challenge,1
+Analysis,Triangular Hilbert,Library module,104
+Analysis,Triangular Hilbert,Solution entry,1
+Analysis,Ultrafilter Scale,Library module,1
+Analysis,Ultrametric Matrix,Library module,1
+Analysis,Ultrametric Polynomial,Library module,1
+Analysis,Unitarizability,Challenge,2
+Analysis,Unitarizability,Library module,37
+Analysis,Unitarizability,Solution entry,2
+Analysis,Vlasov Maxwell,Challenge,1
+Analysis,Vlasov Maxwell,Library module,206
+Analysis,Vlasov Maxwell,Solution entry,1
+Analysis,Weak Infiniteness,Challenge,1
+Analysis,Weak Infiniteness,Library module,239
+Analysis,Weak Infiniteness,Solution entry,1
+Analysis,Wedge Filter,Library module,1
+Arithmetic geometry,Descent,Library module,184
+Arithmetic geometry,Models,Library module,127
+Arithmetic geometry,Ordinary Locus,Library module,314
+Category theory,Abelian,Library module,1
+Category theory,Bar Degree,Library module,1
+Category theory,Bigraded,Library module,5
+Category theory,Bigraded differential graded categories,Library module,199
+Category theory,Bimodule Acyclicity,Library module,1
+Category theory,Bimodule Adjunction,Library module,1
+Category theory,Concrete Category,Library module,1
+Category theory,DG Cat,Library module,37
+Category theory,Determination On Cohomology,Library module,1
+Category theory,Differential graded categories,Library module,464
+Category theory,Filtered DG,Library module,39
+Category theory,Flagged Slots,Library module,2
+Category theory,Functors,Library module,1
+Category theory,Globular,Challenge,1
+Category theory,Globular,Library module,57
+Category theory,Globular,Solution entry,1
+Category theory,Graded,Library module,7
+Category theory,Graded Tensor,Library module,1
+Category theory,Groupoid Coefficients,Library module,50
+Category theory,Horizontal Bar,Library module,24
+Category theory,Isomorphisms,Library module,2
+Category theory,Limits,Library module,1
+Category theory,Module Cat,Library module,1
+Category theory,Monoidal,Library module,2
+Category theory,Pointed Tensor Product,Library module,1
+Category theory,Shifted Cones,Library module,1
+Category theory,Sites,Library module,1
+Category theory,Strict Bar,Library module,25
+Category theory,Tensor Coherence,Library module,1
+Category theory,Tensor Reindexing,Library module,1
+Category theory,Thick Closure,Library module,28
+Category theory,Thomason,Challenge,1
+Category theory,Thomason,Library module,224
+Category theory,Thomason,Solution entry,1
+Category theory,Twisted Complex,Library module,5
+Category theory,Unary Equivalences,Library module,1
+Category theory,Unmarked Tensor Product,Library module,1
+Category theory,Weighted Diagram,Library module,5
+Combinatorics,Automata,Challenge,1
+Combinatorics,Automata,Library module,15
+Combinatorics,Automata,Solution entry,1
+Combinatorics,Balanced Ryser,Challenge,1
+Combinatorics,Balanced Ryser,Library module,697
+Combinatorics,Balanced Ryser,Solution entry,1
+Combinatorics,Binary Edit,Challenge,1
+Combinatorics,Binary Edit,Library module,81
+Combinatorics,Binary Edit,Solution entry,1
+Combinatorics,Boolean Functions,Challenge,1
+Combinatorics,Boolean Functions,Library module,20
+Combinatorics,Boolean Functions,Solution entry,1
+Combinatorics,Chromatic,Challenge,1
+Combinatorics,Chromatic,Library module,548
+Combinatorics,Chromatic,Solution entry,1
+Combinatorics,Clique Free,Challenge,1
+Combinatorics,Clique Free,Library module,30
+Combinatorics,Clique Free,Solution entry,1
+Combinatorics,Coboundary,Challenge,1
+Combinatorics,Coboundary,Library module,14
+Combinatorics,Coboundary,Solution entry,1
+Combinatorics,Complete Crossing,Challenge,1
+Combinatorics,Complete Crossing,Library module,45
+Combinatorics,Complete Crossing,Solution entry,1
+Combinatorics,Contingency Tables,Challenge,1
+Combinatorics,Contingency Tables,Library module,1116
+Combinatorics,Contingency Tables,Solution entry,1
+Combinatorics,Crossing,Challenge,1
+Combinatorics,Crossing,Library module,338
+Combinatorics,Crossing,Solution entry,1
+Combinatorics,Cycle Decomposition,Challenge,1
+Combinatorics,Cycle Decomposition,Library module,33
+Combinatorics,Cycle Decomposition,Solution entry,1
+Combinatorics,Directed Walk,Library module,1
+Combinatorics,Discrete Convexity,Challenge,1
+Combinatorics,Discrete Convexity,Library module,35
+Combinatorics,Discrete Convexity,Solution entry,1
+Combinatorics,Distances,Library module,1
+Combinatorics,Edit Approximation,Challenge,1
+Combinatorics,Edit Approximation,Library module,1024
+Combinatorics,Edit Approximation,Solution entry,1
+Combinatorics,Edit Distance,Challenge,1
+Combinatorics,Edit Distance,Library module,44
+Combinatorics,Edit Distance,Solution entry,1
+Combinatorics,Euclidean Ramsey,Challenge,6
+Combinatorics,Euclidean Ramsey,Library module,41
+Combinatorics,Euclidean Ramsey,Solution entry,6
+Combinatorics,Expectation Threshold,Challenge,1
+Combinatorics,Expectation Threshold,Library module,46
+Combinatorics,Expectation Threshold,Solution entry,1
+Combinatorics,Finite Circle,Challenge,1
+Combinatorics,Finite Circle,Library module,35
+Combinatorics,Finite Circle,Solution entry,1
+Combinatorics,Gotsman Linial,Challenge,1
+Combinatorics,Gotsman Linial,Library module,21
+Combinatorics,Gotsman Linial,Solution entry,1
+Combinatorics,Graph Spectrum,Library module,1
+Combinatorics,Graph Threshold,Challenge,1
+Combinatorics,Graph Threshold,Library module,36
+Combinatorics,Graph Threshold,Solution entry,1
+Combinatorics,Graphs,Library module,1
+Combinatorics,Hadwiger Counterexample,Challenge,1
+Combinatorics,Hadwiger Counterexample,Library module,275
+Combinatorics,Hadwiger Counterexample,Solution entry,1
+Combinatorics,Hadwiger Matching,Library module,10
+Combinatorics,Halving Lines,Challenge,1
+Combinatorics,Halving Lines,Library module,46
+Combinatorics,Halving Lines,Solution entry,1
+Combinatorics,Hamiltonian,Challenge,1
+Combinatorics,Hamiltonian,Library module,30
+Combinatorics,Hamiltonian,Solution entry,1
+Combinatorics,Honeycomb,Library module,2
+Combinatorics,Honeycomb Bridges,Library module,6
+Combinatorics,Honeycomb Chords,Challenge,1
+Combinatorics,Honeycomb Chords,Library module,100
+Combinatorics,Honeycomb Chords,Solution entry,1
+Combinatorics,Honeycomb Corridor,Challenge,1
+Combinatorics,Honeycomb Corridor,Library module,43
+Combinatorics,Honeycomb Corridor,Solution entry,1
+Combinatorics,Independent Sets,Challenge,1
+Combinatorics,Independent Sets,Library module,453
+Combinatorics,Independent Sets,Solution entry,1
+Combinatorics,Infinite Matroid,Challenge,2
+Combinatorics,Infinite Matroid,Library module,31
+Combinatorics,Infinite Matroid,Solution entry,2
+Combinatorics,K Median Recovery,Challenge,2
+Combinatorics,K Median Recovery,Library module,520
+Combinatorics,K Median Recovery,Solution entry,2
+Combinatorics,K Server,Challenge,1
+Combinatorics,K Server,Library module,36
+Combinatorics,K Server,Solution entry,1
+Combinatorics,List Hadwiger,Challenge,1
+Combinatorics,List Hadwiger,Library module,52
+Combinatorics,List Hadwiger,Solution entry,1
+Combinatorics,Low Space Subset Sum,Library module,616
+Combinatorics,Matching Count,Challenge,1
+Combinatorics,Matching Count,Library module,414
+Combinatorics,Matching Count,Solution entry,1
+Combinatorics,Matching Entropy,Challenge,1
+Combinatorics,Matching Entropy,Library module,34
+Combinatorics,Matching Entropy,Solution entry,1
+Combinatorics,Matching PSD,Challenge,2
+Combinatorics,Matching PSD,Library module,64
+Combinatorics,Matching PSD,Solution entry,2
+Combinatorics,Matrix Removal,Challenge,1
+Combinatorics,Matrix Removal,Library module,60
+Combinatorics,Matrix Removal,Solution entry,1
+Combinatorics,Matroid Counting,Challenge,1
+Combinatorics,Matroid Counting,Solution entry,1
+Combinatorics,Noncrossing Matching,Library module,1
+Combinatorics,Order,Library module,2
+Combinatorics,Parity Lifts,Challenge,1
+Combinatorics,Parity Lifts,Library module,116
+Combinatorics,Parity Lifts,Solution entry,1
+Combinatorics,Perfect Matching,Challenge,1
+Combinatorics,Perfect Matching,Library module,38
+Combinatorics,Perfect Matching,Solution entry,1
+Combinatorics,Permanent,Challenge,1
+Combinatorics,Permanent,Library module,4
+Combinatorics,Permanent,Solution entry,1
+Combinatorics,Planar L1,Challenge,1
+Combinatorics,Planar L1,Library module,62
+Combinatorics,Planar L1,Solution entry,1
+Combinatorics,Polynomial Vacuum,Library module,294
+Combinatorics,Port Matching,Library module,5
+Combinatorics,Progression Coloring,Challenge,1
+Combinatorics,Progression Coloring,Library module,115
+Combinatorics,Progression Coloring,Solution entry,1
+Combinatorics,Progressions,Challenge,1
+Combinatorics,Progressions,Library module,4773
+Combinatorics,Progressions,Solution entry,1
+Combinatorics,Ramsey,Challenge,1
+Combinatorics,Ramsey,Library module,443
+Combinatorics,Ramsey,Solution entry,1
+Combinatorics,Ramsey Five,Challenge,1
+Combinatorics,Ramsey Five,Library module,449
+Combinatorics,Ramsey Five,Solution entry,1
+Combinatorics,Ryser,Challenge,2
+Combinatorics,Ryser,Library module,219
+Combinatorics,Ryser,Solution entry,2
+Combinatorics,Second Neighborhood,Challenge,1
+Combinatorics,Second Neighborhood,Library module,42
+Combinatorics,Second Neighborhood,Solution entry,1
+Combinatorics,Sensitivity,Challenge,1
+Combinatorics,Sensitivity,Library module,50
+Combinatorics,Sensitivity,Solution entry,1
+Combinatorics,Sharp Ramsey,Challenge,1
+Combinatorics,Sharp Ramsey,Library module,407
+Combinatorics,Sharp Ramsey,Solution entry,1
+Combinatorics,Sharp Threshold,Challenge,1
+Combinatorics,Sharp Threshold,Library module,77
+Combinatorics,Sharp Threshold,Solution entry,1
+Combinatorics,Sidorenko,Challenge,1
+Combinatorics,Sidorenko,Library module,34
+Combinatorics,Sidorenko,Solution entry,1
+Combinatorics,Snaky Certificate,Challenge,1
+Combinatorics,Snaky Certificate,Library module,50
+Combinatorics,Snaky Certificate,Solution entry,1
+Combinatorics,Sparsest Cut,Challenge,1
+Combinatorics,Sparsest Cut,Library module,61
+Combinatorics,Sparsest Cut,Solution entry,1
+Combinatorics,Spherical Ramsey,Challenge,1
+Combinatorics,Spherical Ramsey,Library module,19
+Combinatorics,Spherical Ramsey,Solution entry,1
+Combinatorics,Square Difference,Challenge,1
+Combinatorics,Square Difference,Library module,80
+Combinatorics,Square Difference,Solution entry,1
+Combinatorics,Stable Graphs,Library module,1
+Combinatorics,Strip Mass,Challenge,1
+Combinatorics,Strip Mass,Library module,129
+Combinatorics,Strip Mass,Solution entry,1
+Combinatorics,Sum Product,Library module,259
+Combinatorics,Sunflower,Challenge,1
+Combinatorics,Sunflower,Library module,30
+Combinatorics,Sunflower,Solution entry,1
+Combinatorics,Thin Trees,Challenge,2
+Combinatorics,Thin Trees,Library module,181
+Combinatorics,Thin Trees,Solution entry,2
+Combinatorics,Tree Edit,Challenge,1
+Combinatorics,Tree Edit,Library module,29
+Combinatorics,Tree Edit,Solution entry,1
+Combinatorics,Treewidth L1,Challenge,1
+Combinatorics,Treewidth L1,Library module,32
+Combinatorics,Treewidth L1,Solution entry,1
+Combinatorics,Triangle Face,Challenge,1
+Combinatorics,Triangle Face,Library module,5
+Combinatorics,Triangle Face,Solution entry,1
+Combinatorics,Triangle Removal,Challenge,1
+Combinatorics,Triangle Removal,Library module,286
+Combinatorics,Triangle Removal,Solution entry,1
+Combinatorics,Two Way Automata,Challenge,2
+Combinatorics,Two Way Automata,Library module,24
+Combinatorics,Two Way Automata,Solution entry,2
+Combinatorics,Uniform K Server,Challenge,1
+Combinatorics,Uniform K Server,Library module,409
+Combinatorics,Uniform K Server,Solution entry,1
+Combinatorics,Variable WL,Challenge,1
+Combinatorics,Variable WL,Library module,61
+Combinatorics,Variable WL,Solution entry,1
+Combinatorics,Weak compositions,Library module,1
+Combinatorics,Young Diagram,Library module,7
+Combinatorics,k-median problem,Challenge,2
+Combinatorics,k-median problem,Library module,763
+Combinatorics,k-median problem,Solution entry,2
+Computer science,Algorithms · Subexponential SAT,Challenge,1
+Computer science,Algorithms · Subexponential SAT,Library module,3976
+Computer science,Algorithms · Subexponential SAT,Solution entry,1
+Computer science,Circuit complexity · networks and routing,Library module,1683
+Computer science,Computability and complexity · Bin Packing,Challenge,1
+Computer science,Computability and complexity · Bin Packing,Library module,283
+Computer science,Computability and complexity · Bin Packing,Solution entry,1
+Computer science,Computability and complexity · Border complexity and VNP,Library module,5285
+Computer science,Computability and complexity · Degree Rigidity,Challenge,1
+Computer science,Computability and complexity · Degree Rigidity,Library module,974
+Computer science,Computability and complexity · Degree Rigidity,Solution entry,1
+Computer science,Computability and complexity · Depth Three,Challenge,1
+Computer science,Computability and complexity · Depth Three,Library module,179
+Computer science,Computability and complexity · Depth Three,Solution entry,1
+Computer science,Computability and complexity · Deterministic Sum,Library module,30
+Computer science,Computability and complexity · Directed Feedback,Challenge,1
+Computer science,Computability and complexity · Directed Feedback,Library module,223
+Computer science,Computability and complexity · Directed Feedback,Solution entry,1
+Computer science,Computability and complexity · Finite Compiler,Library module,17
+Computer science,Computability and complexity · Fourier Circuit,Library module,51
+Computer science,Computability and complexity · Fourier Transform,Challenge,1
+Computer science,Computability and complexity · Fourier Transform,Library module,87
+Computer science,Computability and complexity · Fourier Transform,Solution entry,1
+Computer science,Computability and complexity · Generalized Circuits,Library module,1
+Computer science,Computability and complexity · Integer Multiplication,Library module,443
+Computer science,Computability and complexity · Interspersed,Library module,7
+Computer science,Computability and complexity · Logspace,Challenge,1
+Computer science,Computability and complexity · Logspace,Library module,38
+Computer science,Computability and complexity · Logspace,Solution entry,1
+Computer science,Computability and complexity · Loop Matching,Challenge,1
+Computer science,Computability and complexity · Loop Matching,Library module,23
+Computer science,Computability and complexity · Loop Matching,Solution entry,1
+Computer science,Computability and complexity · Matching Count,Challenge,1
+Computer science,Computability and complexity · Matching Count,Library module,73
+Computer science,Computability and complexity · Matching Count,Solution entry,1
+Computer science,Computability and complexity · Max Cut,Challenge,1
+Computer science,Computability and complexity · Max Cut,Library module,371
+Computer science,Computability and complexity · Max Cut,Solution entry,1
+Computer science,Computability and complexity · Mean Payoff,Library module,72
+Computer science,Computability and complexity · Min Uncut,Challenge,1
+Computer science,Computability and complexity · Min Uncut,Library module,374
+Computer science,Computability and complexity · Min Uncut,Solution entry,1
+Computer science,Computability and complexity · Multitape Weak ETH,Challenge,1
+Computer science,Computability and complexity · Multitape Weak ETH,Library module,283
+Computer science,Computability and complexity · Multitape Weak ETH,Solution entry,1
+Computer science,Computability and complexity · Near Square Root,Challenge,1
+Computer science,Computability and complexity · Near Square Root,Library module,1882
+Computer science,Computability and complexity · Near Square Root,Solution entry,1
+Computer science,Computability and complexity · Perfect Completeness,Challenge,1
+Computer science,Computability and complexity · Perfect Completeness,Library module,580
+Computer science,Computability and complexity · Perfect Completeness,Solution entry,1
+Computer science,Computability and complexity · Quantum Factoring,Challenge,1
+Computer science,Computability and complexity · Quantum Factoring,Library module,551
+Computer science,Computability and complexity · Quantum Factoring,Solution entry,1
+Computer science,Computability and complexity · Random Mean,Challenge,1
+Computer science,Computability and complexity · Random Mean,Library module,16
+Computer science,Computability and complexity · Random Mean,Solution entry,1
+Computer science,Computability and complexity · Rational Hitting,Challenge,1
+Computer science,Computability and complexity · Rational Hitting,Library module,52
+Computer science,Computability and complexity · Rational Hitting,Solution entry,1
+Computer science,Computability and complexity · Scheduling,Challenge,1
+Computer science,Computability and complexity · Scheduling,Library module,52
+Computer science,Computability and complexity · Scheduling,Solution entry,1
+Computer science,Computability and complexity · Solenoidal Recorder,Library module,5
+Computer science,Computability and complexity · Space Simulation,Challenge,1
+Computer science,Computability and complexity · Space Simulation,Library module,48
+Computer science,Computability and complexity · Space Simulation,Solution entry,1
+Computer science,Computability and complexity · Star Height,Challenge,1
+Computer science,Computability and complexity · Star Height,Library module,36
+Computer science,Computability and complexity · Star Height,Solution entry,1
+Computer science,Computability and complexity · Superstring,Challenge,1
+Computer science,Computability and complexity · Superstring,Library module,50
+Computer science,Computability and complexity · Superstring,Solution entry,1
+Computer science,Computability and complexity · Type System,Challenge,1
+Computer science,Computability and complexity · Type System,Library module,32
+Computer science,Computability and complexity · Type System,Solution entry,1
+Computer science,Computability and complexity · Unique Games,Challenge,1
+Computer science,Computability and complexity · Unique Games,Library module,477
+Computer science,Computability and complexity · Unique Games,Solution entry,1
+Computer science,Computability and complexity · VP and VNP,Challenge,1
+Computer science,Computability and complexity · VP and VNP,Library module,3145
+Computer science,Computability and complexity · VP and VNP,Solution entry,1
+Computer science,Computability and complexity · Vertex Cover,Challenge,1
+Computer science,Computability and complexity · Vertex Cover,Library module,353
+Computer science,Computability and complexity · Vertex Cover,Solution entry,1
+Computer science,Computability and complexity · WL Identification,Challenge,1
+Computer science,Computability and complexity · WL Identification,Library module,66
+Computer science,Computability and complexity · WL Identification,Solution entry,1
+Computer science,Computability and complexity · Weisfeiler Leman,Challenge,1
+Computer science,Computability and complexity · Weisfeiler Leman,Library module,42
+Computer science,Computability and complexity · Weisfeiler Leman,Solution entry,1
+Computer science,Computability and complexity · Witnessed Choice,Challenge,1
+Computer science,Computability and complexity · Witnessed Choice,Library module,26
+Computer science,Computability and complexity · Witnessed Choice,Solution entry,1
+Computer science,Computational complexity · Valiant’s hierarchy,Challenge,1
+Computer science,Computational complexity · Valiant’s hierarchy,Library module,9818
+Computer science,Computational complexity · Valiant’s hierarchy,Solution entry,1
+Dynamical systems,Conditional shuffles,Library module,63
+Dynamical systems,Entropy Counterexample,Challenge,1
+Dynamical systems,Entropy Counterexample,Library module,184
+Dynamical systems,Entropy Counterexample,Solution entry,1
+Dynamical systems,Multiple Mixing,Challenge,1
+Dynamical systems,Multiple Mixing,Library module,12
+Dynamical systems,Multiple Mixing,Solution entry,1
+Dynamical systems,Smooth Obstruction,Challenge,1
+Dynamical systems,Smooth Obstruction,Library module,52
+Dynamical systems,Smooth Obstruction,Solution entry,1
+Dynamical systems,Standard Map,Challenge,3
+Dynamical systems,Standard Map,Library module,271
+Dynamical systems,Standard Map,Solution entry,3
+Dynamical systems,Three-dimensional torus,Challenge,1
+Dynamical systems,Three-dimensional torus,Library module,36
+Dynamical systems,Three-dimensional torus,Solution entry,1
+Dynamical systems,Triangle Billiards,Challenge,1
+Dynamical systems,Triangle Billiards,Library module,38
+Dynamical systems,Triangle Billiards,Solution entry,1
+Game theory,Positional games · Snaky,Challenge,2
+Game theory,Positional games · Snaky,Library module,301
+Game theory,Positional games · Snaky,Solution entry,2
+Geometry,Anticanonical,Library module,10
+Geometry,Arnold,Challenge,1
+Geometry,Arnold,Library module,35
+Geometry,Arnold,Solution entry,1
+Geometry,Atlas Gluing,Library module,1
+Geometry,Ball Packing,Challenge,2
+Geometry,Ball Packing,Library module,205
+Geometry,Ball Packing,Solution entry,2
+Geometry,Borsuk,Challenge,1
+Geometry,Borsuk,Library module,268
+Geometry,Borsuk,Solution entry,1
+Geometry,Bundle Tests,Library module,12
+Geometry,CAT0 Fillings,Challenge,1
+Geometry,CAT0 Fillings,Library module,329
+Geometry,CAT0 Fillings,Solution entry,1
+Geometry,Cannon,Challenge,1
+Geometry,Cannon,Library module,298
+Geometry,Cannon,Solution entry,1
+Geometry,Coboundary,Library module,8
+Geometry,Complex Ball,Library module,38
+Geometry,Complex Bundle,Library module,32
+Geometry,Complex Torus,Library module,110
+Geometry,Conjugate Points,Challenge,1
+Geometry,Conjugate Points,Library module,18
+Geometry,Conjugate Points,Solution entry,1
+Geometry,Convex,Challenge,1
+Geometry,Convex,Library module,302
+Geometry,Convex,Solution entry,1
+Geometry,Covering Density,Challenge,1
+Geometry,Covering Density,Library module,2
+Geometry,Covering Density,Solution entry,1
+Geometry,Cubic Torus,Challenge,1
+Geometry,Cubic Torus,Library module,161
+Geometry,Cubic Torus,Solution entry,1
+Geometry,Cylinder Covering,Challenge,1
+Geometry,Cylinder Covering,Library module,601
+Geometry,Cylinder Covering,Solution entry,1
+Geometry,Differential Topology,Library module,108
+Geometry,Differential geometry · Yamabe problem,Challenge,1
+Geometry,Differential geometry · Yamabe problem,Library module,2080
+Geometry,Differential geometry · Yamabe problem,Solution entry,1
+Geometry,Disk Embedding,Library module,19
+Geometry,Doubling Hilbert,Challenge,2
+Geometry,Doubling Hilbert,Library module,26
+Geometry,Doubling Hilbert,Solution entry,2
+Geometry,Einstein Four,Challenge,1
+Geometry,Einstein Four,Library module,407
+Geometry,Einstein Four,Solution entry,1
+Geometry,Exotic Sphere,Library module,1050
+Geometry,Foundations,Library module,1
+Geometry,Framed Link,Library module,11
+Geometry,Geometry,Library module,1
+Geometry,Harmonic Growth,Challenge,1
+Geometry,Harmonic Growth,Library module,35
+Geometry,Harmonic Growth,Solution entry,1
+Geometry,Heilbronn Triangle,Challenge,1
+Geometry,Heilbronn Triangle,Library module,242
+Geometry,Heilbronn Triangle,Solution entry,1
+Geometry,Hirsch,Challenge,1
+Geometry,Hirsch,Library module,157
+Geometry,Hirsch,Solution entry,1
+Geometry,Hyperbolic Groups,Challenge,1
+Geometry,Hyperbolic Groups,Library module,421
+Geometry,Hyperbolic Groups,Solution entry,1
+Geometry,Hyperbolic geometry · parallelism,Library module,3
+Geometry,Hypersurface Germs,Library module,16
+Geometry,Immersion,Library module,97
+Geometry,Integral Fillings,Challenge,1
+Geometry,Integral Fillings,Library module,111
+Geometry,Integral Fillings,Solution entry,1
+Geometry,Isometric Immersion,Challenge,1
+Geometry,Isometric Immersion,Library module,446
+Geometry,Isometric Immersion,Solution entry,1
+Geometry,Kahler,Challenge,1
+Geometry,Kahler,Library module,119
+Geometry,Kahler,Solution entry,1
+Geometry,Kahler Splitting,Challenge,1
+Geometry,Kahler Splitting,Library module,45
+Geometry,Kahler Splitting,Solution entry,1
+Geometry,Kakeya,Library module,14
+Geometry,Lattice Covering,Challenge,1
+Geometry,Lattice Covering,Library module,41
+Geometry,Lattice Covering,Solution entry,1
+Geometry,Little Disks,Library module,2
+Geometry,Log Volume,Challenge,1
+Geometry,Log Volume,Solution entry,1
+Geometry,Manifold,Library module,134
+Geometry,Metric geometry · RCD spaces,Library module,2889
+Geometry,Nearby Lagrangian,Library module,93
+Geometry,Negative Curvature,Library module,1
+Geometry,Nikodym,Library module,214
+Geometry,Nilpotent Charts,Library module,25
+Geometry,Nodal Sets,Challenge,1
+Geometry,Nodal Sets,Library module,1067
+Geometry,Nodal Sets,Solution entry,1
+Geometry,Perimeter,Library module,176
+Geometry,Periodic Tiling,Challenge,1
+Geometry,Periodic Tiling,Library module,121
+Geometry,Periodic Tiling,Solution entry,1
+Geometry,Pinned Distances,Challenge,1
+Geometry,Pinned Distances,Library module,47
+Geometry,Pinned Distances,Solution entry,1
+Geometry,Plane Coloring,Challenge,2
+Geometry,Plane Coloring,Library module,44
+Geometry,Plane Coloring,Solution entry,2
+Geometry,Polar Products,Challenge,1
+Geometry,Polar Products,Library module,45
+Geometry,Polar Products,Solution entry,1
+Geometry,Prescribed Potential,Library module,259
+Geometry,Prescribed Ricci,Library module,161
+Geometry,Projection Bodies,Challenge,1
+Geometry,Projection Bodies,Library module,32
+Geometry,Projection Bodies,Solution entry,1
+Geometry,Projection Body,Challenge,1
+Geometry,Projection Body,Library module,31
+Geometry,Projection Body,Solution entry,1
+Geometry,Projection Volume,Challenge,1
+Geometry,Projection Volume,Library module,80
+Geometry,Projection Volume,Solution entry,1
+Geometry,Quadric Bundles,Challenge,1
+Geometry,Quadric Bundles,Library module,33
+Geometry,Quadric Bundles,Solution entry,1
+Geometry,Recorder Boxes,Library module,9
+Geometry,Relativity,Challenge,1
+Geometry,Relativity,Library module,335
+Geometry,Relativity,Solution entry,1
+Geometry,Riemannian,Library module,61
+Geometry,Ruled Covering,Challenge,1
+Geometry,Ruled Covering,Library module,29
+Geometry,Ruled Covering,Solution entry,1
+Geometry,Singular Homology,Library module,81
+Geometry,Skein,Library module,1178
+Geometry,Smooth Poincare,Challenge,1
+Geometry,Smooth Poincare,Solution entry,1
+Geometry,Smooth Poincare Clearing,Challenge,1
+Geometry,Smooth Poincare Clearing,Solution entry,1
+Geometry,Smooth Yau,Challenge,1
+Geometry,Smooth Yau,Library module,435
+Geometry,Smooth Yau,Solution entry,1
+Geometry,Split Tangent,Challenge,1
+Geometry,Split Tangent,Library module,109
+Geometry,Split Tangent,Solution entry,1
+Geometry,Stable Bernstein,Library module,3
+Geometry,Surface Immersion,Challenge,1
+Geometry,Surface Immersion,Library module,2049
+Geometry,Surface Immersion,Solution entry,1
+Geometry,Symplectic,Library module,30
+Geometry,Taming Compatibility,Challenge,1
+Geometry,Taming Compatibility,Library module,581
+Geometry,Taming Compatibility,Solution entry,1
+Geometry,Tangle,Library module,4
+Geometry,Translative Covering,Library module,100
+Geometry,Triangular Covering,Challenge,1
+Geometry,Triangular Covering,Library module,8
+Geometry,Triangular Covering,Solution entry,1
+Geometry,Unit Distances,Challenge,1
+Geometry,Unit Distances,Library module,39
+Geometry,Unit Distances,Solution entry,1
+Geometry,Varifold,Library module,1
+Geometry,Weak Hessian,Challenge,1
+Geometry,Weak Hessian,Library module,541
+Geometry,Weak Hessian,Solution entry,1
+Geometry,Weak MTW,Challenge,1
+Geometry,Weak MTW,Library module,209
+Geometry,Weak MTW,Solution entry,1
+Geometry,Zonotope,Library module,11
+Group theory,Arithmetic Germs,Library module,2
+Group theory,Artin CAT0,Challenge,1
+Group theory,Artin CAT0,Library module,19
+Group theory,Artin CAT0,Solution entry,1
+Group theory,Boone Higman,Challenge,1
+Group theory,Boone Higman,Library module,29
+Group theory,Boone Higman,Solution entry,1
+Group theory,Congruence,Library module,13
+Group theory,Cyclic Series,Library module,1
+Group theory,Finite Index,Library module,5
+Group theory,Finite Kernel,Library module,1
+Group theory,Finite Lattice,Library module,14
+Group theory,Finite Type,Library module,136
+Group theory,Group Cohomology,Library module,2
+Group theory,Heisenberg,Library module,1
+Group theory,Hyperbolic,Challenge,1
+Group theory,Hyperbolic,Library module,28
+Group theory,Hyperbolic,Solution entry,1
+Group theory,Kervaire,Challenge,1
+Group theory,Kervaire,Library module,46
+Group theory,Kervaire,Solution entry,1
+Group theory,Linear Groups,Library module,1
+Group theory,P Chains,Library module,4
+Group theory,Parity Subgroup,Library module,1
+Group theory,Periodic Groups,Challenge,1
+Group theory,Periodic Groups,Library module,62
+Group theory,Periodic Groups,Solution entry,1
+Group theory,Polycyclic Recognition,Challenge,1
+Group theory,Polycyclic Recognition,Library module,3090
+Group theory,Polycyclic Recognition,Solution entry,1
+Group theory,Presentation,Library module,1
+Group theory,Right Angled Artin,Library module,4
+Group theory,Simple Amenable,Challenge,1
+Group theory,Simple Amenable,Library module,549
+Group theory,Simple Amenable,Solution entry,1
+Group theory,Simple Overgroups,Challenge,1
+Group theory,Simple Overgroups,Library module,59
+Group theory,Simple Overgroups,Solution entry,1
+Group theory,Thompson,Challenge,1
+Group theory,Thompson,Library module,67
+Group theory,Thompson,Solution entry,1
+Group theory,Universal Group,Challenge,1
+Group theory,Universal Group,Library module,49
+Group theory,Universal Group,Solution entry,1
+Information theory,Amplitude Damping,Challenge,1
+Information theory,Amplitude Damping,Library module,34
+Information theory,Amplitude Damping,Solution entry,1
+Information theory,Boolean Noise,Challenge,1
+Information theory,Boolean Noise,Library module,40
+Information theory,Boolean Noise,Solution entry,1
+Information theory,Dimension Ten,Library module,4
+Information theory,Entanglement,Library module,151
+Information theory,Photon-number inequalities,Challenge,1
+Information theory,Photon-number inequalities,Library module,19
+Information theory,Photon-number inequalities,Solution entry,1
+Information theory,Quantum Circuit,Challenge,2
+Information theory,Quantum Circuit,Library module,43
+Information theory,Quantum Circuit,Solution entry,2
+Information theory,Secret Key,Library module,15
+Information theory,Soft Channel,Challenge,1
+Information theory,Soft Channel,Library module,27
+Information theory,Soft Channel,Solution entry,1
+Lie theory,Semisimple,Library module,6
+Linear algebra,Barker,Challenge,1
+Linear algebra,Barker,Library module,4
+Linear algebra,Barker,Solution entry,1
+Linear algebra,Circulant Hadamard,Challenge,1
+Linear algebra,Circulant Hadamard,Library module,68
+Linear algebra,Circulant Hadamard,Solution entry,1
+Linear algebra,Clifford Algebra,Library module,1
+Linear algebra,Complex Conjugation,Library module,1
+Linear algebra,Descent,Library module,2
+Linear algebra,Determinant,Library module,2
+Linear algebra,Direct Sum Presentation,Library module,1
+Linear algebra,Endomorphisms,Library module,1
+Linear algebra,Finite Fourier,Challenge,1
+Linear algebra,Finite Fourier,Library module,520
+Linear algebra,Finite Fourier,Solution entry,1
+Linear algebra,Foundations,Library module,4
+Linear algebra,Frobenius Norm Sq,Library module,1
+Linear algebra,General Linear,Library module,3
+Linear algebra,Hadamard,Challenge,1
+Linear algebra,Hadamard,Library module,8
+Linear algebra,Hadamard,Solution entry,1
+Linear algebra,Linear Algebra,Library module,1
+Linear algebra,Local Ring Transvections,Library module,1
+Linear algebra,Matrix,Library module,3
+Linear algebra,Matrix Block Fibers,Library module,1
+Linear algebra,Matrix Exponent,Library module,556
+Linear algebra,Matrix Fields,Challenge,1
+Linear algebra,Matrix Fields,Library module,353
+Linear algebra,Matrix Fields,Solution entry,1
+Linear algebra,Matrix Multiplication,Library module,509
+Linear algebra,Matrix State,Library module,4
+Linear algebra,Mixed Discriminant,Library module,8
+Linear algebra,Moore,Library module,46
+Linear algebra,Normalized Circuit,Library module,1
+Linear algebra,Positive Det,Library module,2
+Linear algebra,Positive Determinant,Library module,1
+Linear algebra,Quaternion,Library module,1
+Linear algebra,Rank Matching,Library module,1
+Linear algebra,Smith Coordinates,Library module,1
+Linear algebra,Spectral Books,Challenge,1
+Linear algebra,Spectral Books,Library module,839
+Linear algebra,Spectral Books,Solution entry,1
+Linear algebra,Square Singular Value Decomposition,Library module,1
+Linear algebra,Symplectic,Library module,1
+Linear algebra,Tensor Product,Library module,1
+Linear algebra,Tensor Spectrum,Library module,28
+Linear algebra,Unitriangular,Library module,1
+Logic and foundations,Model theory · Abstract Elementary,Library module,1
+Logic and foundations,Model theory · Categoricity,Challenge,1
+Logic and foundations,Model theory · Categoricity,Library module,14
+Logic and foundations,Model theory · Categoricity,Solution entry,1
+Logic and foundations,Model theory · Choiceless,Challenge,1
+Logic and foundations,Model theory · Choiceless,Library module,25
+Logic and foundations,Model theory · Choiceless,Solution entry,1
+Logic and foundations,Model theory · Ultraproduct,Library module,1
+Logic and foundations,Set theory · Countability and incompleteness,Library module,1
+Logic and foundations,Set theory · Partition Consistency,Challenge,1
+Logic and foundations,Set theory · Partition Consistency,Library module,74
+Logic and foundations,Set theory · Partition Consistency,Solution entry,1
+Logic and foundations,Set theory · Partition Principle,Challenge,1
+Logic and foundations,Set theory · Partition Principle,Library module,942
+Logic and foundations,Set theory · Partition Principle,Solution entry,1
+Mathematical physics,Alternating Flow,Challenge,1
+Mathematical physics,Alternating Flow,Library module,40
+Mathematical physics,Alternating Flow,Solution entry,1
+Mathematical physics,Anderson,Library module,1
+Mathematical physics,BFSS,Library module,74
+Mathematical physics,Boltzmann,Challenge,1
+Mathematical physics,Boltzmann,Library module,530
+Mathematical physics,Boltzmann,Solution entry,1
+Mathematical physics,Continuum Coulomb,Challenge,1
+Mathematical physics,Continuum Coulomb,Library module,1782
+Mathematical physics,Continuum Coulomb,Solution entry,1
+Mathematical physics,Coulomb,Library module,1
+Mathematical physics,Critical Mixing,Challenge,1
+Mathematical physics,Critical Mixing,Library module,1
+Mathematical physics,Critical Mixing,Solution entry,1
+Mathematical physics,Critical SK,Challenge,1
+Mathematical physics,Critical SK,Library module,42
+Mathematical physics,Critical SK,Solution entry,1
+Mathematical physics,Defocusing nonlinear Schrödinger equation,Challenge,1
+Mathematical physics,Defocusing nonlinear Schrödinger equation,Library module,2577
+Mathematical physics,Defocusing nonlinear Schrödinger equation,Solution entry,1
+Mathematical physics,Elasticity,Challenge,1
+Mathematical physics,Elasticity,Library module,41
+Mathematical physics,Elasticity,Solution entry,1
+Mathematical physics,Fock,Library module,2
+Mathematical physics,Hard Sphere,Library module,1
+Mathematical physics,Heisenberg,Challenge,1
+Mathematical physics,Heisenberg,Library module,127
+Mathematical physics,Heisenberg,Solution entry,1
+Mathematical physics,Navier–Stokes equations,Challenge,3
+Mathematical physics,Navier–Stokes equations,Library module,841
+Mathematical physics,Navier–Stokes equations,Solution entry,2
+Mathematical physics,PEPS Filters,Library module,25
+Mathematical physics,PEPS Move,Library module,33
+Mathematical physics,PEPS Subvolume,Library module,50
+Mathematical physics,Planar Anderson,Challenge,1
+Mathematical physics,Planar Anderson,Solution entry,1
+Mathematical physics,Prefix Flows,Library module,4
+Mathematical physics,Rapid Forcing,Library module,55
+Mathematical physics,Recorder Flows,Library module,5
+Mathematical physics,Sheet Flows,Challenge,1
+Mathematical physics,Sheet Flows,Library module,25
+Mathematical physics,Sheet Flows,Solution entry,1
+Mathematical physics,Tensor Network,Library module,1
+Mathematical physics,Transonic,Library module,466
+Measure theory,Compact Factors,Library module,14
+Measure theory,Dyadic Avoidance,Challenge,1
+Measure theory,Dyadic Avoidance,Library module,74
+Measure theory,Dyadic Avoidance,Solution entry,1
+Measure theory,Falconer,Challenge,2
+Measure theory,Falconer,Library module,2459
+Measure theory,Falconer,Solution entry,2
+Measure theory,Falconer Completion,Library module,335
+Measure theory,Integral,Library module,1
+Measure theory,Kakeya,Library module,49
+Measure theory,Measure Theory,Library module,1
+Measure theory,Self Similar,Challenge,2
+Measure theory,Self Similar,Library module,62
+Measure theory,Self Similar,Solution entry,2
+Measure theory,Weak Limit,Library module,1
+Number theory,Adeles,Library module,13
+Number theory,Approximation,Library module,1
+Number theory,Arithmetic Groups,Library module,612
+Number theory,Beal’s conjecture and common divisors,Challenge,1
+Number theory,Beal’s conjecture and common divisors,Library module,1
+Number theory,Beal’s conjecture and common divisors,Solution entry,1
+Number theory,CM Field,Library module,2
+Number theory,Catalan,Challenge,1
+Number theory,Catalan,Library module,980
+Number theory,Catalan,Solution entry,1
+Number theory,Chromatic,Library module,1
+Number theory,Class Group,Library module,1
+Number theory,Cubic Gauss,Library module,30
+Number theory,Cubic Gram,Library module,45
+Number theory,Cubic Moment,Challenge,1
+Number theory,Cubic Moment,Library module,3548
+Number theory,Cubic Moment,Solution entry,1
+Number theory,Diophantine equations · Cyclic,Library module,32
+Number theory,Diophantine equations · Edwards,Library module,11
+Number theory,Diophantine equations · Eisenstein,Library module,4
+Number theory,Diophantine equations · Klein,Library module,45
+Number theory,Diophantine equations · Mordell,Library module,14
+Number theory,Diophantine equations · QuarticCube,Library module,6
+Number theory,Diophantine equations · TwoCubes,Library module,6
+Number theory,Dirichlet L-functions,Challenge,3
+Number theory,Dirichlet L-functions,Library module,2924
+Number theory,Dirichlet L-functions,Solution entry,2
+Number theory,Duffin Schaeffer,Library module,1
+Number theory,Duke Prime Degree,Challenge,1
+Number theory,Duke Prime Degree,Library module,886
+Number theory,Duke Prime Degree,Solution entry,1
+Number theory,Effective Vojta,Challenge,1
+Number theory,Effective Vojta,Library module,233
+Number theory,Effective Vojta,Solution entry,1
+Number theory,Egyptian Fractions,Challenge,1
+Number theory,Egyptian Fractions,Library module,365
+Number theory,Egyptian Fractions,Solution entry,1
+Number theory,Estimates for Beal’s conjecture,Library module,419
+Number theory,Extended Riemann hypothesis for Dedekind zeta functions,Challenge,2
+Number theory,Extended Riemann hypothesis for Dedekind zeta functions,Library module,629
+Number theory,Extended Riemann hypothesis for Dedekind zeta functions,Solution entry,2
+Number theory,Fermat’s Last Theorem,Challenge,1
+Number theory,Fermat’s Last Theorem,Solution entry,1
+Number theory,Gaussian Moat,Challenge,1
+Number theory,Gaussian Moat,Library module,40
+Number theory,Gaussian Moat,Solution entry,1
+Number theory,Generalized Fermat signatures,Library module,18
+Number theory,Height bounds and prime estimates,Library module,90
+Number theory,Jacobsthal,Challenge,2
+Number theory,Jacobsthal,Library module,818
+Number theory,Jacobsthal,Solution entry,1
+Number theory,Joint Dickman,Challenge,1
+Number theory,Joint Dickman,Library module,1502
+Number theory,Joint Dickman,Solution entry,1
+Number theory,Modular Rescaling,Library module,1
+Number theory,Modulus Factorization,Library module,1
+Number theory,Number Field,Library module,1
+Number theory,Numerical bounds for Beal’s conjecture,Library module,4
+Number theory,Ordinary Correlations,Challenge,1
+Number theory,Ordinary Correlations,Library module,636
+Number theory,Ordinary Correlations,Solution entry,1
+Number theory,Ostmann’s problem,Challenge,2
+Number theory,Ostmann’s problem,Library module,7714
+Number theory,Ostmann’s problem,Solution entry,2
+Number theory,Padics,Library module,1
+Number theory,Pi Exponent,Challenge,1
+Number theory,Pi Exponent,Library module,868
+Number theory,Pi Exponent,Solution entry,1
+Number theory,Power Free,Challenge,1
+Number theory,Power Free,Library module,62
+Number theory,Power Free,Solution entry,1
+Number theory,Prime Gaps,Challenge,1
+Number theory,Prime Gaps,Library module,55
+Number theory,Prime Gaps,Solution entry,1
+Number theory,Prime Packets,Library module,143
+Number theory,Quadratic Forms,Library module,4
+Number theory,Quaternion,Library module,230
+Number theory,Radix Enumeration,Library module,1
+Number theory,Short Egyptian,Challenge,1
+Number theory,Short Egyptian,Library module,57
+Number theory,Short Egyptian,Solution entry,1
+Number theory,Siegel Zeros,Challenge,1
+Number theory,Siegel Zeros,Library module,305
+Number theory,Siegel Zeros,Solution entry,1
+Number theory,Single Fold,Challenge,1
+Number theory,Single Fold,Library module,27
+Number theory,Single Fold,Solution entry,1
+Number theory,Splitting,Library module,4
+Number theory,Totient Asymptotic,Challenge,2
+Number theory,Totient Asymptotic,Library module,808
+Number theory,Totient Asymptotic,Solution entry,2
+Number theory,Totient Fibers,Library module,1
+Number theory,Transcendence theory,Challenge,17
+Number theory,Transcendence theory,Library module,11712
+Number theory,Transcendence theory,Solution entry,13
+Number theory,Two Point,Library module,1465
+Number theory,Two Point Correlations,Challenge,1
+Number theory,Two Point Correlations,Library module,216
+Number theory,Two Point Correlations,Solution entry,1
+Number theory,Vojta,Challenge,4
+Number theory,Vojta,Library module,565
+Number theory,Vojta,Solution entry,4
+Number theory,Zeta Five,Library module,7
+Number theory,abc conjecture,Challenge,2
+Number theory,abc conjecture,Library module,331
+Number theory,abc conjecture,Solution entry,2
+Number theory,p-adic Hodge theory,Library module,4923
+Optimization,Linear Programming,Challenge,1
+Optimization,Linear Programming,Library module,1525
+Optimization,Linear Programming,Solution entry,1
+Optimization,Tropical,Challenge,1
+Optimization,Tropical,Library module,1
+Optimization,Tropical,Solution entry,1
+Probability,Ballisticity,Challenge,2
+Probability,Ballisticity,Library module,514
+Probability,Ballisticity,Solution entry,2
+Probability,Benjamini Schramm,Challenge,1
+Probability,Benjamini Schramm,Library module,291
+Probability,Benjamini Schramm,Solution entry,1
+Probability,Binary Sweep,Challenge,1
+Probability,Binary Sweep,Library module,191
+Probability,Binary Sweep,Solution entry,1
+Probability,Classical ON,Challenge,1
+Probability,Classical ON,Library module,116
+Probability,Classical ON,Solution entry,1
+Probability,Contingency,Library module,39
+Probability,Continuum Transition,Challenge,1
+Probability,Continuum Transition,Library module,160
+Probability,Continuum Transition,Solution entry,1
+Probability,Coordinate Sweeps,Challenge,1
+Probability,Coordinate Sweeps,Library module,15
+Probability,Coordinate Sweeps,Solution entry,1
+Probability,Critical Z3,Challenge,1
+Probability,Critical Z3,Library module,33
+Probability,Critical Z3,Solution entry,1
+Probability,Critical percolation,Challenge,1
+Probability,Critical percolation,Library module,626
+Probability,Critical percolation,Solution entry,1
+Probability,Cube Shuffle,Challenge,1
+Probability,Cube Shuffle,Library module,25
+Probability,Cube Shuffle,Solution entry,1
+Probability,Diluted Spin,Challenge,1
+Probability,Diluted Spin,Library module,404
+Probability,Diluted Spin,Solution entry,1
+Probability,Directional Walk,Challenge,1
+Probability,Directional Walk,Library module,68
+Probability,Directional Walk,Solution entry,1
+Probability,Entangled Games,Challenge,1
+Probability,Entangled Games,Library module,29
+Probability,Entangled Games,Solution entry,1
+Probability,FK Maps,Challenge,1
+Probability,FK Maps,Library module,60
+Probability,FK Maps,Solution entry,1
+Probability,FK Pressure,Library module,7
+Probability,First Passage,Challenge,1
+Probability,First Passage,Library module,140
+Probability,First Passage,Solution entry,1
+Probability,Free Ising,Challenge,1
+Probability,Free Ising,Library module,890
+Probability,Free Ising,Solution entry,1
+Probability,Gamma Passage,Challenge,1
+Probability,Gamma Passage,Library module,182
+Probability,Gamma Passage,Solution entry,1
+Probability,Gaussian Information,Challenge,1
+Probability,Gaussian Information,Library module,107
+Probability,Gaussian Information,Solution entry,1
+Probability,Gaussian Propeller,Challenge,1
+Probability,Gaussian Propeller,Library module,46
+Probability,Gaussian Propeller,Solution entry,1
+Probability,Gaussian Regression,Challenge,1
+Probability,Gaussian Regression,Library module,20
+Probability,Gaussian Regression,Solution entry,1
+Probability,Gaussian Replacement,Challenge,1
+Probability,Gaussian Replacement,Library module,49
+Probability,Gaussian Replacement,Solution entry,1
+Probability,Honeycomb,Challenge,1
+Probability,Honeycomb,Library module,1
+Probability,Honeycomb,Solution entry,1
+Probability,Invariant Ising,Challenge,1
+Probability,Invariant Ising,Library module,2191
+Probability,Invariant Ising,Solution entry,1
+Probability,Ising,Challenge,1
+Probability,Ising,Library module,14
+Probability,Ising,Solution entry,1
+Probability,Ising Perceptron,Challenge,1
+Probability,Ising Perceptron,Library module,52
+Probability,Ising Perceptron,Solution entry,1
+Probability,Jamming Concavity,Library module,59
+Probability,Lattice Passage,Library module,55
+Probability,Lattice Surface,Library module,243
+Probability,Localization,Challenge,1
+Probability,Localization,Library module,14
+Probability,Localization,Solution entry,1
+Probability,Log Concave,Challenge,1
+Probability,Log Concave,Library module,325
+Probability,Log Concave,Solution entry,1
+Probability,Matroid Prophet,Challenge,1
+Probability,Matroid Prophet,Library module,125
+Probability,Matroid Prophet,Solution entry,1
+Probability,Matroid Secretary,Challenge,1
+Probability,Matroid Secretary,Library module,117
+Probability,Matroid Secretary,Solution entry,1
+Probability,Memory Precision,Challenge,1
+Probability,Memory Precision,Library module,49
+Probability,Memory Precision,Solution entry,1
+Probability,Moments,Library module,1
+Probability,Parisi Finite,Library module,114
+Probability,Perceptron,Challenge,1
+Probability,Perceptron,Library module,410
+Probability,Perceptron,Solution entry,1
+Probability,Posterior Replicas,Challenge,1
+Probability,Posterior Replicas,Library module,135
+Probability,Posterior Replicas,Solution entry,1
+Probability,Probability Measure,Library module,1
+Probability,Projection Moments,Challenge,1
+Probability,Projection Moments,Library module,24
+Probability,Projection Moments,Solution entry,1
+Probability,Radial Transition,Challenge,2
+Probability,Radial Transition,Library module,102
+Probability,Radial Transition,Solution entry,2
+Probability,Random SAT,Challenge,1
+Probability,Random SAT,Library module,14
+Probability,Random SAT,Solution entry,1
+Probability,Renewal,Library module,20
+Probability,SAT Computability,Challenge,1
+Probability,SAT Computability,Library module,105
+Probability,SAT Computability,Solution entry,1
+Probability,SAT Variance,Challenge,2
+Probability,SAT Variance,Library module,33
+Probability,SAT Variance,Solution entry,2
+Probability,SK Cutoff,Library module,1
+Probability,SK Fluctuations,Library module,151
+Probability,SK Gap,Challenge,1
+Probability,SK Gap,Library module,555
+Probability,SK Gap,Solution entry,1
+Probability,SK Ratio,Challenge,1
+Probability,SK Ratio,Library module,259
+Probability,SK Ratio,Solution entry,1
+Probability,SK Support,Challenge,1
+Probability,SK Support,Library module,134
+Probability,SK Support,Solution entry,1
+Probability,SK Value,Challenge,1
+Probability,SK Value,Library module,211
+Probability,SK Value,Solution entry,1
+Probability,SLE Gauge,Library module,104
+Probability,SLE Localization,Library module,42
+Probability,Schramm–Loewner evolution,Challenge,1
+Probability,Schramm–Loewner evolution,Library module,1301
+Probability,Schramm–Loewner evolution,Solution entry,1
+Probability,Sherrington–Kirkpatrick model,Challenge,1
+Probability,Sherrington–Kirkpatrick model,Library module,573
+Probability,Sherrington–Kirkpatrick model,Solution entry,1
+Probability,Signed Sweeps,Challenge,1
+Probability,Signed Sweeps,Library module,173
+Probability,Signed Sweeps,Solution entry,1
+Probability,Spanning Forest,Challenge,1
+Probability,Spanning Forest,Library module,230
+Probability,Spanning Forest,Solution entry,1
+Probability,Spherical Field,Challenge,1
+Probability,Spherical Field,Library module,141
+Probability,Spherical Field,Solution entry,1
+Probability,Spherical Perceptron,Library module,1
+Probability,Strong Rayleigh,Challenge,1
+Probability,Strong Rayleigh,Library module,133
+Probability,Strong Rayleigh,Solution entry,1
+Probability,Subsphere,Challenge,1
+Probability,Subsphere,Library module,24
+Probability,Subsphere,Solution entry,1
+Probability,Switch Chain,Challenge,1
+Probability,Switch Chain,Library module,222
+Probability,Switch Chain,Solution entry,1
+Probability,Thorp Compatibility,Challenge,1
+Probability,Thorp Compatibility,Library module,33
+Probability,Thorp Compatibility,Solution entry,1
+Probability,Thorp Results,Challenge,1
+Probability,Thorp Results,Library module,6
+Probability,Thorp Results,Solution entry,1
+Probability,Thorp Routing,Challenge,2
+Probability,Thorp Routing,Library module,172
+Probability,Thorp Routing,Solution entry,2
+Probability,Thorp Shuffle,Challenge,1
+Probability,Thorp Shuffle,Library module,60
+Probability,Thorp Shuffle,Solution entry,1
+Probability,Three State,Challenge,1
+Probability,Three State,Library module,26
+Probability,Three State,Solution entry,1
+Probability,Three State Clauses,Challenge,1
+Probability,Three State Clauses,Library module,30
+Probability,Three State Clauses,Solution entry,1
+Probability,Trace Reconstruction,Challenge,1
+Probability,Trace Reconstruction,Library module,30
+Probability,Trace Reconstruction,Solution entry,1
+Probability,Unimodular Percolation,Challenge,1
+Probability,Unimodular Percolation,Library module,82
+Probability,Unimodular Percolation,Solution entry,1
+Probability,Voronoi,Library module,1
+Representation theory,Algebraic,Library module,10
+Representation theory,Alperin Weights,Library module,1
+Representation theory,Block,Library module,1
+Representation theory,Current Algebra,Library module,10
+Representation theory,Equivariant Matrices,Library module,1
+Representation theory,Finite Unitary,Library module,11
+Representation theory,Foulkes Howe,Challenge,1
+Representation theory,Foulkes Howe,Library module,77
+Representation theory,Foulkes Howe,Solution entry,1
+Representation theory,Foulkes Sixth,Library module,41
+Representation theory,Graded,Library module,62
+Representation theory,Graph Models,Library module,3
+Representation theory,Hecke,Library module,187
+Representation theory,Jet Splitting,Library module,1
+Representation theory,Kazhdan Lusztig,Challenge,1
+Representation theory,Kazhdan Lusztig,Library module,33
+Representation theory,Kazhdan Lusztig,Solution entry,1
+Representation theory,Mixed Tensor,Library module,2
+Representation theory,Partial Permutation,Challenge,1
+Representation theory,Partial Permutation,Library module,61
+Representation theory,Partial Permutation,Solution entry,1
+Representation theory,Placement,Library module,2
+Representation theory,Projective Induction,Library module,1
+Representation theory,Restricted Tilting,Library module,116
+Representation theory,Row Column,Challenge,1
+Representation theory,Row Column,Library module,13
+Representation theory,Row Column,Solution entry,1
+Representation theory,Satake,Library module,5
+Representation theory,Saxl,Challenge,1
+Representation theory,Saxl,Library module,37
+Representation theory,Saxl,Solution entry,1
+Representation theory,Signed Tensor,Library module,5
+Representation theory,Spin Angle,Challenge,1
+Representation theory,Spin Angle,Library module,2
+Representation theory,Spin Angle,Solution entry,1
+Representation theory,Tensor,Library module,1
+Representation theory,Tensor Squares,Library module,5
+Representation theory,Theta,Library module,1495
+Representation theory,Torus,Library module,1
+Representation theory,Unitary,Library module,2
+Representation theory,Universal Square,Challenge,1
+Representation theory,Universal Square,Library module,537
+Representation theory,Universal Square,Solution entry,1
+Representation theory,Vertex Algebra,Challenge,1
+Representation theory,Vertex Algebra,Library module,142
+Representation theory,Vertex Algebra,Solution entry,1
+Representation theory,Weil,Library module,527
+Representation theory,Young,Library module,3
+Representation theory,Young Symmetry,Library module,5
+Theorem proving,Library entry points,Library entry,1
+Theorem proving,Library infrastructure,Library module,1
+Theorem proving,Proof tactics for Diophantine equations,Library module,3
+Theorem proving,Tactics · Monoidal Diagram,Library module,5
+Topology,Affine Plot,Library module,2
+Topology,Alexander Spanier,Library module,9
+Topology,Algebra,Library module,1
+Topology,Algebraic topology · Augmented Complex,Library module,8
+Topology,Algebraic topology · Augmented Semisimplicial Set,Library module,1
+Topology,Algebraic topology · Augmented Singular,Library module,22
+Topology,Algebraic topology · CW Complex,Library module,5
+Topology,Algebraic topology · Chart Engulfing,Library module,1
+Topology,Algebraic topology · Cohomology,Library module,119
+Topology,Algebraic topology · Compactification,Library module,1
+Topology,Algebraic topology · Cubical,Library module,7
+Topology,Algebraic topology · Duality,Library module,92
+Topology,Algebraic topology · Engulfing,Library module,1
+Topology,Algebraic topology · Excision,Library module,1
+Topology,Algebraic topology · Face System,Library module,5
+Topology,Algebraic topology · Fundamental Class,Library module,25
+Topology,Algebraic topology · General Position,Library module,1
+Topology,Algebraic topology · Groupoid Van Kampen,Library module,7
+Topology,Algebraic topology · Homotopy Sphere,Library module,6
+Topology,Algebraic topology · Integral,Library module,1
+Topology,Algebraic topology · Integral homology,Library module,31
+Topology,Algebraic topology · Künneth formula,Library module,45
+Topology,Algebraic topology · Local Homology,Library module,30
+Topology,Algebraic topology · Nat Chain Complex,Library module,2
+Topology,Algebraic topology · Nested Subspaces,Library module,1
+Topology,Algebraic topology · Open Cell,Library module,4
+Topology,Algebraic topology · Path Descent,Library module,10
+Topology,Algebraic topology · Products,Library module,25
+Topology,Algebraic topology · Sheaf,Library module,22
+Topology,Algebraic topology · Simplex Geometry,Library module,1
+Topology,Algebraic topology · Simplex Homotopy,Library module,13
+Topology,Algebraic topology · Simplicial,Library module,1
+Topology,Algebraic topology · Simplicial Set,Library module,10
+Topology,Algebraic topology · Singular,Library module,46
+Topology,Algebraic topology · Singular Chains,Library module,15
+Topology,Algebraic topology · Singular Homology,Library module,3
+Topology,Algebraic topology · Sphere Engulfing,Library module,1
+Topology,Algebraic topology · Support,Library module,29
+Topology,Algebraic topology · Van Kampen,Library module,8
+Topology,Algebraic topology · de Rham theory,Library module,155
+Topology,Ambient Isotopy,Library module,1
+Topology,Artin Groups,Challenge,2
+Topology,Artin Groups,Library module,879
+Topology,Artin Groups,Solution entry,2
+Topology,Bicollar,Library module,1
+Topology,Category,Library module,1
+Topology,Cell,Library module,4
+Topology,Cell Collars,Library module,1
+Topology,Chart Restriction,Library module,1
+Topology,Circle Lift,Library module,1
+Topology,Closed Pushout,Library module,1
+Topology,Coarse Assembly,Challenge,1
+Topology,Coarse Assembly,Library module,334
+Topology,Coarse Assembly,Solution entry,1
+Topology,Collared Ends,Library module,1
+Topology,Compact Graph,Library module,1
+Topology,Differential topology · Ambient Isotopies,Library module,1
+Topology,Differential topology · Ambient Transversality,Library module,1
+Topology,Differential topology · Avoidance Paths,Library module,1
+Topology,Differential topology · Calculus,Library module,1
+Topology,Differential topology · Chart Compatible Retracts,Library module,1
+Topology,Differential topology · Circle Coordinates,Library module,1
+Topology,Differential topology · Circle Orientation,Library module,1
+Topology,Differential topology · Compact Open,Library module,1
+Topology,Differential topology · Continuous Extensions,Library module,1
+Topology,Differential topology · Diffeomorphisms,Library module,1
+Topology,Differential topology · Differential,Library module,1
+Topology,Differential topology · Dimension Bounds,Library module,1
+Topology,Differential topology · Discrete Sources,Library module,1
+Topology,Differential topology · Double Points,Library module,1
+Topology,Differential topology · Embeddings,Library module,1
+Topology,Differential topology · Extend Orientation,Library module,1
+Topology,Differential topology · Families,Library module,1
+Topology,Differential topology · Fixing A Vector,Library module,1
+Topology,Differential topology · Frame Loops,Library module,1
+Topology,Differential topology · Framed Arcs,Library module,1
+Topology,Differential topology · Framed Handles,Library module,1
+Topology,Differential topology · Frames,Library module,1
+Topology,Differential topology · General Position,Library module,1
+Topology,Differential topology · Generic Immersions,Library module,1
+Topology,Differential topology · Generic Parameters,Library module,1
+Topology,Differential topology · Glued Orientation,Library module,1
+Topology,Differential topology · Glued Topology,Library module,1
+Topology,Differential topology · Gluing,Library module,1
+Topology,Differential topology · Handles,Library module,300
+Topology,Differential topology · Homotheties,Library module,1
+Topology,Differential topology · Homotopies,Library module,1
+Topology,Differential topology · Homotopy To Isotopy,Library module,1
+Topology,Differential topology · Increasing Extensions,Library module,1
+Topology,Differential topology · Induced Orientations,Library module,1
+Topology,Differential topology · Isotopy Conjugation,Library module,1
+Topology,Differential topology · Isotopy Extension,Library module,1
+Topology,Differential topology · Linear Group Components,Library module,1
+Topology,Differential topology · Linear Isomorphisms,Library module,1
+Topology,Differential topology · Local Diffeomorphisms,Library module,1
+Topology,Differential topology · Local Isotopies,Library module,1
+Topology,Differential topology · Manifold Retracts,Library module,1
+Topology,Differential topology · Match Germs,Library module,1
+Topology,Differential topology · Matching Frames,Library module,1
+Topology,Differential topology · Morse Lemma,Library module,1
+Topology,Differential topology · Moving Points,Library module,1
+Topology,Differential topology · Normal Projections,Library module,1
+Topology,Differential topology · Orientations,Library module,1
+Topology,Differential topology · Oriented Sphere Charts,Library module,1
+Topology,Differential topology · Oriented Spheres,Library module,1
+Topology,Differential topology · Orthogonal Splitting,Library module,1
+Topology,Differential topology · Parametric Sard,Library module,1
+Topology,Differential topology · Perturb Two Maps,Library module,1
+Topology,Differential topology · Plane Rotations,Library module,1
+Topology,Differential topology · Projection Transport,Library module,1
+Topology,Differential topology · Quadratic Perturbation,Library module,1
+Topology,Differential topology · Radial Compression,Library module,1
+Topology,Differential topology · Retraction Germs,Library module,1
+Topology,Differential topology · Smooth Approximation,Library module,1
+Topology,Differential topology · Smooth Norm,Library module,1
+Topology,Differential topology · Smooth On,Library module,1
+Topology,Differential topology · Smooth Perturbations,Library module,1
+Topology,Differential topology · Smooth Retracts,Library module,1
+Topology,Differential topology · Sphere Charts,Library module,1
+Topology,Differential topology · Stabilization,Library module,1
+Topology,Differential topology · Stereographic Charts,Library module,1
+Topology,Differential topology · Tangent Spaces,Library module,1
+Topology,Differential topology · Thickening Operations,Library module,1
+Topology,Differential topology · Thickenings,Library module,1
+Topology,Differential topology · Topological Embeddings,Library module,1
+Topology,Differential topology · Transversality,Library module,1
+Topology,Differential topology · Triple Points,Library module,1
+Topology,Differential topology · Unit Sphere,Library module,1
+Topology,Dimension,Library module,3
+Topology,Disc Neighborhood,Library module,1
+Topology,Eilenberg Ganea,Challenge,1
+Topology,Eilenberg Ganea,Library module,20
+Topology,Eilenberg Ganea,Solution entry,1
+Topology,Euclidean,Library module,13
+Topology,Foundations,Library module,2
+Topology,Geometric topology · Ambient Isotopy,Library module,2
+Topology,Geometric topology · Angle Compression,Library module,1
+Topology,Geometric topology · Ball Face,Library module,1
+Topology,Geometric topology · Ball Pair,Library module,3
+Topology,Geometric topology · Circle Homeomorphism,Library module,2
+Topology,Geometric topology · Compact Graph,Library module,3
+Topology,Geometric topology · Core Parametrization,Library module,1
+Topology,Geometric topology · Core Twist,Library module,1
+Topology,Geometric topology · Cube Models,Library module,1
+Topology,Geometric topology · Cubical Shelling,Library module,2
+Topology,Geometric topology · Embedded Arc,Library module,8
+Topology,Geometric topology · Exit Collar,Library module,1
+Topology,Geometric topology · Face Attachment,Library module,1
+Topology,Geometric topology · Invariance Of Domain,Library module,9
+Topology,Geometric topology · Local Charts,Library module,1
+Topology,Geometric topology · Marked Curve,Library module,1
+Topology,Geometric topology · Meridian Collar,Library module,1
+Topology,Geometric topology · Model Tori,Library module,3
+Topology,Geometric topology · Nested Decomposition,Library module,6
+Topology,Geometric topology · Periodic Curve,Library module,1
+Topology,Geometric topology · Radial Coordinates,Library module,1
+Topology,Geometric topology · Relative Product,Library module,1
+Topology,Geometric topology · Schoenflies,Library module,7
+Topology,Geometric topology · Shrinking,Library module,16
+Topology,Geometric topology · Smooth Embedding,Library module,5
+Topology,Geometric topology · Sphere Recognition,Library module,2
+Topology,Geometric topology · Square Circle,Library module,1
+Topology,Geometric topology · Torus Compression,Library module,8
+Topology,Geometric topology · Torus Embedding,Library module,9
+Topology,Geometric topology · Torus Insertion,Library module,6
+Topology,Geometric topology · Torus Replacement,Library module,4
+Topology,Geometric topology · Torus Subdivision,Library module,16
+Topology,Germ Gluing,Library module,1
+Topology,Hahn Series,Library module,1
+Topology,Hermitian Line,Library module,7
+Topology,Homology Sphere,Library module,2
+Topology,Homotopy,Library module,10
+Topology,Homotopy Group,Library module,3
+Topology,Interval Subdivision,Library module,1
+Topology,Invariance Of Domain,Library module,3
+Topology,Linear Suspension,Library module,1
+Topology,Link Euler,Library module,1
+Topology,Local Cocycle,Library module,1
+Topology,Local Homology,Library module,1
+Topology,Local Properties,Library module,1
+Topology,Local Sections,Library module,2
+Topology,Neighborhood Retract,Library module,1
+Topology,Open Cell,Library module,1
+Topology,Oriented Curve,Library module,1
+Topology,Plot Covers,Library module,1
+Topology,Pontryagin,Library module,18
+Topology,Prism,Library module,1
+Topology,Prism Descent,Library module,5
+Topology,Product Covering,Library module,1
+Topology,Punctured Plane,Library module,1
+Topology,Punctured Sphere,Library module,1
+Topology,Schoenflies,Library module,12
+Topology,Sheaves,Library module,1
+Topology,Shrinking,Library module,6
+Topology,Singular Homology,Library module,3
+Topology,Smooth Arcs,Library module,1
+Topology,Sphere Recognition,Library module,1
+Topology,Subspaces,Library module,2
+Topology,Surface Cells,Library module,1
+Topology,Torus Compression,Library module,1
+Topology,Universal Cover,Library module,1
+Topology,Van Kampen,Library module,4

@@ -1,0 +1,65 @@
+domain,subdomain,detail,count,part
+Computer architecture and circuits,GPU kernel verification,DeepGEMM · Counterexamples,43,01
+Computer architecture and circuits,GPU kernel verification,DeepGEMM · Functional correctness,1358,01
+Computer architecture and circuits,GPU kernel verification,DeepGEMM · Lowering,23,01
+Computer architecture and circuits,GPU kernel verification,DeepGEMM · Numerical bounds,46,01
+Computer architecture and circuits,GPU kernel verification,DeepGEMM · Numerical tolerances,23,01
+Computer architecture and circuits,GPU kernel verification,DeepGEMM · Parallelism,351,01
+Computer architecture and circuits,GPU kernel verification,DeepGEMM · Structural properties,46,01
+Computer architecture and circuits,GPU kernel verification,DeepGEMM · Termination,353,01
+Computer architecture and circuits,GPU kernel verification,DeepGEMM · Verification targets,23,01
+Computer architecture and circuits,GPU kernel verification,FlashAttention 4 · Functional correctness,408,01
+Computer architecture and circuits,GPU kernel verification,FlashAttention 4 · Lowering,17,01
+Computer architecture and circuits,GPU kernel verification,FlashAttention 4 · Numerical bounds,18,01
+Computer architecture and circuits,GPU kernel verification,FlashAttention 4 · Numerical tolerances,9,01
+Computer architecture and circuits,GPU kernel verification,FlashAttention 4 · Parallelism,58,01
+Computer architecture and circuits,GPU kernel verification,FlashAttention 4 · Structural properties,34,01
+Computer architecture and circuits,GPU kernel verification,FlashAttention 4 · Termination,53,01
+Computer architecture and circuits,GPU kernel verification,FlashAttention 4 · Verification targets,17,01
+Computer architecture and circuits,GPU kernel verification,Shared lowering · Lowering,49,01
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Counterexamples,5,02
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Functional correctness,414,02
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Lowering,14,02
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Numerical bounds,28,02
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Numerical tolerances,14,02
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Parallelism,42,02
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Structural properties,28,02
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Termination,42,02
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Verification targets,14,02
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Counterexamples,8,03
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Functional correctness,217,03
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Lowering,16,03
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Numerical bounds,32,03
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Numerical tolerances,16,03
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Parallelism,48,03
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Structural properties,32,03
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Termination,48,03
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Verification targets,16,03
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Counterexamples,5,04
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Functional correctness,277,04
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Lowering,17,04
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Numerical bounds,34,04
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Numerical tolerances,17,04
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Parallelism,51,04
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Structural properties,34,04
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Termination,51,04
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Verification targets,17,04
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Counterexamples,5,05
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Functional correctness,275,05
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Lowering,7,05
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Numerical bounds,14,05
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Numerical tolerances,7,05
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Parallelism,21,05
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Structural properties,14,05
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Termination,21,05
+Computer architecture and circuits,GPU kernel verification,FlashAttention 2 · Verification targets,7,05
+Computer architecture and circuits,GPU kernel verification,FlashAttention 3 · Counterexamples,19,06
+Computer architecture and circuits,GPU kernel verification,FlashAttention 3 · Functional correctness,267,06
+Computer architecture and circuits,GPU kernel verification,FlashAttention 3 · Lowering,80,06
+Computer architecture and circuits,GPU kernel verification,FlashAttention 3 · Numerical bounds,158,06
+Computer architecture and circuits,GPU kernel verification,FlashAttention 3 · Numerical tolerances,79,06
+Computer architecture and circuits,GPU kernel verification,FlashAttention 3 · Parallelism,318,06
+Computer architecture and circuits,GPU kernel verification,FlashAttention 3 · Shared lemmas,11,06
+Computer architecture and circuits,GPU kernel verification,FlashAttention 3 · Structural properties,468,06
+Computer architecture and circuits,GPU kernel verification,FlashAttention 3 · Termination,241,06
+Computer architecture and circuits,GPU kernel verification,FlashAttention 3 · Verification targets,80,06

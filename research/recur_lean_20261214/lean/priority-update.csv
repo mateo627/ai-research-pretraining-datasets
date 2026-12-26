@@ -1,0 +1,11 @@
+code,domain,previous_github,previous_hf,records,datasets,lean_files,source_repos,file_topics,dataset_ids
+LIN,Linguistics and semiotics,6,0,18197,10,545,12,22,"ARV, LNG, LYU, NAB, NGK, SP03, SP05, SUT, TCE, VEF"
+MUS,Music theory and composition,15,0,3228,10,31,7,25,"MBH, MCT, MHP, MIL, MJI, MTC, NMP, PA, PHC, TCE"
+WEB,Ontologies and semantic web,18,2,15023,10,43,7,7,"BFO, CIR, DTC, MK, MOL, PHI, PKV, RDF, SAB, TCE"
+QUI,Chemistry and materials,23,0,18901,11,159,15,23,"BCS, BNC, BZO, EIG, HF09, MLP, NMP, SMX, STF, TCE, WCE"
+HUM,Humanities and social sciences,21,3,3794,12,1086,13,13,"ARV, BAR, CB, CBT, ETH, LSS, MDA, MGT, NMP, PHC, PHI, TCE"
+FIN,"Finance, insurance and accounting",25,1,1562,11,738,30,82,"CB, CBT, HLC, LAE, MLC, NMP, PPC, SFC, SFI, TCE, THS"
+JUR,Law and tax rules,33,0,65278,14,12318,13,2249,"BCQ, BGL, CAS, CNL, DDL, FRC, HRK, IRP, LAW, LTX, NRM, PTL, SDE, TCE"
+CIV,Social choice and mechanism design,33,0,119831,12,1740,16,25,"AFT, CB, CBT, CND, CVP, ELB, EPS, HLC, NMP, PPC, SEN, TCE"
+CTL,"Control, dynamics and robotics",38,2,14040,14,12436,14,65,"ANQ, ANR, ASQ, ASR, CB, CBT, CTW, HF08, HLC, MUX, NMP, PHC, TCE, TFM"
+PRI,Privacy and mathematical cryptography,125,3,2471,10,182,10,14,"BDP, CB, CBT, DKB, EIG, HLC, NMP, PPC, TCE, YZC"

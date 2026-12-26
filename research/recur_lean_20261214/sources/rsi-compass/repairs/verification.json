@@ -1,0 +1,86 @@
+{
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "declarations": 70,
+  "original_signatures": 42,
+  "alternative_proofs": 42,
+  "helpers": 20,
+  "stability_theorems": 8,
+  "observations": {
+    "RecurRepair": {
+      "input": "3119a5cca1e0ec66cdbc2aeaa6f09e075f2cdacfde6262bc8a6de8f64f1c4e75",
+      "seconds": 10.4984,
+      "start": "2026-12-15T17:01:42+00:00",
+      "end": "2026-12-15T17:01:53+00:00",
+      "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "objects": {
+        "RecurRepair.olean": "eb9f87dcdf6aa44469b8bd393e5e43c80f4d625242672e549270deb4a3e27561"
+      }
+    },
+    "RecurStability": {
+      "input": "9056f4b0e0207d95f0c852b9426d733daa95de6924fe376659547e37d460cb52",
+      "seconds": 7.3224,
+      "start": "2026-12-15T17:01:53+00:00",
+      "end": "2026-12-15T17:02:00+00:00",
+      "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "objects": {
+        "RecurStability.olean": "5604c18fa90a13a5ae741aebdd5df4a352d5f302c4280308f82b74e2231d5c6e"
+      }
+    },
+    "CheckRepairs": {
+      "input": "9fc8a674384bc162d8a16abbadc63697131c21927fe4b12ea25273e5894ded8b",
+      "seconds": 7.7831,
+      "start": "2026-12-15T17:02:00+00:00",
+      "end": "2026-12-15T17:02:08+00:00",
+      "output": "b0eb8c45c5e88f79501472cead7c3ebac82c3639adf68534c7fefe5e93c28830",
+      "objects": {
+        "CheckRepairs.olean": "f2154ab98255f5d5b09d04b1def62b15f6ba1c87268cd421963d267ad2e46219"
+      }
+    },
+    "ReviewEquivalence": {
+      "input": "df3ae9e52e8b5870bb394d114bec6c3d9c12d69569fdd3ed3e420d7adba8c9f8",
+      "seconds": 31.8535,
+      "start": "2026-12-15T17:02:34+00:00",
+      "end": "2026-12-15T17:03:06+00:00",
+      "output": "3ca47669c4f33660941cb59ce1859e3291b0ac20cd96d3effd989a9d603b4d27",
+      "objects": {
+        "ReviewEquivalence.olean": "77059f3f81c79ee66201c3a9707838106bf30429eae6f4de6c35b407cbde9660"
+      }
+    },
+    "RecurHistory.C052": {
+      "input": "c54f2f08facea893e069f4b50bf050a11e48a023ee47a3a61f8252b3983cf43b",
+      "seconds": 2.593,
+      "start": "2026-12-15T14:24:20+00:00",
+      "end": "2026-12-15T14:24:23+00:00",
+      "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "objects": {
+        "RecurHistory/C052.olean": "ae4c1469b9dd2c06c301330f90676b20eec28f35549aca7e40bee32916924391"
+      }
+    }
+  },
+  "reference_paths": 0,
+  "reference_types_equal": 42,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "fresh_kernel": null,
+  "files": {
+    "CheckRepairs.lean": "9fc8a674384bc162d8a16abbadc63697131c21927fe4b12ea25273e5894ded8b",
+    "CheckRepairs.log": "b0eb8c45c5e88f79501472cead7c3ebac82c3639adf68534c7fefe5e93c28830",
+    "LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "README.md": "18a8d671849639349500e98a07b1b90cc445b896fc30f201f75becf59ad4aa09",
+    "RecurHistory/C052.lean": "c54f2f08facea893e069f4b50bf050a11e48a023ee47a3a61f8252b3983cf43b",
+    "RecurRepair.lean": "3119a5cca1e0ec66cdbc2aeaa6f09e075f2cdacfde6262bc8a6de8f64f1c4e75",
+    "RecurStability.lean": "9056f4b0e0207d95f0c852b9426d733daa95de6924fe376659547e37d460cb52",
+    "ReviewEquivalence.lean": "df3ae9e52e8b5870bb394d114bec6c3d9c12d69569fdd3ed3e420d7adba8c9f8",
+    "ReviewEquivalence.log": "3ca47669c4f33660941cb59ce1859e3291b0ac20cd96d3effd989a9d603b4d27",
+    "audit.sh": "682634e50fd4f0d44c9477d0577e6810d8203f171cc1c3bc19b330da6ec06b8c",
+    "axioms.json": "8e765208acff46ce14bcc62504cd1b249857a773fc2adfd86164e705a425bdde",
+    "dependence.json": "461613cee990c99e419e5b0ea14ac044786e2a3b1f1630c6316deb96d47cde60",
+    "mapping.json": "341454066df1b2a5120553487d4143ee58113cbd9cfe380c1cc3678e22408c5e",
+    "export.py": "8c0cba89e20b6f74b79db26503e57ec407e14b4986328903edabc11ee9b779f1"
+  },
+  "export_sha256": "d546d32c29fc65211ea873f81ef96496e6da2c2c4f388d62e573706f9c6bff94"
+}

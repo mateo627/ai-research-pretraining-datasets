@@ -1,0 +1,10 @@
+source_archive,suggested_split,pairs
+28,development,250
+28,test,302
+28,train,2132
+29,development,233
+29,test,215
+29,train,1809
+79,development,364
+79,test,326
+79,train,2704

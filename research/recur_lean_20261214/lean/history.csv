@@ -1,0 +1,8 @@
+snapshot,version,repo,reference,commit,date,inputs,paired_inputs,exact_pairs,extra_checks,total_links,distinct_cases,first_cases
+R1,Lean 1 era · tag 0.1,leanprover/lean3,refs/tags/0.1,982de5fd4b2f7047877426994e815849733085e4,2014-06-16,264,260,260,0,260,259,259
+R2,Lean 2 repository · 0.2 snapshot,leanprover/lean2,refs/heads/master,8072fdf9a0b31abb9d43ab894d7a858639e20ed7,2018-10-01,1092,320,291,56,347,346,346
+R3,Lean 3.0.0,leanprover/lean3,refs/tags/v3.0.0,dae1c9dac28d1db1865ae2b1b3a39408b8ee5504,2017-01-19,834,289,285,28,313,313,272
+R4,"Lean 3, original",leanprover/lean3,refs/heads/master,f8ed407d073e172eb9131e836b416f29628375fd,2023-10-14,1262,436,431,29,460,460,407
+R5,"Lean 3, community",leanprover-community/lean,refs/heads/master,f91b574c40ad862c5134d48995ad083fe48e4cd4,2023-10-12,1413,525,510,39,549,549,217
+R6,Lean 4.0.0,leanprover/lean4,v4.0.0,ec941735c80dc54c53948e30c428905b6600f95a,2023-09-08,1829,679,679,0,679,679,679
+R7,Lean 4.36.0,leanprover/lean4,v4.36.0,611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9,2026-11-16,4915,1364,1360,7,1367,1367,1214

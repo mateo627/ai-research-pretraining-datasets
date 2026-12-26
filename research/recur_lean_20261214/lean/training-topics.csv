@@ -1,0 +1,38 @@
+key,dataset,domain,subdomain,count
+DX,purewhite42/DExploration-40K,Theorem proving,Deductive exploration / Derive,130860
+DX,purewhite42/DExploration-40K,Theorem proving,Deductive exploration / Introduce,74488
+DX,purewhite42/DExploration-40K,Theorem proving,Deductive exploration / Submit,37253
+CP,purewhite42/CoPA_Dataset,Theorem proving,Full proof draft,135583
+CP,purewhite42/CoPA_Dataset,Theorem proving,Full proof draft,51936
+CP,purewhite42/CoPA_Dataset,Theorem proving,Next proof tactic,20226
+CP,purewhite42/CoPA_Dataset,Theorem proving,Next proof tactic,357434
+CP,purewhite42/CoPA_Dataset,Theorem proving,Next proof tactic,710741
+CP,purewhite42/CoPA_Dataset,Theorem proving,Next proof tactic,328811
+CP,purewhite42/CoPA_Dataset,Theorem proving,Next proof tactic,399598
+CP,purewhite42/CoPA_Dataset,Theorem proving,Next solution step drafting,1053741
+CP,purewhite42/CoPA_Dataset,Theorem proving,Next solution step drafting,392724
+CP,purewhite42/CoPA_Dataset,Theorem proving,Next solution step prediction,589901
+CP,purewhite42/CoPA_Dataset,Theorem proving,Statement autoformalization,420897
+CP,purewhite42/CoPA_Dataset,Theorem proving,Statement autoformalization,320078
+CP,purewhite42/CoPA_Dataset,Theorem proving,Whole-solution draft,107399
+CP,purewhite42/CoPA_Dataset,Theorem proving,Whole-solution generation,107399
+P32,Pythagoras-LM/SFT_Dataset_Distillation_32B,Mathematics,Algebra,115243
+P32,Pythagoras-LM/SFT_Dataset_Distillation_32B,Mathematics,Other mathematics,95234
+P32,Pythagoras-LM/SFT_Dataset_Distillation_32B,Mathematics,Combinatorics,51123
+P32,Pythagoras-LM/SFT_Dataset_Distillation_32B,Mathematics,Geometry,18138
+P32,Pythagoras-LM/SFT_Dataset_Distillation_32B,Mathematics,Number Theory,6252
+P32,Pythagoras-LM/SFT_Dataset_Distillation_32B,Mathematics,Logic and Puzzles,2432
+P32,Pythagoras-LM/SFT_Dataset_Distillation_32B,Mathematics,Number theory,822
+P32,Pythagoras-LM/SFT_Dataset_Distillation_32B,Mathematics,Calculus,282
+P32,Pythagoras-LM/SFT_Dataset_Distillation_32B,Mathematics,Inequalities,48
+P32,Pythagoras-LM/SFT_Dataset_Distillation_32B,Mathematics,Calculus and analysis,32
+P4,Pythagoras-LM/SFT_Dataset_Distillation_4B,Mathematics,Algebra,105377
+P4,Pythagoras-LM/SFT_Dataset_Distillation_4B,Mathematics,Other mathematics,87151
+P4,Pythagoras-LM/SFT_Dataset_Distillation_4B,Mathematics,Combinatorics,45457
+P4,Pythagoras-LM/SFT_Dataset_Distillation_4B,Mathematics,Geometry,17476
+P4,Pythagoras-LM/SFT_Dataset_Distillation_4B,Mathematics,Number Theory,5732
+P4,Pythagoras-LM/SFT_Dataset_Distillation_4B,Mathematics,Logic and Puzzles,2259
+P4,Pythagoras-LM/SFT_Dataset_Distillation_4B,Mathematics,Number theory,728
+P4,Pythagoras-LM/SFT_Dataset_Distillation_4B,Mathematics,Calculus,288
+P4,Pythagoras-LM/SFT_Dataset_Distillation_4B,Mathematics,Inequalities,42
+P4,Pythagoras-LM/SFT_Dataset_Distillation_4B,Mathematics,Calculus and analysis,33

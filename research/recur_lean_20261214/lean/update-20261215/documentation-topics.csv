@@ -1,0 +1,453 @@
+key,domain,subdomain,kind,split,links
+D15CIV4,Social choice and mechanism design,Auctions,def,test,16
+D15CIV4,Social choice and mechanism design,Auctions,def,train,121
+D15CIV4,Social choice and mechanism design,Auctions,def,validation,17
+D15CIV4,Social choice and mechanism design,Auctions,theorem,test,22
+D15CIV4,Social choice and mechanism design,Auctions,theorem,train,265
+D15CIV4,Social choice and mechanism design,Auctions,theorem,validation,37
+D15CIV4,Social choice and mechanism design,Condorcet voting,def,review,25
+D15CIV4,Social choice and mechanism design,Condorcet voting,def,test,38
+D15CIV4,Social choice and mechanism design,Condorcet voting,def,train,298
+D15CIV4,Social choice and mechanism design,Condorcet voting,def,validation,42
+D15CIV4,Social choice and mechanism design,Condorcet voting,theorem,review,4
+D15CIV4,Social choice and mechanism design,Condorcet voting,theorem,test,40
+D15CIV4,Social choice and mechanism design,Condorcet voting,theorem,train,262
+D15CIV4,Social choice and mechanism design,Condorcet voting,theorem,validation,32
+D15CIV4,Social choice and mechanism design,Envy-free division,abbrev,test,4
+D15CIV4,Social choice and mechanism design,Envy-free division,abbrev,train,17
+D15CIV4,Social choice and mechanism design,Envy-free division,abbrev,validation,3
+D15CIV4,Social choice and mechanism design,Envy-free division,def,review,98
+D15CIV4,Social choice and mechanism design,Envy-free division,def,test,140
+D15CIV4,Social choice and mechanism design,Envy-free division,def,train,1151
+D15CIV4,Social choice and mechanism design,Envy-free division,def,validation,162
+D15CIV4,Social choice and mechanism design,Envy-free division,lemma,test,1
+D15CIV4,Social choice and mechanism design,Envy-free division,lemma,train,10
+D15CIV4,Social choice and mechanism design,Envy-free division,lemma,validation,2
+D15CIV4,Social choice and mechanism design,Envy-free division,theorem,review,77
+D15CIV4,Social choice and mechanism design,Envy-free division,theorem,test,360
+D15CIV4,Social choice and mechanism design,Envy-free division,theorem,train,2939
+D15CIV4,Social choice and mechanism design,Envy-free division,theorem,validation,387
+D15CIV4,Social choice and mechanism design,Stable matching and group formation,abbrev,train,3
+D15CIV4,Social choice and mechanism design,Stable matching and group formation,abbrev,validation,1
+D15CIV4,Social choice and mechanism design,Stable matching and group formation,def,test,18
+D15CIV4,Social choice and mechanism design,Stable matching and group formation,def,train,157
+D15CIV4,Social choice and mechanism design,Stable matching and group formation,def,validation,16
+D15CIV4,Social choice and mechanism design,Stable matching and group formation,lemma,test,5
+D15CIV4,Social choice and mechanism design,Stable matching and group formation,lemma,train,51
+D15CIV4,Social choice and mechanism design,Stable matching and group formation,lemma,validation,3
+D15CIV4,Social choice and mechanism design,Stable matching and group formation,theorem,review,2
+D15CIV4,Social choice and mechanism design,Stable matching and group formation,theorem,test,55
+D15CIV4,Social choice and mechanism design,Stable matching and group formation,theorem,train,308
+D15CIV4,Social choice and mechanism design,Stable matching and group formation,theorem,validation,46
+D15CIV4,Social choice and mechanism design,Voting theory,abbrev,review,2
+D15CIV4,Social choice and mechanism design,Voting theory,abbrev,test,1
+D15CIV4,Social choice and mechanism design,Voting theory,abbrev,train,6
+D15CIV4,Social choice and mechanism design,Voting theory,def,review,4
+D15CIV4,Social choice and mechanism design,Voting theory,def,test,3
+D15CIV4,Social choice and mechanism design,Voting theory,def,train,38
+D15CIV4,Social choice and mechanism design,Voting theory,def,validation,5
+D15CIV4,Social choice and mechanism design,Voting theory,lemma,review,2
+D15CIV4,Social choice and mechanism design,Voting theory,lemma,test,4
+D15CIV4,Social choice and mechanism design,Voting theory,lemma,train,21
+D15CIV4,Social choice and mechanism design,Voting theory,lemma,validation,4
+D15CIV4,Social choice and mechanism design,Voting theory,theorem,train,3
+D15CTL4,"Control, dynamics and robotics",Coupled oscillators,def,test,3
+D15CTL4,"Control, dynamics and robotics",Coupled oscillators,def,train,18
+D15CTL4,"Control, dynamics and robotics",Coupled oscillators,def,validation,2
+D15CTL4,"Control, dynamics and robotics",Coupled oscillators,theorem,test,6
+D15CTL4,"Control, dynamics and robotics",Coupled oscillators,theorem,train,31
+D15CTL4,"Control, dynamics and robotics",Coupled oscillators,theorem,validation,4
+D15CTL4,"Control, dynamics and robotics",Dynamical systems,def,review,33
+D15CTL4,"Control, dynamics and robotics",Dynamical systems,def,test,26
+D15CTL4,"Control, dynamics and robotics",Dynamical systems,def,train,227
+D15CTL4,"Control, dynamics and robotics",Dynamical systems,def,validation,23
+D15CTL4,"Control, dynamics and robotics",Dynamical systems,lemma,review,13
+D15CTL4,"Control, dynamics and robotics",Dynamical systems,lemma,test,18
+D15CTL4,"Control, dynamics and robotics",Dynamical systems,lemma,train,91
+D15CTL4,"Control, dynamics and robotics",Dynamical systems,lemma,validation,10
+D15CTL4,"Control, dynamics and robotics",Dynamical systems,theorem,review,26
+D15CTL4,"Control, dynamics and robotics",Dynamical systems,theorem,test,58
+D15CTL4,"Control, dynamics and robotics",Dynamical systems,theorem,train,490
+D15CTL4,"Control, dynamics and robotics",Dynamical systems,theorem,validation,65
+D15CTL4,"Control, dynamics and robotics",Feedback and control,abbrev,train,1
+D15CTL4,"Control, dynamics and robotics",Feedback and control,def,review,7
+D15CTL4,"Control, dynamics and robotics",Feedback and control,def,test,31
+D15CTL4,"Control, dynamics and robotics",Feedback and control,def,train,254
+D15CTL4,"Control, dynamics and robotics",Feedback and control,def,validation,28
+D15CTL4,"Control, dynamics and robotics",Feedback and control,lemma,train,3
+D15CTL4,"Control, dynamics and robotics",Feedback and control,theorem,review,2
+D15CTL4,"Control, dynamics and robotics",Feedback and control,theorem,test,105
+D15CTL4,"Control, dynamics and robotics",Feedback and control,theorem,train,862
+D15CTL4,"Control, dynamics and robotics",Feedback and control,theorem,validation,128
+D15CTL4,"Control, dynamics and robotics",Lyapunov stability,def,review,2
+D15CTL4,"Control, dynamics and robotics",Lyapunov stability,def,test,1
+D15CTL4,"Control, dynamics and robotics",Lyapunov stability,def,train,8
+D15CTL4,"Control, dynamics and robotics",Lyapunov stability,def,validation,1
+D15CTL4,"Control, dynamics and robotics",Lyapunov stability,theorem,review,24
+D15CTL4,"Control, dynamics and robotics",Lyapunov stability,theorem,test,1
+D15CTL4,"Control, dynamics and robotics",Lyapunov stability,theorem,train,29
+D15CTL4,"Control, dynamics and robotics",Lyapunov stability,theorem,validation,3
+D15CTL4,"Control, dynamics and robotics",Robotic control,def,train,15
+D15CTL4,"Control, dynamics and robotics",Robotic control,def,validation,3
+D15CTL4,"Control, dynamics and robotics",Robotic control,lemma,test,1
+D15CTL4,"Control, dynamics and robotics",Robotic control,lemma,train,7
+D15CTL4,"Control, dynamics and robotics",Robotic control,lemma,validation,1
+D15CTL4,"Control, dynamics and robotics",Robotic control,theorem,test,9
+D15CTL4,"Control, dynamics and robotics",Robotic control,theorem,train,78
+D15CTL4,"Control, dynamics and robotics",Robotic control,theorem,validation,6
+D15FIN4,"Finance, insurance and accounting",Accounting and ledgers,abbrev,train,1
+D15FIN4,"Finance, insurance and accounting",Accounting and ledgers,def,test,16
+D15FIN4,"Finance, insurance and accounting",Accounting and ledgers,def,train,122
+D15FIN4,"Finance, insurance and accounting",Accounting and ledgers,def,validation,16
+D15FIN4,"Finance, insurance and accounting",Accounting and ledgers,theorem,test,28
+D15FIN4,"Finance, insurance and accounting",Accounting and ledgers,theorem,train,272
+D15FIN4,"Finance, insurance and accounting",Accounting and ledgers,theorem,validation,30
+D15FIN4,"Finance, insurance and accounting",Decentralized finance,def,review,5
+D15FIN4,"Finance, insurance and accounting",Decentralized finance,def,test,31
+D15FIN4,"Finance, insurance and accounting",Decentralized finance,def,train,294
+D15FIN4,"Finance, insurance and accounting",Decentralized finance,def,validation,29
+D15FIN4,"Finance, insurance and accounting",Decentralized finance,lemma,test,1
+D15FIN4,"Finance, insurance and accounting",Decentralized finance,lemma,train,7
+D15FIN4,"Finance, insurance and accounting",Decentralized finance,theorem,review,4
+D15FIN4,"Finance, insurance and accounting",Decentralized finance,theorem,test,42
+D15FIN4,"Finance, insurance and accounting",Decentralized finance,theorem,train,413
+D15FIN4,"Finance, insurance and accounting",Decentralized finance,theorem,validation,42
+D15FIN4,"Finance, insurance and accounting",Liquidity requirements,def,test,11
+D15FIN4,"Finance, insurance and accounting",Liquidity requirements,def,train,108
+D15FIN4,"Finance, insurance and accounting",Liquidity requirements,def,validation,12
+D15FIN4,"Finance, insurance and accounting",Liquidity requirements,theorem,test,3
+D15FIN4,"Finance, insurance and accounting",Liquidity requirements,theorem,train,47
+D15FIN4,"Finance, insurance and accounting",Liquidity requirements,theorem,validation,6
+D15FIN4,"Finance, insurance and accounting",Markets and derivatives,def,review,12
+D15FIN4,"Finance, insurance and accounting",Markets and derivatives,def,test,27
+D15FIN4,"Finance, insurance and accounting",Markets and derivatives,def,train,240
+D15FIN4,"Finance, insurance and accounting",Markets and derivatives,def,validation,26
+D15FIN4,"Finance, insurance and accounting",Markets and derivatives,theorem,review,62
+D15FIN4,"Finance, insurance and accounting",Markets and derivatives,theorem,test,36
+D15FIN4,"Finance, insurance and accounting",Markets and derivatives,theorem,train,444
+D15FIN4,"Finance, insurance and accounting",Markets and derivatives,theorem,validation,53
+D15HUM3,Humanities and social sciences,Ontology,def,review,6
+D15HUM3,Humanities and social sciences,Ontology,def,test,15
+D15HUM3,Humanities and social sciences,Ontology,def,train,115
+D15HUM3,Humanities and social sciences,Ontology,def,validation,21
+D15HUM3,Humanities and social sciences,Ontology,lemma,review,2
+D15HUM3,Humanities and social sciences,Ontology,lemma,test,2
+D15HUM3,Humanities and social sciences,Ontology,lemma,train,13
+D15HUM3,Humanities and social sciences,Ontology,lemma,validation,1
+D15HUM3,Humanities and social sciences,Ontology,theorem,train,5
+D15HUM3,Humanities and social sciences,Ontology,theorem,validation,1
+D15HUM4,Humanities and social sciences,Belief revision,def,train,5
+D15HUM4,Humanities and social sciences,Belief revision,def,validation,1
+D15HUM4,Humanities and social sciences,Belief revision,theorem,test,3
+D15HUM4,Humanities and social sciences,Belief revision,theorem,train,25
+D15HUM4,Humanities and social sciences,Belief revision,theorem,validation,2
+D15HUM4,Humanities and social sciences,Decision theory,def,review,2
+D15HUM4,Humanities and social sciences,Decision theory,def,test,30
+D15HUM4,Humanities and social sciences,Decision theory,def,train,281
+D15HUM4,Humanities and social sciences,Decision theory,def,validation,32
+D15HUM4,Humanities and social sciences,Decision theory,theorem,review,2
+D15HUM4,Humanities and social sciences,Decision theory,theorem,test,67
+D15HUM4,Humanities and social sciences,Decision theory,theorem,train,503
+D15HUM4,Humanities and social sciences,Decision theory,theorem,validation,61
+D15HUM4,Humanities and social sciences,Ethics,def,test,5
+D15HUM4,Humanities and social sciences,Ethics,def,train,80
+D15HUM4,Humanities and social sciences,Ethics,def,validation,12
+D15HUM4,Humanities and social sciences,Ethics,theorem,test,14
+D15HUM4,Humanities and social sciences,Ethics,theorem,train,68
+D15HUM4,Humanities and social sciences,Ethics,theorem,validation,15
+D15HUM4,Humanities and social sciences,History of philosophy,abbrev,review,37
+D15HUM4,Humanities and social sciences,History of philosophy,abbrev,test,13
+D15HUM4,Humanities and social sciences,History of philosophy,abbrev,train,66
+D15HUM4,Humanities and social sciences,History of philosophy,abbrev,validation,8
+D15HUM4,Humanities and social sciences,History of philosophy,def,review,521
+D15HUM4,Humanities and social sciences,History of philosophy,def,test,828
+D15HUM4,Humanities and social sciences,History of philosophy,def,train,6717
+D15HUM4,Humanities and social sciences,History of philosophy,def,validation,837
+D15HUM4,Humanities and social sciences,History of philosophy,theorem,review,537
+D15HUM4,Humanities and social sciences,History of philosophy,theorem,test,376
+D15HUM4,Humanities and social sciences,History of philosophy,theorem,train,2903
+D15HUM4,Humanities and social sciences,History of philosophy,theorem,validation,380
+D15HUM4,Humanities and social sciences,Philosophical logic,abbrev,train,1
+D15HUM4,Humanities and social sciences,Philosophical logic,def,review,205
+D15HUM4,Humanities and social sciences,Philosophical logic,def,test,221
+D15HUM4,Humanities and social sciences,Philosophical logic,def,train,1831
+D15HUM4,Humanities and social sciences,Philosophical logic,def,validation,207
+D15HUM4,Humanities and social sciences,Philosophical logic,theorem,test,17
+D15HUM4,Humanities and social sciences,Philosophical logic,theorem,train,72
+D15HUM4,Humanities and social sciences,Philosophical logic,theorem,validation,9
+D15HUM4,Humanities and social sciences,Religious thought,abbrev,train,6
+D15HUM4,Humanities and social sciences,Religious thought,def,test,40
+D15HUM4,Humanities and social sciences,Religious thought,def,train,348
+D15HUM4,Humanities and social sciences,Religious thought,def,validation,30
+D15HUM4,Humanities and social sciences,Religious thought,lemma,train,1
+D15HUM4,Humanities and social sciences,Religious thought,theorem,test,57
+D15HUM4,Humanities and social sciences,Religious thought,theorem,train,439
+D15HUM4,Humanities and social sciences,Religious thought,theorem,validation,54
+D15JUR4,Law and tax rules,Australian legislation,def,review,11
+D15JUR4,Law and tax rules,Australian legislation,def,test,59
+D15JUR4,Law and tax rules,Australian legislation,def,train,425
+D15JUR4,Law and tax rules,Australian legislation,def,validation,57
+D15JUR4,Law and tax rules,Australian legislation,theorem,review,10
+D15JUR4,Law and tax rules,Australian legislation,theorem,train,1
+D15JUR4,Law and tax rules,Australian legislation,theorem,validation,2
+D15JUR4,Law and tax rules,Chilean legislation,def,review,334
+D15JUR4,Law and tax rules,Chilean legislation,def,test,36
+D15JUR4,Law and tax rules,Chilean legislation,def,train,244
+D15JUR4,Law and tax rules,Chilean legislation,def,validation,28
+D15JUR4,Law and tax rules,Chilean legislation,theorem,test,11
+D15JUR4,Law and tax rules,Chilean legislation,theorem,train,66
+D15JUR4,Law and tax rules,Chilean legislation,theorem,validation,8
+D15JUR4,Law and tax rules,Constitutional law,abbrev,train,3
+D15JUR4,Law and tax rules,Constitutional law,def,review,6
+D15JUR4,Law and tax rules,Constitutional law,def,test,38
+D15JUR4,Law and tax rules,Constitutional law,def,train,274
+D15JUR4,Law and tax rules,Constitutional law,def,validation,37
+D15JUR4,Law and tax rules,Constitutional law,theorem,review,2
+D15JUR4,Law and tax rules,Constitutional law,theorem,test,40
+D15JUR4,Law and tax rules,Constitutional law,theorem,train,351
+D15JUR4,Law and tax rules,Constitutional law,theorem,validation,44
+D15JUR4,Law and tax rules,European Union law,abbrev,review,2
+D15JUR4,Law and tax rules,European Union law,abbrev,test,1
+D15JUR4,Law and tax rules,European Union law,abbrev,train,3
+D15JUR4,Law and tax rules,European Union law,abbrev,validation,2
+D15JUR4,Law and tax rules,European Union law,def,review,1844
+D15JUR4,Law and tax rules,European Union law,def,test,1359
+D15JUR4,Law and tax rules,European Union law,def,train,10896
+D15JUR4,Law and tax rules,European Union law,def,validation,1325
+D15JUR4,Law and tax rules,European Union law,theorem,review,114
+D15JUR4,Law and tax rules,European Union law,theorem,test,1001
+D15JUR4,Law and tax rules,European Union law,theorem,train,8193
+D15JUR4,Law and tax rules,European Union law,theorem,validation,1070
+D15JUR4,Law and tax rules,German law,def,review,2
+D15JUR4,Law and tax rules,German law,def,test,23
+D15JUR4,Law and tax rules,German law,def,train,175
+D15JUR4,Law and tax rules,German law,def,validation,23
+D15JUR4,Law and tax rules,German law,theorem,test,5
+D15JUR4,Law and tax rules,German law,theorem,train,63
+D15JUR4,Law and tax rules,German law,theorem,validation,7
+D15JUR4,Law and tax rules,Indian legislation,def,review,1
+D15JUR4,Law and tax rules,Indian legislation,def,test,7
+D15JUR4,Law and tax rules,Indian legislation,def,train,103
+D15JUR4,Law and tax rules,Indian legislation,def,validation,9
+D15JUR4,Law and tax rules,Indian legislation,theorem,review,10
+D15JUR4,Law and tax rules,Israeli legislation,def,test,2
+D15JUR4,Law and tax rules,Israeli legislation,def,train,6
+D15JUR4,Law and tax rules,Israeli legislation,def,validation,1
+D15JUR4,Law and tax rules,Israeli legislation,theorem,review,1484
+D15JUR4,Law and tax rules,Israeli legislation,theorem,test,523
+D15JUR4,Law and tax rules,Israeli legislation,theorem,train,3881
+D15JUR4,Law and tax rules,Israeli legislation,theorem,validation,524
+D15JUR4,Law and tax rules,Social security contributions,abbrev,train,1
+D15JUR4,Law and tax rules,Social security contributions,def,test,7
+D15JUR4,Law and tax rules,Social security contributions,def,train,77
+D15JUR4,Law and tax rules,Social security contributions,def,validation,6
+D15JUR4,Law and tax rules,Social security contributions,theorem,test,10
+D15JUR4,Law and tax rules,Social security contributions,theorem,train,46
+D15JUR4,Law and tax rules,Social security contributions,theorem,validation,8
+D15JUR4,Law and tax rules,UK taxation,def,review,2
+D15JUR4,Law and tax rules,UK taxation,def,test,46
+D15JUR4,Law and tax rules,UK taxation,def,train,384
+D15JUR4,Law and tax rules,UK taxation,def,validation,35
+D15JUR4,Law and tax rules,UK taxation,theorem,test,15
+D15JUR4,Law and tax rules,UK taxation,theorem,train,162
+D15JUR4,Law and tax rules,UK taxation,theorem,validation,14
+D15LIN4,Linguistics and semiotics,Formal grammar,abbrev,train,1
+D15LIN4,Linguistics and semiotics,Formal grammar,def,review,8
+D15LIN4,Linguistics and semiotics,Formal grammar,def,test,2
+D15LIN4,Linguistics and semiotics,Formal grammar,def,train,29
+D15LIN4,Linguistics and semiotics,Formal grammar,def,validation,5
+D15LIN4,Linguistics and semiotics,Formal grammar,lemma,train,3
+D15LIN4,Linguistics and semiotics,Formal grammar,lemma,validation,1
+D15LIN4,Linguistics and semiotics,Formal grammar,theorem,review,1
+D15LIN4,Linguistics and semiotics,Formal grammar,theorem,test,1
+D15LIN4,Linguistics and semiotics,Formal grammar,theorem,train,17
+D15LIN4,Linguistics and semiotics,Semiotics,def,train,2
+D15LIN4,Linguistics and semiotics,Semiotics,theorem,train,1
+D15LIN4,Linguistics and semiotics,Semiotics,theorem,validation,1
+D15MUS4,Music theory and composition,Functional music representation,def,test,3
+D15MUS4,Music theory and composition,Functional music representation,def,train,14
+D15MUS4,Music theory and composition,Functional music representation,def,validation,2
+D15MUS4,Music theory and composition,Functional music representation,theorem,test,2
+D15MUS4,Music theory and composition,Functional music representation,theorem,train,13
+D15MUS4,Music theory and composition,Functional music representation,theorem,validation,1
+D15MUS4,Music theory and composition,Harmony and transformations,def,review,16
+D15MUS4,Music theory and composition,Harmony and transformations,def,test,8
+D15MUS4,Music theory and composition,Harmony and transformations,def,train,49
+D15MUS4,Music theory and composition,Harmony and transformations,def,validation,6
+D15MUS4,Music theory and composition,Harmony and transformations,lemma,train,4
+D15MUS4,Music theory and composition,Harmony and transformations,lemma,validation,2
+D15MUS4,Music theory and composition,Harmony and transformations,theorem,test,11
+D15MUS4,Music theory and composition,Harmony and transformations,theorem,train,56
+D15MUS4,Music theory and composition,Harmony and transformations,theorem,validation,4
+D15MUS4,Music theory and composition,Melodic analysis,def,test,1
+D15MUS4,Music theory and composition,Melodic analysis,def,train,6
+D15MUS4,Music theory and composition,Melodic analysis,def,validation,1
+D15MUS4,Music theory and composition,Melodic analysis,theorem,test,1
+D15MUS4,Music theory and composition,Melodic analysis,theorem,train,13
+D15MUS4,Music theory and composition,Melodic analysis,theorem,validation,1
+D15MUS4,Music theory and composition,Pitch and tuning,abbrev,test,1
+D15MUS4,Music theory and composition,Pitch and tuning,abbrev,train,8
+D15MUS4,Music theory and composition,Pitch and tuning,def,review,14
+D15MUS4,Music theory and composition,Pitch and tuning,def,test,10
+D15MUS4,Music theory and composition,Pitch and tuning,def,train,104
+D15MUS4,Music theory and composition,Pitch and tuning,def,validation,10
+D15MUS4,Music theory and composition,Pitch and tuning,lemma,review,4
+D15MUS4,Music theory and composition,Pitch and tuning,lemma,test,5
+D15MUS4,Music theory and composition,Pitch and tuning,lemma,train,79
+D15MUS4,Music theory and composition,Pitch and tuning,lemma,validation,11
+D15MUS4,Music theory and composition,Pitch and tuning,theorem,review,2
+D15MUS4,Music theory and composition,Pitch and tuning,theorem,test,46
+D15MUS4,Music theory and composition,Pitch and tuning,theorem,train,319
+D15MUS4,Music theory and composition,Pitch and tuning,theorem,validation,30
+D15PRI4,Privacy and mathematical cryptography,Differential privacy,def,test,2
+D15PRI4,Privacy and mathematical cryptography,Differential privacy,def,train,24
+D15PRI4,Privacy and mathematical cryptography,Differential privacy,lemma,review,6
+D15PRI4,Privacy and mathematical cryptography,Differential privacy,lemma,test,2
+D15PRI4,Privacy and mathematical cryptography,Differential privacy,lemma,train,19
+D15PRI4,Privacy and mathematical cryptography,Differential privacy,lemma,validation,2
+D15PRI4,Privacy and mathematical cryptography,Differential privacy,theorem,review,12
+D15PRI4,Privacy and mathematical cryptography,Differential privacy,theorem,test,3
+D15PRI4,Privacy and mathematical cryptography,Differential privacy,theorem,train,31
+D15PRI4,Privacy and mathematical cryptography,Differential privacy,theorem,validation,2
+D15PRI4,Privacy and mathematical cryptography,Post-quantum cryptography,def,review,26
+D15PRI4,Privacy and mathematical cryptography,Post-quantum cryptography,def,test,20
+D15PRI4,Privacy and mathematical cryptography,Post-quantum cryptography,def,train,164
+D15PRI4,Privacy and mathematical cryptography,Post-quantum cryptography,def,validation,20
+D15PRI4,Privacy and mathematical cryptography,Post-quantum cryptography,theorem,review,2
+D15PRI4,Privacy and mathematical cryptography,Post-quantum cryptography,theorem,test,9
+D15PRI4,Privacy and mathematical cryptography,Post-quantum cryptography,theorem,train,61
+D15PRI4,Privacy and mathematical cryptography,Post-quantum cryptography,theorem,validation,8
+D15PRI4,Privacy and mathematical cryptography,Private information retrieval,abbrev,review,3
+D15PRI4,Privacy and mathematical cryptography,Private information retrieval,abbrev,test,4
+D15PRI4,Privacy and mathematical cryptography,Private information retrieval,abbrev,train,35
+D15PRI4,Privacy and mathematical cryptography,Private information retrieval,abbrev,validation,2
+D15PRI4,Privacy and mathematical cryptography,Private information retrieval,def,review,31
+D15PRI4,Privacy and mathematical cryptography,Private information retrieval,def,test,158
+D15PRI4,Privacy and mathematical cryptography,Private information retrieval,def,train,1370
+D15PRI4,Privacy and mathematical cryptography,Private information retrieval,def,validation,154
+D15PRI4,Privacy and mathematical cryptography,Private information retrieval,lemma,test,3
+D15PRI4,Privacy and mathematical cryptography,Private information retrieval,lemma,train,9
+D15PRI4,Privacy and mathematical cryptography,Private information retrieval,theorem,review,25
+D15PRI4,Privacy and mathematical cryptography,Private information retrieval,theorem,test,193
+D15PRI4,Privacy and mathematical cryptography,Private information retrieval,theorem,train,1379
+D15PRI4,Privacy and mathematical cryptography,Private information retrieval,theorem,validation,177
+D15PRI4,Privacy and mathematical cryptography,Provable security,abbrev,test,2
+D15PRI4,Privacy and mathematical cryptography,Provable security,abbrev,train,3
+D15PRI4,Privacy and mathematical cryptography,Provable security,def,review,6
+D15PRI4,Privacy and mathematical cryptography,Provable security,def,test,3
+D15PRI4,Privacy and mathematical cryptography,Provable security,def,train,42
+D15PRI4,Privacy and mathematical cryptography,Provable security,def,validation,13
+D15PRI4,Privacy and mathematical cryptography,Provable security,theorem,test,3
+D15PRI4,Privacy and mathematical cryptography,Provable security,theorem,train,7
+D15PRI4,Privacy and mathematical cryptography,Provable security,theorem,validation,1
+D15PRI4,Privacy and mathematical cryptography,Zero knowledge,abbrev,review,4
+D15PRI4,Privacy and mathematical cryptography,Zero knowledge,abbrev,test,2
+D15PRI4,Privacy and mathematical cryptography,Zero knowledge,abbrev,train,4
+D15PRI4,Privacy and mathematical cryptography,Zero knowledge,abbrev,validation,1
+D15PRI4,Privacy and mathematical cryptography,Zero knowledge,def,review,16
+D15PRI4,Privacy and mathematical cryptography,Zero knowledge,def,test,17
+D15PRI4,Privacy and mathematical cryptography,Zero knowledge,def,train,183
+D15PRI4,Privacy and mathematical cryptography,Zero knowledge,def,validation,28
+D15PRI4,Privacy and mathematical cryptography,Zero knowledge,lemma,review,2
+D15PRI4,Privacy and mathematical cryptography,Zero knowledge,lemma,test,8
+D15PRI4,Privacy and mathematical cryptography,Zero knowledge,lemma,train,97
+D15PRI4,Privacy and mathematical cryptography,Zero knowledge,lemma,validation,11
+D15PRI4,Privacy and mathematical cryptography,Zero knowledge,theorem,test,4
+D15PRI4,Privacy and mathematical cryptography,Zero knowledge,theorem,train,66
+D15PRI4,Privacy and mathematical cryptography,Zero knowledge,theorem,validation,9
+D15QUI4,Chemistry and materials,Chemical principles,abbrev,train,6
+D15QUI4,Chemistry and materials,Chemical principles,abbrev,validation,1
+D15QUI4,Chemistry and materials,Chemical principles,def,review,1
+D15QUI4,Chemistry and materials,Chemical principles,def,test,99
+D15QUI4,Chemistry and materials,Chemical principles,def,train,686
+D15QUI4,Chemistry and materials,Chemical principles,def,validation,95
+D15QUI4,Chemistry and materials,Chemical principles,lemma,train,1
+D15QUI4,Chemistry and materials,Chemical principles,theorem,test,110
+D15QUI4,Chemistry and materials,Chemical principles,theorem,train,788
+D15QUI4,Chemistry and materials,Chemical principles,theorem,validation,93
+D15QUI4,Chemistry and materials,Chemical reaction networks,abbrev,review,12
+D15QUI4,Chemistry and materials,Chemical reaction networks,abbrev,train,5
+D15QUI4,Chemistry and materials,Chemical reaction networks,def,review,7
+D15QUI4,Chemistry and materials,Chemical reaction networks,def,test,75
+D15QUI4,Chemistry and materials,Chemical reaction networks,def,train,609
+D15QUI4,Chemistry and materials,Chemical reaction networks,def,validation,82
+D15QUI4,Chemistry and materials,Chemical reaction networks,lemma,review,2
+D15QUI4,Chemistry and materials,Chemical reaction networks,lemma,test,12
+D15QUI4,Chemistry and materials,Chemical reaction networks,lemma,train,102
+D15QUI4,Chemistry and materials,Chemical reaction networks,lemma,validation,10
+D15QUI4,Chemistry and materials,Chemical reaction networks,theorem,review,36
+D15QUI4,Chemistry and materials,Chemical reaction networks,theorem,test,190
+D15QUI4,Chemistry and materials,Chemical reaction networks,theorem,train,1730
+D15QUI4,Chemistry and materials,Chemical reaction networks,theorem,validation,222
+D15QUI4,Chemistry and materials,Crystal symmetry,abbrev,train,2
+D15QUI4,Chemistry and materials,Crystal symmetry,def,review,2
+D15QUI4,Chemistry and materials,Crystal symmetry,def,test,6
+D15QUI4,Chemistry and materials,Crystal symmetry,def,train,35
+D15QUI4,Chemistry and materials,Crystal symmetry,def,validation,8
+D15QUI4,Chemistry and materials,Crystal symmetry,lemma,test,4
+D15QUI4,Chemistry and materials,Crystal symmetry,lemma,train,15
+D15QUI4,Chemistry and materials,Crystal symmetry,lemma,validation,2
+D15QUI4,Chemistry and materials,Crystal symmetry,theorem,review,10
+D15QUI4,Chemistry and materials,Crystal symmetry,theorem,test,3
+D15QUI4,Chemistry and materials,Crystal symmetry,theorem,train,18
+D15QUI4,Chemistry and materials,Crystal symmetry,theorem,validation,4
+D15QUI4,Chemistry and materials,Materials modeling,abbrev,test,1
+D15QUI4,Chemistry and materials,Materials modeling,abbrev,train,6
+D15QUI4,Chemistry and materials,Materials modeling,def,review,2
+D15QUI4,Chemistry and materials,Materials modeling,def,test,36
+D15QUI4,Chemistry and materials,Materials modeling,def,train,278
+D15QUI4,Chemistry and materials,Materials modeling,def,validation,20
+D15QUI4,Chemistry and materials,Materials modeling,theorem,review,2
+D15QUI4,Chemistry and materials,Materials modeling,theorem,test,61
+D15QUI4,Chemistry and materials,Materials modeling,theorem,train,512
+D15QUI4,Chemistry and materials,Materials modeling,theorem,validation,67
+D15QUI4,Chemistry and materials,Molecular graph theory,abbrev,train,1
+D15QUI4,Chemistry and materials,Molecular graph theory,def,review,8
+D15QUI4,Chemistry and materials,Molecular graph theory,def,test,2
+D15QUI4,Chemistry and materials,Molecular graph theory,def,train,46
+D15QUI4,Chemistry and materials,Molecular graph theory,def,validation,6
+D15QUI4,Chemistry and materials,Molecular graph theory,theorem,test,14
+D15QUI4,Chemistry and materials,Molecular graph theory,theorem,train,82
+D15QUI4,Chemistry and materials,Molecular graph theory,theorem,validation,10
+D15WEB4,Ontologies and semantic web,Datalog,abbrev,test,1
+D15WEB4,Ontologies and semantic web,Datalog,abbrev,train,10
+D15WEB4,Ontologies and semantic web,Datalog,abbrev,validation,1
+D15WEB4,Ontologies and semantic web,Datalog,def,review,29
+D15WEB4,Ontologies and semantic web,Datalog,def,test,70
+D15WEB4,Ontologies and semantic web,Datalog,def,train,615
+D15WEB4,Ontologies and semantic web,Datalog,def,validation,79
+D15WEB4,Ontologies and semantic web,Datalog,lemma,review,13
+D15WEB4,Ontologies and semantic web,Datalog,lemma,test,18
+D15WEB4,Ontologies and semantic web,Datalog,lemma,train,197
+D15WEB4,Ontologies and semantic web,Datalog,lemma,validation,23
+D15WEB4,Ontologies and semantic web,Datalog,theorem,review,7
+D15WEB4,Ontologies and semantic web,Datalog,theorem,test,83
+D15WEB4,Ontologies and semantic web,Datalog,theorem,train,701
+D15WEB4,Ontologies and semantic web,Datalog,theorem,validation,95
+D15WEB4,Ontologies and semantic web,Description logic,abbrev,test,4
+D15WEB4,Ontologies and semantic web,Description logic,abbrev,train,34
+D15WEB4,Ontologies and semantic web,Description logic,abbrev,validation,3
+D15WEB4,Ontologies and semantic web,Description logic,def,review,304
+D15WEB4,Ontologies and semantic web,Description logic,def,test,358
+D15WEB4,Ontologies and semantic web,Description logic,def,train,2750
+D15WEB4,Ontologies and semantic web,Description logic,def,validation,318
+D15WEB4,Ontologies and semantic web,Description logic,theorem,review,205
+D15WEB4,Ontologies and semantic web,Description logic,theorem,test,482
+D15WEB4,Ontologies and semantic web,Description logic,theorem,train,3914
+D15WEB4,Ontologies and semantic web,Description logic,theorem,validation,448
+D15WEB4,Ontologies and semantic web,Ontology engineering,abbrev,review,2
+D15WEB4,Ontologies and semantic web,Ontology engineering,def,review,9
+D15WEB4,Ontologies and semantic web,Ontology engineering,def,test,21
+D15WEB4,Ontologies and semantic web,Ontology engineering,def,train,270
+D15WEB4,Ontologies and semantic web,Ontology engineering,def,validation,31
+D15WEB4,Ontologies and semantic web,Ontology engineering,theorem,review,6
+D15WEB4,Ontologies and semantic web,Ontology engineering,theorem,test,35
+D15WEB4,Ontologies and semantic web,Ontology engineering,theorem,train,265
+D15WEB4,Ontologies and semantic web,Ontology engineering,theorem,validation,37
+D15WEB4,Ontologies and semantic web,Resource Description Framework,def,test,2
+D15WEB4,Ontologies and semantic web,Resource Description Framework,def,train,11
+D15WEB4,Ontologies and semantic web,Resource Description Framework,def,validation,1
+D15WEB4,Ontologies and semantic web,Resource Description Framework,theorem,review,2
+D15WEB4,Ontologies and semantic web,Resource Description Framework,theorem,test,2
+D15WEB4,Ontologies and semantic web,Resource Description Framework,theorem,train,23
+D15WEB4,Ontologies and semantic web,Resource Description Framework,theorem,validation,1

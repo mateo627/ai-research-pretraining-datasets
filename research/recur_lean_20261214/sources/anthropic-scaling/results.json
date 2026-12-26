@@ -1,0 +1,143 @@
+{
+  "charts": {
+    "d138": {
+      "csv_sha256": "11c2e50e60ebd229d63bff41ebbc24cd822106ab602598220d728dd409b364c1",
+      "n": 165,
+      "title": "Speedup of the training step"
+    },
+    "d177": {
+      "csv_sha256": "e3323e1da0dcc9632a4fb103c4cb6a18959ae28fafbe3a9f3ff71f57c96bb868",
+      "n": 38,
+      "title": "Speedup of the training step, team of four agents"
+    },
+    "f10a": {
+      "csv_sha256": "0207472721e3b8eb87058e64bedbf854e507f4ecebdb4bbbbb2b174b578bbc75",
+      "n": 58,
+      "title": "Share of a 100-agent team’s final score"
+    },
+    "f10b": {
+      "csv_sha256": "5d7968c72cca2b7859843637a4b65b6d38d5b0c275c67da545e71afbc3f8d205",
+      "n": 58,
+      "title": "Share of a 100-agent team’s final score"
+    },
+    "f9": {
+      "csv_sha256": "c3ff27e87cef3282e9025e0e9c8a4fdd60a634130c420461a4e39633d09121fa",
+      "n": 14,
+      "title": "Team scaling factor for each task, by domain"
+    }
+  },
+  "date": "2026-12-15",
+  "fig10": {
+    "max": 0.91,
+    "median": 0.6699999999999999,
+    "min": 0.38,
+    "model": "Fable 5.2",
+    "n": 14,
+    "values": {
+      "Machine learning": [
+        0.85,
+        0.61
+      ],
+      "Mathematical proofs": [
+        0.9,
+        0.87
+      ],
+      "Optimization": [
+        0.64,
+        0.47
+      ],
+      "Software construction": [
+        0.69,
+        0.59,
+        0.51,
+        0.38
+      ],
+      "Visual and audio": [
+        0.91,
+        0.85,
+        0.76,
+        0.65
+      ]
+    }
+  },
+  "fig11": {
+    "model": "Fable 5.2",
+    "thresholds": {
+      "50": {
+        "hours_10": 12.32,
+        "hours_100": 2.9,
+        "speed": 4.248275862068966,
+        "token_cost": 2.547149122807018,
+        "tokens_pct_10": 9.12,
+        "tokens_pct_100": 23.23
+      },
+      "95": {
+        "hours_10": 142.47,
+        "hours_100": 13.61,
+        "speed": 10.468038207200587,
+        "token_cost": 1.143944542612478,
+        "tokens_pct_10": 73.57,
+        "tokens_pct_100": 84.16
+      }
+    }
+  },
+  "fig12": {
+    "four_agents_speed_at_3h": {
+      "Claude Opus 4.8": 1.0839,
+      "Claude Opus 5": 1.3934,
+      "Claude Opus 5.5": 2.1782
+    }
+  },
+  "fig9": {
+    "first_record_at_or_above_five_final_hours": {
+      "20": 1.3833,
+      "5": 2.625
+    },
+    "lambda_to_three": 0.5584242145687609,
+    "model": "Mythos 5",
+    "ratio_to_three": 2.168726957276079,
+    "reference_hours": 3,
+    "speed_at_3h": {
+      "1": 1.4123,
+      "10": 1.8067,
+      "20": 1.8877,
+      "30": 2.1013,
+      "5": 1.5379
+    }
+  },
+  "paragraph": {
+    "additive_delta": 0.10000000000000031,
+    "approximate_speed_for_one_and_four": {
+      "Opus 5": [
+        1.2,
+        1.4
+      ],
+      "Opus 5.5": [
+        1.9,
+        2.2
+      ]
+    },
+    "model_change_at_1": 1.5833333333333333,
+    "model_change_at_4": 1.5714285714285716,
+    "multiplicative_interaction": 0.992481203007519,
+    "rounding_sensitivity": [
+      0.8744473916887712,
+      1.1261261261261264
+    ],
+    "team_change_at_5": 1.1666666666666667,
+    "team_change_at_5_5": 1.1578947368421053,
+    "time_remaining_pct": {
+      "Opus 5": [
+        83.33333333333334,
+        71.42857142857143
+      ],
+      "Opus 5.5": [
+        52.631578947368425,
+        45.45454545454545
+      ]
+    }
+  },
+  "same_html": true,
+  "snapshot": "63be07dbf1a6ed412f86ab26de531671177aa7a9695f223755e210c985bfc372",
+  "url": "https://www.anthropic.com/institute/scaling-agents"
+}

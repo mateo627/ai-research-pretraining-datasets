@@ -1,0 +1,639 @@
+subset,domain,subdomain,use,records
+pretrain_2k,Abstract algebra,Algebraic operations and identities,alternative,183
+pretrain_2k,Abstract algebra,Algebraic operations and identities,context,245
+pretrain_2k,Abstract algebra,Algebraic operations and identities,first_goal,869
+pretrain_2k,Abstract algebra,Algebraic operations and identities,review,39
+pretrain_2k,Abstract algebra,"Groups, actions and symmetry",alternative,606
+pretrain_2k,Abstract algebra,"Groups, actions and symmetry",context,48
+pretrain_2k,Abstract algebra,"Groups, actions and symmetry",first_goal,273
+pretrain_2k,Abstract algebra,"Groups, actions and symmetry",review,66
+pretrain_2k,Abstract algebra,Polynomials and fields,alternative,212
+pretrain_2k,Abstract algebra,Polynomials and fields,context,75
+pretrain_2k,Abstract algebra,Polynomials and fields,first_goal,186
+pretrain_2k,Abstract algebra,Polynomials and fields,review,105
+pretrain_2k,Abstract algebra,"Rings, modules and ideals",alternative,372
+pretrain_2k,Abstract algebra,"Rings, modules and ideals",context,81
+pretrain_2k,Abstract algebra,"Rings, modules and ideals",first_goal,139
+pretrain_2k,Abstract algebra,"Rings, modules and ideals",review,56
+pretrain_2k,Algebraic geometry,Schemes and locally ringed spaces,alternative,52
+pretrain_2k,Algebraic geometry,Schemes and locally ringed spaces,context,2
+pretrain_2k,Algebraic geometry,Schemes and locally ringed spaces,first_goal,9
+pretrain_2k,Analysis,Derivatives and smoothness,alternative,269
+pretrain_2k,Analysis,Derivatives and smoothness,context,66
+pretrain_2k,Analysis,Derivatives and smoothness,first_goal,649
+pretrain_2k,Analysis,Derivatives and smoothness,review,28
+pretrain_2k,Analysis,Elementary functions and inequalities,alternative,7
+pretrain_2k,Analysis,Elementary functions and inequalities,context,4
+pretrain_2k,Analysis,Elementary functions and inequalities,first_goal,18
+pretrain_2k,Analysis,Exponential and logarithmic functions,alternative,243
+pretrain_2k,Analysis,Exponential and logarithmic functions,context,41
+pretrain_2k,Analysis,Exponential and logarithmic functions,first_goal,135
+pretrain_2k,Analysis,Exponential and logarithmic functions,review,899
+pretrain_2k,Analysis,Fourier and harmonic analysis,alternative,3
+pretrain_2k,Analysis,Fourier and harmonic analysis,context,4
+pretrain_2k,Analysis,Fourier and harmonic analysis,first_goal,97
+pretrain_2k,Analysis,Fourier and harmonic analysis,review,9
+pretrain_2k,Analysis,"Norms, convexity and functional analysis",alternative,335
+pretrain_2k,Analysis,"Norms, convexity and functional analysis",context,71
+pretrain_2k,Analysis,"Norms, convexity and functional analysis",first_goal,164
+pretrain_2k,Analysis,"Norms, convexity and functional analysis",review,286
+pretrain_2k,Analysis,Roots and radicals,alternative,1546
+pretrain_2k,Analysis,Roots and radicals,context,17
+pretrain_2k,Analysis,Roots and radicals,first_goal,449
+pretrain_2k,Analysis,Roots and radicals,review,3931
+pretrain_2k,Analysis,"Series, limits and convergence",alternative,506
+pretrain_2k,Analysis,"Series, limits and convergence",context,57
+pretrain_2k,Analysis,"Series, limits and convergence",first_goal,339
+pretrain_2k,Analysis,"Series, limits and convergence",review,332
+pretrain_2k,Analysis,Trigonometric functions,alternative,1002
+pretrain_2k,Analysis,Trigonometric functions,context,13
+pretrain_2k,Analysis,Trigonometric functions,first_goal,273
+pretrain_2k,Analysis,Trigonometric functions,review,2400
+pretrain_2k,Category theory,Functors and natural transformations,alternative,156
+pretrain_2k,Category theory,Functors and natural transformations,context,202
+pretrain_2k,Category theory,Functors and natural transformations,first_goal,138
+pretrain_2k,Category theory,Functors and natural transformations,review,32
+pretrain_2k,Category theory,Limits and colimits,alternative,12
+pretrain_2k,Category theory,Limits and colimits,context,10
+pretrain_2k,Category theory,Limits and colimits,first_goal,3
+pretrain_2k,Combinatorics,Counting and finite sums,alternative,744
+pretrain_2k,Combinatorics,Counting and finite sums,context,73
+pretrain_2k,Combinatorics,Counting and finite sums,first_goal,394
+pretrain_2k,Combinatorics,Counting and finite sums,review,2462
+pretrain_2k,Combinatorics,Matroids and independence,alternative,43
+pretrain_2k,Combinatorics,Matroids and independence,first_goal,676
+pretrain_2k,Combinatorics,Matroids and independence,review,3
+pretrain_2k,Computer science,Data types and algorithms,alternative,454
+pretrain_2k,Computer science,Data types and algorithms,context,105
+pretrain_2k,Computer science,Data types and algorithms,first_goal,783
+pretrain_2k,Computer science,Data types and algorithms,review,91
+pretrain_2k,Computer science,Lean metaprogramming,alternative,2
+pretrain_2k,Computer science,Lean metaprogramming,context,4
+pretrain_2k,Computer science,Lean metaprogramming,first_goal,4
+pretrain_2k,Computer science,Lean metaprogramming,review,4
+pretrain_2k,Computer science,Products and sum types,alternative,2
+pretrain_2k,Computer science,Products and sum types,context,4
+pretrain_2k,Computer science,Products and sum types,first_goal,62
+pretrain_2k,Elementary mathematics,Arithmetic identities,alternative,266
+pretrain_2k,Elementary mathematics,Arithmetic identities,context,25
+pretrain_2k,Elementary mathematics,Arithmetic identities,first_goal,193
+pretrain_2k,Elementary mathematics,Arithmetic identities,review,926
+pretrain_2k,Elementary mathematics,Complex arithmetic,alternative,204
+pretrain_2k,Elementary mathematics,Complex arithmetic,context,45
+pretrain_2k,Elementary mathematics,Complex arithmetic,first_goal,90
+pretrain_2k,Elementary mathematics,Complex arithmetic,review,644
+pretrain_2k,Elementary mathematics,Equations over real numbers,alternative,1551
+pretrain_2k,Elementary mathematics,Equations over real numbers,context,62
+pretrain_2k,Elementary mathematics,Equations over real numbers,first_goal,123
+pretrain_2k,Elementary mathematics,Equations over real numbers,review,6131
+pretrain_2k,Elementary mathematics,Inequalities over real numbers,alternative,5083
+pretrain_2k,Elementary mathematics,Inequalities over real numbers,context,57
+pretrain_2k,Elementary mathematics,Inequalities over real numbers,first_goal,1235
+pretrain_2k,Elementary mathematics,Inequalities over real numbers,review,18733
+pretrain_2k,Elementary mathematics,Integer equations,alternative,980
+pretrain_2k,Elementary mathematics,Integer equations,context,226
+pretrain_2k,Elementary mathematics,Integer equations,first_goal,346
+pretrain_2k,Elementary mathematics,Integer equations,review,3590
+pretrain_2k,Elementary mathematics,Integer inequalities,alternative,793
+pretrain_2k,Elementary mathematics,Integer inequalities,context,41
+pretrain_2k,Elementary mathematics,Integer inequalities,first_goal,307
+pretrain_2k,Elementary mathematics,Integer inequalities,review,1418
+pretrain_2k,Elementary mathematics,Natural and integer arithmetic,alternative,470
+pretrain_2k,Elementary mathematics,Natural and integer arithmetic,context,35
+pretrain_2k,Elementary mathematics,Natural and integer arithmetic,first_goal,108
+pretrain_2k,Elementary mathematics,Natural and integer arithmetic,review,135
+pretrain_2k,Elementary mathematics,Real and complex arithmetic,alternative,709
+pretrain_2k,Elementary mathematics,Real and complex arithmetic,context,27
+pretrain_2k,Elementary mathematics,Real and complex arithmetic,first_goal,26
+pretrain_2k,Elementary mathematics,Real and complex arithmetic,review,685
+pretrain_2k,Foundations,Equivalences and functions,alternative,66
+pretrain_2k,Foundations,Equivalences and functions,context,10
+pretrain_2k,Foundations,Equivalences and functions,first_goal,223
+pretrain_2k,Foundations,Equivalences and functions,review,2
+pretrain_2k,Foundations,First-order logic and model theory,alternative,53
+pretrain_2k,Foundations,First-order logic and model theory,context,3
+pretrain_2k,Foundations,First-order logic and model theory,first_goal,955
+pretrain_2k,Foundations,First-order logic and model theory,review,5
+pretrain_2k,Foundations,Logic and type theory,alternative,2177
+pretrain_2k,Foundations,Logic and type theory,context,148
+pretrain_2k,Foundations,Logic and type theory,first_goal,886
+pretrain_2k,Foundations,Logic and type theory,review,977
+pretrain_2k,Geometry,Euclidean and affine geometry,alternative,337
+pretrain_2k,Geometry,Euclidean and affine geometry,context,75
+pretrain_2k,Geometry,Euclidean and affine geometry,first_goal,124
+pretrain_2k,Geometry,Euclidean and affine geometry,review,34
+pretrain_2k,Graph theory,Graphs and connectivity,alternative,106
+pretrain_2k,Graph theory,Graphs and connectivity,context,4
+pretrain_2k,Graph theory,Graphs and connectivity,first_goal,376
+pretrain_2k,Graph theory,Graphs and connectivity,review,5
+pretrain_2k,Linear algebra,Matrices and linear maps,alternative,721
+pretrain_2k,Linear algebra,Matrices and linear maps,context,129
+pretrain_2k,Linear algebra,Matrices and linear maps,first_goal,337
+pretrain_2k,Linear algebra,Matrices and linear maps,review,119
+pretrain_2k,Mathematics,Unresolved topic,alternative,1694
+pretrain_2k,Mathematics,Unresolved topic,context,446
+pretrain_2k,Mathematics,Unresolved topic,first_goal,2816
+pretrain_2k,Mathematics,Unresolved topic,review,857
+pretrain_2k,Measure theory,Measurability and integration,alternative,385
+pretrain_2k,Measure theory,Measurability and integration,context,161
+pretrain_2k,Measure theory,Measurability and integration,first_goal,236
+pretrain_2k,Measure theory,Measurability and integration,review,31
+pretrain_2k,Number theory,Diophantine equations,context,1
+pretrain_2k,Number theory,Diophantine equations,first_goal,3
+pretrain_2k,Number theory,Modular arithmetic and congruences,alternative,654
+pretrain_2k,Number theory,Modular arithmetic and congruences,context,74
+pretrain_2k,Number theory,Modular arithmetic and congruences,first_goal,213
+pretrain_2k,Number theory,Modular arithmetic and congruences,review,2825
+pretrain_2k,Number theory,Number fields and arithmetic,alternative,26
+pretrain_2k,Number theory,Number fields and arithmetic,context,22
+pretrain_2k,Number theory,Number fields and arithmetic,first_goal,57
+pretrain_2k,Number theory,Number fields and arithmetic,review,17
+pretrain_2k,Number theory,Prime numbers and divisibility,alternative,1101
+pretrain_2k,Number theory,Prime numbers and divisibility,context,94
+pretrain_2k,Number theory,Prime numbers and divisibility,first_goal,489
+pretrain_2k,Number theory,Prime numbers and divisibility,review,2602
+pretrain_2k,Order theory,Monotonicity and bounds,context,2
+pretrain_2k,Order theory,Monotonicity and bounds,first_goal,8
+pretrain_2k,Order theory,Partial orders and lattices,alternative,255
+pretrain_2k,Order theory,Partial orders and lattices,context,76
+pretrain_2k,Order theory,Partial orders and lattices,first_goal,170
+pretrain_2k,Order theory,Partial orders and lattices,review,71
+pretrain_2k,Probability,Distributions and random variables,alternative,150
+pretrain_2k,Probability,Distributions and random variables,context,16
+pretrain_2k,Probability,Distributions and random variables,first_goal,30
+pretrain_2k,Probability,Distributions and random variables,review,13
+pretrain_2k,Set theory,Sets and cardinality,alternative,1810
+pretrain_2k,Set theory,Sets and cardinality,context,216
+pretrain_2k,Set theory,Sets and cardinality,first_goal,663
+pretrain_2k,Set theory,Sets and cardinality,review,1223
+pretrain_2k,Set theory,Sets and membership,alternative,180
+pretrain_2k,Set theory,Sets and membership,context,61
+pretrain_2k,Set theory,Sets and membership,first_goal,347
+pretrain_2k,Set theory,Sets and membership,review,24
+pretrain_2k,Topology,Algebraic topology,alternative,4
+pretrain_2k,Topology,Algebraic topology,context,1
+pretrain_2k,Topology,Filters and neighborhoods,first_goal,12
+pretrain_2k,Topology,"Open sets, continuity and spaces",alternative,999
+pretrain_2k,Topology,"Open sets, continuity and spaces",context,85
+pretrain_2k,Topology,"Open sets, continuity and spaces",first_goal,468
+pretrain_2k,Topology,"Open sets, continuity and spaces",review,292
+pretrain_8k,Abstract algebra,Algebraic operations and identities,alternative,159
+pretrain_8k,Abstract algebra,Algebraic operations and identities,context,845
+pretrain_8k,Abstract algebra,Algebraic operations and identities,first_goal,71
+pretrain_8k,Abstract algebra,Algebraic operations and identities,review,147
+pretrain_8k,Abstract algebra,"Groups, actions and symmetry",alternative,1925
+pretrain_8k,Abstract algebra,"Groups, actions and symmetry",context,685
+pretrain_8k,Abstract algebra,"Groups, actions and symmetry",first_goal,61
+pretrain_8k,Abstract algebra,"Groups, actions and symmetry",review,113
+pretrain_8k,Abstract algebra,Polynomials and fields,alternative,473
+pretrain_8k,Abstract algebra,Polynomials and fields,context,570
+pretrain_8k,Abstract algebra,Polynomials and fields,first_goal,39
+pretrain_8k,Abstract algebra,Polynomials and fields,review,36
+pretrain_8k,Abstract algebra,"Rings, modules and ideals",alternative,1019
+pretrain_8k,Abstract algebra,"Rings, modules and ideals",context,972
+pretrain_8k,Abstract algebra,"Rings, modules and ideals",first_goal,42
+pretrain_8k,Abstract algebra,"Rings, modules and ideals",review,195
+pretrain_8k,Algebraic geometry,Schemes and locally ringed spaces,alternative,28
+pretrain_8k,Algebraic geometry,Schemes and locally ringed spaces,context,80
+pretrain_8k,Algebraic geometry,Schemes and locally ringed spaces,first_goal,10
+pretrain_8k,Algebraic geometry,Schemes and locally ringed spaces,review,2
+pretrain_8k,Analysis,Derivatives and smoothness,alternative,1836
+pretrain_8k,Analysis,Derivatives and smoothness,context,983
+pretrain_8k,Analysis,Derivatives and smoothness,first_goal,163
+pretrain_8k,Analysis,Derivatives and smoothness,review,196
+pretrain_8k,Analysis,Elementary functions and inequalities,alternative,29
+pretrain_8k,Analysis,Elementary functions and inequalities,context,10
+pretrain_8k,Analysis,Exponential and logarithmic functions,alternative,2135
+pretrain_8k,Analysis,Exponential and logarithmic functions,context,198
+pretrain_8k,Analysis,Exponential and logarithmic functions,first_goal,146
+pretrain_8k,Analysis,Exponential and logarithmic functions,review,65
+pretrain_8k,Analysis,Fourier and harmonic analysis,alternative,17
+pretrain_8k,Analysis,Fourier and harmonic analysis,context,82
+pretrain_8k,Analysis,Fourier and harmonic analysis,first_goal,20
+pretrain_8k,Analysis,Fourier and harmonic analysis,review,14
+pretrain_8k,Analysis,"Norms, convexity and functional analysis",alternative,2407
+pretrain_8k,Analysis,"Norms, convexity and functional analysis",context,869
+pretrain_8k,Analysis,"Norms, convexity and functional analysis",first_goal,95
+pretrain_8k,Analysis,"Norms, convexity and functional analysis",review,238
+pretrain_8k,Analysis,Roots and radicals,alternative,2735
+pretrain_8k,Analysis,Roots and radicals,context,150
+pretrain_8k,Analysis,Roots and radicals,first_goal,199
+pretrain_8k,Analysis,Roots and radicals,review,81
+pretrain_8k,Analysis,"Series, limits and convergence",alternative,9123
+pretrain_8k,Analysis,"Series, limits and convergence",context,700
+pretrain_8k,Analysis,"Series, limits and convergence",first_goal,495
+pretrain_8k,Analysis,"Series, limits and convergence",review,448
+pretrain_8k,Analysis,Trigonometric functions,alternative,3114
+pretrain_8k,Analysis,Trigonometric functions,context,210
+pretrain_8k,Analysis,Trigonometric functions,first_goal,249
+pretrain_8k,Analysis,Trigonometric functions,review,61
+pretrain_8k,Category theory,Functors and natural transformations,alternative,64
+pretrain_8k,Category theory,Functors and natural transformations,context,1361
+pretrain_8k,Category theory,Functors and natural transformations,first_goal,14
+pretrain_8k,Category theory,Functors and natural transformations,review,32
+pretrain_8k,Category theory,Limits and colimits,alternative,108
+pretrain_8k,Category theory,Limits and colimits,context,134
+pretrain_8k,Category theory,Limits and colimits,first_goal,4
+pretrain_8k,Category theory,Limits and colimits,review,9
+pretrain_8k,Combinatorics,Counting and finite sums,alternative,3006
+pretrain_8k,Combinatorics,Counting and finite sums,context,889
+pretrain_8k,Combinatorics,Counting and finite sums,first_goal,170
+pretrain_8k,Combinatorics,Counting and finite sums,review,119
+pretrain_8k,Combinatorics,Matroids and independence,alternative,22
+pretrain_8k,Combinatorics,Matroids and independence,context,29
+pretrain_8k,Combinatorics,Matroids and independence,first_goal,19
+pretrain_8k,Computer science,Data types and algorithms,alternative,2228
+pretrain_8k,Computer science,Data types and algorithms,context,1101
+pretrain_8k,Computer science,Data types and algorithms,first_goal,137
+pretrain_8k,Computer science,Data types and algorithms,review,141
+pretrain_8k,Computer science,Lean metaprogramming,alternative,12
+pretrain_8k,Computer science,Lean metaprogramming,context,21
+pretrain_8k,Computer science,Lean metaprogramming,first_goal,5
+pretrain_8k,Computer science,Lean metaprogramming,review,6
+pretrain_8k,Computer science,Products and sum types,context,65
+pretrain_8k,Computer science,Products and sum types,first_goal,6
+pretrain_8k,Computer science,Products and sum types,review,6
+pretrain_8k,Elementary mathematics,Arithmetic identities,alternative,142
+pretrain_8k,Elementary mathematics,Arithmetic identities,context,52
+pretrain_8k,Elementary mathematics,Arithmetic identities,first_goal,10
+pretrain_8k,Elementary mathematics,Arithmetic identities,review,24
+pretrain_8k,Elementary mathematics,Complex arithmetic,alternative,1680
+pretrain_8k,Elementary mathematics,Complex arithmetic,context,198
+pretrain_8k,Elementary mathematics,Complex arithmetic,first_goal,87
+pretrain_8k,Elementary mathematics,Complex arithmetic,review,83
+pretrain_8k,Elementary mathematics,Equations over real numbers,alternative,2927
+pretrain_8k,Elementary mathematics,Equations over real numbers,context,395
+pretrain_8k,Elementary mathematics,Equations over real numbers,first_goal,66
+pretrain_8k,Elementary mathematics,Equations over real numbers,review,110
+pretrain_8k,Elementary mathematics,Inequalities over real numbers,alternative,7098
+pretrain_8k,Elementary mathematics,Inequalities over real numbers,context,541
+pretrain_8k,Elementary mathematics,Inequalities over real numbers,first_goal,265
+pretrain_8k,Elementary mathematics,Inequalities over real numbers,review,294
+pretrain_8k,Elementary mathematics,Integer equations,alternative,2782
+pretrain_8k,Elementary mathematics,Integer equations,context,1012
+pretrain_8k,Elementary mathematics,Integer equations,first_goal,80
+pretrain_8k,Elementary mathematics,Integer equations,review,281
+pretrain_8k,Elementary mathematics,Integer inequalities,alternative,3908
+pretrain_8k,Elementary mathematics,Integer inequalities,context,338
+pretrain_8k,Elementary mathematics,Integer inequalities,first_goal,128
+pretrain_8k,Elementary mathematics,Integer inequalities,review,143
+pretrain_8k,Elementary mathematics,Natural and integer arithmetic,alternative,996
+pretrain_8k,Elementary mathematics,Natural and integer arithmetic,context,289
+pretrain_8k,Elementary mathematics,Natural and integer arithmetic,first_goal,31
+pretrain_8k,Elementary mathematics,Natural and integer arithmetic,review,61
+pretrain_8k,Elementary mathematics,Real and complex arithmetic,alternative,1443
+pretrain_8k,Elementary mathematics,Real and complex arithmetic,context,250
+pretrain_8k,Elementary mathematics,Real and complex arithmetic,first_goal,30
+pretrain_8k,Elementary mathematics,Real and complex arithmetic,review,146
+pretrain_8k,Foundations,Equivalences and functions,alternative,98
+pretrain_8k,Foundations,Equivalences and functions,context,206
+pretrain_8k,Foundations,Equivalences and functions,first_goal,16
+pretrain_8k,Foundations,Equivalences and functions,review,19
+pretrain_8k,Foundations,First-order logic and model theory,alternative,126
+pretrain_8k,Foundations,First-order logic and model theory,context,58
+pretrain_8k,Foundations,First-order logic and model theory,first_goal,67
+pretrain_8k,Foundations,First-order logic and model theory,review,13
+pretrain_8k,Foundations,Logic and type theory,alternative,2996
+pretrain_8k,Foundations,Logic and type theory,context,1165
+pretrain_8k,Foundations,Logic and type theory,first_goal,139
+pretrain_8k,Foundations,Logic and type theory,review,616
+pretrain_8k,Geometry,Euclidean and affine geometry,alternative,1702
+pretrain_8k,Geometry,Euclidean and affine geometry,context,1986
+pretrain_8k,Geometry,Euclidean and affine geometry,first_goal,101
+pretrain_8k,Geometry,Euclidean and affine geometry,review,157
+pretrain_8k,Graph theory,Graphs and connectivity,alternative,366
+pretrain_8k,Graph theory,Graphs and connectivity,context,600
+pretrain_8k,Graph theory,Graphs and connectivity,first_goal,21
+pretrain_8k,Graph theory,Graphs and connectivity,review,42
+pretrain_8k,Linear algebra,Matrices and linear maps,alternative,3867
+pretrain_8k,Linear algebra,Matrices and linear maps,context,1721
+pretrain_8k,Linear algebra,Matrices and linear maps,first_goal,126
+pretrain_8k,Linear algebra,Matrices and linear maps,review,182
+pretrain_8k,Mathematics,Unresolved topic,alternative,1872
+pretrain_8k,Mathematics,Unresolved topic,context,3451
+pretrain_8k,Mathematics,Unresolved topic,first_goal,223
+pretrain_8k,Mathematics,Unresolved topic,review,469
+pretrain_8k,Measure theory,Measurability and integration,alternative,1341
+pretrain_8k,Measure theory,Measurability and integration,context,2218
+pretrain_8k,Measure theory,Measurability and integration,first_goal,108
+pretrain_8k,Measure theory,Measurability and integration,review,225
+pretrain_8k,Number theory,Diophantine equations,alternative,7
+pretrain_8k,Number theory,Diophantine equations,context,4
+pretrain_8k,Number theory,Modular arithmetic and congruences,alternative,2722
+pretrain_8k,Number theory,Modular arithmetic and congruences,context,561
+pretrain_8k,Number theory,Modular arithmetic and congruences,first_goal,149
+pretrain_8k,Number theory,Modular arithmetic and congruences,review,74
+pretrain_8k,Number theory,Number fields and arithmetic,alternative,69
+pretrain_8k,Number theory,Number fields and arithmetic,context,238
+pretrain_8k,Number theory,Number fields and arithmetic,first_goal,29
+pretrain_8k,Number theory,Number fields and arithmetic,review,52
+pretrain_8k,Number theory,Prime numbers and divisibility,alternative,4346
+pretrain_8k,Number theory,Prime numbers and divisibility,context,936
+pretrain_8k,Number theory,Prime numbers and divisibility,first_goal,224
+pretrain_8k,Number theory,Prime numbers and divisibility,review,182
+pretrain_8k,Order theory,Monotonicity and bounds,alternative,3
+pretrain_8k,Order theory,Monotonicity and bounds,context,21
+pretrain_8k,Order theory,Partial orders and lattices,alternative,1103
+pretrain_8k,Order theory,Partial orders and lattices,context,752
+pretrain_8k,Order theory,Partial orders and lattices,first_goal,29
+pretrain_8k,Order theory,Partial orders and lattices,review,98
+pretrain_8k,Probability,Distributions and random variables,alternative,332
+pretrain_8k,Probability,Distributions and random variables,context,354
+pretrain_8k,Probability,Distributions and random variables,first_goal,24
+pretrain_8k,Probability,Distributions and random variables,review,31
+pretrain_8k,Set theory,Sets and cardinality,alternative,4544
+pretrain_8k,Set theory,Sets and cardinality,context,2340
+pretrain_8k,Set theory,Sets and cardinality,first_goal,154
+pretrain_8k,Set theory,Sets and cardinality,review,487
+pretrain_8k,Set theory,Sets and membership,alternative,337
+pretrain_8k,Set theory,Sets and membership,context,611
+pretrain_8k,Set theory,Sets and membership,first_goal,37
+pretrain_8k,Set theory,Sets and membership,review,129
+pretrain_8k,Topology,Algebraic topology,alternative,3
+pretrain_8k,Topology,Algebraic topology,context,33
+pretrain_8k,Topology,Filters and neighborhoods,context,9
+pretrain_8k,Topology,"Open sets, continuity and spaces",alternative,5178
+pretrain_8k,Topology,"Open sets, continuity and spaces",context,1203
+pretrain_8k,Topology,"Open sets, continuity and spaces",first_goal,188
+pretrain_8k,Topology,"Open sets, continuity and spaces",review,527
+sft,Abstract algebra,Algebraic operations and identities,alternative,368
+sft,Abstract algebra,Algebraic operations and identities,context,1
+sft,Abstract algebra,Algebraic operations and identities,first_goal,4174
+sft,Abstract algebra,Algebraic operations and identities,review,645
+sft,Abstract algebra,"Groups, actions and symmetry",alternative,3743
+sft,Abstract algebra,"Groups, actions and symmetry",context,6
+sft,Abstract algebra,"Groups, actions and symmetry",first_goal,4868
+sft,Abstract algebra,"Groups, actions and symmetry",review,380
+sft,Abstract algebra,Polynomials and fields,alternative,1071
+sft,Abstract algebra,Polynomials and fields,context,7
+sft,Abstract algebra,Polynomials and fields,first_goal,2730
+sft,Abstract algebra,Polynomials and fields,review,275
+sft,Abstract algebra,"Rings, modules and ideals",alternative,2885
+sft,Abstract algebra,"Rings, modules and ideals",context,28
+sft,Abstract algebra,"Rings, modules and ideals",first_goal,6136
+sft,Abstract algebra,"Rings, modules and ideals",review,549
+sft,Algebraic geometry,Schemes and locally ringed spaces,alternative,96
+sft,Algebraic geometry,Schemes and locally ringed spaces,context,1
+sft,Algebraic geometry,Schemes and locally ringed spaces,first_goal,346
+sft,Algebraic geometry,Schemes and locally ringed spaces,review,18
+sft,Analysis,Derivatives and smoothness,alternative,1856
+sft,Analysis,Derivatives and smoothness,context,1
+sft,Analysis,Derivatives and smoothness,first_goal,3842
+sft,Analysis,Derivatives and smoothness,review,362
+sft,Analysis,Elementary functions and inequalities,alternative,29
+sft,Analysis,Elementary functions and inequalities,first_goal,109
+sft,Analysis,Elementary functions and inequalities,review,2
+sft,Analysis,Exponential and logarithmic functions,alternative,2407
+sft,Analysis,Exponential and logarithmic functions,context,1
+sft,Analysis,Exponential and logarithmic functions,first_goal,1401
+sft,Analysis,Exponential and logarithmic functions,review,200
+sft,Analysis,Fourier and harmonic analysis,alternative,22
+sft,Analysis,Fourier and harmonic analysis,first_goal,170
+sft,Analysis,Fourier and harmonic analysis,review,12
+sft,Analysis,"Norms, convexity and functional analysis",alternative,3384
+sft,Analysis,"Norms, convexity and functional analysis",context,2
+sft,Analysis,"Norms, convexity and functional analysis",first_goal,3366
+sft,Analysis,"Norms, convexity and functional analysis",review,544
+sft,Analysis,Roots and radicals,alternative,4395
+sft,Analysis,Roots and radicals,first_goal,3655
+sft,Analysis,Roots and radicals,review,221
+sft,Analysis,"Series, limits and convergence",alternative,10422
+sft,Analysis,"Series, limits and convergence",context,5
+sft,Analysis,"Series, limits and convergence",first_goal,4593
+sft,Analysis,"Series, limits and convergence",review,684
+sft,Analysis,Trigonometric functions,alternative,3751
+sft,Analysis,Trigonometric functions,first_goal,2900
+sft,Analysis,Trigonometric functions,review,213
+sft,Category theory,Functors and natural transformations,alternative,531
+sft,Category theory,Functors and natural transformations,context,14
+sft,Category theory,Functors and natural transformations,first_goal,12574
+sft,Category theory,Functors and natural transformations,review,705
+sft,Category theory,Limits and colimits,alternative,158
+sft,Category theory,Limits and colimits,first_goal,1981
+sft,Category theory,Limits and colimits,review,93
+sft,Combinatorics,Counting and finite sums,alternative,3612
+sft,Combinatorics,Counting and finite sums,context,1
+sft,Combinatorics,Counting and finite sums,first_goal,2985
+sft,Combinatorics,Counting and finite sums,review,656
+sft,Combinatorics,Matroids and independence,alternative,34
+sft,Combinatorics,Matroids and independence,first_goal,169
+sft,Computer science,Data types and algorithms,alternative,2256
+sft,Computer science,Data types and algorithms,context,5
+sft,Computer science,Data types and algorithms,first_goal,3260
+sft,Computer science,Data types and algorithms,review,514
+sft,Computer science,Lean metaprogramming,alternative,163
+sft,Computer science,Lean metaprogramming,context,2
+sft,Computer science,Lean metaprogramming,first_goal,969
+sft,Computer science,Lean metaprogramming,review,33
+sft,Computer science,Products and sum types,alternative,3
+sft,Computer science,Products and sum types,first_goal,277
+sft,Computer science,Products and sum types,review,36
+sft,Elementary mathematics,Arithmetic identities,alternative,727
+sft,Elementary mathematics,Arithmetic identities,first_goal,531
+sft,Elementary mathematics,Arithmetic identities,review,75
+sft,Elementary mathematics,Complex arithmetic,alternative,1950
+sft,Elementary mathematics,Complex arithmetic,context,1
+sft,Elementary mathematics,Complex arithmetic,first_goal,1031
+sft,Elementary mathematics,Complex arithmetic,review,161
+sft,Elementary mathematics,Equations over real numbers,alternative,6747
+sft,Elementary mathematics,Equations over real numbers,first_goal,4676
+sft,Elementary mathematics,Equations over real numbers,review,339
+sft,Elementary mathematics,Inequalities over real numbers,alternative,18544
+sft,Elementary mathematics,Inequalities over real numbers,first_goal,9750
+sft,Elementary mathematics,Inequalities over real numbers,review,914
+sft,Elementary mathematics,Integer equations,alternative,5079
+sft,Elementary mathematics,Integer equations,first_goal,3794
+sft,Elementary mathematics,Integer equations,review,781
+sft,Elementary mathematics,Integer inequalities,alternative,4340
+sft,Elementary mathematics,Integer inequalities,first_goal,2694
+sft,Elementary mathematics,Integer inequalities,review,317
+sft,Elementary mathematics,Natural and integer arithmetic,alternative,1384
+sft,Elementary mathematics,Natural and integer arithmetic,first_goal,1868
+sft,Elementary mathematics,Natural and integer arithmetic,review,146
+sft,Elementary mathematics,Real and complex arithmetic,alternative,2204
+sft,Elementary mathematics,Real and complex arithmetic,first_goal,1400
+sft,Elementary mathematics,Real and complex arithmetic,review,209
+sft,Foundations,Equivalences and functions,alternative,230
+sft,Foundations,Equivalences and functions,first_goal,1343
+sft,Foundations,Equivalences and functions,review,123
+sft,Foundations,First-order logic and model theory,alternative,95
+sft,Foundations,First-order logic and model theory,first_goal,129
+sft,Foundations,First-order logic and model theory,review,26
+sft,Foundations,Logic and type theory,alternative,7793
+sft,Foundations,Logic and type theory,context,18
+sft,Foundations,Logic and type theory,first_goal,9747
+sft,Foundations,Logic and type theory,review,1462
+sft,Geometry,Euclidean and affine geometry,alternative,1712
+sft,Geometry,Euclidean and affine geometry,context,7
+sft,Geometry,Euclidean and affine geometry,first_goal,2128
+sft,Geometry,Euclidean and affine geometry,review,976
+sft,Graph theory,Graphs and connectivity,alternative,413
+sft,Graph theory,Graphs and connectivity,first_goal,658
+sft,Graph theory,Graphs and connectivity,review,91
+sft,Linear algebra,Matrices and linear maps,alternative,6632
+sft,Linear algebra,Matrices and linear maps,context,11
+sft,Linear algebra,Matrices and linear maps,first_goal,7095
+sft,Linear algebra,Matrices and linear maps,review,1106
+sft,Mathematics,Unresolved topic,alternative,3882
+sft,Mathematics,Unresolved topic,context,500
+sft,Mathematics,Unresolved topic,first_goal,16720
+sft,Mathematics,Unresolved topic,review,2229
+sft,Measure theory,Measurability and integration,alternative,3215
+sft,Measure theory,Measurability and integration,context,3
+sft,Measure theory,Measurability and integration,first_goal,5354
+sft,Measure theory,Measurability and integration,review,921
+sft,Number theory,Diophantine equations,alternative,6
+sft,Number theory,Diophantine equations,first_goal,8
+sft,Number theory,Diophantine equations,review,1
+sft,Number theory,Modular arithmetic and congruences,alternative,5108
+sft,Number theory,Modular arithmetic and congruences,first_goal,2868
+sft,Number theory,Modular arithmetic and congruences,review,452
+sft,Number theory,Number fields and arithmetic,alternative,120
+sft,Number theory,Number fields and arithmetic,context,4
+sft,Number theory,Number fields and arithmetic,first_goal,343
+sft,Number theory,Number fields and arithmetic,review,107
+sft,Number theory,Prime numbers and divisibility,alternative,6206
+sft,Number theory,Prime numbers and divisibility,context,8
+sft,Number theory,Prime numbers and divisibility,first_goal,5258
+sft,Number theory,Prime numbers and divisibility,review,1006
+sft,Order theory,Monotonicity and bounds,alternative,3
+sft,Order theory,Monotonicity and bounds,first_goal,336
+sft,Order theory,Monotonicity and bounds,review,4
+sft,Order theory,Partial orders and lattices,alternative,1622
+sft,Order theory,Partial orders and lattices,first_goal,5497
+sft,Order theory,Partial orders and lattices,review,497
+sft,Probability,Distributions and random variables,alternative,535
+sft,Probability,Distributions and random variables,context,2
+sft,Probability,Distributions and random variables,first_goal,722
+sft,Probability,Distributions and random variables,review,86
+sft,Set theory,Sets and cardinality,alternative,9115
+sft,Set theory,Sets and cardinality,context,5
+sft,Set theory,Sets and cardinality,first_goal,10956
+sft,Set theory,Sets and cardinality,review,1770
+sft,Set theory,Sets and membership,alternative,434
+sft,Set theory,Sets and membership,first_goal,2143
+sft,Set theory,Sets and membership,review,418
+sft,Topology,Algebraic topology,alternative,20
+sft,Topology,Algebraic topology,context,1
+sft,Topology,Algebraic topology,first_goal,278
+sft,Topology,Algebraic topology,review,3
+sft,Topology,Filters and neighborhoods,first_goal,115
+sft,Topology,Filters and neighborhoods,review,2
+sft,Topology,"Open sets, continuity and spaces",alternative,8619
+sft,Topology,"Open sets, continuity and spaces",context,7
+sft,Topology,"Open sets, continuity and spaces",first_goal,8121
+sft,Topology,"Open sets, continuity and spaces",review,1023
+validation_comp,Abstract algebra,Algebraic operations and identities,validation,1
+validation_comp,Abstract algebra,"Groups, actions and symmetry",validation,26
+validation_comp,Abstract algebra,Polynomials and fields,validation,7
+validation_comp,Abstract algebra,"Rings, modules and ideals",validation,20
+validation_comp,Analysis,Derivatives and smoothness,validation,15
+validation_comp,Analysis,Exponential and logarithmic functions,validation,16
+validation_comp,Analysis,"Norms, convexity and functional analysis",validation,26
+validation_comp,Analysis,Roots and radicals,validation,26
+validation_comp,Analysis,"Series, limits and convergence",validation,54
+validation_comp,Analysis,Trigonometric functions,validation,21
+validation_comp,Category theory,Functors and natural transformations,validation,1
+validation_comp,Combinatorics,Counting and finite sums,validation,21
+validation_comp,Computer science,Data types and algorithms,validation,17
+validation_comp,Computer science,Lean metaprogramming,validation,1
+validation_comp,Elementary mathematics,Arithmetic identities,validation,4
+validation_comp,Elementary mathematics,Complex arithmetic,validation,13
+validation_comp,Elementary mathematics,Equations over real numbers,validation,47
+validation_comp,Elementary mathematics,Inequalities over real numbers,validation,118
+validation_comp,Elementary mathematics,Integer equations,validation,27
+validation_comp,Elementary mathematics,Integer inequalities,validation,28
+validation_comp,Elementary mathematics,Natural and integer arithmetic,validation,7
+validation_comp,Elementary mathematics,Real and complex arithmetic,validation,15
+validation_comp,Foundations,Equivalences and functions,validation,1
+validation_comp,Foundations,First-order logic and model theory,validation,1
+validation_comp,Foundations,Logic and type theory,validation,51
+validation_comp,Geometry,Euclidean and affine geometry,validation,14
+validation_comp,Graph theory,Graphs and connectivity,validation,3
+validation_comp,Linear algebra,Matrices and linear maps,validation,37
+validation_comp,Mathematics,Unresolved topic,validation,27
+validation_comp,Measure theory,Measurability and integration,validation,24
+validation_comp,Number theory,Modular arithmetic and congruences,validation,34
+validation_comp,Number theory,Number fields and arithmetic,validation,1
+validation_comp,Number theory,Prime numbers and divisibility,validation,31
+validation_comp,Order theory,Partial orders and lattices,validation,16
+validation_comp,Probability,Distributions and random variables,validation,4
+validation_comp,Set theory,Sets and cardinality,validation,60
+validation_comp,Set theory,Sets and membership,validation,4
+validation_comp,Topology,"Open sets, continuity and spaces",validation,71
+validation_long,Abstract algebra,Algebraic operations and identities,validation,1
+validation_long,Abstract algebra,"Groups, actions and symmetry",validation,1
+validation_long,Abstract algebra,Polynomials and fields,validation,2
+validation_long,Abstract algebra,"Rings, modules and ideals",validation,3
+validation_long,Analysis,Derivatives and smoothness,validation,5
+validation_long,Analysis,Exponential and logarithmic functions,validation,6
+validation_long,Analysis,"Norms, convexity and functional analysis",validation,5
+validation_long,Analysis,Roots and radicals,validation,2
+validation_long,Analysis,"Series, limits and convergence",validation,6
+validation_long,Analysis,Trigonometric functions,validation,2
+validation_long,Category theory,Functors and natural transformations,validation,3
+validation_long,Combinatorics,Counting and finite sums,validation,5
+validation_long,Computer science,Data types and algorithms,validation,3
+validation_long,Elementary mathematics,Arithmetic identities,validation,1
+validation_long,Elementary mathematics,Complex arithmetic,validation,4
+validation_long,Elementary mathematics,Equations over real numbers,validation,2
+validation_long,Elementary mathematics,Inequalities over real numbers,validation,5
+validation_long,Elementary mathematics,Integer equations,validation,2
+validation_long,Elementary mathematics,Integer inequalities,validation,3
+validation_long,Elementary mathematics,Natural and integer arithmetic,validation,1
+validation_long,Elementary mathematics,Real and complex arithmetic,validation,1
+validation_long,Foundations,Logic and type theory,validation,2
+validation_long,Geometry,Euclidean and affine geometry,validation,4
+validation_long,Graph theory,Graphs and connectivity,validation,3
+validation_long,Linear algebra,Matrices and linear maps,validation,8
+validation_long,Mathematics,Unresolved topic,validation,8
+validation_long,Measure theory,Measurability and integration,validation,7
+validation_long,Number theory,Modular arithmetic and congruences,validation,3
+validation_long,Number theory,Number fields and arithmetic,validation,1
+validation_long,Number theory,Prime numbers and divisibility,validation,3
+validation_long,Order theory,Partial orders and lattices,validation,3
+validation_long,Probability,Distributions and random variables,validation,1
+validation_long,Set theory,Sets and cardinality,validation,6
+validation_long,Set theory,Sets and membership,validation,1
+validation_long,Topology,"Open sets, continuity and spaces",validation,7
+validation_mathlib,Abstract algebra,Algebraic operations and identities,validation,29
+validation_mathlib,Abstract algebra,"Groups, actions and symmetry",validation,32
+validation_mathlib,Abstract algebra,Polynomials and fields,validation,21
+validation_mathlib,Abstract algebra,"Rings, modules and ideals",validation,41
+validation_mathlib,Algebraic geometry,Schemes and locally ringed spaces,validation,2
+validation_mathlib,Analysis,Derivatives and smoothness,validation,31
+validation_mathlib,Analysis,Exponential and logarithmic functions,validation,1
+validation_mathlib,Analysis,Fourier and harmonic analysis,validation,5
+validation_mathlib,Analysis,"Norms, convexity and functional analysis",validation,27
+validation_mathlib,Analysis,"Series, limits and convergence",validation,24
+validation_mathlib,Category theory,Functors and natural transformations,validation,101
+validation_mathlib,Category theory,Limits and colimits,validation,14
+validation_mathlib,Combinatorics,Counting and finite sums,validation,11
+validation_mathlib,Computer science,Data types and algorithms,validation,14
+validation_mathlib,Computer science,Lean metaprogramming,validation,13
+validation_mathlib,Computer science,Products and sum types,validation,2
+validation_mathlib,Elementary mathematics,Complex arithmetic,validation,2
+validation_mathlib,Elementary mathematics,Equations over real numbers,validation,1
+validation_mathlib,Elementary mathematics,Inequalities over real numbers,validation,8
+validation_mathlib,Elementary mathematics,Integer equations,validation,12
+validation_mathlib,Elementary mathematics,Integer inequalities,validation,3
+validation_mathlib,Elementary mathematics,Natural and integer arithmetic,validation,11
+validation_mathlib,Elementary mathematics,Real and complex arithmetic,validation,5
+validation_mathlib,Foundations,Equivalences and functions,validation,10
+validation_mathlib,Foundations,First-order logic and model theory,validation,1
+validation_mathlib,Foundations,Logic and type theory,validation,44
+validation_mathlib,Geometry,Euclidean and affine geometry,validation,9
+validation_mathlib,Graph theory,Graphs and connectivity,validation,1
+validation_mathlib,Linear algebra,Matrices and linear maps,validation,48
+validation_mathlib,Mathematics,Unresolved topic,validation,136
+validation_mathlib,Measure theory,Measurability and integration,validation,28
+validation_mathlib,Number theory,Modular arithmetic and congruences,validation,8
+validation_mathlib,Number theory,Number fields and arithmetic,validation,3
+validation_mathlib,Number theory,Prime numbers and divisibility,validation,8
+validation_mathlib,Order theory,Monotonicity and bounds,validation,1
+validation_mathlib,Order theory,Partial orders and lattices,validation,30
+validation_mathlib,Probability,Distributions and random variables,validation,4
+validation_mathlib,Set theory,Sets and cardinality,validation,47
+validation_mathlib,Set theory,Sets and membership,validation,21
+validation_mathlib,Topology,Algebraic topology,validation,2
+validation_mathlib,Topology,"Open sets, continuity and spaces",validation,53

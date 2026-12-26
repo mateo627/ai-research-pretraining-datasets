@@ -1,0 +1,11 @@
+edition,library,files,bytes,goals,goal_checks,local_reachable,only_in_edition,alternate_contents
+GitHub,DeepGEMM,2086,896567090,18,90,1960,8,12
+GitHub,FA2,1908,3780568858,54,296,1885,0,0
+GitHub,FA3,1701,988767671,80,412,1681,0,20
+GitHub,FA4,605,160794441,17,77,605,0,9
+GitHub,Lowered,49,4566729,0,0,39,0,0
+Hugging Face,DeepGEMM,2246,939636169,23,115,2213,168,12
+Hugging Face,FA2,1908,3780568858,54,296,1885,0,0
+Hugging Face,FA3,1701,988691892,80,412,1681,0,20
+Hugging Face,FA4,605,160749380,17,77,605,0,9
+Hugging Face,Lowered,49,4566729,0,0,44,0,0

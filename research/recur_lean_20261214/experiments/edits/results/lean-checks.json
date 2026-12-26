@@ -1,0 +1,114 @@
+[
+  {
+    "version": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "elapsed": 5.099,
+    "condition": "original",
+    "checked": 512,
+    "transitions": 1024,
+    "hashes": {
+      "Replay.lean": "692697caa310ee9925423d55f359632fc4d9eee80069f74fd8ff7e75962e1589",
+      "Replay.log": "62e46d86dcb4a99f521121025bc32c742561a355ede4b59d0ac8c084bac4db47",
+      "Transitions.lean": "7b9ed7262b53539b41495318b05f76679a8aeed2e8eb7cd55d67e4f36a3944cb",
+      "Transitions.log": "b8494d8fab51c5e8897e98bdc6f546267bd966e30648148c25a42c4045b17376",
+      "panel.jsonl": "fcc106f0b1ad2326eece8a25f4ce4f12e7f474b45fc70e60f0b0915424124cb0"
+    }
+  },
+  {
+    "version": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "elapsed": 4.797,
+    "condition": "format",
+    "checked": 512,
+    "transitions": 1024,
+    "hashes": {
+      "Replay.lean": "d8e03aba575774b8832cda01172b3530abace5fab1457f1da8281f0130cbab47",
+      "Replay.log": "fadea56c7a3d5b6f60a57d86f0988bb4b0ee9ac1bca5a26e4ff621f26a9b036d",
+      "Transitions.lean": "e4a536d9e5819c79f8e944c719f79211a5ff8ca85cc4df74c82e2165f0df07ee",
+      "Transitions.log": "f35c872de9992c6126e9ca130a1bf519be209c5637df7071fa9afee86675af8c",
+      "panel.jsonl": "1cd1e751cf95e8c329bdc47cbd0a2b3f17e2f6685dcb197fad018a9c4a37ef46"
+    }
+  },
+  {
+    "version": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "elapsed": 4.929,
+    "condition": "rename",
+    "checked": 512,
+    "transitions": 1024,
+    "hashes": {
+      "Replay.lean": "7f98a45a6c1dde93cfe9834536faaef4b26d95b5fb0ebf124d8524c65009082e",
+      "Replay.log": "c490b7ba00ae54bff29c981ce446d41dd5dff5ef0d86f7b16ff4e6d917ec6205",
+      "Transitions.lean": "07797a5a95447e6b7216e3bbee615cdb4b13ae8bcd6235b42d1a08a08558b4c8",
+      "Transitions.log": "9fa9c95a09b786edf43bea433c85011fec4a04e040c95bee1e8926b56fbdf365",
+      "panel.jsonl": "76bcaa39e3c039bcf8cad782ef188a7e91377e7602d491a7af20829c146a2489"
+    }
+  },
+  {
+    "version": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "elapsed": 4.542,
+    "condition": "reorder",
+    "checked": 512,
+    "transitions": 1024,
+    "hashes": {
+      "Replay.lean": "a9eb4d920b7318ddc719f2670403ca726e621c44498ece89f4218e34359c16d1",
+      "Replay.log": "1a6bf07099cb498f4d2ac16984fe74b4b7053413bc62acf388ecc94ed77ed7c6",
+      "Transitions.lean": "6789e08767236ea39e1a90e4b2e6cf99399b3a06bd7e89860e61da5d0f561b83",
+      "Transitions.log": "70e435b25c660fab8021d1a7a95814ee9acb3a9441b5d35be9145ff464d50468",
+      "panel.jsonl": "662591851fcfb8682dd4ed604bd45daf68b4536e962de094c7a28bd22f7413e9"
+    }
+  },
+  {
+    "version": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "elapsed": 5.06,
+    "condition": "irrelevant",
+    "checked": 512,
+    "transitions": 1024,
+    "hashes": {
+      "Replay.lean": "e2914f378381d596687afdce6cf5b433396581f65587c97cf6ca89043ad58b68",
+      "Replay.log": "bcfbe08697fc2cc3a7d7d05fc94fc1060b46574e90411ed9cc9a0ceb030598b5",
+      "Transitions.lean": "eb229c5710c9e3939cb928ce995b75003d29674f91de52af5ae595dea565e80a",
+      "Transitions.log": "4e0a7409c0149a71d52490bfc4e3e9c566318465db35379e72ad433bfe55df64",
+      "panel.jsonl": "9ff6d5d384818bde511a1df2e5a0937d4ffb11f48387c6c4d14e93029469b849"
+    }
+  },
+  {
+    "version": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "elapsed": 4.597,
+    "condition": "reverse",
+    "checked": 512,
+    "transitions": 1024,
+    "hashes": {
+      "Replay.lean": "dc6b83c7fca1f384c5fd67f5382cf4856b5108628230ddaa8c6ea4620fdf9c76",
+      "Replay.log": "59465741f9880ca5288621183dad56076377ba77e8bf77b9786a6b44b8e9bdec",
+      "Transitions.lean": "0909708f64d8088d90986494b2117bf8699675689fe918e6ef0bed93c60c04e0",
+      "Transitions.log": "de489a5508809206f694edf54c35d81bcbfbd54fa7acbd2958b80b5d1aa4031a",
+      "panel.jsonl": "aaef16d266cf8889e921fa196727c6c1a52f2f6cc66af3984dc281a274228423"
+    }
+  },
+  {
+    "version": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "elapsed": 4.918,
+    "condition": "joint",
+    "checked": 512,
+    "transitions": 1024,
+    "hashes": {
+      "Replay.lean": "016b0f8106c71df777c4f47664069a3efe1283eb733aad36387a5d44bbb220b7",
+      "Replay.log": "84951ac37fdcc2bf0439db46a3f404f795669fd725f8437ff392bc403398b9bf",
+      "Transitions.lean": "120769147418255f5228c42f924ff67412d2e82f26771ce0c2a2a441294102a1",
+      "Transitions.log": "7210b71c329d1161825f5e47131a8f202096ac958c6d395f73bedec4821d47b4",
+      "panel.jsonl": "e5789efbb58b2e5e651c34918cd918d89a51dcb1ee46ae3d8aff82a13c5a213c"
+    }
+  },
+  {
+    "version": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "elapsed": 4.752,
+    "condition": "joint_reverse",
+    "checked": 512,
+    "transitions": 1024,
+    "hashes": {
+      "Replay.lean": "e3e793cfa876a8273d074436ade62449885af59b671f50aa37545b5e2f1edbc1",
+      "Replay.log": "82eb4d036cb2a854c50662000cb9cc6af5a54704bf92a8bca6e4a524821b6bb0",
+      "Transitions.lean": "54b9a7c878c7e844b0062570403471f60c72333927e34ca275ff7c7d72867aa3",
+      "Transitions.log": "29988b04c006ae7da32d99860b152ddfd27f93a95f2e5b75e832b110e6d8419d",
+      "panel.jsonl": "d337868e23e21fe13b59480b9690d1a7ddada59ee72084bcf10334e40feb9b49"
+    }
+  }
+]

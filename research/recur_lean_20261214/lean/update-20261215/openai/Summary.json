@@ -1,0 +1,105 @@
+{
+  "domains": 23,
+  "pairs": 1019,
+  "distinct_sha256": 212262,
+  "identical_paths": 40,
+  "modules": 212302,
+  "imports": {
+    "hf_lean_modules": 210925,
+    "hf_unique_edges": 539606,
+    "lean_unique_edges": 584903,
+    "overlap_edges": 539356,
+    "different_files": 18657,
+    "files_missing": 18657,
+    "files_extra": 250,
+    "declared_only": 45547,
+    "declared_only_local": 39973,
+    "declared_only_OAI": 39973,
+    "both": 250,
+    "metadata_only": 250,
+    "head_files": 212302,
+    "head_import_occurrences": 589196,
+    "head_distinct_imports": 589146
+  },
+  "local_edges": 502869,
+  "solution_files": 195156,
+  "shared_solution_files": 39098,
+  "outside_closures": 16430,
+  "solution_associations": 288882,
+  "comparator_configs": 458,
+  "solution_roots": 451,
+  "unique_named_targets": 630,
+  "groups": 279,
+  "largest_group": 84,
+  "token_hits_files": {
+    "sorry": 458,
+    "run_elab": 2,
+    "run_tac": 77,
+    "admit": 62,
+    "addDecl": 27
+  },
+  "HF": {
+    "dataset": "Omega-Factory/openai-math-dec2026-verified",
+    "revision": "82a163ea06cf0f7921a10eec49bc1ee287da254c",
+    "parts": 32,
+    "checked_modules": 210925,
+    "checked_challenges": 455,
+    "matched_sft_refs": 453,
+    "updated_modules": 3,
+    "updated_challenges": 5
+  },
+  "head": "b114a055eff859a44125453ac48797b1e16702db",
+  "base": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "nonzero_pairs": 696,
+  "compared_pairs": 104653,
+  "fermat_overlap": {
+    "FermatLastTheorem": 925,
+    "Beal": 924,
+    "ClassicalABC": 251,
+    "EffectiveABC": 251,
+    "ExtendedRiemannHypothesis": 248
+  },
+  "largest_shared_modules": [
+    [
+      "OAI.NumberTheory.Transcendence.Arith.Adelic.Defs",
+      29
+    ],
+    [
+      "OAI.NumberTheory.Transcendence.Arith.Geometry.Transfer",
+      29
+    ],
+    [
+      "OAI.NumberTheory.Transcendence.Arith.Geometry.Transference",
+      29
+    ],
+    [
+      "OAI.NumberTheory.Transcendence.Arith.Place.Budget",
+      29
+    ],
+    [
+      "OAI.NumberTheory.Transcendence.Arith.Place.Defs",
+      29
+    ],
+    [
+      "OAI.NumberTheory.Transcendence.Arith.Place.Padic",
+      29
+    ],
+    [
+      "OAI.NumberTheory.Transcendence.Arith.Place.Product",
+      29
+    ],
+    [
+      "OAI.NumberTheory.Transcendence.Arith.Place.Value",
+      29
+    ],
+    [
+      "OAI.NumberTheory.Transcendence.Basic",
+      29
+    ],
+    [
+      "OAI.NumberTheory.Transcendence.MatrixApprox.Defs",
+      29
+    ]
+  ]
+}

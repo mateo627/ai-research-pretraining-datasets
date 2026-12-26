@@ -1,0 +1,13 @@
+{
+  "coverage": {
+    "one split": 563440,
+    "cross split": 172,
+    "no stable signature": 419
+  },
+  "programs": 99799,
+  "unique_signatures": 59552,
+  "signatures_in_multiple_splits": 11,
+  "programs_in_multiple_splits": 0,
+  "duplicate_io_pairs": 0,
+  "pairs_in_multiple_splits": 0
+}

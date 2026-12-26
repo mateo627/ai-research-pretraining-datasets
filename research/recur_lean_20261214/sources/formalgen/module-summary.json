@@ -1,0 +1,47 @@
+{
+  "repository": "lamm-mit/FormalGen",
+  "revision": "270a09927bb91dbad93856980f4d0db177644c81",
+  "archive": "benchmark/results/proof_reuse/two_mechanisms.tar.xz",
+  "module_directory": "modules/",
+  "lean": "4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "lean_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+  "leanchecker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+  "modules_sha256": "f5aee3f95c8587851164c8f23e7db35fe58350a23388fc03f72e398299e50ed1",
+  "combined_import": "CheckFG01",
+  "combined_import_sha256": "f5d7434b15545d4e5bfecc7c10357232f0b70ba5e620f6470cc7d3ce652c7ec6",
+  "local_replay_exit": 0,
+  "local_replay_seconds": 7.3555,
+  "compiled_modules": 27,
+  "changed_sources": 17,
+  "observed_axioms": {
+    "propext": 5229,
+    "Classical.choice": 4690,
+    "Quot.sound": 4690
+  },
+  "skipped": {
+    "no_range": 2078,
+    "not_written_theorem": 522
+  },
+  "distinct_texts": 1786,
+  "multiplicity": {
+    "1": 1695,
+    "2": 26,
+    "3": 9,
+    "4": 9,
+    "5": 3,
+    "6": 4,
+    "7": 5,
+    "9": 1,
+    "11": 1,
+    "12": 3,
+    "16": 1,
+    "17": 3,
+    "20": 1,
+    "21": 1,
+    "22": 4,
+    "23": 3,
+    "26": 3,
+    "27": 14
+  }
+}

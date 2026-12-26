@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="580" viewBox="0 0 1280 580" role="img" aria-labelledby="heading description">
+<title id="heading">Extra iterations reduced accuracy on the S4 tracking task</title>
+<desc id="description">At sixteen instead of four loops, the dual model corrected 93 answers and lost 1,735 previously correct answers. Every seed lost more than it gained. The left panel shows accuracy over depth. The right panel lists changed answers by seed.</desc>
+<rect width="1280" height="580" fill="#ffffff"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="38.00" y="43.00" text-anchor="start" fill="#17283a" font-size="29" font-weight="700">S4 tracking after 16 actions</text>
+<text x="38.00" y="79.00" text-anchor="start" fill="#455d70" font-size="21" font-weight="400">Accuracy across eight seeds</text>
+<text x="704.00" y="43.00" text-anchor="start" fill="#17283a" font-size="29" font-weight="700">Which answers changed?</text>
+<text x="704.00" y="79.00" text-anchor="start" fill="#455d70" font-size="21" font-weight="400">Dual model at 16 loops compared with 4</text>
+<path d="M669.00,25.00 L669.00,553.00" stroke="#d3dde4" stroke-width="1" fill="none"/>
+<path d="M40.00,118.00 L76.00,118.00" stroke="#00776d" stroke-width="4" fill="none"/>
+<text x="84.00" y="124.00" text-anchor="start" fill="#00776d" font-size="18" font-weight="600">Anchor</text>
+<path d="M196.00,118.00 L232.00,118.00" stroke="#635288" stroke-width="4" fill="none" stroke-dasharray="10 5"/>
+<text x="240.00" y="124.00" text-anchor="start" fill="#635288" font-size="18" font-weight="600">Frozen</text>
+<path d="M350.00,118.00 L386.00,118.00" stroke="#205bb0" stroke-width="4" fill="none"/>
+<text x="394.00" y="124.00" text-anchor="start" fill="#205bb0" font-size="18" font-weight="600">Dual</text>
+<path d="M492.00,118.00 L528.00,118.00" stroke="#536878" stroke-width="4" fill="none" stroke-dasharray="3 6"/>
+<text x="536.00" y="124.00" text-anchor="start" fill="#536878" font-size="18" font-weight="600">Carry</text>
+<rect x="89.00" y="170.00" width="180.00" height="324.00" fill="#eef4f7"/>
+<path d="M89.00,494.00 L629.00,494.00" stroke="#d3dde4" stroke-width="1" fill="none"/>
+<text x="78.00" y="500.00" text-anchor="end" fill="#455d70" font-size="17" font-weight="400">20%</text>
+<path d="M89.00,413.00 L629.00,413.00" stroke="#d3dde4" stroke-width="1" fill="none"/>
+<text x="78.00" y="419.00" text-anchor="end" fill="#455d70" font-size="17" font-weight="400">40%</text>
+<path d="M89.00,332.00 L629.00,332.00" stroke="#d3dde4" stroke-width="1" fill="none"/>
+<text x="78.00" y="338.00" text-anchor="end" fill="#455d70" font-size="17" font-weight="400">60%</text>
+<path d="M89.00,251.00 L629.00,251.00" stroke="#d3dde4" stroke-width="1" fill="none"/>
+<text x="78.00" y="257.00" text-anchor="end" fill="#455d70" font-size="17" font-weight="400">80%</text>
+<path d="M89.00,170.00 L629.00,170.00" stroke="#d3dde4" stroke-width="1" fill="none"/>
+<text x="78.00" y="176.00" text-anchor="end" fill="#455d70" font-size="17" font-weight="400">100%</text>
+<path d="M89.00,494.00 L89.00,500.00" stroke="#455d70" stroke-width="1" fill="none"/>
+<text x="89.00" y="521.00" text-anchor="middle" fill="#455d70" font-size="17" font-weight="400">1</text>
+<path d="M179.00,494.00 L179.00,500.00" stroke="#455d70" stroke-width="1" fill="none"/>
+<text x="179.00" y="521.00" text-anchor="middle" fill="#455d70" font-size="17" font-weight="400">2</text>
+<path d="M269.00,494.00 L269.00,500.00" stroke="#455d70" stroke-width="1" fill="none"/>
+<text x="269.00" y="521.00" text-anchor="middle" fill="#455d70" font-size="17" font-weight="400">4</text>
+<path d="M359.00,494.00 L359.00,500.00" stroke="#455d70" stroke-width="1" fill="none"/>
+<text x="359.00" y="521.00" text-anchor="middle" fill="#455d70" font-size="17" font-weight="400">8</text>
+<path d="M449.00,494.00 L449.00,500.00" stroke="#455d70" stroke-width="1" fill="none"/>
+<text x="449.00" y="521.00" text-anchor="middle" fill="#455d70" font-size="17" font-weight="400">16</text>
+<path d="M539.00,494.00 L539.00,500.00" stroke="#455d70" stroke-width="1" fill="none"/>
+<text x="539.00" y="521.00" text-anchor="middle" fill="#455d70" font-size="17" font-weight="400">32</text>
+<path d="M629.00,494.00 L629.00,500.00" stroke="#455d70" stroke-width="1" fill="none"/>
+<text x="629.00" y="521.00" text-anchor="middle" fill="#455d70" font-size="17" font-weight="400">64</text>
+<path d="M269.00,170.00 L269.00,494.00" stroke="#455d70" stroke-width="1.2" fill="none" stroke-dasharray="4 5"/>
+<text x="179.00" y="473.00" text-anchor="middle" fill="#455d70" font-size="16" font-weight="400">Training range</text>
+<text x="359.00" y="556.00" text-anchor="middle" fill="#17283a" font-size="18" font-weight="400">Loop count (log scale)</text>
+<polyline points="89.00,214.49 179.00,179.15 231.65,173.56 269.00,172.99 321.65,177.02 359.00,185.60 411.65,200.70 449.00,208.19 501.65,213.75 539.00,216.47 629.00,218.23" stroke="#00776d" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<circle cx="89.00" cy="214.49" r="3" fill="#00776d" stroke="#ffffff" stroke-width="1"/>
+<circle cx="179.00" cy="179.15" r="3" fill="#00776d" stroke="#ffffff" stroke-width="1"/>
+<circle cx="231.65" cy="173.56" r="3" fill="#00776d" stroke="#ffffff" stroke-width="1"/>
+<circle cx="269.00" cy="172.99" r="3" fill="#00776d" stroke="#ffffff" stroke-width="1"/>
+<circle cx="321.65" cy="177.02" r="3" fill="#00776d" stroke="#ffffff" stroke-width="1"/>
+<circle cx="359.00" cy="185.60" r="3" fill="#00776d" stroke="#ffffff" stroke-width="1"/>
+<circle cx="411.65" cy="200.70" r="3" fill="#00776d" stroke="#ffffff" stroke-width="1"/>
+<circle cx="449.00" cy="208.19" r="3" fill="#00776d" stroke="#ffffff" stroke-width="1"/>
+<circle cx="501.65" cy="213.75" r="3" fill="#00776d" stroke="#ffffff" stroke-width="1"/>
+<circle cx="539.00" cy="216.47" r="3" fill="#00776d" stroke="#ffffff" stroke-width="1"/>
+<circle cx="629.00" cy="218.23" r="3" fill="#00776d" stroke="#ffffff" stroke-width="1"/>
+<polyline points="89.00,226.53 179.00,211.33 231.65,210.14 269.00,209.92 321.65,210.19 359.00,210.51 411.65,210.91 449.00,210.98 501.65,211.06 539.00,211.03 629.00,211.03" stroke="#635288" stroke-width="3" fill="none" stroke-linejoin="round" stroke-dasharray="10 5"/>
+<circle cx="89.00" cy="226.53" r="3" fill="#635288" stroke="#ffffff" stroke-width="1"/>
+<circle cx="179.00" cy="211.33" r="3" fill="#635288" stroke="#ffffff" stroke-width="1"/>
+<circle cx="231.65" cy="210.14" r="3" fill="#635288" stroke="#ffffff" stroke-width="1"/>
+<circle cx="269.00" cy="209.92" r="3" fill="#635288" stroke="#ffffff" stroke-width="1"/>
+<circle cx="321.65" cy="210.19" r="3" fill="#635288" stroke="#ffffff" stroke-width="1"/>
+<circle cx="359.00" cy="210.51" r="3" fill="#635288" stroke="#ffffff" stroke-width="1"/>
+<circle cx="411.65" cy="210.91" r="3" fill="#635288" stroke="#ffffff" stroke-width="1"/>
+<circle cx="449.00" cy="210.98" r="3" fill="#635288" stroke="#ffffff" stroke-width="1"/>
+<circle cx="501.65" cy="211.06" r="3" fill="#635288" stroke="#ffffff" stroke-width="1"/>
+<circle cx="539.00" cy="211.03" r="3" fill="#635288" stroke="#ffffff" stroke-width="1"/>
+<circle cx="629.00" cy="211.03" r="3" fill="#635288" stroke="#ffffff" stroke-width="1"/>
+<polyline points="89.00,225.45 179.00,197.44 231.65,188.81 269.00,186.98 321.65,191.85 359.00,201.69 411.65,217.68 449.00,227.57 501.65,234.69 539.00,237.31 629.00,241.22" stroke="#205bb0" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<circle cx="89.00" cy="225.45" r="3" fill="#205bb0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="179.00" cy="197.44" r="3" fill="#205bb0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="231.65" cy="188.81" r="3" fill="#205bb0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="269.00" cy="186.98" r="5" fill="#205bb0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="321.65" cy="191.85" r="3" fill="#205bb0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="359.00" cy="201.69" r="3" fill="#205bb0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="411.65" cy="217.68" r="3" fill="#205bb0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="449.00" cy="227.57" r="5" fill="#205bb0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="501.65" cy="234.69" r="3" fill="#205bb0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="539.00" cy="237.31" r="3" fill="#205bb0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="629.00" cy="241.22" r="3" fill="#205bb0" stroke="#ffffff" stroke-width="1"/>
+<polyline points="89.00,258.49 179.00,191.68 231.65,177.71 269.00,175.46 321.65,178.21 359.00,188.05 411.65,224.95 449.00,268.09 501.65,335.50 539.00,381.13 629.00,461.59" stroke="#536878" stroke-width="3" fill="none" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<circle cx="89.00" cy="258.49" r="3" fill="#536878" stroke="#ffffff" stroke-width="1"/>
+<circle cx="179.00" cy="191.68" r="3" fill="#536878" stroke="#ffffff" stroke-width="1"/>
+<circle cx="231.65" cy="177.71" r="3" fill="#536878" stroke="#ffffff" stroke-width="1"/>
+<circle cx="269.00" cy="175.46" r="3" fill="#536878" stroke="#ffffff" stroke-width="1"/>
+<circle cx="321.65" cy="178.21" r="3" fill="#536878" stroke="#ffffff" stroke-width="1"/>
+<circle cx="359.00" cy="188.05" r="3" fill="#536878" stroke="#ffffff" stroke-width="1"/>
+<circle cx="411.65" cy="224.95" r="3" fill="#536878" stroke="#ffffff" stroke-width="1"/>
+<circle cx="449.00" cy="268.09" r="3" fill="#536878" stroke="#ffffff" stroke-width="1"/>
+<circle cx="501.65" cy="335.50" r="3" fill="#536878" stroke="#ffffff" stroke-width="1"/>
+<circle cx="539.00" cy="381.13" r="3" fill="#536878" stroke="#ffffff" stroke-width="1"/>
+<circle cx="629.00" cy="461.59" r="3" fill="#536878" stroke="#ffffff" stroke-width="1"/>
+<text x="704.00" y="126.00" text-anchor="start" fill="#455d70" font-size="17" font-weight="600">Seed</text>
+<text x="789.00" y="126.00" text-anchor="start" fill="#455d70" font-size="17" font-weight="600">Regressions by seed</text>
+<text x="1142.00" y="126.00" text-anchor="end" fill="#b34326" font-size="17" font-weight="600">Lost</text>
+<text x="1242.00" y="126.00" text-anchor="end" fill="#205bb0" font-size="17" font-weight="600">Gained</text>
+<path d="M704.00,142.00 L1242.00,142.00" stroke="#d3dde4" stroke-width="1" fill="none"/>
+<text x="754.00" y="173.00" text-anchor="end" fill="#17283a" font-size="18" font-weight="400">17</text>
+<rect x="790.00" y="159.00" width="51.34" height="16.00" fill="#cc6344"/>
+<text x="1142.00" y="173.00" text-anchor="end" fill="#b34326" font-size="18" font-weight="600">128</text>
+<text x="1242.00" y="173.00" text-anchor="end" fill="#205bb0" font-size="18" font-weight="600">25</text>
+<text x="754.00" y="216.00" text-anchor="end" fill="#17283a" font-size="18" font-weight="400">29</text>
+<rect x="790.00" y="202.00" width="56.56" height="16.00" fill="#cc6344"/>
+<text x="1142.00" y="216.00" text-anchor="end" fill="#b34326" font-size="18" font-weight="600">141</text>
+<text x="1242.00" y="216.00" text-anchor="end" fill="#205bb0" font-size="18" font-weight="600">11</text>
+<text x="754.00" y="259.00" text-anchor="end" fill="#17283a" font-size="18" font-weight="400">43</text>
+<rect x="790.00" y="245.00" width="103.49" height="16.00" fill="#cc6344"/>
+<text x="1142.00" y="259.00" text-anchor="end" fill="#b34326" font-size="18" font-weight="600">258</text>
+<text x="1242.00" y="259.00" text-anchor="end" fill="#205bb0" font-size="18" font-weight="600">6</text>
+<text x="754.00" y="302.00" text-anchor="end" fill="#17283a" font-size="18" font-weight="400">61</text>
+<rect x="790.00" y="288.00" width="93.46" height="16.00" fill="#cc6344"/>
+<text x="1142.00" y="302.00" text-anchor="end" fill="#b34326" font-size="18" font-weight="600">233</text>
+<text x="1242.00" y="302.00" text-anchor="end" fill="#205bb0" font-size="18" font-weight="600">6</text>
+<text x="754.00" y="345.00" text-anchor="end" fill="#17283a" font-size="18" font-weight="400">79</text>
+<rect x="790.00" y="331.00" width="284.00" height="16.00" fill="#cc6344"/>
+<text x="1142.00" y="345.00" text-anchor="end" fill="#b34326" font-size="18" font-weight="600">708</text>
+<text x="1242.00" y="345.00" text-anchor="end" fill="#205bb0" font-size="18" font-weight="600">7</text>
+<text x="754.00" y="388.00" text-anchor="end" fill="#17283a" font-size="18" font-weight="400">101</text>
+<rect x="790.00" y="374.00" width="34.90" height="16.00" fill="#cc6344"/>
+<text x="1142.00" y="388.00" text-anchor="end" fill="#b34326" font-size="18" font-weight="600">87</text>
+<text x="1242.00" y="388.00" text-anchor="end" fill="#205bb0" font-size="18" font-weight="600">19</text>
+<text x="754.00" y="431.00" text-anchor="end" fill="#17283a" font-size="18" font-weight="400">127</text>
+<rect x="790.00" y="417.00" width="47.73" height="16.00" fill="#cc6344"/>
+<text x="1142.00" y="431.00" text-anchor="end" fill="#b34326" font-size="18" font-weight="600">119</text>
+<text x="1242.00" y="431.00" text-anchor="end" fill="#205bb0" font-size="18" font-weight="600">13</text>
+<text x="754.00" y="474.00" text-anchor="end" fill="#17283a" font-size="18" font-weight="400">149</text>
+<rect x="790.00" y="460.00" width="24.47" height="16.00" fill="#cc6344"/>
+<text x="1142.00" y="474.00" text-anchor="end" fill="#b34326" font-size="18" font-weight="600">61</text>
+<text x="1242.00" y="474.00" text-anchor="end" fill="#205bb0" font-size="18" font-weight="600">6</text>
+<path d="M704.00,494.00 L1242.00,494.00" stroke="#d3dde4" stroke-width="1" fill="none"/>
+<text x="704.00" y="527.00" text-anchor="start" fill="#17283a" font-size="18" font-weight="600">Total across 16,384 predictions</text>
+<text x="1142.00" y="527.00" text-anchor="end" fill="#b34326" font-size="19" font-weight="700">1,735</text>
+<text x="1242.00" y="527.00" text-anchor="end" fill="#205bb0" font-size="19" font-weight="700">93</text>
+<text x="704.00" y="557.00" text-anchor="start" fill="#455d70" font-size="17" font-weight="400">Same 2,048 sequences for every seed</text>
+</g>
+</svg>

@@ -1,0 +1,14 @@
+[
+  {
+    "reference": "naming",
+    "name": "08-Lean1-4-declaration-names.zip",
+    "sha256": "a2b7e71f706486c768c9b26feb0111ea0b508bb678aa2e9d7954b5412794f290",
+    "prompts": 47448
+  },
+  {
+    "reference": "headers",
+    "name": "99-ERA-Early-Lean-tag-0-1-goals.zip",
+    "sha256": "319c995e185db8a3c4a332aed921d68e1f8501853eba66f1483ece19bb5bf250",
+    "prompts": 281
+  }
+]

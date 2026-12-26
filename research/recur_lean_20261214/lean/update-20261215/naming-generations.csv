@@ -1,0 +1,5 @@
+generation,group,sources,occurrences,prompts,first_seen,train,validation,test,review
+1,Lean 1 era · 0.1,4,2594,516,516,398,47,50,21
+2,Lean 2,11,43808,8136,8129,6013,783,747,593
+3,Lean 3,4,2538,2100,1920,1598,205,191,106
+4,Lean 4,1,42861,36933,36883,29219,3676,3586,452
