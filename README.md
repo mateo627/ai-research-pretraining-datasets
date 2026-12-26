@@ -26,10 +26,11 @@ This repository collects source records, acquisition tools and experiments on tr
 
 ## Explore the experiments
 
-Each interactive report includes its underlying data and runs in a browser. Open a link below or download an [offline HTML file](research/recur/2026-12-14/reports/).
+Each report runs in a browser and includes its data. Download the [proof comparison](f02_rec_artifacts_reports/results.html) or the [four study reports](research/recur/2026-12-14/reports/) for offline use.
 
 | Question | What you can change |
 |---|---|
+| [Do more loops solve more problems?](https://mateocaff.com/notes/results.html) | Compare nine runs on the same 244 problems, then inspect the winning Lean tactics and their axioms. |
 | [Which signal makes the ball move?](https://mateocaff.com/notes/gate.html) | Swap the gate or lamp signal and compare 15 frozen models. |
 | [Does the predictor use names or logic?](https://mateocaff.com/notes/predictor.html) | Hold the variables fixed, change the expression and compare readouts. |
 | [When should proof search stop?](https://mateocaff.com/notes/loops.html) | Vary the loop limit and exit threshold on the RJ-03 panels. |
