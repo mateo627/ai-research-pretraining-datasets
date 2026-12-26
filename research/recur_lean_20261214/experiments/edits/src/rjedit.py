@@ -2,8 +2,8 @@
 import json,os,sys,time,hashlib,dataclasses
 from pathlib import Path
 from collections import Counter
-from recur_jepa.rj02b import panel as p,backend
-from recur_jepa.rj02b.views import binary
+from recur.rj02b import panel as p,backend
+from recur.rj02b.views import binary
 VARIANTS=('original','format','rename','reorder','irrelevant','reverse','joint','joint_reverse')
 PROPS=(*p.ATOMS,'z')
 def mapped(f,d):

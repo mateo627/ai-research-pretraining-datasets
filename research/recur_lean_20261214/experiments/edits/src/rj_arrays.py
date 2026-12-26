@@ -3,7 +3,7 @@ import sys,json,hashlib,os,time
 from pathlib import Path
 from collections import Counter
 import numpy as np
-from recur_jepa.rj02b import views as z,model as m,panel as p
+from recur.rj02b import views as z,model as m,panel as p
 from src.rjedit import data,canonical,asform,mapped,symbolic,recover,VARIANTS
 def array_digest(arr):
     return hashlib.sha256(np.ascontiguousarray(arr).tobytes()).hexdigest()

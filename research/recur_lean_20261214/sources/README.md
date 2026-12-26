@@ -4,11 +4,11 @@
 
 The [RECUR scorecard analysis](https://github.com/mateo627/ai-research-pretraining-datasets/blob/94c2b01a9e500c76431f13dff7b6f8b05c2ab4bb/docs/RECUR_RSI_FEEDBACK.md) traces greedy wins on 244 miniF2F-v2s statements from 27 to 32 to 35. Seven of the nine EI1-to-EI3 gains had already appeared in EI1 sampling. One earlier greedy win was lost. This distinguishes first-answer reliability from a new ability to find any proof. The historical updates used different teachers and generation workloads. Without a matched frozen teacher these scores cannot identify a recursive teaching benefit.
 
-## JEPA
+## RECUR
 
 The [Junhan Sun announcement](https://x.com/DavidSunok47/status/2132123317746499813) states an intention to open-source a system. An announcement cannot establish that multimodal prediction has been solved. Forward state prediction, inference of actions from transitions and safeguards against representation collapse are testable questions for proof research. The RJ-02B pilot uses an explicit frozen target encoder. It is an independent experiment.
 
-The [360°-JEPA project](https://deepcybo-physai.github.io/360-JEPA/) by Yao Zhang and colleagues matches physical rays between rotations of a panorama. The reported 1.5 GPU-hours cover adaptation of a pretrained encoder. The authors used 85,000 panoramas. See the [pinned site and paper](https://github.com/DeepCybo-PhysAI/360-JEPA/tree/b57919861f9b4344502efd27fc83ba00594bb87b). The archived revision contains 409 site files including the paper. It describes 360RepBench and PanoEnhance-10K without supplying the full data, training code or weights. A useful proof-domain analogue is to vary representation while preserving the underlying statement.
+The [360°-RECUR project](https://deepcybo-physai.github.io/360-%4A%45%50%41/) by Yao Zhang and colleagues matches physical rays between rotations of a panorama. The reported 1.5 GPU-hours cover adaptation of a pretrained encoder. The authors used 85,000 panoramas. See the [pinned site and paper](https://github.com/DeepCybo-PhysAI/360-%4A%45%50%41/tree/b57919861f9b4344502efd27fc83ba00594bb87b). The archived revision contains 409 site files including the paper. It describes 360RepBench and PanoEnhance-10K without supplying the full data, training code or weights. A useful proof-domain analogue is to vary representation while preserving the underlying statement.
 
 ## Looped language models
 

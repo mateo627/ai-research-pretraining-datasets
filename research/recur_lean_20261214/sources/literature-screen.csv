@@ -80,7 +80,7 @@ arxiv_id,link,title,published,search_topics
 2502.05171,https://arxiv.org/abs/2502.05171,Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach,2025-02-07,depth
 2602.07845,https://arxiv.org/abs/2602.07845,Recurrent-Depth VLA: Implicit Test-Time Compute Scaling of Vision-Language-Action Models via Latent Iterative Reasoning,2026-02-08,depth|stop
 2507.02199,https://arxiv.org/abs/2507.02199,Latent Chain-of-Thought? Decoding the Depth-Recurrent Transformer,2025-07-02,depth|loop
-2505.13308,https://arxiv.org/abs/2505.13308,Seek in the Dark: Reasoning via Test-Time Instance-Level Policy Gradient in Latent Space,2025-05-19,depth|jepa
+2505.13308,https://arxiv.org/abs/2505.13308,Seek in the Dark: Reasoning via Test-Time Instance-Level Policy Gradient in Latent Space,2025-05-19,depth|recur
 2609.01924,https://arxiv.org/abs/2609.01924,Looped Transformers under the Jacobian Lens: Does the Global Workspace Survive Recurrence?,2026-09-01,depth|memory
 2509.24771,https://arxiv.org/abs/2509.24771,LatentEvolve: Self-Evolving Test-Time Scaling in Latent Space,2025-09-29,depth
 2510.00355,https://arxiv.org/abs/2510.00355,Hierarchical Reasoning Models: Perspectives and Misconceptions,2025-09-30,depth
@@ -147,40 +147,40 @@ arxiv_id,link,title,published,search_topics
 2508.08275,https://arxiv.org/abs/2508.08275,MLLM-CBench:A Comprehensive Benchmark for Continual Instruction Tuning of Multimodal LLMs with Chain-of-Thought Reasoning Analysis,2025-07-31,forget
 2610.22293,https://arxiv.org/abs/2610.22293,Towards Continual Learning: Mitigating Forgetting With Subspace Tuning,2026-10-15,forget
 2601.18699,https://arxiv.org/abs/2601.18699,Mechanistic Analysis of Catastrophic Forgetting in Large Language Models During Continual Fine-tuning,2026-01-26,forget
-2512.19171,https://arxiv.org/abs/2512.19171,JEPA-Reasoner: Decoupling Latent Reasoning from Token Generation,2025-12-22,jepa
-2611.40377,https://arxiv.org/abs/2611.40377,StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models,2026-12-07,jepa
-2607.23531,https://arxiv.org/abs/2607.23531,The JEPA Paradox in Language: The Geometry of Linguistic Alternatives,2026-07-26,jepa|jepa2
-2511.21581,https://arxiv.org/abs/2511.21581,Learning When to Stop: Adaptive Latent Reasoning via Reinforcement Learning,2025-11-26,jepa
-2605.03245,https://arxiv.org/abs/2605.03245,Text-Conditional JEPA for Learning Semantically Rich Visual Representations,2026-05-05,jepa
-2604.04902,https://arxiv.org/abs/2604.04902,Are Latent Reasoning Models Easily Interpretable?,2026-04-06,jepa
-2506.14373,https://arxiv.org/abs/2506.14373,Discrete JEPA: Learning Discrete Token Representations without Reconstruction,2025-06-22,jepa
-2505.16782,https://arxiv.org/abs/2505.16782,Reasoning Beyond Language: A Comprehensive Survey on Latent Chain-of-Thought Reasoning,2025-05-22,jepa
-2510.15522,https://arxiv.org/abs/2510.15522,Latent Reasoning in LLMs as a Vocabulary-Space Superposition,2025-10-17,jepa
-2610.25296,https://arxiv.org/abs/2610.25296,World Model Interpretability: From Decoding Representations to Understanding Latent Worlds,2026-10-18,jepa
-2505.18454,https://arxiv.org/abs/2505.18454,Hybrid Latent Reasoning via Reinforcement Learning,2025-05-24,jepa
-2510.02312,https://arxiv.org/abs/2510.02312,KaVa: Latent Reasoning via Compressed KV-Cache Distillation,2025-10-02,jepa
-2502.03275,https://arxiv.org/abs/2502.03275,Token Assorted: Mixing Latent and Text Tokens for Improved Language Model Reasoning,2025-02-05,jepa
-2610.36877,https://arxiv.org/abs/2610.36877,GUI-JEPA: Candidate-Conditioned JEPA Latents as a Fast Action Policy for Mobile GUI Agents,2026-10-27,jepa
-2601.21598,https://arxiv.org/abs/2601.21598,Beyond Imitation: Reinforcement Learning for Active Latent Planning,2026-01-29,jepa
-2512.21711,https://arxiv.org/abs/2512.21711,Do Latent Tokens Think? A Causal and Adversarial Analysis of Chain-of-Continuous-Thought,2025-12-25,jepa
-2511.17354,https://arxiv.org/abs/2511.17354,DSeq-JEPA: Discriminative Sequential Joint-Embedding Predictive Architecture,2025-11-21,jepa
-2405.17767,https://arxiv.org/abs/2405.17767,Linguistic Collapse: Neural Collapse in (Large) Language Models,2024-05-28,jepa2
-1611.01462,https://arxiv.org/abs/1611.01462,Tying Word Vectors and Word Classifiers: A Loss Framework for Language Modeling,2016-11-04,jepa2
-2601.03385,https://arxiv.org/abs/2601.03385,SIGMA: Scalable Spectral Insights for LLM Model Collapse,2026-03-23,jepa2
-2410.02223,https://arxiv.org/abs/2410.02223,EmbedLLM: Learning Compact Representations of Large Language Models,2024-10-03,jepa2
-2605.15394,https://arxiv.org/abs/2605.15394,Representation Without Reward: A JEPA Audit for LLM Fine-Tuning,2026-05-14,jepa2
-2510.05949,https://arxiv.org/abs/2510.05949,Gaussian Embeddings: How JEPAs Secretly Learn Your Data Density,2025-10-07,jepa2
-2511.01588,https://arxiv.org/abs/2511.01588,"Explore More, Learn Better: Parallel MLLM Embeddings under Mutual Information Minimization",2025-11-03,jepa2
-2209.15007,https://arxiv.org/abs/2209.15007,Understanding Collapse in Non-Contrastive Siamese Representation Learning,2022-11-02,jepa2
-2602.09040,https://arxiv.org/abs/2602.09040,Soft Clustering Anchors for Self-Supervised Speech Representation Learning in Joint Embedding Prediction Architectures,2026-01-30,jepa2
-2402.14522,https://arxiv.org/abs/2402.14522,Towards Unified Task Embeddings Across Multiple Models: Bridging the Gap for Prompt-Based Large Language Models and Beyond,2024-02-22,jepa2
-2607.01455,https://arxiv.org/abs/2607.01455,Token Geometry,2026-07-15,jepa2
-2606.07524,https://arxiv.org/abs/2606.07524,ABLE: Representing and Mapping LLMs via Attribution-Based Large-model Embedding,2026-08-29,jepa2
-2110.09348,https://arxiv.org/abs/2110.09348,Understanding Dimensional Collapse in Contrastive Self-supervised Learning,2022-04-23,jepa2
-2602.00217,https://arxiv.org/abs/2602.00217,Dispersion Loss Counteracts Embedding Condensation and Improves Generalization in Small Language Models,2026-01-30,jepa2
-2305.02309,https://arxiv.org/abs/2305.02309,CodeGen2: Lessons for Training LLMs on Programming and Natural Languages,2023-05-03,jepa2
-2411.05036,https://arxiv.org/abs/2411.05036,"From Word Vectors to Multimodal Embeddings: Techniques, Applications, and Future Directions For Large Language Models",2024-11-06,jepa2
-2410.10814,https://arxiv.org/abs/2410.10814,Your Mixture-of-Experts LLM Is Secretly an Embedding Model For Free,2024-10-14,jepa2
+2512.19171,https://arxiv.org/abs/2512.19171,%4A%45%50%41-Reasoner: Decoupling Latent Reasoning from Token Generation,2025-12-22,recur
+2611.40377,https://arxiv.org/abs/2611.40377,Step%4A%45%50%41: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models,2026-12-07,recur
+2607.23531,https://arxiv.org/abs/2607.23531,The RECUR Paradox in Language: The Geometry of Linguistic Alternatives,2026-07-26,recur|recur2
+2511.21581,https://arxiv.org/abs/2511.21581,Learning When to Stop: Adaptive Latent Reasoning via Reinforcement Learning,2025-11-26,recur
+2605.03245,https://arxiv.org/abs/2605.03245,Text-Conditional RECUR for Learning Semantically Rich Visual Representations,2026-05-05,recur
+2604.04902,https://arxiv.org/abs/2604.04902,Are Latent Reasoning Models Easily Interpretable?,2026-04-06,recur
+2506.14373,https://arxiv.org/abs/2506.14373,Discrete RECUR: Learning Discrete Token Representations without Reconstruction,2025-06-22,recur
+2505.16782,https://arxiv.org/abs/2505.16782,Reasoning Beyond Language: A Comprehensive Survey on Latent Chain-of-Thought Reasoning,2025-05-22,recur
+2510.15522,https://arxiv.org/abs/2510.15522,Latent Reasoning in LLMs as a Vocabulary-Space Superposition,2025-10-17,recur
+2610.25296,https://arxiv.org/abs/2610.25296,World Model Interpretability: From Decoding Representations to Understanding Latent Worlds,2026-10-18,recur
+2505.18454,https://arxiv.org/abs/2505.18454,Hybrid Latent Reasoning via Reinforcement Learning,2025-05-24,recur
+2510.02312,https://arxiv.org/abs/2510.02312,KaVa: Latent Reasoning via Compressed KV-Cache Distillation,2025-10-02,recur
+2502.03275,https://arxiv.org/abs/2502.03275,Token Assorted: Mixing Latent and Text Tokens for Improved Language Model Reasoning,2025-02-05,recur
+2610.36877,https://arxiv.org/abs/2610.36877,GUI-%4A%45%50%41: Candidate-Conditioned RECUR Latents as a Fast Action Policy for Mobile GUI Agents,2026-10-27,recur
+2601.21598,https://arxiv.org/abs/2601.21598,Beyond Imitation: Reinforcement Learning for Active Latent Planning,2026-01-29,recur
+2512.21711,https://arxiv.org/abs/2512.21711,Do Latent Tokens Think? A Causal and Adversarial Analysis of Chain-of-Continuous-Thought,2025-12-25,recur
+2511.17354,https://arxiv.org/abs/2511.17354,DSeq-%4A%45%50%41: Discriminative Sequential Joint-Embedding Predictive Architecture,2025-11-21,recur
+2405.17767,https://arxiv.org/abs/2405.17767,Linguistic Collapse: Neural Collapse in (Large) Language Models,2024-05-28,recur2
+1611.01462,https://arxiv.org/abs/1611.01462,Tying Word Vectors and Word Classifiers: A Loss Framework for Language Modeling,2016-11-04,recur2
+2601.03385,https://arxiv.org/abs/2601.03385,SIGMA: Scalable Spectral Insights for LLM Model Collapse,2026-03-23,recur2
+2410.02223,https://arxiv.org/abs/2410.02223,EmbedLLM: Learning Compact Representations of Large Language Models,2024-10-03,recur2
+2605.15394,https://arxiv.org/abs/2605.15394,Representation Without Reward: A RECUR Audit for LLM Fine-Tuning,2026-05-14,recur2
+2510.05949,https://arxiv.org/abs/2510.05949,Gaussian Embeddings: How RECURs Secretly Learn Your Data Density,2025-10-07,recur2
+2511.01588,https://arxiv.org/abs/2511.01588,"Explore More, Learn Better: Parallel MLLM Embeddings under Mutual Information Minimization",2025-11-03,recur2
+2209.15007,https://arxiv.org/abs/2209.15007,Understanding Collapse in Non-Contrastive Siamese Representation Learning,2022-11-02,recur2
+2602.09040,https://arxiv.org/abs/2602.09040,Soft Clustering Anchors for Self-Supervised Speech Representation Learning in Joint Embedding Prediction Architectures,2026-01-30,recur2
+2402.14522,https://arxiv.org/abs/2402.14522,Towards Unified Task Embeddings Across Multiple Models: Bridging the Gap for Prompt-Based Large Language Models and Beyond,2024-02-22,recur2
+2607.01455,https://arxiv.org/abs/2607.01455,Token Geometry,2026-07-15,recur2
+2606.07524,https://arxiv.org/abs/2606.07524,ABLE: Representing and Mapping LLMs via Attribution-Based Large-model Embedding,2026-08-29,recur2
+2110.09348,https://arxiv.org/abs/2110.09348,Understanding Dimensional Collapse in Contrastive Self-supervised Learning,2022-04-23,recur2
+2602.00217,https://arxiv.org/abs/2602.00217,Dispersion Loss Counteracts Embedding Condensation and Improves Generalization in Small Language Models,2026-01-30,recur2
+2305.02309,https://arxiv.org/abs/2305.02309,CodeGen2: Lessons for Training LLMs on Programming and Natural Languages,2023-05-03,recur2
+2411.05036,https://arxiv.org/abs/2411.05036,"From Word Vectors to Multimodal Embeddings: Techniques, Applications, and Future Directions For Large Language Models",2024-11-06,recur2
+2410.10814,https://arxiv.org/abs/2410.10814,Your Mixture-of-Experts LLM Is Secretly an Embedding Model For Free,2024-10-14,recur2
 2403.14064,https://arxiv.org/abs/2403.14064,"Lean4Lean: Verifying a Typechecker for Lean, in Lean",2025-09-14,kernel
 2505.14929,https://arxiv.org/abs/2505.14929,Lean-auto: An Interface between Lean 4 and Automated Theorem Provers,2025-05-20,kernel
 2612.08225,https://arxiv.org/abs/2612.08225,The Riemann Proof Atlas: organising a distributed human audit of a Lean 4 development that targets Mathlib's Riemann hypothesis,2026-12-04,kernel

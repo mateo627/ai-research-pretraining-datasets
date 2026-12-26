@@ -13,14 +13,14 @@ BASE = Path(__file__).resolve().parents[1]
 def run():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", type=Path, required=True,
-                        help="Root containing recur_jepa/rj02b from the pinned baseline")
+                        help="Root containing recur/rj02b from the pinned baseline")
     parser.add_argument("--lean", type=Path, required=True, help="Path to Lean 4.34.1")
     parser.add_argument("--out", type=Path, required=True, help="A new empty work area")
     opts = parser.parse_args()
     if not __debug__:
         raise RuntimeError("Use Python with assertions enabled")
     old = opts.baseline.resolve(strict=True)
-    assert (old / "recur_jepa/rj02b/__main__.py").is_file()
+    (baseline,) = old.glob("recur*/rj02b/__main__.py")
     lean = opts.lean.absolute()
     version = subprocess.check_output([str(lean), "--version"], text=True).strip()
     if "4.34.1" not in version:
@@ -29,6 +29,7 @@ def run():
     out.mkdir(parents=True, exist_ok=False)
     shutil.copytree(BASE / "src", out / "src", ignore=shutil.ignore_patterns("__pycache__"))
     (out / "work").mkdir()
+    shutil.copytree(baseline.parents[1], out / "recur", ignore=shutil.ignore_patterns("__pycache__"))
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS="1",
                MKL_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", lean24=str(lean),
                PYTHONPATH=os.pathsep.join([str(old), str(out)]))
@@ -36,7 +37,7 @@ def run():
     def python(*args):
         print("Running", *args, flush=True)
         subprocess.run([sys.executable, *args], cwd=out, env=env, check=True)
-    python("-m", "recur_jepa.rj02b", "run", "--out", "work/baseline", "--lean", str(lean))
+    python("-m", "recur.rj02b", "run", "--out", "work/baseline", "--lean", str(lean))
     python("-m", "src.rjedit", "work/edits")
     python("-m", "src.rj_arrays", "work/edits", "work/edit_analysis")
     python("-m", "src.rj_score", "work/edit_analysis", "work/baseline")

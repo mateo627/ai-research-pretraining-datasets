@@ -2,7 +2,7 @@
 
 [Public benchmark](https://thinking-space.ai/AutoRLBench/) · [Contribution guide](https://thinking-space.ai/AutoRLBench/contribute.html) · [Pinned source](https://github.com/Thinking-Space/AutoRLBench/tree/d5e48021b5f7aa0368d95a6ccfad616e9551afbe)
 
-AutoRLBench measures whether an agent can diagnose a recorded RL run and, where supported, repair it. Use it to evaluate the agent investigating a failed training run. Keep these scores separate from F02-REC proof success, RECUR-JEPA prediction accuracy and Lean verification. Keep task workspaces, reference fixes, grading rubrics and traces out of training, retrieval and agent context.
+AutoRLBench measures whether an agent can diagnose a recorded RL run and, where supported, repair it. Use it to evaluate the agent investigating a failed training run. Keep these scores separate from F02-REC proof success, RECUR prediction accuracy and Lean verification. Keep task workspaces, reference fixes, grading rubrics and traces out of training, retrieval and agent context.
 
 ## Start with local checks
 
@@ -78,4 +78,4 @@ Follow the [official checklist](https://github.com/Thinking-Space/AutoRLBench/bl
 2. Document the defect, competing explanations and evidence. For repair candidates, keep a second workspace with just the fix and measured rerun outcomes. Include the diff and a defensible threshold. Separate single-seed observations from replicated effects. Rebuild weights and assets during preparation.
 3. Use a separate private copy of upstream including its packaging tools. Check that the declared environment starts via `python -m autorlbench rerun tasks/TYPE/TASK_ID`. That command can launch training. Keep the startup log for upstream review, inspect the archive for secrets and sharing rights, and follow the private submission route in the guide.
 
-An F02-REC or RECUR-JEPA experiment would need its own qualifying run and evidence before submission. No submissions, uploads or leaderboard changes occur in the local runner.
+An F02-REC or RECUR experiment would need its own qualifying run and evidence before submission. No submissions, uploads or leaderboard changes occur in the local runner.

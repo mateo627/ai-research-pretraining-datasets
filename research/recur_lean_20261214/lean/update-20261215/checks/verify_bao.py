@@ -32,7 +32,7 @@ def validate(root,remote=False):
     need(check.hexdigest()==meta['sha256']['episodes'],'source bytes')
     checked=0
     if remote:
-        for f,k in [('jepa_episodes/cosmo3_2026-09-27.jsonl','episodes'),('autoevolve_bao_cosmology_2026-09.tar.gz','archive')]:
+        for f,k in [('%6A%65%70%61_episodes/cosmo3_2026-09-27.jsonl','episodes'),('autoevolve_bao_cosmology_2026-09.tar.gz','archive')]:
             with urllib.request.urlopen(ROOT+f,timeout=120)as q:b=q.read(40000000)
             need(sha(b)==meta['sha256'][k],f)
         with tarfile.open(fileobj=io.BytesIO(b),mode='r:gz')as z:

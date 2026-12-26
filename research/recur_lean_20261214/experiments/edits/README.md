@@ -45,7 +45,7 @@ A further 32 inverse fits tried to infer the opening after seeing its result. Wi
 
 From this directory, run `python src/audit_edits.py` with Python 3.10 or newer to check the recorded evidence with the standard library. It reads [507,904 individual scores](results/scores.csv), validates every run digest and recomputes paired outcomes. Columns are in [state order](results/states.csv) with two action scores per state. [Policies](results/policies.csv), [inverse results](results/inverse.csv) and [split overlaps](results/overlap.json) give the detailed results.
 
-For a fresh run, check out the [baseline at 6fbb0b6](https://github.com/mateo627/ai-research-pretraining-datasets/tree/6fbb0b607d2d54201f993efea837bb54dddec762) in a separate directory. Install NumPy 2.2.6 and the Lean 4.34.1 toolchain. Pass the baseline root containing `recur_jepa`, the full compiler path and a fresh output location. The reference used Python 3.12 and single-threaded CPU math.
+For a fresh run, check out the [baseline at 6fbb0b6](https://github.com/mateo627/ai-research-pretraining-datasets/tree/6fbb0b607d2d54201f993efea837bb54dddec762) in a separate directory. Install NumPy 2.2.6 and the Lean 4.34.1 toolchain. Pass the baseline root containing `recur`, the full compiler path and a fresh output location. The reference used Python 3.12 and single-threaded CPU math.
 
 ```sh
 python src/reproduce.py --baseline /path/to/baseline --lean /path/to/lean --out /path/to/fresh-run

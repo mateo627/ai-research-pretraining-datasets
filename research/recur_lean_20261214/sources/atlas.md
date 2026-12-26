@@ -36,4 +36,4 @@ Across the four Zip-NeRF scenes in Figure 9b the published sequential MIND score
 
 A proof analogue of a keyframe is a previously checked intermediate fact. Compare repeated end-to-end prediction with a system that stores checked facts and revisits the gaps. Keep the target immutable. Count the work of finding and checking the facts, use the same total search budget, and track false completions as well as success. This proposal borrows the scheduling idea. A proof checker has exact semantics that most world-model observations lack.
 
-Atlas generates pixels and depth. The archived 360°-JEPA study uses ray alignment to predict latent representations. Evaluating them requires different tests. Measure camera consistency and drift for Atlas, representation transfer and invariance for 360°-JEPA, and accepted proofs for the prover.
+Atlas generates pixels and depth. The archived 360°-RECUR study uses ray alignment to predict latent representations. Evaluating them requires different tests. Measure camera consistency and drift for Atlas, representation transfer and invariance for 360°-RECUR, and accepted proofs for the prover.

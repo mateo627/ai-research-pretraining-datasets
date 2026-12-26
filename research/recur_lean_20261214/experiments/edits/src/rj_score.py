@@ -6,7 +6,7 @@ import numpy as np
 import csv,json,sys,hashlib,itertools
 from src.rjedit import VARIANTS
 from src.rj_arrays import array_digest
-from recur_jepa.rj02b import views as z,model as m
+from recur.rj02b import views as z,model as m
 SEEDS=(17,29,43,61,79,101,127,149)
 STEPS=48
 def arrays(folder):

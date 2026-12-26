@@ -14,7 +14,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from recur_jepa.rj02b import backend, panel, views
+from recur.rj02b import backend, panel, views
 
 ROOT = Path(__file__).resolve().parents[1]
 NUMPY = importlib.util.find_spec("numpy") is not None
@@ -22,7 +22,7 @@ NUMPY = importlib.util.find_spec("numpy") is not None
 
 def command(*args):
     return subprocess.run(
-        [sys.executable, "-m", "recur_jepa.rj02b", *args],
+        [sys.executable, "-m", "recur.rj02b", *args],
         cwd=ROOT,
         check=False,
         capture_output=True,
@@ -167,12 +167,12 @@ class EvidenceTests(unittest.TestCase):
             self.assertFalse((out / "results.json").exists())
 
 
-@unittest.skipUnless(NUMPY, "Install recur_jepa/requirements.txt for the CPU model checks")
+@unittest.skipUnless(NUMPY, "Install recur/requirements.txt for the CPU model checks")
 class LearningTests(unittest.TestCase):
     def test_gradient_and_optimizer_replay(self):
         import numpy as np
 
-        from recur_jepa.rj02b import model
+        from recur.rj02b import model
 
         rng = np.random.default_rng(53)
         x = rng.normal(size=(model.BATCH, views.WIDTH)).astype(np.float32)
@@ -195,7 +195,7 @@ class LearningTests(unittest.TestCase):
     def test_target_alignment_and_matched_intervention(self):
         import numpy as np
 
-        from recur_jepa.rj02b import evaluate, model
+        from recur.rj02b import evaluate, model
 
         cases = panel.generate(2)
         after = [views.successor(r["after"]) for r in backend.fixture(cases)]

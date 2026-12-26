@@ -41,7 +41,7 @@ The [BAO cosmology episodes](https://huggingface.co/datasets/callensxavier/autoe
 
 Only 16 rows refer directly to a Lean filename. Fourteen have pass labels, including three negative controls. The other two are failures from the same task. Eleven evidence paths occur literally in the publisher’s archive. Five paths in the cross-survey study are absent. The separate 28 hashed ledger entries connect four Lean modules to reported checks. These entries cannot replace missing step logs.
 
-For a future JEPA experiment, keep whole studies together and remove outcome-bearing features. The publisher reports that its trial failed to beat shuffled labels. Even a high score on this small slice would be weak evidence of generalization. Two failures from one task cannot establish reliable failure detection.
+For a future RECUR experiment, keep whole studies together and remove outcome-bearing features. The publisher reports that its trial failed to beat shuffled labels. Even a high score on this small slice would be weak evidence of generalization. Two failures from one task cannot establish reliable failure detection.
 
 ## Additional sources and interpretation
 
