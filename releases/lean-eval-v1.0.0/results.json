@@ -1,0 +1,55 @@
+{
+  "across_depths": 55,
+  "distinct_solved": 56,
+  "gained_at_four": 2,
+  "lost_at_four": 6,
+  "problems": 244,
+  "runs": [
+    {
+      "first": 1,
+      "run": "base",
+      "up_to_four": 2
+    },
+    {
+      "first": 9,
+      "run": "cpt",
+      "up_to_four": 20
+    },
+    {
+      "first": 12,
+      "run": "sft",
+      "up_to_four": 21
+    },
+    {
+      "first": 12,
+      "run": "ctrl",
+      "up_to_four": 19
+    },
+    {
+      "first": 27,
+      "run": "ei1",
+      "up_to_four": 40
+    },
+    {
+      "first": 32,
+      "run": "ei2",
+      "up_to_four": 42
+    },
+    {
+      "first": 35,
+      "run": "ei3",
+      "up_to_four": 45
+    },
+    {
+      "first": 36,
+      "run": "r2",
+      "up_to_four": 51
+    },
+    {
+      "first": 37,
+      "run": "r4",
+      "up_to_four": 47
+    }
+  ],
+  "winning_records": 287
+}

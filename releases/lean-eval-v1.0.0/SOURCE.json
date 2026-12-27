@@ -1,0 +1,31 @@
+{
+  "evaluation_commit": "f02492fc9215cc7ea4b246c078f96a3419e12178",
+  "evaluation_tree": "6f554522180d22db7a4201629f48f9c11b4ea8fe",
+  "name": "Lean 4 proof search on miniF2F-v2s",
+  "packaging_environment": {
+    "architecture": "x86_64",
+    "dependencies": "Python standard library only",
+    "implementation": "CPython",
+    "operating_system": "Linux",
+    "python": "3.12.14"
+  },
+  "report_url": "https://mateocaff.com/notes/results.html",
+  "repository": "https://github.com/mateo627/ai-research-pretraining-datasets",
+  "rights": "See README.md and the inline font license notices. No additional third-party rights granted.",
+  "scope": "Checks agreement between stored evaluation outputs and the report. Does not rerun inference or Lean.",
+  "score_command": "python scripts/check_lean_results.py --json",
+  "scorecard_commit": "fb738dbf563dfcae39d462d2e0812717d3a11dc7",
+  "scorecards": [
+    "checkpoints_metadata/external_eval_loop_ei3_minif2f/loop_ei3_minif2f_scorecard.json",
+    "checkpoints_metadata/external_eval_w15/f01_wave15_extended_scorecard.json",
+    "checkpoints_metadata/external_eval_w15_ei1_mega/f01_wave15_extended_scorecard.json",
+    "checkpoints_metadata/external_eval_w15_ei2_mega/f01_wave15_extended_scorecard.json",
+    "checkpoints_metadata/external_eval_w15_ei3_mega/f01_wave15_extended_scorecard.json"
+  ],
+  "source_files": {
+    "README.md": "docs/LEAN_EVALUATION.md"
+  },
+  "tag": "lean-eval-v1.0.0",
+  "tests_command": "python -m unittest discover -s tests -p \"test_lean_results.py\" -v",
+  "version": "1.0.0"
+}

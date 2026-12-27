@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this version when using the nine evaluation records and their comparison."
+type: dataset
+title: "Lean 4 proof search on miniF2F-v2s: Nine F01 and F02 evaluation runs"
+authors:
+  - family-names: "Cafferata Pardina"
+    given-names: "Mateo"
+version: "1.0.0"
+date-released: "2026-12-27"
+url: "https://github.com/mateo627/ai-research-pretraining-datasets/releases/tag/lean-eval-v1.0.0"
+repository-code: "https://github.com/mateo627/ai-research-pretraining-datasets"
+abstract: "Five scorecards record nine runs over the same 244 Lean problems. A self-contained report and a Python checker compare the first attempt, up to four attempts and the recorded winning proofs."
+keywords:
+  - Lean 4
+  - proof search
+  - miniF2F
+  - evaluation
