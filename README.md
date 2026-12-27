@@ -24,6 +24,8 @@ This repository collects source records, acquisition tools and experiments on tr
 
 </details>
 
+**[Why did four loops solve fewer problems?](https://mateocaff.com/notes/four-loops.html)** Four loops led 37 to 36 on the first attempt. Three samples added 10 more solves at four loops and 15 at two, reversing the result. [See all eight changes and run the comparison](docs/FOUR_LOOPS.md).
+
 ## Check the results offline
 
 Run `python scripts/check_lean_results.py` with Python 3.10 or newer. It compares the nine runs in the report against five original scorecards, including all 287 winning records. It does not rerun inference or Lean.
