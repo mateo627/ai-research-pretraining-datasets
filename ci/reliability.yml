@@ -11,6 +11,7 @@ on:
       - 'requirements*.txt'
       - '.gitattributes'
       - 'checkpoints_metadata/**'
+      - 'f02_rec_artifacts_reports/results.html'
       - 'f01_heavy_train_scripts/**'
       - 'f02_recurrent/**'
       - 'ci/reliability.yml'

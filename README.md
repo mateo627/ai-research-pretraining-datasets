@@ -2,7 +2,7 @@
 
 This repository collects source records, acquisition tools and experiments on training and evaluating Lean 4 provers. I ran the F01 training study on one NVIDIA B200. The scorecards separate proofs found on the first try from those found with more attempts.
 
-[Read the technical report](EXPERIMENTS_REPORT.md) &nbsp; / &nbsp; [Recompute the results](docs/RECUR_RSI_FEEDBACK.md#L42-L88) &nbsp; / &nbsp; [Browse the dataset registry](DATASET_REGISTRY.json)
+[Read the technical report](EXPERIMENTS_REPORT.md) &nbsp; / &nbsp; [Check all nine runs](docs/LEAN_EVALUATION.md) &nbsp; / &nbsp; [Browse the dataset registry](DATASET_REGISTRY.json)
 
 [![F01 on miniF2F-v2s. Across three iterations, first attempts solved 27, 32 and 35 of 244 problems. With up to four attempts, the totals were 40, 42 and 45.](docs/figures/f01.svg)](docs/RECUR_RSI_FEEDBACK.md#L42-L88)
 
@@ -23,6 +23,12 @@ This repository collects source records, acquisition tools and experiments on tr
 - The 47-track evaluation and scorer audit found a gain of 9.07 percentage points on BigO and a drop of 10.20 points on GSM8K. The clean balance was −0.22 points.
 
 </details>
+
+## Check the results offline
+
+Run `python scripts/check_lean_results.py` with Python 3.10 or newer. It compares the nine runs in the report against five original scorecards, including all 287 winning records. It does not rerun inference or Lean.
+
+[Download the small evaluation bundle](https://github.com/mateo627/ai-research-pretraining-datasets/releases/tag/lean-eval-v1.0.0) &nbsp; / &nbsp; [Inspect the checks](docs/LEAN_EVALUATION.md) &nbsp; / &nbsp; [Cite the evaluations](CITATION.cff)
 
 ## Explore the experiments
 
