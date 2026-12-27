@@ -26,11 +26,20 @@ This repository collects source records, acquisition tools and experiments on tr
 
 **[Why did four loops solve fewer problems?](https://mateocaff.com/notes/four-loops.html)** Four loops led 37 to 36 on the first attempt. Three samples added 10 more solves at four loops and 15 at two, reversing the result. [See all eight changes and run the comparison](docs/FOUR_LOOPS.md).
 
-## Check the results offline
+## Run locally
 
-Run `python scripts/check_lean_results.py` with Python 3.10 or newer. It compares the nine runs in the report against five original scorecards, including all 287 winning records. It does not rerun inference or Lean.
+From the repository root with Python 3.10 or newer, check the published results and inspect one of the eight changed outcomes. Both commands use the standard library and work offline.
 
-[Download the small evaluation bundle](https://github.com/mateo627/ai-research-pretraining-datasets/releases/tag/lean-eval-v1.0.0) &nbsp; / &nbsp; [Inspect the checks](docs/LEAN_EVALUATION.md) &nbsp; / &nbsp; [Cite the evaluations](CITATION.cff)
+```sh
+python scripts/check_lean_results.py
+python scripts/compare_loop_depths.py --example mathd_algebra_35
+```
+
+The first checks all 287 winning records against the report. The second shows a problem that two loops solved and four missed. Neither command reruns inference or Lean.
+
+[Download the nine-run evaluation](https://github.com/mateo627/ai-research-pretraining-datasets/releases/tag/lean-eval-v1.0.0) &nbsp; / &nbsp; [Inspect the checks](docs/LEAN_EVALUATION.md) &nbsp; / &nbsp; [Cite the evaluations](CITATION.cff)
+
+The small ZIP includes the first command. The second was added to the repository after that release.
 
 ## Explore the experiments
 
