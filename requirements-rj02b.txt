@@ -1,0 +1,2 @@
+# Standalone CPU experiment, Python 3.10 or later
+numpy>=1.26,<3

@@ -64,6 +64,7 @@ The catalogue records upstream sources. Acquire data locally after reviewing the
 
 ## Start here
 
+- [RECUR · RJ-02B](docs/RECUR.md) compares four representations of Lean proof states on CPU. After installing `requirements-rj02b.txt`, try `python -m scripts.rsi.rj02b smoke`.
 - `DATASET_REGISTRY.json`: dataset sources, subsets, provenance, overlaps and acquisition status.
 - `UPSTREAM_REPOSITORIES.json`: GitHub projects for source acquisition and optional forks.
 - `scripts/acquire.py`: inspect remote metadata, plan bounded downloads, and acquire explicitly approved files at pinned revisions.
