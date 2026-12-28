@@ -6,6 +6,12 @@ This repository collects source records, acquisition tools and experiments on tr
 
 [![F01 on miniF2F-v2s. Across three iterations, first attempts solved 27, 32 and 35 of 244 problems. With up to four attempts, the totals were 40, 42 and 45.](docs/figures/f01.svg)](docs/RECUR_RSI_FEEDBACK.md#L42-L88)
 
+## [Did the model improve?](https://mateocaff.com/notes/sampler.html)
+
+The same frozen checkpoint solved **4 and 7 of 327** Lean problems in two historical evaluations. Two wins carried over. Five appeared and two disappeared. The code path, sampling cutoff, batch size and seeding all changed, so the comparison cannot establish a model gain.
+
+[Reproduce the counts](docs/SAMPLER_AUDIT.md) &nbsp; / &nbsp; [Inspect the shared sampler](f01_heavy_train_scripts/lean_sampling.py) &nbsp; / &nbsp; [Read the regression tests](f02_recurrent/tests/test_sampling_parity.py)
+
 ## What the experiments found
 
 | Study | Result | How to interpret it |
@@ -28,18 +34,19 @@ This repository collects source records, acquisition tools and experiments on tr
 
 ## Run locally
 
-From the repository root with Python 3.10 or newer, check the published results and inspect one of the eight changed outcomes. Both commands use the standard library and work offline.
+From the repository root with Python 3.10 or newer, run these checks offline with the standard library.
 
 ```sh
 python scripts/check_lean_results.py
 python scripts/compare_loop_depths.py --example mathd_algebra_35
+python scripts/compare_sampler_runs.py
 ```
 
-The first checks all 287 winning records against the report. The second shows a problem that two loops solved and four missed. Neither command reruns inference or Lean.
+The first checks 287 winning records against the report. The second shows a problem that two loops solved and four missed. The third compares the two frozen-model runs on the separate 327-problem panel. All three read recorded outputs without rerunning inference or Lean.
 
 [Download the nine-run evaluation](https://github.com/mateo627/ai-research-pretraining-datasets/releases/tag/lean-eval-v1.0.0) &nbsp; / &nbsp; [Inspect the checks](docs/LEAN_EVALUATION.md) &nbsp; / &nbsp; [Cite the evaluations](CITATION.cff)
 
-The small ZIP includes the first command. The second was added to the repository after that release.
+The small ZIP includes the first command. The other two were added after that release.
 
 ## Explore the experiments
 
