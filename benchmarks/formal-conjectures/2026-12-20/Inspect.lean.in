@@ -1,0 +1,82 @@
+import Lean
+import FormalConjecturesUtil
+IMPORT_LIST
+open Lean Elab Command ProblemAttributes
+
+def inSelected (s : Name) : Bool :=
+  (#[MODULE_LIST] : Array Name).contains s
+
+def kindString : FormalProofKind → String
+  | .formalConjecturesProof => "formalConjecturesProof"
+  | .lean4 => "lean4"
+  | .otherSystem => "otherSystem"
+
+run_cmd do
+  let env ← getEnv
+  let out ← IO.getStdout
+  let mods := env.header.moduleNames
+  let tagged ← getTags
+  let subjects ← getSubjectTags
+  let proofs ← getFormalProofTags
+  let questions ← getQuestionTags
+  let belongs := fun n => match env.getModuleIdxFor? n with
+    | some idx => inSelected mods[idx.toNat]!
+    | none => false
+  let mut extra : Std.HashSet Name := {}
+  for t in tagged do
+    if !belongs t.declName then continue
+    extra := extra.insert t.declName
+    let recd := Json.mkObj [("name", toJson t.declName.toString), ("type", toJson "category"),
+      ("category", toJson (toString t.category)), ("informal", toJson t.informal)]
+    out.putStrLn ("TAG " ++ recd.compress)
+  for t in subjects do
+    if !belongs t.declName then continue
+    extra := extra.insert t.declName
+    let recd := Json.mkObj [("name", toJson t.declName.toString), ("type", toJson "subject"),
+      ("ams", toJson (t.subjects.map fun s => s.toNat?))]
+    out.putStrLn ("TAG " ++ recd.compress)
+  for t in questions do
+    if !belongs t.declName then continue
+    extra := extra.insert t.declName
+    let recd := Json.mkObj [("name", toJson t.declName.toString), ("type", toJson "question"),
+      ("kind", toJson (toString t.kind))]
+    out.putStrLn ("TAG " ++ recd.compress)
+  for t in proofs do
+    if !belongs t.declName then continue
+    extra := extra.insert t.declName
+    let recd := Json.mkObj [("name", toJson t.declName.toString), ("type", toJson "proof"),
+      ("system", toJson (kindString t.proofKind)), ("link", toJson t.proofLink),
+      ("conditions", toJson (t.conditions.map Name.toString))]
+    out.putStrLn ("TAG " ++ recd.compress)
+  for i in [:mods.size] do
+    let md := mods[i]!
+    if !inSelected md then continue
+    let info := env.header.moduleData[i]!
+    let mut count := 0
+    for c in info.constants do
+      let n := c.name
+      let which := match c with
+        | .thmInfo _ => "theorem"
+        | .defnInfo _ => "definition"
+        | .axiomInfo _ => "axiom"
+        | .opaqueInfo _ => "opaque"
+        | _ => "other"
+      if which != "theorem" && which != "axiom" && !extra.contains n && !n.toString.endsWith ".answer" then
+        continue
+      let ax ← collectAxioms n
+      let decl ← findDeclarationRanges? n
+      let span := if let some d := decl then
+        #[d.range.pos.line, d.range.pos.column, d.range.endPos.line, d.range.endPos.column,
+          d.selectionRange.pos.line, d.selectionRange.pos.column]
+        else #[]
+      let refs := match c with
+        | .thmInfo th => th.value.getUsedConstants.filter belongs
+        | _ => #[]
+      let row := Json.mkObj [("module",toJson md.toString), ("name",toJson n.toString),
+        ("kind",toJson which), ("range",toJson span),
+        ("private",toJson (isPrivateName n)), ("internal",toJson n.isInternal),
+        ("axioms",toJson (ax.map Name.toString)), ("uses",toJson (refs.map Name.toString))]
+      out.putStrLn ("DECL " ++ row.compress)
+      count := count + 1
+    out.putStrLn ("MOD " ++ md.toString ++ " " ++ toString count)
+  out.putStrLn "AUDIT_OK"

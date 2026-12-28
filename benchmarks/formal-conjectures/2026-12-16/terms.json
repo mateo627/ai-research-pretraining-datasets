@@ -1,0 +1,546 @@
+[
+  {
+    "name": "Erdos117.one_le_card_of_isAbelianCover",
+    "check": "CheckFC01",
+    "reference": "Erdos117.referenceFC0",
+    "theorem": true,
+    "source_sha256": "0bddb07c35606e0e180671249b64f5e4db0447fb3787ea910ff96eb903a1f288",
+    "checked_sha256": "0bddb07c35606e0e180671249b64f5e4db0447fb3787ea910ff96eb903a1f288"
+  },
+  {
+    "name": "Erdos117.hasAbelianCover_one_of_commute",
+    "check": "CheckFC01",
+    "reference": "Erdos117.referenceFC1",
+    "theorem": true,
+    "source_sha256": "e62aaf8f3e02ca5fd898d254f03377dae54ddd0566e2e2f9b0b60cf9e140d2a0",
+    "checked_sha256": "e62aaf8f3e02ca5fd898d254f03377dae54ddd0566e2e2f9b0b60cf9e140d2a0"
+  },
+  {
+    "name": "Erdos117.commute_all_of_no_noncommuting_gt_one",
+    "check": "CheckFC01",
+    "reference": "Erdos117.referenceFC2",
+    "theorem": true,
+    "source_sha256": "528117f347933811f073deecc91cec62732dd88d3252abfd08193b2876414aa6",
+    "checked_sha256": "528117f347933811f073deecc91cec62732dd88d3252abfd08193b2876414aa6"
+  },
+  {
+    "name": "Erdos117.commute_all_of_no_noncommuting_gt_two",
+    "check": "CheckFC01",
+    "reference": "Erdos117.referenceFC3",
+    "theorem": true,
+    "source_sha256": "117fcb17be0020bceef1deee3a0e67126d6b01917ccfe5fb79b4bf71c512e664",
+    "checked_sha256": "117fcb17be0020bceef1deee3a0e67126d6b01917ccfe5fb79b4bf71c512e664"
+  },
+  {
+    "name": "Erdos117.card_noncommuting_le_abelianCover",
+    "check": "CheckFC01",
+    "reference": "Erdos117.referenceFC4",
+    "theorem": true,
+    "source_sha256": "069fa1e8489072a7ea64937280ab6d16fc36fd4bc3547699d744b1fa2184596d",
+    "checked_sha256": "069fa1e8489072a7ea64937280ab6d16fc36fd4bc3547699d744b1fa2184596d"
+  },
+  {
+    "name": "Erdos117.erdos117H_one",
+    "check": "CheckFC01",
+    "reference": "Erdos117.referenceFC5",
+    "theorem": true,
+    "source_sha256": "fce73dcddbe317e0a4449b1eb160edcdb014bdb3d65bbfb8ac57f4b1904e3e4c",
+    "checked_sha256": "fce73dcddbe317e0a4449b1eb160edcdb014bdb3d65bbfb8ac57f4b1904e3e4c"
+  },
+  {
+    "name": "Erdos117.erdos117H_two",
+    "check": "CheckFC01",
+    "reference": "Erdos117.referenceFC6",
+    "theorem": true,
+    "source_sha256": "4b003c4567244cc7797be1efdf4dbc02c19cc5067410c46d20066c6ffb11cf53",
+    "checked_sha256": "4b003c4567244cc7797be1efdf4dbc02c19cc5067410c46d20066c6ffb11cf53"
+  },
+  {
+    "name": "Erdos635.card_le_maxCard",
+    "check": "CheckFC01",
+    "reference": "Erdos635.referenceFC7",
+    "theorem": true,
+    "source_sha256": "f9c3c23b6cecfe39d409fbb696f691bf99ccbfea140ab4a1b4a3c933de7ef61a",
+    "checked_sha256": "f9c3c23b6cecfe39d409fbb696f691bf99ccbfea140ab4a1b4a3c933de7ef61a"
+  },
+  {
+    "name": "Erdos635.maxCard_le",
+    "check": "CheckFC01",
+    "reference": "Erdos635.referenceFC8",
+    "theorem": true,
+    "source_sha256": "2a93ebbeb27540249978d0b072b07e52df63de138c3ce90ce13eec37e34862b5",
+    "checked_sha256": "2a93ebbeb27540249978d0b072b07e52df63de138c3ce90ce13eec37e34862b5"
+  },
+  {
+    "name": "Erdos635.erdos_635.parts.ii",
+    "check": "CheckFC01",
+    "reference": "Erdos635.referenceFC9",
+    "theorem": true,
+    "source_sha256": "06ebd5d3390d250c8556269f0bbeedd8f5346dea5ad5b3d44c8dfdf5ae427a56",
+    "checked_sha256": "06ebd5d3390d250c8556269f0bbeedd8f5346dea5ad5b3d44c8dfdf5ae427a56"
+  },
+  {
+    "name": "Erdos635.erdos_635.variants.t_eq_one",
+    "check": "CheckFC01",
+    "reference": "Erdos635.referenceFC10",
+    "theorem": true,
+    "source_sha256": "dacc9b85a29289395c130e489d94ca276d9eb87fd9d990f26dbe97485545b1c2",
+    "checked_sha256": "dacc9b85a29289395c130e489d94ca276d9eb87fd9d990f26dbe97485545b1c2"
+  },
+  {
+    "name": "Erdos635.erdos_635.variants.logarithmic_lower_bound",
+    "check": "CheckFC01",
+    "reference": "Erdos635.referenceFC11",
+    "theorem": true,
+    "source_sha256": "57c7d0e58a5661c1d56cf206b3a16a2b045b9877c5ba64f387be9588382c0480",
+    "checked_sha256": "57c7d0e58a5661c1d56cf206b3a16a2b045b9877c5ba64f387be9588382c0480"
+  },
+  {
+    "name": "OpenQuantumProblem18.partialTranspose_partialTranspose",
+    "check": "CheckFC01",
+    "reference": "OpenQuantumProblem18.referenceFC12",
+    "theorem": true,
+    "source_sha256": "c483a1ca7e77970a1755e4f1dacca1aa3e08d5262f8dbec6d77ccd94ff15d326",
+    "checked_sha256": "c483a1ca7e77970a1755e4f1dacca1aa3e08d5262f8dbec6d77ccd94ff15d326"
+  },
+  {
+    "name": "OpenQuantumProblem18.IsHermitian.partialTranspose",
+    "check": "CheckFC01",
+    "reference": "OpenQuantumProblem18.referenceFC13",
+    "theorem": true,
+    "source_sha256": "9f32ae7520e05fbb6280d1382cbcf2df48c20efb7dc7b63c63650e1444f0b45d",
+    "checked_sha256": "9f32ae7520e05fbb6280d1382cbcf2df48c20efb7dc7b63c63650e1444f0b45d"
+  },
+  {
+    "name": "NonInnerAutomorphism.hasNonInnerAut_commGroup_iff",
+    "check": "CheckFC01",
+    "reference": "NonInnerAutomorphism.referenceFC14",
+    "theorem": true,
+    "source_sha256": "b7cf252bd21cd6690f3233fdcbd6ae6a5bdf512acfd01aad9bce1fe2dcdaa697",
+    "checked_sha256": "b7cf252bd21cd6690f3233fdcbd6ae6a5bdf512acfd01aad9bce1fe2dcdaa697"
+  },
+  {
+    "name": "NonInnerAutomorphism.nonInner_orderOf_eq_prime_iff",
+    "check": "CheckFC01",
+    "reference": "NonInnerAutomorphism.referenceFC15",
+    "theorem": true,
+    "source_sha256": "bdab606e75e4e0dbd6d7f623eb160b6bf03bc147e9a1e00ee53acab7415b8ddd",
+    "checked_sha256": "bdab606e75e4e0dbd6d7f623eb160b6bf03bc147e9a1e00ee53acab7415b8ddd"
+  },
+  {
+    "name": "NonInnerAutomorphism.hasNonInnerAut_klein_four",
+    "check": "CheckFC01",
+    "reference": "NonInnerAutomorphism.referenceFC16",
+    "theorem": true,
+    "source_sha256": "b52d3ad7d3fded134eef8bdc6616c7cc150e0255c92c8c0b3b004f40de905d5c",
+    "checked_sha256": "b52d3ad7d3fded134eef8bdc6616c7cc150e0255c92c8c0b3b004f40de905d5c"
+  },
+  {
+    "name": "Group.numPrimeDivisors_of_subsingleton",
+    "check": "CheckFC01",
+    "reference": "Group.referenceFC17",
+    "theorem": true,
+    "source_sha256": "995de64306d61b91c042f72ef00cca31901066e84892ac012f7ebe19c22e7775",
+    "checked_sha256": "995de64306d61b91c042f72ef00cca31901066e84892ac012f7ebe19c22e7775"
+  },
+  {
+    "name": "Group.largestPrimeDivisor_of_subsingleton",
+    "check": "CheckFC01",
+    "reference": "Group.referenceFC18",
+    "theorem": true,
+    "source_sha256": "427d53e5c4493055092b27997b8562cefc98cbcbb07c5c1c5fe0eb414e4defe4",
+    "checked_sha256": "427d53e5c4493055092b27997b8562cefc98cbcbb07c5c1c5fe0eb414e4defe4"
+  },
+  {
+    "name": "Erdos117.HasNoPairwiseNoncommutingGt",
+    "check": "CheckFC01",
+    "reference": "Erdos117.HasNoPairwiseNoncommutingGt",
+    "theorem": false,
+    "source_sha256": "04cb964a81292f8ac1ec6b181c3f7d7811de5582904d6ad34405d17c04f792a7",
+    "checked_sha256": "04cb964a81292f8ac1ec6b181c3f7d7811de5582904d6ad34405d17c04f792a7"
+  },
+  {
+    "name": "Erdos117.IsPairwiseNoncommuting",
+    "check": "CheckFC01",
+    "reference": "Erdos117.IsPairwiseNoncommuting",
+    "theorem": false,
+    "source_sha256": "210250dce97dc84ff64934e936e1dd1e8eddedcb2b33caccbc4b89debc29ba09",
+    "checked_sha256": "210250dce97dc84ff64934e936e1dd1e8eddedcb2b33caccbc4b89debc29ba09"
+  },
+  {
+    "name": "Erdos117.IsAbelianSubgroup",
+    "check": "CheckFC01",
+    "reference": "Erdos117.IsAbelianSubgroup",
+    "theorem": false,
+    "source_sha256": "46cd2d2f324ee600876a212937290877e1775ca9d1bd6103ee11bc670f12de13",
+    "checked_sha256": "46cd2d2f324ee600876a212937290877e1775ca9d1bd6103ee11bc670f12de13"
+  },
+  {
+    "name": "Erdos117.IsAbelianCover",
+    "check": "CheckFC01",
+    "reference": "Erdos117.IsAbelianCover",
+    "theorem": false,
+    "source_sha256": "f1b61d7e38cc92a9e78ba83b268d9b78db4f4c183d270770950669b57a9c3794",
+    "checked_sha256": "f1b61d7e38cc92a9e78ba83b268d9b78db4f4c183d270770950669b57a9c3794"
+  },
+  {
+    "name": "Erdos117.HasAbelianCoverOfCardLe",
+    "check": "CheckFC01",
+    "reference": "Erdos117.HasAbelianCoverOfCardLe",
+    "theorem": false,
+    "source_sha256": "d223302f4ca0adc35cc1ea6b5235835a600ecc5788270723b3343c45163d57da",
+    "checked_sha256": "d223302f4ca0adc35cc1ea6b5235835a600ecc5788270723b3343c45163d57da"
+  },
+  {
+    "name": "Erdos117.erdos117H",
+    "check": "CheckFC01",
+    "reference": "Erdos117.erdos117H",
+    "theorem": false,
+    "source_sha256": "79574a30febb4666bd542a3025010dd82ac9ef0633b40b6b8da2f3ae2e656627",
+    "checked_sha256": "79574a30febb4666bd542a3025010dd82ac9ef0633b40b6b8da2f3ae2e656627"
+  },
+  {
+    "name": "Erdos635.IsAdmissible",
+    "check": "CheckFC01",
+    "reference": "Erdos635.IsAdmissible",
+    "theorem": false,
+    "source_sha256": "783886f115deb7323a60fe642deecd5f0a83ac003995fe29859167d074cd04e1",
+    "checked_sha256": "783886f115deb7323a60fe642deecd5f0a83ac003995fe29859167d074cd04e1"
+  },
+  {
+    "name": "Erdos635.maxCard",
+    "check": "CheckFC01",
+    "reference": "Erdos635.maxCard",
+    "theorem": false,
+    "source_sha256": "4f6e4cb9a8b8d1f5396721431ad3f768a074737c597b003d00b3208a8a6ef46e",
+    "checked_sha256": "4f6e4cb9a8b8d1f5396721431ad3f768a074737c597b003d00b3208a8a6ef46e"
+  },
+  {
+    "name": "OpenQuantumProblem18.IsDensityMatrix",
+    "check": "CheckFC01",
+    "reference": "OpenQuantumProblem18.IsDensityMatrix",
+    "theorem": false,
+    "source_sha256": "972dec015e0313d7a94b1df9de0162a5531706425945605358f8ce91ec76f2fc",
+    "checked_sha256": "972dec015e0313d7a94b1df9de0162a5531706425945605358f8ce91ec76f2fc"
+  },
+  {
+    "name": "OpenQuantumProblem18.partialTranspose",
+    "check": "CheckFC01",
+    "reference": "OpenQuantumProblem18.partialTranspose",
+    "theorem": false,
+    "source_sha256": "c688fa2ddabb0c78dd42f4108c9b700e2d2f50eaf3662d31f34de72d1e1563fb",
+    "checked_sha256": "c688fa2ddabb0c78dd42f4108c9b700e2d2f50eaf3662d31f34de72d1e1563fb"
+  },
+  {
+    "name": "NonInnerAutomorphism.HasNonInnerAut",
+    "check": "CheckFC01",
+    "reference": "NonInnerAutomorphism.HasNonInnerAut",
+    "theorem": false,
+    "source_sha256": "06246841ad40dfc38d88a94b9cf5545291c07176c46babf9487669ca29a8e078",
+    "checked_sha256": "06246841ad40dfc38d88a94b9cf5545291c07176c46babf9487669ca29a8e078"
+  },
+  {
+    "name": "Group.numPrimeDivisors",
+    "check": "CheckFC01",
+    "reference": "Group.numPrimeDivisors",
+    "theorem": false,
+    "source_sha256": "0cbeceee24918c5e10de0214bf724669e8169bf9c4a39ba35b5ff6e36b444c78",
+    "checked_sha256": "0cbeceee24918c5e10de0214bf724669e8169bf9c4a39ba35b5ff6e36b444c78"
+  },
+  {
+    "name": "Group.largestPrimeDivisor",
+    "check": "CheckFC01",
+    "reference": "Group.largestPrimeDivisor",
+    "theorem": false,
+    "source_sha256": "3b80b6b30b2757d6261d51bd8c3940becfd50e35d138bc83836329ef1082b19e",
+    "checked_sha256": "3b80b6b30b2757d6261d51bd8c3940becfd50e35d138bc83836329ef1082b19e"
+  },
+  {
+    "name": "Erdos1085.erdos_1085.variants.lower_d2",
+    "check": "CheckFC02",
+    "reference": "RecurDeepMindErdos1085.erdos_1085.variants.lower_d2",
+    "theorem": true,
+    "source_sha256": "c70e4d111e2db7510e22791795bc5f82feb87e4eabbb1807772b0e0dbd4971f3",
+    "checked_sha256": "c70e4d111e2db7510e22791795bc5f82feb87e4eabbb1807772b0e0dbd4971f3"
+  },
+  {
+    "name": "Erdos1085.erdos_1085.variants.lower_d4_lenz",
+    "check": "CheckFC02",
+    "reference": "RecurDeepMindErdos1085.erdos_1085.variants.lower_d4_lenz",
+    "theorem": true,
+    "source_sha256": "fe202a05d06969b388ce4bf701b88a6c042d0dd6ca26ab58281625ddde077503",
+    "checked_sha256": "fe202a05d06969b388ce4bf701b88a6c042d0dd6ca26ab58281625ddde077503"
+  },
+  {
+    "name": "NonInnerAutomorphism.gaschutz_non_inner_p_power_automorphism",
+    "check": "CheckFC02",
+    "reference": "RecurDeepMindNonInnerAutomorphism.gaschutz_non_inner_p_power_automorphism",
+    "theorem": true,
+    "source_sha256": "2880ba6f674661889fc1ae3f7159e1624ce3f8010988a672246f30db65e4e4fb",
+    "checked_sha256": "2880ba6f674661889fc1ae3f7159e1624ce3f8010988a672246f30db65e4e4fb"
+  },
+  {
+    "name": "NonInnerAutomorphism.gaschutz_hasNonInnerAut_of_card_gt_prime",
+    "check": "CheckFC02",
+    "reference": "RecurDeepMindNonInnerAutomorphism.gaschutz_hasNonInnerAut_of_card_gt_prime",
+    "theorem": true,
+    "source_sha256": "4ad52aa8af549b38e605340f29a11cd0680954fff449a885cfaa91f468938664",
+    "checked_sha256": "4ad52aa8af549b38e605340f29a11cd0680954fff449a885cfaa91f468938664"
+  },
+  {
+    "name": "Erdos1085.f",
+    "check": "CheckFC02",
+    "reference": "RecurDeepMindErdos1085.f",
+    "theorem": false,
+    "source_sha256": "40231a7e845d5a7a1d8282733486cf24e0db1e19e4ffd1dd901e5fda7ff807f6",
+    "checked_sha256": "40231a7e845d5a7a1d8282733486cf24e0db1e19e4ffd1dd901e5fda7ff807f6"
+  },
+  {
+    "name": "NonInnerAutomorphism.HasNonInnerAut",
+    "check": "CheckFC02",
+    "reference": "RecurDeepMindNonInnerAutomorphism.HasNonInnerAut",
+    "theorem": false,
+    "source_sha256": "06246841ad40dfc38d88a94b9cf5545291c07176c46babf9487669ca29a8e078",
+    "checked_sha256": "06246841ad40dfc38d88a94b9cf5545291c07176c46babf9487669ca29a8e078"
+  },
+  {
+    "name": "unitDistNum",
+    "check": "CheckFC02",
+    "reference": "unitDistNum",
+    "theorem": false,
+    "source_sha256": "9f0d5fefe4789ccbb48a81ad3b8a5eb840167aebf11e3d655f3739effd51a66e",
+    "checked_sha256": "9f0d5fefe4789ccbb48a81ad3b8a5eb840167aebf11e3d655f3739effd51a66e"
+  },
+  {
+    "name": "Erdos80.erdos_80.parts.i",
+    "check": "CheckFC03",
+    "reference": "Erdos80.checkedSource0",
+    "theorem": true,
+    "source_sha256": "7388627a9b2aad42b174a0c067aeba2e9ea276e3bf525d4c2297410be7dd07c3",
+    "checked_sha256": "7388627a9b2aad42b174a0c067aeba2e9ea276e3bf525d4c2297410be7dd07c3"
+  },
+  {
+    "name": "Erdos80.bookNumber_eq_zero_iff",
+    "check": "CheckFC03",
+    "reference": "Erdos80.checkedSource1",
+    "theorem": true,
+    "source_sha256": "6fb608920d05d1b8b91a4da0e2bebccaf1fb565da1d8d8c060b5ceb0d2500bdf",
+    "checked_sha256": "6fb608920d05d1b8b91a4da0e2bebccaf1fb565da1d8d8c060b5ceb0d2500bdf"
+  },
+  {
+    "name": "Erdos80.bookNumber_bot",
+    "check": "CheckFC03",
+    "reference": "Erdos80.checkedSource2",
+    "theorem": true,
+    "source_sha256": "03baa8e79286bdfe3de56c50c96cfda20f6afa0a1d319e19f6c5c0a9365cb988",
+    "checked_sha256": "03baa8e79286bdfe3de56c50c96cfda20f6afa0a1d319e19f6c5c0a9365cb988"
+  },
+  {
+    "name": "Erdos80.everyEdgeInTriangle_bot",
+    "check": "CheckFC03",
+    "reference": "Erdos80.checkedSource3",
+    "theorem": true,
+    "source_sha256": "d1cd16447ddc8126578b48eb42703ed14236ef2d76642ab3fce016986f0b2665",
+    "checked_sha256": "d1cd16447ddc8126578b48eb42703ed14236ef2d76642ab3fce016986f0b2665"
+  },
+  {
+    "name": "BollobasEldridgeCatlinConjecture.bollobas_eldridge_catlin_conjecture.variants.sauer_spencer",
+    "check": "CheckFC03",
+    "reference": "BollobasEldridgeCatlinConjecture.checkedSource4",
+    "theorem": true,
+    "source_sha256": "3e60066c8aee91eab35c5a917a79746bf5416cb0aefdcf1a46f1ad53da106579",
+    "checked_sha256": "3e60066c8aee91eab35c5a917a79746bf5416cb0aefdcf1a46f1ad53da106579"
+  },
+  {
+    "name": "BollobasEldridgeCatlinConjecture.Packs.symm",
+    "check": "CheckFC03",
+    "reference": "BollobasEldridgeCatlinConjecture.checkedSource5",
+    "theorem": true,
+    "source_sha256": "20f8cb6193558cedfe0a09296c1f082b24c8701be4823e08bf56c7ba754d0ab2",
+    "checked_sha256": "20f8cb6193558cedfe0a09296c1f082b24c8701be4823e08bf56c7ba754d0ab2"
+  },
+  {
+    "name": "BollobasEldridgeCatlinConjecture.packs_bot",
+    "check": "CheckFC03",
+    "reference": "BollobasEldridgeCatlinConjecture.checkedSource6",
+    "theorem": true,
+    "source_sha256": "32ee5d00a337909db7b1ba7fe0f9e03b673667230810fd9eb6e199803af5daf1",
+    "checked_sha256": "32ee5d00a337909db7b1ba7fe0f9e03b673667230810fd9eb6e199803af5daf1"
+  },
+  {
+    "name": "BollobasEldridgeCatlinConjecture.bollobas_eldridge_catlin_conjecture.variants.edgeless",
+    "check": "CheckFC03",
+    "reference": "BollobasEldridgeCatlinConjecture.checkedSource7",
+    "theorem": true,
+    "source_sha256": "37161cd7b37deed5779cdfd267ef71d7418260f89f6997bb3f7e0d7e1f1e8f91",
+    "checked_sha256": "37161cd7b37deed5779cdfd267ef71d7418260f89f6997bb3f7e0d7e1f1e8f91"
+  },
+  {
+    "name": "CasasAlvero.HasCasasAlveroPropᵣ.hasCasasAlveroProp",
+    "check": "CheckFC03",
+    "reference": "CasasAlvero.checkedSource8",
+    "theorem": true,
+    "source_sha256": "501b2570bc81ef8509a2143b3c08e7ac6f1e2555325aaa12795b2bb346f9ae3e",
+    "checked_sha256": "501b2570bc81ef8509a2143b3c08e7ac6f1e2555325aaa12795b2bb346f9ae3e"
+  },
+  {
+    "name": "CasasAlvero.HasCasasAlveroProp.map_iff",
+    "check": "CheckFC03",
+    "reference": "CasasAlvero.checkedSource9",
+    "theorem": true,
+    "source_sha256": "2a38eb0f24ff827cd00ba11f5ab4b071bae403ff0b6abc8d7ccc629348bf469d",
+    "checked_sha256": "2a38eb0f24ff827cd00ba11f5ab4b071bae403ff0b6abc8d7ccc629348bf469d"
+  },
+  {
+    "name": "CasasAlvero.hasCasasAlveroProp_iffᵣ",
+    "check": "CheckFC03",
+    "reference": "CasasAlvero.checkedSource10",
+    "theorem": true,
+    "source_sha256": "bca38a11756e8014fc64e32bde9204ee19ce97633e2c93745eb3e3e4ef32f8c0",
+    "checked_sha256": "bca38a11756e8014fc64e32bde9204ee19ce97633e2c93745eb3e3e4ef32f8c0"
+  },
+  {
+    "name": "CasasAlvero.casas_alvero_iffᵣ",
+    "check": "CheckFC03",
+    "reference": "CasasAlvero.checkedSource11",
+    "theorem": true,
+    "source_sha256": "e55cf1a19f5c8f36aec63f749e3387747761921f3a25b82324a446b4b9d13fd6",
+    "checked_sha256": "e55cf1a19f5c8f36aec63f749e3387747761921f3a25b82324a446b4b9d13fd6"
+  },
+  {
+    "name": "CasasAlvero.casas_alvero.prime_power",
+    "check": "CheckFC03",
+    "reference": "CasasAlvero.checkedSource12",
+    "theorem": true,
+    "source_sha256": "c794b00c22bbbd33f66cf45c9d7314a745b43b002a7c13853eba081f68e28411",
+    "checked_sha256": "c794b00c22bbbd33f66cf45c9d7314a745b43b002a7c13853eba081f68e28411"
+  },
+  {
+    "name": "CasasAlvero.casas_alvero.double_prime_power",
+    "check": "CheckFC03",
+    "reference": "CasasAlvero.checkedSource13",
+    "theorem": true,
+    "source_sha256": "a63ab8f4a4ef21dff3527a63300347f4dbc62ca75b8ba0378bf4fb3639ee08e9",
+    "checked_sha256": "a63ab8f4a4ef21dff3527a63300347f4dbc62ca75b8ba0378bf4fb3639ee08e9"
+  },
+  {
+    "name": "CasasAlvero.casas_alvero.positive_char_counterexample",
+    "check": "CheckFC03",
+    "reference": "CasasAlvero.checkedSource14",
+    "theorem": true,
+    "source_sha256": "79ae61a461e96352d6d2a0ee812ccd63330bee169bed8eed5634df4e68a49417",
+    "checked_sha256": "79ae61a461e96352d6d2a0ee812ccd63330bee169bed8eed5634df4e68a49417"
+  },
+  {
+    "name": "ConjugacyClassSizes.hasDistinctConjClassSizes_iff",
+    "check": "CheckFC03",
+    "reference": "ConjugacyClassSizes.checkedSource15",
+    "theorem": true,
+    "source_sha256": "7197b9b520a6ccc2bd7d8968da114d811d276ae6dbe6c4247f8f2057fa878de2",
+    "checked_sha256": "7197b9b520a6ccc2bd7d8968da114d811d276ae6dbe6c4247f8f2057fa878de2"
+  },
+  {
+    "name": "ConjugacyClassSizes.hasDistinctConjClassSizes_of_subsingleton",
+    "check": "CheckFC03",
+    "reference": "ConjugacyClassSizes.checkedSource16",
+    "theorem": true,
+    "source_sha256": "27568d459d37dc1a230180218bc097d85898caf78b5f2a36135aa69e68b2c272",
+    "checked_sha256": "27568d459d37dc1a230180218bc097d85898caf78b5f2a36135aa69e68b2c272"
+  },
+  {
+    "name": "ConjugacyClassSizes.trivial_center_of_hasDistinctConjClassSizes",
+    "check": "CheckFC03",
+    "reference": "ConjugacyClassSizes.checkedSource17",
+    "theorem": true,
+    "source_sha256": "558b04c650f448e6aab975183b220fb9cefccfbb8caa1104748287b93b6eed3d",
+    "checked_sha256": "558b04c650f448e6aab975183b220fb9cefccfbb8caa1104748287b93b6eed3d"
+  },
+  {
+    "name": "ConjugacyClassSizes.hasDistinctConjClassSizes_perm_fin_three",
+    "check": "CheckFC03",
+    "reference": "ConjugacyClassSizes.checkedSource18",
+    "theorem": true,
+    "source_sha256": "27ba8bfb114e9976c480f3f80ddca346468d41365230ac159985f3c67d4c63ca",
+    "checked_sha256": "27ba8bfb114e9976c480f3f80ddca346468d41365230ac159985f3c67d4c63ca"
+  },
+  {
+    "name": "Erdos80.bookNumber",
+    "check": "CheckFC03",
+    "reference": "Erdos80.bookNumber",
+    "theorem": false,
+    "source_sha256": "07c7855c1547184d19927454b92d27a8c6647ab71f6790019f49528950ea155b",
+    "checked_sha256": "07c7855c1547184d19927454b92d27a8c6647ab71f6790019f49528950ea155b"
+  },
+  {
+    "name": "Erdos80.EveryEdgeInTriangle",
+    "check": "CheckFC03",
+    "reference": "Erdos80.EveryEdgeInTriangle",
+    "theorem": false,
+    "source_sha256": "badb5486a6efdf8cab2cebc757de9da2a119cd00a39d2d35b96dcb8b98814834",
+    "checked_sha256": "badb5486a6efdf8cab2cebc757de9da2a119cd00a39d2d35b96dcb8b98814834"
+  },
+  {
+    "name": "Erdos80.Admissible",
+    "check": "CheckFC03",
+    "reference": "Erdos80.Admissible",
+    "theorem": false,
+    "source_sha256": "c3d7e8d75074cbf2b0f52a460ddfdbed69ffa95ab1f8bf7adc6dad792d8ecae7",
+    "checked_sha256": "c3d7e8d75074cbf2b0f52a460ddfdbed69ffa95ab1f8bf7adc6dad792d8ecae7"
+  },
+  {
+    "name": "Erdos80.f",
+    "check": "CheckFC03",
+    "reference": "Erdos80.f",
+    "theorem": false,
+    "source_sha256": "088cdd383d067408c6ce0d003c781a9a4020b202a820cbf1f27663c0729fa73f",
+    "checked_sha256": "088cdd383d067408c6ce0d003c781a9a4020b202a820cbf1f27663c0729fa73f"
+  },
+  {
+    "name": "BollobasEldridgeCatlinConjecture.Packs",
+    "check": "CheckFC03",
+    "reference": "BollobasEldridgeCatlinConjecture.Packs",
+    "theorem": false,
+    "source_sha256": "90c922dd2e0989a79ff65b99c6066759f0fda3bd9c73fb3390b3c14a1aa8c515",
+    "checked_sha256": "90c922dd2e0989a79ff65b99c6066759f0fda3bd9c73fb3390b3c14a1aa8c515"
+  },
+  {
+    "name": "CasasAlvero.HasCasasAlveroProp",
+    "check": "CheckFC03",
+    "reference": "CasasAlvero.HasCasasAlveroProp",
+    "theorem": false,
+    "source_sha256": "05f71c01904c5e8bfed0482f96110424c4599d19bb8a2274be0054ed76cf70eb",
+    "checked_sha256": "05f71c01904c5e8bfed0482f96110424c4599d19bb8a2274be0054ed76cf70eb"
+  },
+  {
+    "name": "CasasAlvero.HasCasasAlveroPropᵣ",
+    "check": "CheckFC03",
+    "reference": "CasasAlvero.HasCasasAlveroPropᵣ",
+    "theorem": false,
+    "source_sha256": "7270e2fa9c368cdf2e7e5de90d6eb05decbba52b427819d091037faad16abadc",
+    "checked_sha256": "7270e2fa9c368cdf2e7e5de90d6eb05decbba52b427819d091037faad16abadc"
+  },
+  {
+    "name": "ConjugacyClassSizes.conjClassCard",
+    "check": "CheckFC03",
+    "reference": "ConjugacyClassSizes.conjClassCard",
+    "theorem": false,
+    "source_sha256": "050886bebc10d3315ce7edbcc2fd482dbf582f9e1f41aa02614f1d6f9bdfcce2",
+    "checked_sha256": "050886bebc10d3315ce7edbcc2fd482dbf582f9e1f41aa02614f1d6f9bdfcce2"
+  },
+  {
+    "name": "ConjugacyClassSizes.HasDistinctConjClassSizes",
+    "check": "CheckFC03",
+    "reference": "ConjugacyClassSizes.HasDistinctConjClassSizes",
+    "theorem": false,
+    "source_sha256": "e90167c24c79396056049813fdc93c75c97ee921273d42aec8071f600d78722d",
+    "checked_sha256": "e90167c24c79396056049813fdc93c75c97ee921273d42aec8071f600d78722d"
+  },
+  {
+    "name": "SimpleGraph.trianglesContaining",
+    "check": "CheckFC03",
+    "reference": "SimpleGraph.trianglesContaining",
+    "theorem": false,
+    "source_sha256": "8de71283c76e814a23dfcf3d28ab5a79a02c903b8b68eafcb5c7640258ee30dc",
+    "checked_sha256": "8de71283c76e814a23dfcf3d28ab5a79a02c903b8b68eafcb5c7640258ee30dc"
+  }
+]

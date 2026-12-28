@@ -1,0 +1,37 @@
+{
+  "name": "Singularity Index",
+  "source": "https://singularityindex.xyz/",
+  "method": "https://singularityindex.xyz/#method",
+  "date": "2026-12-16",
+  "use": "evaluation_only",
+  "files": {
+    "benchmarks.csv": {
+      "bytes": 353807,
+      "sha256": "945e68f233589d97e4f1fa67e1a2c73024803f2cb83212feb73aa789954a6f2c"
+    },
+    "index.json": {
+      "bytes": 1328560,
+      "sha256": "11b619d01f8d69da968b01cbe5298d0c262174d40b5d3321bd01bdefe5bdd9ef"
+    },
+    "models.csv": {
+      "bytes": 69048,
+      "sha256": "053ebacede5fbfa989e1b5598861fc137ef9e48e81925ad353e5a196e1228a6d"
+    },
+    "observations.csv": {
+      "bytes": 18422552,
+      "sha256": "0cc7dde1c2baa810272314ad1c0e1c641253dd896c0670ff0eacb536c7115602"
+    },
+    "raw.zip": {
+      "bytes": 3016181,
+      "sha256": "16f5c416e6155b46e42635aea3d14f222123dda2f0c2335f2a64dbac46456fe7"
+    },
+    "scores.csv": {
+      "bytes": 1226971,
+      "sha256": "7c2ceff8fd83ff1f15ca60a6c844b9eb30d452a1d9b7f1f802eb41ed8d3803c8"
+    },
+    "sources.csv": {
+      "bytes": 365197,
+      "sha256": "b8992c2da80ed3e36949cb8a40e503bc4d2b6f49664215308442e83366fd9752"
+    }
+  }
+}

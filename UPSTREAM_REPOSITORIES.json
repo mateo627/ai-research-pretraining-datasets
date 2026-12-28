@@ -36,12 +36,44 @@
       "validation": "resolve before acquisition"
     },
     {
+      "source": "openai/math",
+      "category": "formal",
+      "url": "https://github.com/openai/math",
+      "revision": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+      "fork_status": "not_forked",
+      "validation": "Verified public Git history, refs and HEAD tree. See configs/formal_sources.json. Check licenses, formal targets and per-declaration axioms separately."
+    },
+    {
+      "source": "anthropics/formal-math",
+      "category": "formal",
+      "url": "https://github.com/anthropics/formal-math",
+      "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "fork_status": "not_forked",
+      "validation": "Verified public Git history, refs and HEAD tree. See configs/formal_sources.json. Check licenses, formal targets and per-declaration axioms separately."
+    },
+    {
+      "source": "anthropics/fermats-last-theorem",
+      "category": "formal",
+      "url": "https://github.com/anthropics/fermats-last-theorem",
+      "revision": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+      "fork_status": "not_forked",
+      "validation": "Verified public Git history, refs and HEAD tree. See configs/formal_sources.json. Check licenses, formal targets and per-declaration axioms separately."
+    },
+    {
+      "source": "google-deepmind/formal-conjectures",
+      "category": "formal",
+      "url": "https://github.com/google-deepmind/formal-conjectures",
+      "revision": "ecc6eb8fff91580c0a16ad135adae1d1323b2c35",
+      "fork_status": "not_forked",
+      "validation": "Verified public Git history, refs and HEAD tree. See configs/formal_sources.json. Problem statements can contain unfinished proofs. Keep them out of verified proof data."
+    },
+    {
       "source": "google-deepmind/formal-papers",
       "category": "formal",
       "url": "https://github.com/google-deepmind/formal-papers",
-      "revision": null,
+      "revision": "6fbdced1be1cb1154052f19f5ca64052e32dc819",
       "fork_status": "not_forked",
-      "validation": "resolve before acquisition"
+      "validation": "Verified public Git history, refs and HEAD tree. See configs/formal_sources.json. Check licenses, formal targets and per-declaration axioms separately."
     },
     {
       "source": "lean-dojo/LeanDojo",

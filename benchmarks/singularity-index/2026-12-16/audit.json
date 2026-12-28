@@ -1,0 +1,27 @@
+{
+  "active_benchmarks": 178,
+  "active_pairs": 7037,
+  "alternates": 23,
+  "benchmarks": 565,
+  "categories": 46,
+  "category_omission": {
+    "maximum": 4.25,
+    "median": 0.69,
+    "models": 91,
+    "under_one": 70
+  },
+  "date": "2026-12-16",
+  "models": 830,
+  "no_raw_rows": [
+    "blind-hard",
+    "swe-sweep"
+  ],
+  "normalized_pairs": 16803,
+  "observations": 46231,
+  "ranked": 201,
+  "raw_csv_files": 586,
+  "total_weight": 80.08795,
+  "with_score": 384,
+  "with_twenty": 91,
+  "without_score": 446
+}
