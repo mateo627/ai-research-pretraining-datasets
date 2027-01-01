@@ -1,12 +1,12 @@
 # Would you switch for 19 more correct answers?
 
-I kept the previous scoring rule. I tried 1,891 ways to combine EI3’s answers on 2,067 development questions. The winner fixed 840 mistakes on the evaluation set and broke 821 previously correct answers. It needed extra inference and lost ground on half the tracks on which the score changed.
+I kept the previous scoring rule for EI3, my 1.5B-parameter Lean prover. I tried 1,891 ways to combine EI3’s answers on 2,067 development questions. The winner fixed 840 mistakes on the evaluation set and broke 821 previously correct answers. It needed extra inference and lost ground on half the tracks on which the score changed.
 
-[Explore the offline report](index.html) · [Inspect the paired counts](choices.csv) · [Check the arithmetic](../../scripts/check_ei3.py)
+[Try the interactive plot](https://mateocaff.com/notes/ei3.html) · [Browse every track on GitHub](TRACKS.md) · [Inspect the paired counts](choices.csv) · [Check the arithmetic](../../scripts/check_ei3.py)
 
-To use the interactive report, save [the HTML file](index.html) with GitHub’s **Download raw file** control and open it locally. It includes all six comparisons, both splits, a keyboard-accessible plot and a CSV download. It makes no network requests when opened.
+To use the report offline, save [the HTML file](index.html) with GitHub’s **Download raw file** control and open it locally. It includes all six comparisons, both splits, a keyboard-accessible plot and a CSV download. It makes no network requests when opened. On the website, choose **Link to this view** to share a comparison, split and track.
 
-[![Across 54 tracks, 25 improved, four tied and 25 declined. Each tile shows one net answer.](../figures/ei3.svg)](choices.csv)
+[![Across 54 tracks, 25 improved, four tied and 25 declined. Each tile shows one net answer. Open the split comparison.](../figures/ei3.svg)](TRACKS.md#scoring-rules)
 
 ## Where the extra answers came from
 
@@ -16,13 +16,13 @@ To use the interactive report, save [the HTML file](index.html) with GitHub’s 
 | Repeat | 6,155 | 3,694 | 3,729 | 443 | 408 | +35 |
 | Both | 12,428 | 7,467 | 7,486 | 840 | 821 | +19 |
 
-Another 1,004 decisions changed from one wrong option to another. In total, 2,665 choices changed. Eighteen tracks went in opposite directions on the two splits. The largest decline was on BoolQ, where the new rule lost 16 correct answers.
+Another 1,004 decisions changed from one wrong option to another. In total, 2,665 choices changed. [Eighteen tracks](TRACKS.md#scoring-rules) went in opposite directions on the two splits. The largest decline was on BoolQ, where the new rule corrected 19 mistakes and introduced 35, a net loss of 16.
 
 The net difference was **+0.15 percentage points**. A paired 95% bootstrap interval ran from −0.49 to +0.83 points. The two-sided sign test on the 50 tracks with a change gave *p* = 1. I wanted improvement on both splits, a positive lower confidence bound, *p* below 0.05 and no track regressions. The rule met none of those criteria.
 
 ### What I held fixed
 
-I used the same EI3 weights at native depth (R1), in BF16 on one RTX 4080 SUPER. EI3 produced every answer and every model proposal. I used Gemini Neon for independent scoring and coverage checks. There were no training steps.
+I used the same EI3 weights at native depth (R1, with no repeated layers), in BF16 on one RTX 4080 SUPER. EI3 produced every answer and every model proposal. I used Gemini Neon for independent scoring and coverage checks. There were no training steps.
 
 The 54 tracks cover subsets of ARC, BIG-Bench Hard, BoolQ, MMLU, MMLU-Pro, OpenBookQA and SciQ. Track sizes range from 68 to 1,053. Larger tracks contribute more questions to the total. Both splits appeared in earlier experiments. The 12,428 items correspond to 12,253 distinct question-stem groups. These are repeated measurements on a local panel. They cannot establish generalization to fresh questions or a full benchmark score.
 
@@ -49,7 +49,7 @@ This was the primary feedback comparison. I gave EI3 two otherwise identical rev
 | Blind review to review with first answer | 7,091 | 7,125 | +0.27 | −0.38 to +0.91 |
 | Answer once to review with first answer | 7,253 | 7,125 | −1.03 | −1.39 to −0.70 |
 
-Showing the answer produced 34 more correct decisions than blind review. The evidence was inconclusive (*p* = 0.883 on track signs). Compared with answering once, the second pass corrected 340 errors and introduced 468.
+[Showing the answer](TRACKS.md#showing-the-first-answer) produced 34 more correct decisions than blind review. The evidence was inconclusive (*p* = 0.883 on track signs). Compared with answering once, the second pass corrected 340 errors and introduced 468.
 
 ## Can EI3 choose its own scoring rule?
 
@@ -74,7 +74,11 @@ python scripts/check_ei3.py
 python scripts/check_ei3.py --json
 ```
 
-The [checker](../../scripts/check_ei3.py) verifies the two CSV digests after normalizing line endings. It checks the offline page’s embedded data and recomputes the six paired contrasts, split scores, track signs, bootstrap intervals and search means. It operates on aggregates. It cannot regenerate model predictions or verify the original answer keys.
+The [checker](../../scripts/check_ei3.py) verifies the two CSV digests after normalizing line endings. It checks the offline page’s embedded data and the [GitHub tables](TRACKS.md). It recomputes the six paired contrasts, split scores, track signs, bootstrap intervals and search means. It operates on aggregates. It cannot regenerate model predictions or verify the original answer keys.
+
+To rebuild the GitHub tables from the verified aggregates, run `python scripts/check_ei3.py --write-tables`. The [table generator](../../scripts/ei3_tables.py) highlights tracks where the net change has opposite signs on the two splits.
+
+In the paired counts, `control` names the starting method and `candidate` names the alternative. `prior` and `selected` are the previous and new rules. `direct` answers once and `rotated` changes the option order. `blind` hides the first choice during review and `revision` shows it. A track ID ending in `1000` does not indicate how many questions reached evaluation. For example, BoolQ contributes 710.
 
 - [choices.csv](choices.csv) has one row per track, split and comparison. The four disjoint outcomes are correct under both rules (`kept`), newly correct (`gained`), newly incorrect (`lost`) and wrong under both (`missed`). The `changed_wrong` column is a subset of `missed`. Never add it to the denominator. Each comparison reuses the same questions.
 - [search.csv](search.csv) sums 16 menu orders per track, split and step. To recover the table, sum each strategy across both splits and all tracks at one step, then divide by 16. The `exhaustive` column is a separate reference repeated for each step.

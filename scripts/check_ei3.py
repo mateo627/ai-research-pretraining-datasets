@@ -10,6 +10,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+from ei3_tables import render
+
 ROOT = Path(__file__).resolve().parents[1] / "docs" / "ei3"
 DIGESTS = {
     "choices": "7207ae4fee467cc94545637957eb0476c697603902fb0c92251bbd42ba50ba2e",
@@ -94,13 +96,19 @@ def recount():
             search[r["step"]][key] += int(r[key])
     means = {step: {key: val / 16 for key, val in scores.items()}
              for step, scores in search.items()}
-    return {"choices": choices, "mean_correct_by_step": means}
+    return {"choices": choices, "mean_correct_by_step": means}, render(contrasts, choices)
 
 
 def main():
-    if sys.argv[1:] not in ([], ["--json"]):
-        raise SystemExit("Usage: python scripts/check_ei3.py [--json]")
-    report = recount()
+    if sys.argv[1:] not in ([], ["--json"], ["--write-tables"]):
+        raise SystemExit("Usage: python scripts/check_ei3.py [--json | --write-tables]")
+    report, tables = recount()
+    path = ROOT / "TRACKS.md"
+    if sys.argv[1:] == ["--write-tables"]:
+        path.write_text(tables, encoding="utf-8", newline="\n")
+        return
+    require(path.read_text(encoding="utf-8") == tables,
+            "TRACKS.md differs from published counts. Run python scripts/check_ei3.py --write-tables")
     if sys.argv[1:]:
         print(json.dumps(report, indent=2))
         return

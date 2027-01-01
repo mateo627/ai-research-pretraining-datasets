@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Would you change the scoring rule? | Mateo Cafferata Pardina</title>
+<title>Would you switch for 19 more correct answers? | Mateo Cafferata Pardina</title>
 <meta name="description" content="Compare six ways to score the same frozen EI3 model on 54 tracks. Inspect the answers recovered and lost on each split.">
 <style>
 :root{--ink:#192e4b;--blue:#2452ba;--red:#b33b41;--tint:#dce7f9;--muted:#4a617e;--paper:white;--line:#b9cce5;color-scheme:light dark}
@@ -12,7 +12,7 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
-main{max-width:1080px;margin:auto;padding:0 clamp(16px,5vw,58px) 56px}
+.reader{max-width:1080px;margin:auto;padding:0 clamp(16px,5vw,58px) 56px}
 header,.controls,.outcome,.counts,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 header{padding:24px 0;border-bottom:1px solid var(--line);font-size:14px}
 a{color:var(--blue);text-underline-offset:4px}
@@ -36,7 +36,7 @@ legend{padding:0;margin-bottom:6px}
 .switch button:first-child{border-radius:6px 0 0 6px}
 .switch button:last-child{border-radius:0 6px 6px 0}
 .switch button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.switch button:focus-visible{z-index:2}
+.switch button:focus-visible,.bar:focus-visible{z-index:2}
 .outcome{gap:6px 20px;padding-top:18px;border-top:1px solid var(--line)}
 h2{font-size:22px;line-height:1.2;letter-spacing:-.03em;margin:0}
 #total{font-size:clamp(23px,3vw,30px)}
@@ -52,7 +52,13 @@ h2{font-size:22px;line-height:1.2;letter-spacing:-.03em;margin:0}
 .down{color:var(--red)}
 .counts{justify-content:flex-start;font-weight:600;font-size:14px;gap:10px 22px;margin:8px 0 18px}
 .inspector{background:var(--tint);padding:16px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px 28px;border-radius:8px}
-.inspector p{margin:0;font-size:15px}
+.view{display:inline-block;font-size:14px;font-weight:600;margin-top:8px}
+.inspector p{margin:8px 0 0;font-size:14px}
+.inspector caption{text-align:left;overflow-wrap:anywhere;font-weight:650;margin-bottom:4px}
+.inspector tr:last-child th,.inspector tr:last-child td{border-bottom:0}
+.inspector th,.inspector td{padding:5px 4px}
+.inspector [aria-current]{font-weight:700;background:var(--paper)}
+.inspector td:last-child{font-weight:650}
 details{border-bottom:1px solid var(--line);padding:17px 0}
 summary{color:var(--blue);font-weight:600;cursor:pointer}
 section{margin-top:35px}
@@ -78,24 +84,25 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px}
 </style>
 </head>
 <body>
-<main>
+<div class="reader">
 <header><a href="https://github.com/mateo627/ai-research-pretraining-datasets">Mateo’s EI3 lab</a>
 <a id="save" download="ei3-choices.csv" hidden>Download all counts (CSV)</a></header>
+<main>
 <h1>Would you switch for 19 more correct answers?</h1>
-<p class="lead">I kept the old scoring rule. On the same 12,428 questions, the new rule fixed 840 mistakes and lost 821 correct answers. It fell behind on the first split and pulled ahead on the second.</p>
+<p class="lead">I kept the old scoring rule for EI3, my 1.5B-parameter model. On 12,428 questions, the new rule corrected 840 mistakes and introduced 821. It fell behind on the first split and pulled ahead on the second.</p>
 <div id="interactive" hidden>
 <div class="controls">
 <label class="field">Comparison
 <select id="pair">
 <option value="prior:selected">New rule vs. previous rule</option>
 <option value="blind:revision">Review with vs. without first answer</option>
-<option value="direct:revision">Review vs. answering once</option>
+<option value="direct:revision">Review with first answer vs. one pass</option>
 <option value="direct:blind">Blind review vs. answering once</option>
 <option value="direct:rotated">Reordered vs. original options</option>
 <option value="direct:selected">New rule vs. answering once</option>
 </select></label>
 <fieldset><legend>Evaluation split</legend>
-<div class="switch"><button data-part="all" aria-pressed="true">Both</button><button data-part="confirm" aria-pressed="false">Confirm</button><button data-part="repeat" aria-pressed="false">Repeat</button></div></fieldset>
+<div class="switch"><button type="button" data-part="all" aria-pressed="true">Both</button><button type="button" data-part="confirm" aria-pressed="false">Confirm</button><button type="button" data-part="repeat" aria-pressed="false">Repeat</button></div></fieldset>
 </div>
 <div aria-live="polite" aria-atomic="true">
 <div class="outcome"><h2 id="total"></h2><strong id="tally"></strong></div>
@@ -104,10 +111,20 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px}
 <div id="plot" role="group" aria-label="Net change by track, sorted from largest gain to largest loss. Use the left and right arrows to select a track."></div>
 <div class="counts"><span id="up" class="up"></span><span id="same"></span><span id="down" class="down"></span></div>
 <div class="inspector">
+<div>
 <label>Inspect a track<select id="subject"></select></label>
 <p id="focus" aria-live="polite"></p>
+<a class="view" id="permalink">Link to this view</a>
 </div>
-<p class="note">Each column represents one track. Each colored tile is one net answer gained or lost. Select a column or use the track menu. A tie can still include gains and losses.</p>
+<div>
+<table>
+<caption id="track-title"></caption>
+<thead><tr><th scope="col">Split</th><th scope="col">Cases</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Net</th></tr></thead>
+<tbody id="splits"></tbody>
+</table>
+</div>
+</div>
+<p class="note">Each column represents one track. Each colored tile is one net answer gained or lost. Select a column or use the track menu. A tie can still include gains and losses. BBH stands for BIG-Bench Hard.</p>
 <details><summary>See all 54 tracks</summary>
 <div class="scroll" role="region" aria-label="Scrollable results table" tabindex="0">
 <table><thead><tr><th scope="col">Track</th><th scope="col">Cases</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Gained</th><th scope="col">Lost</th><th scope="col">Net</th></tr></thead><tbody id="rows"></tbody></table>
@@ -116,20 +133,22 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px}
 <noscript><p>Turn on JavaScript to compare individual tracks. The new rule scored 7,486 against 7,467. It gained on 25 tracks, lost on 25 and tied on four.</p></noscript>
 <section>
 <h2>What changed between splits?</h2>
-<p>The old rule uses one verified example and adjusts for how often EI3 favors each answer label. The new rule combines scores from three prompts. I chose its weights on 2,067 development questions before scoring the two evaluation splits.</p>
+<p>The old rule uses one verified example and adjusts for how often EI3 favors each answer label. I tested 1,891 scoring rules. The winner weights three of five views of the question. It uses one checked example, a different option order and a review that shows EI3 its first answer. I chose its weights on 2,067 development questions before scoring the two evaluation splits.</p>
 <table aria-label="Previous rule versus the new rule">
-<thead><tr><th>Split</th><th>Cases</th><th>Old</th><th>New</th><th>Net</th></tr></thead>
-<tbody><tr><th>Confirm</th><td>6,273</td><td>3,773</td><td>3,757</td><td>−16</td></tr>
-<tr><th>Repeat</th><td>6,155</td><td>3,694</td><td>3,729</td><td>+35</td></tr></tbody></table>
+<thead><tr><th scope="col">Split</th><th scope="col">Cases</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Net</th></tr></thead>
+<tbody><tr><th scope="row">Confirm</th><td>6,273</td><td>3,773</td><td>3,757</td><td>−16</td></tr>
+<tr><th scope="row">Repeat</th><td>6,155</td><td>3,694</td><td>3,729</td><td>+35</td></tr>
+<tr><th scope="row">Both</th><td>12,428</td><td>7,467</td><td>7,486</td><td>+19</td></tr></tbody></table>
 <p>The change was +0.15 percentage points. Resampling whole tracks gave a 95% interval from −0.49 to +0.83 points. Eighteen tracks changed direction between splits. Both splits appeared in earlier experiments.</p>
 </section>
 <section><h2>Did seeing the first answer help?</h2>
 <p>I compared two ways of asking EI3 to check an answer. One prompt showed its first choice. The other replaced it with “unknown”. Showing the answer yielded 34 more correct decisions than hiding it. The 95% interval ran from −0.38 to +0.91 percentage points. Answering once beat both reviews.</p>
-<p>For the order check I rotated choices on 10,726 questions, reversed the order of two answer labels on 906 and kept the original result on 796 ambiguous prompts.</p></section>
+<p>For the order check I rotated choices on 10,726 questions, reversed the order of two answer labels on 906 and kept the original result on 796 questions where reordering could change the meaning or disrupt parsing.</p></section>
 <section><h2>Could EI3 pick its own scoring rule?</h2>
 <p>In a separate experiment EI3 proposed three alternatives per track, with 16 shuffled menus. Showing development scores yielded 7,442.81 correct on average. Hiding them yielded 7,443.38. Keeping the previous rule scored 7,467. Each run reused the same questions and the same frozen weights.</p></section>
-<footer><span>Mateo Cafferata Pardina</span><a href="https://mateocaff.com/notes/sampler.html">Explore the Lean sampler study</a></footer>
 </main>
+<footer><a href="https://mateocaff.com/#research">Mateo Cafferata Pardina · Research notes</a><a href="https://mateocaff.com/notes/sampler.html">Explore the Lean sampler study</a></footer>
+</div>
 <script type="text/plain" id="counts">
 track,split,control,candidate,kept,gained,lost,missed,changed_wrong
 arc_challenge,confirm,prior,selected,297,16,11,80,5
@@ -786,12 +805,14 @@ const el = id => document.getElementById(id);
 const number = n => n.toLocaleString("en-US");
 const signed = n => (n > 0 ? "+" : n < 0 ? "−" : "") + number(Math.abs(n));
 const labels = {
-  arc_challenge: "ARC Challenge", bbh_boolean: "BBH · Boolean expressions",
-  bbh_deduct5: "BBH · Logical deduction (5)", bbh_track5: "BBH · Object tracking (5)",
-  boolq_1000: "BoolQ", mmlu_pro_stem1000: "MMLU-Pro · STEM", openbookqa: "OpenBookQA", sciq_1000: "SciQ"
+  arc_challenge: "ARC Challenge", bbh_boolean: "BBH / Boolean expressions",
+  bbh_deduct5: "BBH / Logical deduction (5 objects)", bbh_track5: "BBH / Tracking shuffled objects (5 objects)",
+  boolq_1000: "BoolQ", mmlu_pro_stem1000: "MMLU-Pro / STEM", openbookqa: "OpenBookQA", sciq_1000: "SciQ"
 };
 function nameOf(id) {
-  return labels[id] || id.replace("mmlu_", "MMLU / ").replaceAll("_", " ").replace(/\bus\b/g, "US");
+  if (labels[id]) return labels[id];
+  const name = id.slice(5).replaceAll("_", " ").replace(/\bus\b/g, "US").replace(/\beuropean\b/g, "European");
+  return "MMLU / " + name[0].toUpperCase() + name.slice(1);
 }
 const raw = el("counts").textContent.trim();
 const data = raw.split("\n").slice(1).map(line => {
@@ -799,6 +820,7 @@ const data = raw.split("\n").slice(1).map(line => {
   const [kept, gained, lost, missed, wrong] = counts.map(Number);
   return {track, part, pair:a + ":" + b, kept, gained, lost, missed, wrong};
 });
+const changeText = n => signed(n) + (Math.abs(n) === 1 ? " correct answer" : " correct answers");
 const keys = ["kept", "gained", "lost", "missed", "wrong"];
 function sum(list) {
   const out = {};
@@ -809,11 +831,12 @@ function sum(list) {
   out.net = out.gained - out.lost;
   return out;
 }
-const subjects = Array.from(new Set(data.map(row => row.track))).sort();
+const byLabel = (a, b) => nameOf(a).localeCompare(nameOf(b), "en");
+const subjects = Array.from(new Set(data.map(row => row.track))).sort(byLabel);
 for (const id of subjects) el("subject").add(new Option(nameOf(id), id));
 let part = "all";
 let series = [];
-function select(track) {
+function select(track, announce = true) {
   const row = series.find(item => item.track === track);
   el("subject").value = track;
   for (const button of el("plot").children) {
@@ -821,16 +844,37 @@ function select(track) {
     button.setAttribute("aria-pressed", String(active));
     button.tabIndex = active ? 0 : -1;
   }
-  el("focus").textContent = number(row.before) + " to " + number(row.after) + " correct out of " +
+  const groups = data.filter(r => r.track === track && r.pair === el("pair").value);
+  const confirm = sum(groups.filter(r => r.part === "confirm"));
+  const repeat = sum(groups.filter(r => r.part === "repeat"));
+  el("track-title").textContent = nameOf(track);
+  const reversed = confirm.net * repeat.net < 0;
+  el("splits").replaceChildren();
+  for (const [id, label, scores] of [["confirm", "Confirm", confirm], ["repeat", "Repeat", repeat], ["all", "Both", sum(groups)]]) {
+    const tr = el("splits").insertRow();
+    if (part === id) tr.setAttribute("aria-current", "true");
+    const th = document.createElement("th");
+    th.scope = "row";
+    th.textContent = label;
+    tr.append(th);
+    for (const value of [scores.n, scores.before, scores.after]) tr.insertCell().textContent = number(value);
+    const change = tr.insertCell();
+    change.textContent = signed(scores.net);
+    change.className = scores.net > 0 ? "up" : scores.net < 0 ? "down" : "";
+  }
+  el("permalink").href = "#" + new URLSearchParams({pair:el("pair").value, split:part, track});
+  el("focus").setAttribute("aria-live", announce ? "polite" : "off");
+  el("focus").textContent = nameOf(track) + ". " + number(row.before) + " to " + number(row.after) + " correct out of " +
     number(row.n) + " (" + signed(row.net) + "). " + row.gained + " gained, " + row.lost +
-    " lost. " + row.wrong + " changed between wrong options.";
+    " lost. " + row.wrong + " changed between wrong options." +
+    (reversed ? " The direction reversed between splits." : "");
 }
 function draw() {
   const active = data.filter(r => r.pair === el("pair").value && (part === "all" || part === r.part));
   series = subjects.map(track => ({track, ...sum(active.filter(r => r.track === track))}))
-    .sort((a, b) => b.net - a.net || a.track.localeCompare(b.track, "en"));
+    .sort((a, b) => b.net - a.net || byLabel(a.track, b.track));
   const s = sum(series);
-  el("total").textContent = signed(s.net) + " correct answers";
+  el("total").textContent = changeText(s.net);
   el("tally").textContent = number(s.gained) + " gained, " + number(s.lost) + " lost";
   el("detail").textContent = "From " + number(s.before) + " to " + number(s.after) + " correct out of " +
     number(s.n) + ". " + number(s.wrong) + " answers switched from one wrong option to another.";
@@ -853,8 +897,9 @@ function draw() {
     button.style.setProperty("--color", net > 0 ? "var(--blue)" : net < 0 ? "var(--red)" : "var(--muted)");
     button.style.setProperty("--top", net === 0 ? "calc(" + zero + "% - 2px)" : (zero - Math.max(0, net) * scale) + "%");
     button.style.setProperty("--size", net === 0 ? "4px" : Math.abs(net) * scale + "%");
-    button.title = nameOf(track) + ", " + signed(net) + " correct answers (" + row.gained + " gained, " + row.lost + " lost)";
-    button.setAttribute("aria-label", button.title);
+    button.type = "button";
+    button.setAttribute("aria-label", nameOf(track) + ", " + changeText(net) +
+      " (" + row.gained + " gained, " + row.lost + " lost)");
     button.onclick = () => select(track);
     el("plot").append(button);
     const tr = el("rows").insertRow();
@@ -866,7 +911,7 @@ function draw() {
       tr.insertCell().textContent = value;
     }
   }
-  select(el("subject").value);
+  select(el("subject").value, false);
 }
 el("plot").onkeydown = event => {
   const index = series.findIndex(r => r.track === event.target.dataset.track);
@@ -885,8 +930,20 @@ for (const btn of document.querySelectorAll("[data-part]")) {
     draw();
   };
 }
-el("subject").value = "boolq_1000";
-draw();
+function restore() {
+  const view = new URLSearchParams(location.hash.slice(1));
+  el("pair").value = view.get("pair");
+  if (!el("pair").value) el("pair").selectedIndex = 0;
+  const track = view.get("track");
+  el("subject").value = subjects.includes(track) ? track : "boolq_1000";
+  part = ["confirm", "repeat"].includes(view.get("split")) ? view.get("split") : "all";
+  for (const btn of document.querySelectorAll("[data-part]")) {
+    btn.setAttribute("aria-pressed", String(btn.dataset.part === part));
+  }
+  draw();
+}
+window.addEventListener("hashchange", restore);
+restore();
 el("save").href = URL.createObjectURL(new Blob([raw + "\n"], {type:"text/csv"}));
 el("save").hidden = false;
 el("interactive").hidden = false;

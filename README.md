@@ -2,17 +2,19 @@
 
 I trained a 1.5B-parameter Lean prover on one NVIDIA B200. This lab tracks what changed when I trained the model, gave it another attempt or changed the way I scored an answer.
 
-[Check the latest result](docs/ei3/README.md) · [Compare nine Lean runs](docs/LEAN_EVALUATION.md) · [Read the technical report](EXPERIMENTS_REPORT.md) · [Browse the datasets](DATASET_REGISTRY.json)
+[Browse the EI3 results](docs/ei3/TRACKS.md) · [Compare nine Lean runs](docs/LEAN_EVALUATION.md) · [Read the technical report](EXPERIMENTS_REPORT.md) · [Browse the datasets](DATASET_REGISTRY.json)
 
 ## Why I kept the old scoring rule
 
-A new rule got **19 more answers right** on 12,428 questions with the same frozen EI3 model. It fixed 840 mistakes and introduced 821. It lost 16 on the first split and gained 35 on the second. The previous rule also needs fewer model calls.
+A new rule got **19 more answers right** on 12,428 questions with the same frozen EI3 model. It fixed 840 mistakes and introduced 821. Its net change was −16 on the first split and +35 on the second. The previous rule also needs fewer model calls.
 
-[![The new rule improved 25 tracks, tied on four and declined on 25. Each column is one track. Each tile is one net answer.](docs/figures/ei3.svg)](docs/ei3/README.md)
+[![The new rule improved 25 tracks, tied on four and declined on 25. Each column is one track. Each tile is one net answer. Open the track tables.](docs/figures/ei3.svg)](docs/ei3/TRACKS.md)
 
-[Explore all 54 tracks offline](docs/ei3/index.html) · [Read the study and its limits](docs/ei3/README.md) · [Inspect the counts](docs/ei3/choices.csv)
+[Try the interactive plot](https://mateocaff.com/notes/ei3.html) · [Compare 54 tracks on GitHub](docs/ei3/TRACKS.md) · [Read the study and its limits](docs/ei3/README.md) · [Inspect the counts](docs/ei3/choices.csv)
 
-Save the HTML file with GitHub’s **Download raw file** control and open it locally. Compare the two splits or see what happened when EI3 could review its first answer.
+On 18 tracks, the two splits moved in opposite directions. [See which ones](docs/ei3/TRACKS.md#scoring-rules) or check [whether showing EI3 its first answer helped](docs/ei3/TRACKS.md#showing-the-first-answer).
+
+For the interactive plot, open the [offline explorer file](docs/ei3/index.html), select **Download raw file** and open the saved file in your browser.
 
 ## Run locally
 
@@ -25,7 +27,7 @@ python scripts/compare_loop_depths.py --example mathd_algebra_35
 python scripts/compare_sampler_runs.py
 ```
 
-The first command checks six comparisons, including the [feedback experiment](docs/ei3/README.md#can-ei3-choose-its-own-scoring-rule). The next three check 287 winning records, replay a change in proof search and compare two runs of a frozen prover. They require neither model weights nor a Lean installation.
+The first command checks six comparisons, including [whether seeing the first answer helps](docs/ei3/README.md#does-it-help-to-show-ei3-its-first-answer). It also checks the separate [scoring rule search](docs/ei3/README.md#can-ei3-choose-its-own-scoring-rule). The next three check 287 winning records, replay a change in proof search and compare two runs of a frozen prover. They require neither model weights nor a Lean installation.
 
 [Download the nine-run evaluation](https://github.com/mateo627/ai-research-pretraining-datasets/releases/tag/lean-eval-v1.0.0) · [Inspect the checks](docs/LEAN_EVALUATION.md) · [Cite the evaluations](CITATION.cff)
 
@@ -37,13 +39,15 @@ The release ZIP includes `check_lean_results.py`. Use the repository for the oth
 
 Across two updates the model kept 26 of its 27 first-attempt wins, lost one and gained nine. Seven of the nine had already appeared when the earlier model got more attempts. [See which proofs changed](docs/RECUR_RSI_FEEDBACK.md#what-the-two-updates-measured).
 
-## [Did the model improve?](https://mateocaff.com/notes/sampler.html)
+## Did the model improve?
 
 The same frozen checkpoint solved **4 and 7 of 327** Lean problems in two historical evaluations. Two wins carried over. Five appeared and two disappeared. The code path, sampling cutoff, batch size and seeding all changed, so the comparison cannot establish a model gain.
 
-[Reproduce the counts](docs/SAMPLER_AUDIT.md) · [Inspect the shared sampler](f01_heavy_train_scripts/lean_sampling.py) · [Read the regression tests](f02_recurrent/tests/test_sampling_parity.py)
+[Compare the two runs](https://mateocaff.com/notes/sampler.html) · [Reproduce the counts](docs/SAMPLER_AUDIT.md) · [Inspect the shared sampler](f01_heavy_train_scripts/lean_sampling.py) · [Read the regression tests](f02_recurrent/tests/test_sampling_parity.py)
 
-**[Why did four loops solve fewer problems?](https://mateocaff.com/notes/four-loops.html)** With one attempt, four loops led 37 to 36. Three more attempts reversed the ranking. Two loops finished at 51 and four loops at 47. [Inspect all eight changes](docs/FOUR_LOOPS.md).
+### Why did four loops solve fewer problems?
+
+With one attempt, four loops led 37 to 36. Three more attempts reversed the ranking. Two loops finished at 51 and four loops at 47. [Replay the reversal](https://mateocaff.com/notes/four-loops.html) or [inspect all eight changes](docs/FOUR_LOOPS.md).
 
 ## Explore the experiments
 
@@ -108,17 +112,17 @@ The registry points to upstream sources. Review each dataset’s license and acc
 - [Quality checks](docs/QUALITY_PROTOCOL.md) cover licensing, decontamination and split freezing.
 - [TRAINING_MIXTURES.json](TRAINING_MIXTURES.json) describes proposed mixtures that still need validation.
 
-## Suggested first acquisitions
+### Suggested first acquisitions
 
 FineMath-4+, Mathlib4, DeepMind Formal Papers (audit custom axioms), UltraData-Math L2/L3 and AlgebraicStack. Use small, independently sampled and checked shards first. Do not count nested subsets twice; hold out evaluations before any training. Never run downloaded upstream code without reviewing it.
 
 Keep large files and local manifests under ignored `data/` and `runs/` directories, or on dedicated storage. Review dataset-specific license and redistribution terms before downloading or sharing any content. See individual dataset cards for attribution.
 
-## Workstation pipeline v1
+### Workstation pipeline v1
 
 See [`docs/PIPELINE.md`](docs/PIPELINE.md) for the batch acquisition, corpus curation, held-out screening, token-budget mixing, and Lean audit workflows. Run `python -m unittest discover -s tests -v` for the local regression suite. Example configuration files are in `configs/`. The `corpora/quarantine/` directory contains selected original source files with pinned upstream hashes, not training-approved data.
 
-## V3 advanced corpus refinement
+### V3 advanced corpus refinement
 
 See [docs/QUALITY_V3.md](docs/QUALITY_V3.md) for validation-preserving MinHash, quality features, corpus analytics and Parquet export. Scores do not certify mathematical correctness.
 
@@ -127,7 +131,7 @@ See [docs/QUALITY_V3.md](docs/QUALITY_V3.md) for validation-preserving MinHash, 
 <details>
 <summary>Matched sampling settings and offline regression checks</summary>
 
-## Matched F01 and F02 Lean evaluation
+### Matched F01 and F02 Lean evaluation
 
 The panel and miniF2F drivers use [one sampler](f01_heavy_train_scripts/lean_sampling.py) for F01 and every F02 depth. Slot 1 is greedy. Later slots use temperature 0.7, top-p 0.95 and no top-k cutoff. Each target ID and slot has its own random stream, shared across models. The defaults are seed 2026 and batch size 64.
 
