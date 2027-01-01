@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Would you switch for 19 more correct answers? | Mateo Cafferata Pardina</title>
+<meta name="description" content="Compare six ways to score the same frozen EI3 model on 54 tracks. Inspect the answers recovered and lost on each split.">
+<style>
+:root{--ink:#192e4b;--blue:#2452ba;--red:#b33b41;--tint:#dce7f9;--muted:#4a617e;--paper:white;--line:#b9cce5;color-scheme:light dark}
+@media(prefers-color-scheme:dark){
+ :root{--ink:#edf4ff;--blue:#94bdff;--red:#ffa394;--tint:#233956;--muted:#becfe5;--paper:#12213a;--line:#506889}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.reader{max-width:1080px;margin:auto;padding:0 clamp(16px,5vw,58px) 56px}
+header,.controls,.outcome,.counts,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+header{padding:24px 0;border-bottom:1px solid var(--line);font-size:14px}
+a{color:var(--blue);text-underline-offset:4px}
+header a:first-child{font-weight:650;text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font:normal clamp(37px,5.25vw,62px)/1.05 Georgia,serif;letter-spacing:-.046em;margin:31px 0 14px;max-width:22ch;text-wrap:balance}
+p{max-width:69ch;margin:10px 0}
+.lead{font-size:clamp(16px,2vw,19px);line-height:1.55}
+.controls{margin:24px 0 18px;align-items:end}
+label,legend{font-weight:600;font-size:14px;display:block}
+select,button{font:inherit;font-size:15px;font-weight:500;color:var(--ink);background:var(--paper);border:1px solid var(--muted);border-radius:6px;padding:9px 12px;cursor:pointer;min-height:44px}
+select{display:block;width:100%;margin-top:6px;max-width:100%;text-overflow:ellipsis}
+button:hover,select:hover{background:var(--tint)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.field{flex:1 1 300px;max-width:410px;min-width:0}
+fieldset{padding:0;border:0;margin:0;max-width:100%;min-width:0}
+legend{padding:0;margin-bottom:6px}
+.switch{display:flex}
+.switch button{flex:auto;border-radius:0}
+.switch button+button{margin-left:-1px}
+.switch button:first-child{border-radius:6px 0 0 6px}
+.switch button:last-child{border-radius:0 6px 6px 0}
+.switch button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.switch button:focus-visible,.bar:focus-visible{z-index:2}
+.outcome{gap:6px 20px;padding-top:18px;border-top:1px solid var(--line)}
+h2{font-size:22px;line-height:1.2;letter-spacing:-.03em;margin:0}
+#total{font-size:clamp(23px,3vw,30px)}
+#tally{font-size:16px}
+#detail,.note,footer,.muted{color:var(--muted);font-size:14px}
+#detail{min-height:1.5em;margin:6px 0 12px;max-width:none}
+#plot{position:relative;display:flex;height:226px;gap:clamp(1px,.28vw,4px);align-items:stretch;isolation:isolate}
+#plot:before{position:absolute;content:"";top:var(--zero);width:100%;height:1px;background:var(--muted);z-index:-1}
+.bar{flex:1;min-width:0;background:transparent;border:0;padding:0;border-radius:2px;position:relative}
+.bar:after{content:"";position:absolute;left:0;right:0;top:var(--top);height:var(--size);background:repeating-linear-gradient(to bottom,var(--color) 0 calc(var(--unit) - 1px),transparent calc(var(--unit) - 1px) var(--unit));border-radius:2px}
+.bar[aria-pressed=true],.bar:hover{background:var(--tint);box-shadow:0 0 0 1px var(--muted)}
+.up{color:var(--blue)}
+.down{color:var(--red)}
+.counts{justify-content:flex-start;font-weight:600;font-size:14px;gap:10px 22px;margin:8px 0 18px}
+.inspector{background:var(--tint);padding:16px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px 28px;border-radius:8px}
+.changes{grid-column:1/-1;border-top:1px solid var(--muted);padding-top:13px;margin-top:8px}
+.changes h3{font-size:16px;margin:0 0 2px}
+.changes p{margin:0;color:var(--muted)}
+.outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,3vw,32px);margin:12px 0 2px}
+.outcomes dt{font-size:14px;font-weight:600}
+.outcomes dd{margin:0;font-weight:650;font-size:22px}
+.outcomes dd span{display:grid;grid-template-columns:repeat(auto-fill,7px);gap:4px;margin-top:6px}
+.outcomes i{width:7px;height:7px;background:currentColor}
+#fixed i{border-radius:50%}
+#switched{color:var(--muted)}
+#broken i{transform:rotate(45deg) scale(.8)}
+@media(max-width:600px){
+ .outcomes dt{font-size:13px}
+ .outcomes dd span{grid-template-columns:repeat(auto-fill,4px);gap:2px}
+ .outcomes i{height:4px;width:4px}
+}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.view{display:inline-block;font-size:14px;font-weight:600;margin-top:8px}
+.inspector p{margin:8px 0 0;font-size:14px}
+.inspector caption{text-align:left;overflow-wrap:anywhere;font-weight:650;margin-bottom:4px}
+.inspector tr:last-child th,.inspector tr:last-child td{border-bottom:0}
+.inspector th,.inspector td{padding:5px 4px}
+.inspector [aria-current]{font-weight:700;background:var(--paper)}
+.inspector td:last-child{font-weight:650}
+details{border-bottom:1px solid var(--line);padding:17px 0}
+summary{color:var(--blue);font-weight:600;cursor:pointer}
+section{margin-top:35px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th{font-weight:600}
+.scroll{overflow:auto;margin:14px 0}
+footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px}
+[hidden]{display:none!important}
+@media(max-width:730px){
+ .inspector{grid-template-columns:1fr;gap:14px;padding:14px}
+ .field,fieldset,.switch{width:100%;max-width:none}
+ .controls{gap:14px;margin:22px 0}
+ h1{margin-top:26px}
+ header{padding:16px 0}
+ #plot{height:174px}
+ .counts{gap:8px 14px;font-size:13px}
+ table{font-size:13px}
+ .scroll th:first-child{min-width:130px}
+}
+@media(max-width:410px){.switch button,select{font-size:14px;padding:7px}header{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="reader">
+<header><a href="https://github.com/mateo627/ai-research-pretraining-datasets">Mateo’s EI3 lab</a>
+<a id="save" download="ei3-choices.csv" hidden>Download all counts (CSV)</a></header>
+<main>
+<h1>Would you switch for 19 more correct answers?</h1>
+<p class="lead">I kept the old scoring rule for EI3, my 1.5B-parameter model. On 12,428 questions, the new rule corrected 840 mistakes and introduced 821. It took more model calls and improved the score on only one of two splits.</p>
+<div id="interactive" hidden>
+<div class="controls">
+<label class="field">Comparison
+<select id="pair">
+<option value="prior:selected">Previous rule to new rule</option>
+<option value="blind:revision">Blind review to review with first answer</option>
+<option value="direct:revision">One pass to review with first answer</option>
+<option value="direct:blind">One pass to blind review</option>
+<option value="direct:rotated">Original options to reordered options</option>
+<option value="direct:selected">One pass to new rule</option>
+</select></label>
+<fieldset><legend>Evaluation split</legend>
+<div class="switch"><button type="button" data-part="all" aria-pressed="true">Both</button><button type="button" data-part="confirm" aria-pressed="false">Confirm</button><button type="button" data-part="repeat" aria-pressed="false">Repeat</button></div></fieldset>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<div class="outcome"><h2 id="total"></h2><strong id="tally"></strong></div>
+<p id="detail"></p>
+</div>
+<div id="plot" role="group" aria-label="Net change by track, sorted from largest gain to largest loss. Use the left and right arrows to select a track."></div>
+<div class="counts"><span id="up" class="up"></span><span id="same"></span><span id="down" class="down"></span></div>
+<div class="inspector" id="inspector">
+<div>
+<label>Inspect a track<select id="subject"></select></label>
+<p id="focus" aria-live="polite" aria-atomic="true"><span class="sr" id="spoken"></span><span id="difference"></span></p>
+<a class="view" id="permalink">Link to this view</a>
+</div>
+<div>
+<table>
+<caption><span class="sr">Scores by split for </span><span id="track-title"></span></caption>
+<thead><tr><th scope="col">Split</th><th scope="col">Cases</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Net</th></tr></thead>
+<tbody id="splits"></tbody>
+</table>
+</div>
+<div class="changes">
+<h3 id="changed"></h3>
+<p id="method"></p>
+<dl class="outcomes" id="outcomes">
+<div class="up"><dt>Corrected</dt><dd id="fixed"></dd></div>
+<div><dt>Still wrong</dt><dd id="switched"></dd></div>
+<div class="down"><dt>Lost</dt><dd id="broken"></dd></div>
+</dl>
+</div>
+</div>
+<p class="note">Each column represents one track. Each colored tile is one net answer gained or lost. Select a column or use the track menu. A tie can still include gains and losses. BBH stands for BIG-Bench Hard.</p>
+<details><summary>See all 54 tracks</summary>
+<div class="scroll" role="region" aria-label="Scrollable results table" tabindex="0">
+<table><thead><tr><th scope="col">Track</th><th scope="col">Cases</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Gained</th><th scope="col">Lost</th><th scope="col">Net</th></tr></thead><tbody id="rows"></tbody></table>
+</div></details>
+</div>
+<noscript><p>Turn on JavaScript to compare individual tracks. The new rule scored 7,486 against 7,467. It gained on 25 tracks, lost on 25 and tied on four.</p></noscript>
+<section>
+<h2>What changed between splits?</h2>
+<p>The old rule uses one verified example and adjusts for how often EI3 favors each answer label. I tested 1,891 scoring rules. I chose the weights on 2,067 development questions before scoring either evaluation split. The winning rule combined three of five views of each question. It used one checked example, reordered choices and a review that showed EI3 its first answer.</p>
+<table aria-label="Previous rule versus the new rule">
+<thead><tr><th scope="col">Split</th><th scope="col">Cases</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Net</th></tr></thead>
+<tbody><tr><th scope="row">Confirm</th><td>6,273</td><td>3,773</td><td>3,757</td><td>−16</td></tr>
+<tr><th scope="row">Repeat</th><td>6,155</td><td>3,694</td><td>3,729</td><td>+35</td></tr>
+<tr><th scope="row">Both</th><td>12,428</td><td>7,467</td><td>7,486</td><td>+19</td></tr></tbody></table>
+<p>The change was +0.15 percentage points. Resampling whole tracks gave a 95% interval from −0.49 to +0.83 points. Eighteen tracks changed direction between splits. Both splits appeared in earlier experiments.</p>
+</section>
+<section><h2>Did seeing the first answer help?</h2>
+<p>I compared two ways of asking EI3 to check an answer. One prompt showed its first choice. The other replaced it with “unknown”. Showing the answer yielded 34 more correct decisions than hiding it. The 95% interval ran from −0.38 to +0.91 percentage points. Answering once beat both reviews.</p>
+<p>For the order check I rotated choices on 10,726 questions, reversed the order of two answer labels on 906 and kept the original result on 796 questions where reordering could change the meaning or disrupt parsing.</p></section>
+<section><h2>Could EI3 pick its own scoring rule?</h2>
+<p>In a separate experiment EI3 proposed three alternatives per track, with 16 shuffled menus. Showing development scores yielded 7,442.81 correct on average. Hiding them yielded 7,443.38. Keeping the previous rule scored 7,467. Each run reused the same questions and the same frozen weights.</p></section>
+</main>
+<footer><a href="https://mateocaff.com/#research">Mateo Cafferata Pardina · Research notes</a><a href="https://mateocaff.com/notes/sampler.html">Explore the Lean sampler study</a></footer>
+</div>
+<script type="text/plain" id="counts">
+track,split,control,candidate,kept,gained,lost,missed,changed_wrong
+arc_challenge,confirm,prior,selected,297,16,11,80,5
+arc_challenge,repeat,prior,selected,297,20,16,93,10
+bbh_boolean,confirm,prior,selected,72,12,7,13,0
+bbh_boolean,repeat,prior,selected,72,10,5,5,0
+bbh_deduct5,confirm,prior,selected,13,3,8,60,14
+bbh_deduct5,repeat,prior,selected,25,8,8,54,21
+bbh_track5,confirm,prior,selected,11,9,12,71,36
+bbh_track5,repeat,prior,selected,5,8,7,63,29
+boolq_1000,confirm,prior,selected,247,6,17,72,0
+boolq_1000,repeat,prior,selected,258,13,18,79,0
+mmlu_abstract_algebra,confirm,prior,selected,13,4,2,17,3
+mmlu_abstract_algebra,repeat,prior,selected,8,5,1,18,7
+mmlu_anatomy,confirm,prior,selected,23,1,4,19,2
+mmlu_anatomy,repeat,prior,selected,22,3,1,24,4
+mmlu_astronomy,confirm,prior,selected,37,3,3,10,1
+mmlu_astronomy,repeat,prior,selected,42,1,3,18,3
+mmlu_business_ethics,confirm,prior,selected,14,5,2,14,4
+mmlu_business_ethics,repeat,prior,selected,23,2,3,11,2
+mmlu_college_computer_science,confirm,prior,selected,11,0,4,14,6
+mmlu_college_computer_science,repeat,prior,selected,13,5,5,18,5
+mmlu_college_mathematics,confirm,prior,selected,10,5,5,21,5
+mmlu_college_mathematics,repeat,prior,selected,9,3,6,16,5
+mmlu_college_physics,confirm,prior,selected,9,2,3,17,4
+mmlu_college_physics,repeat,prior,selected,14,3,2,18,6
+mmlu_conceptual_physics,confirm,prior,selected,51,6,5,33,2
+mmlu_conceptual_physics,repeat,prior,selected,41,11,10,23,2
+mmlu_econometrics,confirm,prior,selected,15,4,3,15,4
+mmlu_econometrics,repeat,prior,selected,13,4,2,26,3
+mmlu_electrical_engineering,confirm,prior,selected,37,2,3,16,1
+mmlu_electrical_engineering,repeat,prior,selected,20,5,5,17,4
+mmlu_elementary_mathematics,confirm,prior,selected,50,15,14,57,22
+mmlu_elementary_mathematics,repeat,prior,selected,59,13,16,61,15
+mmlu_formal_logic,confirm,prior,selected,16,2,4,26,7
+mmlu_formal_logic,repeat,prior,selected,17,3,4,19,5
+mmlu_global_facts,confirm,prior,selected,7,4,1,25,7
+mmlu_global_facts,repeat,prior,selected,9,2,4,20,5
+mmlu_high_school_computer_science,confirm,prior,selected,16,1,3,12,1
+mmlu_high_school_computer_science,repeat,prior,selected,22,2,0,14,1
+mmlu_high_school_european_history,confirm,prior,selected,29,2,3,13,3
+mmlu_high_school_european_history,repeat,prior,selected,39,1,2,5,0
+mmlu_high_school_geography,confirm,prior,selected,50,4,1,9,0
+mmlu_high_school_geography,repeat,prior,selected,59,3,4,19,0
+mmlu_high_school_government_and_politics,confirm,prior,selected,62,7,2,9,2
+mmlu_high_school_government_and_politics,repeat,prior,selected,54,4,0,8,0
+mmlu_high_school_macroeconomics,confirm,prior,selected,82,7,17,40,11
+mmlu_high_school_macroeconomics,repeat,prior,selected,76,9,12,41,2
+mmlu_high_school_mathematics,confirm,prior,selected,23,15,12,48,14
+mmlu_high_school_mathematics,repeat,prior,selected,31,14,10,42,10
+mmlu_high_school_microeconomics,confirm,prior,selected,57,5,4,22,3
+mmlu_high_school_microeconomics,repeat,prior,selected,58,3,8,19,3
+mmlu_high_school_physics,confirm,prior,selected,18,6,8,33,9
+mmlu_high_school_physics,repeat,prior,selected,16,4,4,30,4
+mmlu_high_school_psychology,confirm,prior,selected,152,10,11,30,2
+mmlu_high_school_psychology,repeat,prior,selected,140,4,4,36,4
+mmlu_high_school_statistics,confirm,prior,selected,48,5,5,26,5
+mmlu_high_school_statistics,repeat,prior,selected,33,11,4,34,4
+mmlu_high_school_us_history,confirm,prior,selected,54,3,4,19,4
+mmlu_high_school_us_history,repeat,prior,selected,42,4,1,18,0
+mmlu_high_school_world_history,confirm,prior,selected,52,4,5,16,1
+mmlu_high_school_world_history,repeat,prior,selected,58,3,2,11,1
+mmlu_human_aging,confirm,prior,selected,48,5,4,25,1
+mmlu_human_aging,repeat,prior,selected,38,7,6,23,3
+mmlu_human_sexuality,confirm,prior,selected,30,1,3,5,0
+mmlu_human_sexuality,repeat,prior,selected,21,2,6,14,5
+mmlu_international_law,confirm,prior,selected,24,0,4,9,0
+mmlu_international_law,repeat,prior,selected,29,0,3,12,2
+mmlu_jurisprudence,confirm,prior,selected,23,1,3,8,1
+mmlu_jurisprudence,repeat,prior,selected,27,2,4,9,2
+mmlu_logical_fallacies,confirm,prior,selected,35,4,5,11,2
+mmlu_logical_fallacies,repeat,prior,selected,39,4,1,12,4
+mmlu_machine_learning,confirm,prior,selected,7,5,5,24,9
+mmlu_machine_learning,repeat,prior,selected,17,13,4,15,5
+mmlu_management,confirm,prior,selected,25,1,3,4,0
+mmlu_management,repeat,prior,selected,32,1,3,6,1
+mmlu_marketing,confirm,prior,selected,69,2,4,12,0
+mmlu_marketing,repeat,prior,selected,72,3,3,14,0
+mmlu_miscellaneous,confirm,prior,selected,195,12,8,64,11
+mmlu_miscellaneous,repeat,prior,selected,193,12,6,76,7
+mmlu_moral_disputes,confirm,prior,selected,85,3,3,37,4
+mmlu_moral_disputes,repeat,prior,selected,68,5,13,39,5
+mmlu_moral_scenarios,confirm,prior,selected,52,68,66,175,71
+mmlu_moral_scenarios,repeat,prior,selected,34,62,57,154,61
+mmlu_nutrition,confirm,prior,selected,50,6,7,20,3
+mmlu_nutrition,repeat,prior,selected,51,8,2,16,1
+mmlu_philosophy,confirm,prior,selected,62,5,3,38,5
+mmlu_philosophy,repeat,prior,selected,73,6,7,29,5
+mmlu_prehistory,confirm,prior,selected,76,8,4,35,3
+mmlu_prehistory,repeat,prior,selected,49,7,7,36,7
+mmlu_pro_stem1000,confirm,prior,selected,34,30,32,283,168
+mmlu_pro_stem1000,repeat,prior,selected,43,37,43,241,155
+mmlu_professional_accounting,confirm,prior,selected,47,7,5,51,13
+mmlu_professional_accounting,repeat,prior,selected,42,7,2,53,8
+mmlu_professional_law,confirm,prior,selected,203,29,36,266,40
+mmlu_professional_law,repeat,prior,selected,194,46,44,235,35
+mmlu_professional_psychology,confirm,prior,selected,129,11,18,90,12
+mmlu_professional_psychology,repeat,prior,selected,108,12,9,72,9
+mmlu_public_relations,confirm,prior,selected,23,4,1,10,3
+mmlu_public_relations,repeat,prior,selected,27,3,2,10,1
+mmlu_sociology,confirm,prior,selected,53,1,3,9,0
+mmlu_sociology,repeat,prior,selected,61,4,3,17,2
+mmlu_us_foreign_policy,confirm,prior,selected,33,2,1,7,0
+mmlu_us_foreign_policy,repeat,prior,selected,23,1,1,4,0
+mmlu_world_religions,confirm,prior,selected,47,3,2,8,0
+mmlu_world_religions,repeat,prior,selected,51,2,3,11,0
+openbookqa,confirm,prior,selected,140,10,6,30,3
+openbookqa,repeat,prior,selected,118,10,5,39,3
+sciq_1000,confirm,prior,selected,294,11,4,25,1
+sciq_1000,repeat,prior,selected,301,8,7,21,0
+arc_challenge,confirm,blind,revision,287,12,14,91,14
+arc_challenge,repeat,blind,revision,302,10,9,105,5
+bbh_boolean,confirm,blind,revision,51,17,5,31,0
+bbh_boolean,repeat,blind,revision,66,6,1,19,0
+bbh_deduct5,confirm,blind,revision,18,0,0,66,0
+bbh_deduct5,repeat,blind,revision,16,0,0,79,0
+bbh_track5,confirm,blind,revision,21,0,0,82,0
+bbh_track5,repeat,blind,revision,15,0,0,68,0
+boolq_1000,confirm,blind,revision,217,20,33,72,0
+boolq_1000,repeat,blind,revision,215,27,34,92,0
+mmlu_abstract_algebra,confirm,blind,revision,13,1,3,19,2
+mmlu_abstract_algebra,repeat,blind,revision,8,1,1,22,4
+mmlu_anatomy,confirm,blind,revision,22,1,2,22,0
+mmlu_anatomy,repeat,blind,revision,22,4,2,22,2
+mmlu_astronomy,confirm,blind,revision,34,0,0,19,0
+mmlu_astronomy,repeat,blind,revision,38,4,1,21,0
+mmlu_business_ethics,confirm,blind,revision,15,2,0,18,2
+mmlu_business_ethics,repeat,blind,revision,20,1,2,16,1
+mmlu_college_computer_science,confirm,blind,revision,11,1,0,17,2
+mmlu_college_computer_science,repeat,blind,revision,14,1,0,26,3
+mmlu_college_mathematics,confirm,blind,revision,17,1,2,21,2
+mmlu_college_mathematics,repeat,blind,revision,10,1,2,21,4
+mmlu_college_physics,confirm,blind,revision,11,0,2,18,2
+mmlu_college_physics,repeat,blind,revision,15,1,2,19,1
+mmlu_conceptual_physics,confirm,blind,revision,58,1,2,34,0
+mmlu_conceptual_physics,repeat,blind,revision,47,1,6,31,4
+mmlu_econometrics,confirm,blind,revision,17,1,1,18,2
+mmlu_econometrics,repeat,blind,revision,13,0,2,30,3
+mmlu_electrical_engineering,confirm,blind,revision,35,4,1,18,1
+mmlu_electrical_engineering,repeat,blind,revision,15,3,4,25,0
+mmlu_elementary_mathematics,confirm,blind,revision,59,4,7,66,6
+mmlu_elementary_mathematics,repeat,blind,revision,60,2,1,86,8
+mmlu_formal_logic,confirm,blind,revision,18,0,1,29,4
+mmlu_formal_logic,repeat,blind,revision,16,1,2,24,3
+mmlu_global_facts,confirm,blind,revision,6,3,1,27,2
+mmlu_global_facts,repeat,blind,revision,9,4,4,18,1
+mmlu_high_school_computer_science,confirm,blind,revision,18,2,1,11,0
+mmlu_high_school_computer_science,repeat,blind,revision,23,0,3,12,2
+mmlu_high_school_european_history,confirm,blind,revision,29,3,1,14,1
+mmlu_high_school_european_history,repeat,blind,revision,39,1,0,7,0
+mmlu_high_school_geography,confirm,blind,revision,52,0,0,12,3
+mmlu_high_school_geography,repeat,blind,revision,57,4,2,22,2
+mmlu_high_school_government_and_politics,confirm,blind,revision,60,2,1,17,0
+mmlu_high_school_government_and_politics,repeat,blind,revision,52,3,0,11,0
+mmlu_high_school_macroeconomics,confirm,blind,revision,90,5,7,44,6
+mmlu_high_school_macroeconomics,repeat,blind,revision,88,7,4,39,5
+mmlu_high_school_mathematics,confirm,blind,revision,32,7,5,54,5
+mmlu_high_school_mathematics,repeat,blind,revision,31,2,4,60,4
+mmlu_high_school_microeconomics,confirm,blind,revision,54,5,3,26,1
+mmlu_high_school_microeconomics,repeat,blind,revision,61,2,0,25,2
+mmlu_high_school_physics,confirm,blind,revision,20,6,1,38,6
+mmlu_high_school_physics,repeat,blind,revision,15,3,3,33,4
+mmlu_high_school_psychology,confirm,blind,revision,158,2,5,38,2
+mmlu_high_school_psychology,repeat,blind,revision,135,6,5,38,3
+mmlu_high_school_statistics,confirm,blind,revision,40,7,0,37,1
+mmlu_high_school_statistics,repeat,blind,revision,29,3,7,43,5
+mmlu_high_school_us_history,confirm,blind,revision,52,4,2,22,5
+mmlu_high_school_us_history,repeat,blind,revision,46,1,0,18,1
+mmlu_high_school_world_history,confirm,blind,revision,56,0,3,18,1
+mmlu_high_school_world_history,repeat,blind,revision,55,0,4,15,2
+mmlu_human_aging,confirm,blind,revision,49,4,5,24,1
+mmlu_human_aging,repeat,blind,revision,43,2,1,28,3
+mmlu_human_sexuality,confirm,blind,revision,28,1,3,7,0
+mmlu_human_sexuality,repeat,blind,revision,23,2,1,17,1
+mmlu_international_law,confirm,blind,revision,29,0,0,8,0
+mmlu_international_law,repeat,blind,revision,32,2,0,10,0
+mmlu_jurisprudence,confirm,blind,revision,27,0,1,7,0
+mmlu_jurisprudence,repeat,blind,revision,30,2,1,9,0
+mmlu_logical_fallacies,confirm,blind,revision,35,4,3,13,1
+mmlu_logical_fallacies,repeat,blind,revision,40,1,1,14,2
+mmlu_machine_learning,confirm,blind,revision,13,2,4,22,6
+mmlu_machine_learning,repeat,blind,revision,18,2,1,28,7
+mmlu_management,confirm,blind,revision,27,1,0,5,0
+mmlu_management,repeat,blind,revision,35,0,1,6,0
+mmlu_marketing,confirm,blind,revision,69,2,4,12,1
+mmlu_marketing,repeat,blind,revision,68,4,3,17,1
+mmlu_miscellaneous,confirm,blind,revision,189,15,8,67,8
+mmlu_miscellaneous,repeat,blind,revision,195,8,4,80,4
+mmlu_moral_disputes,confirm,blind,revision,79,5,7,37,3
+mmlu_moral_disputes,repeat,blind,revision,73,2,9,41,2
+mmlu_moral_scenarios,confirm,blind,revision,93,0,0,268,0
+mmlu_moral_scenarios,repeat,blind,revision,71,0,0,236,0
+mmlu_nutrition,confirm,blind,revision,53,4,3,23,1
+mmlu_nutrition,repeat,blind,revision,58,0,0,19,0
+mmlu_philosophy,confirm,blind,revision,62,1,2,43,2
+mmlu_philosophy,repeat,blind,revision,79,1,2,33,4
+mmlu_prehistory,confirm,blind,revision,75,1,4,43,3
+mmlu_prehistory,repeat,blind,revision,51,3,2,43,3
+mmlu_pro_stem1000,confirm,blind,revision,44,10,17,308,86
+mmlu_pro_stem1000,repeat,blind,revision,57,22,12,273,92
+mmlu_professional_accounting,confirm,blind,revision,51,0,3,56,2
+mmlu_professional_accounting,repeat,blind,revision,39,7,2,56,6
+mmlu_professional_law,confirm,blind,revision,206,27,19,282,43
+mmlu_professional_law,repeat,blind,revision,184,41,29,265,33
+mmlu_professional_psychology,confirm,blind,revision,136,6,10,96,8
+mmlu_professional_psychology,repeat,blind,revision,106,6,8,81,7
+mmlu_public_relations,confirm,blind,revision,23,2,3,10,2
+mmlu_public_relations,repeat,blind,revision,25,2,2,13,0
+mmlu_sociology,confirm,blind,revision,53,2,2,9,1
+mmlu_sociology,repeat,blind,revision,60,1,3,21,1
+mmlu_us_foreign_policy,confirm,blind,revision,34,0,0,9,1
+mmlu_us_foreign_policy,repeat,blind,revision,21,1,2,5,0
+mmlu_world_religions,confirm,blind,revision,47,2,0,11,0
+mmlu_world_religions,repeat,blind,revision,50,1,3,13,1
+openbookqa,confirm,blind,revision,114,10,4,58,7
+openbookqa,repeat,blind,revision,110,7,1,54,5
+sciq_1000,confirm,blind,revision,280,9,9,36,6
+sciq_1000,repeat,blind,revision,296,7,1,33,2
+arc_challenge,confirm,direct,revision,292,7,15,90,9
+arc_challenge,repeat,direct,revision,305,7,12,102,12
+bbh_boolean,confirm,direct,revision,53,15,13,23,0
+bbh_boolean,repeat,direct,revision,66,6,6,14,0
+bbh_deduct5,confirm,direct,revision,18,0,0,66,0
+bbh_deduct5,repeat,direct,revision,16,0,0,79,0
+bbh_track5,confirm,direct,revision,21,0,0,82,0
+bbh_track5,repeat,direct,revision,15,0,0,68,0
+boolq_1000,confirm,direct,revision,163,74,75,30,0
+boolq_1000,repeat,direct,revision,159,83,84,42,0
+mmlu_abstract_algebra,confirm,direct,revision,13,1,2,20,1
+mmlu_abstract_algebra,repeat,direct,revision,9,0,1,22,1
+mmlu_anatomy,confirm,direct,revision,22,1,2,22,0
+mmlu_anatomy,repeat,direct,revision,23,3,2,22,4
+mmlu_astronomy,confirm,direct,revision,33,1,1,18,3
+mmlu_astronomy,repeat,direct,revision,42,0,1,21,1
+mmlu_business_ethics,confirm,direct,revision,17,0,0,18,2
+mmlu_business_ethics,repeat,direct,revision,21,0,2,16,0
+mmlu_college_computer_science,confirm,direct,revision,12,0,0,17,0
+mmlu_college_computer_science,repeat,direct,revision,14,1,1,25,0
+mmlu_college_mathematics,confirm,direct,revision,15,3,0,23,0
+mmlu_college_mathematics,repeat,direct,revision,11,0,2,21,1
+mmlu_college_physics,confirm,direct,revision,9,2,2,18,0
+mmlu_college_physics,repeat,direct,revision,13,3,1,20,1
+mmlu_conceptual_physics,confirm,direct,revision,54,5,4,32,1
+mmlu_conceptual_physics,repeat,direct,revision,44,4,3,34,4
+mmlu_econometrics,confirm,direct,revision,17,1,0,19,0
+mmlu_econometrics,repeat,direct,revision,13,0,1,31,1
+mmlu_electrical_engineering,confirm,direct,revision,38,1,1,18,0
+mmlu_electrical_engineering,repeat,direct,revision,17,1,4,25,1
+mmlu_elementary_mathematics,confirm,direct,revision,60,3,3,70,1
+mmlu_elementary_mathematics,repeat,direct,revision,57,5,5,82,0
+mmlu_formal_logic,confirm,direct,revision,18,0,1,29,2
+mmlu_formal_logic,repeat,direct,revision,17,0,0,26,2
+mmlu_global_facts,confirm,direct,revision,8,1,0,28,1
+mmlu_global_facts,repeat,direct,revision,13,0,2,20,2
+mmlu_high_school_computer_science,confirm,direct,revision,17,3,3,9,0
+mmlu_high_school_computer_science,repeat,direct,revision,22,1,1,14,1
+mmlu_high_school_european_history,confirm,direct,revision,32,0,1,14,0
+mmlu_high_school_european_history,repeat,direct,revision,40,0,0,7,0
+mmlu_high_school_geography,confirm,direct,revision,51,1,0,12,0
+mmlu_high_school_geography,repeat,direct,revision,59,2,2,22,1
+mmlu_high_school_government_and_politics,confirm,direct,revision,62,0,2,16,0
+mmlu_high_school_government_and_politics,repeat,direct,revision,53,2,1,10,0
+mmlu_high_school_macroeconomics,confirm,direct,revision,95,0,4,47,5
+mmlu_high_school_macroeconomics,repeat,direct,revision,92,3,1,42,1
+mmlu_high_school_mathematics,confirm,direct,revision,36,3,4,55,2
+mmlu_high_school_mathematics,repeat,direct,revision,31,2,7,57,2
+mmlu_high_school_microeconomics,confirm,direct,revision,56,3,3,26,0
+mmlu_high_school_microeconomics,repeat,direct,revision,63,0,0,25,1
+mmlu_high_school_physics,confirm,direct,revision,24,2,3,36,4
+mmlu_high_school_physics,repeat,direct,revision,17,1,4,32,2
+mmlu_high_school_psychology,confirm,direct,revision,160,0,6,37,4
+mmlu_high_school_psychology,repeat,direct,revision,139,2,8,35,3
+mmlu_high_school_statistics,confirm,direct,revision,47,0,2,35,1
+mmlu_high_school_statistics,repeat,direct,revision,29,3,4,46,5
+mmlu_high_school_us_history,confirm,direct,revision,55,1,0,24,0
+mmlu_high_school_us_history,repeat,direct,revision,46,1,1,17,1
+mmlu_high_school_world_history,confirm,direct,revision,56,0,0,21,0
+mmlu_high_school_world_history,repeat,direct,revision,55,0,1,18,2
+mmlu_human_aging,confirm,direct,revision,51,2,4,25,0
+mmlu_human_aging,repeat,direct,revision,41,4,2,27,0
+mmlu_human_sexuality,confirm,direct,revision,29,0,0,10,0
+mmlu_human_sexuality,repeat,direct,revision,25,0,2,16,0
+mmlu_international_law,confirm,direct,revision,29,0,0,8,0
+mmlu_international_law,repeat,direct,revision,34,0,1,9,0
+mmlu_jurisprudence,confirm,direct,revision,26,1,1,7,0
+mmlu_jurisprudence,repeat,direct,revision,32,0,1,9,1
+mmlu_logical_fallacies,confirm,direct,revision,37,2,3,13,0
+mmlu_logical_fallacies,repeat,direct,revision,41,0,0,15,1
+mmlu_machine_learning,confirm,direct,revision,14,1,5,21,4
+mmlu_machine_learning,repeat,direct,revision,19,1,2,27,7
+mmlu_management,confirm,direct,revision,28,0,0,5,0
+mmlu_management,repeat,direct,revision,34,1,1,6,1
+mmlu_marketing,confirm,direct,revision,70,1,3,13,1
+mmlu_marketing,repeat,direct,revision,72,0,6,14,0
+mmlu_miscellaneous,confirm,direct,revision,201,3,8,67,8
+mmlu_miscellaneous,repeat,direct,revision,199,4,4,80,1
+mmlu_moral_disputes,confirm,direct,revision,79,5,9,35,5
+mmlu_moral_disputes,repeat,direct,revision,73,2,5,45,4
+mmlu_moral_scenarios,confirm,direct,revision,93,0,0,268,0
+mmlu_moral_scenarios,repeat,direct,revision,71,0,1,235,0
+mmlu_nutrition,confirm,direct,revision,55,2,2,24,1
+mmlu_nutrition,repeat,direct,revision,57,1,2,17,0
+mmlu_philosophy,confirm,direct,revision,61,2,7,38,3
+mmlu_philosophy,repeat,direct,revision,78,2,5,30,3
+mmlu_prehistory,confirm,direct,revision,76,0,2,45,3
+mmlu_prehistory,repeat,direct,revision,53,1,2,43,1
+mmlu_pro_stem1000,confirm,direct,revision,54,0,0,325,2
+mmlu_pro_stem1000,repeat,direct,revision,79,0,0,285,1
+mmlu_professional_accounting,confirm,direct,revision,50,1,4,55,1
+mmlu_professional_accounting,repeat,direct,revision,45,1,0,58,6
+mmlu_professional_law,confirm,direct,revision,227,6,10,291,7
+mmlu_professional_law,repeat,direct,revision,218,7,11,283,6
+mmlu_professional_psychology,confirm,direct,revision,136,6,12,94,4
+mmlu_professional_psychology,repeat,direct,revision,109,3,5,84,5
+mmlu_public_relations,confirm,direct,revision,25,0,0,13,3
+mmlu_public_relations,repeat,direct,revision,27,0,1,14,0
+mmlu_sociology,confirm,direct,revision,54,1,0,11,0
+mmlu_sociology,repeat,direct,revision,61,0,2,22,0
+mmlu_us_foreign_policy,confirm,direct,revision,34,0,0,9,1
+mmlu_us_foreign_policy,repeat,direct,revision,22,0,1,6,0
+mmlu_world_religions,confirm,direct,revision,47,2,1,10,0
+mmlu_world_religions,repeat,direct,revision,50,1,2,14,0
+openbookqa,confirm,direct,revision,122,2,9,53,2
+openbookqa,repeat,direct,revision,110,7,7,48,7
+sciq_1000,confirm,direct,revision,283,6,13,32,4
+sciq_1000,repeat,direct,revision,299,4,8,26,1
+arc_challenge,confirm,direct,blind,287,14,20,83,16
+arc_challenge,repeat,direct,blind,301,10,16,99,14
+bbh_boolean,confirm,direct,blind,56,0,10,38,0
+bbh_boolean,repeat,direct,blind,66,1,6,19,0
+bbh_deduct5,confirm,direct,blind,18,0,0,66,0
+bbh_deduct5,repeat,direct,blind,16,0,0,79,0
+bbh_track5,confirm,direct,blind,21,0,0,82,0
+bbh_track5,repeat,direct,blind,15,0,0,68,0
+boolq_1000,confirm,direct,blind,196,54,42,50,0
+boolq_1000,repeat,direct,blind,192,57,51,68,0
+mmlu_abstract_algebra,confirm,direct,blind,13,3,2,18,3
+mmlu_abstract_algebra,repeat,direct,blind,9,0,1,22,3
+mmlu_anatomy,confirm,direct,blind,22,2,2,21,0
+mmlu_anatomy,repeat,direct,blind,22,2,3,23,4
+mmlu_astronomy,confirm,direct,blind,33,1,1,18,3
+mmlu_astronomy,repeat,direct,blind,38,1,5,20,1
+mmlu_business_ethics,confirm,direct,blind,15,0,2,18,4
+mmlu_business_ethics,repeat,direct,blind,20,2,3,14,0
+mmlu_college_computer_science,confirm,direct,blind,11,0,1,17,2
+mmlu_college_computer_science,repeat,direct,blind,13,1,2,25,3
+mmlu_college_mathematics,confirm,direct,blind,15,4,0,22,2
+mmlu_college_mathematics,repeat,direct,blind,10,2,3,19,3
+mmlu_college_physics,confirm,direct,blind,10,3,1,17,2
+mmlu_college_physics,repeat,direct,blind,13,4,1,19,2
+mmlu_conceptual_physics,confirm,direct,blind,54,6,4,31,1
+mmlu_conceptual_physics,repeat,direct,blind,46,7,1,31,2
+mmlu_econometrics,confirm,direct,blind,16,2,1,18,2
+mmlu_econometrics,repeat,direct,blind,14,1,0,30,4
+mmlu_electrical_engineering,confirm,direct,blind,34,2,5,17,1
+mmlu_electrical_engineering,repeat,direct,blind,17,2,4,24,1
+mmlu_elementary_mathematics,confirm,direct,blind,57,9,6,64,5
+mmlu_elementary_mathematics,repeat,direct,blind,56,5,6,82,8
+mmlu_formal_logic,confirm,direct,blind,18,1,1,28,6
+mmlu_formal_logic,repeat,direct,blind,16,2,1,24,5
+mmlu_global_facts,confirm,direct,blind,5,2,3,27,3
+mmlu_global_facts,repeat,direct,blind,10,3,5,17,3
+mmlu_high_school_computer_science,confirm,direct,blind,17,2,3,10,0
+mmlu_high_school_computer_science,repeat,direct,blind,22,4,1,11,1
+mmlu_high_school_european_history,confirm,direct,blind,30,0,3,14,1
+mmlu_high_school_european_history,repeat,direct,blind,39,0,1,7,0
+mmlu_high_school_geography,confirm,direct,blind,51,1,0,12,3
+mmlu_high_school_geography,repeat,direct,blind,56,3,5,21,3
+mmlu_high_school_government_and_politics,confirm,direct,blind,61,0,3,16,0
+mmlu_high_school_government_and_politics,repeat,direct,blind,51,1,3,11,0
+mmlu_high_school_macroeconomics,confirm,direct,blind,92,5,7,42,10
+mmlu_high_school_macroeconomics,repeat,direct,blind,86,6,7,39,5
+mmlu_high_school_mathematics,confirm,direct,blind,34,3,6,55,5
+mmlu_high_school_mathematics,repeat,direct,blind,31,4,7,55,5
+mmlu_high_school_microeconomics,confirm,direct,blind,53,4,6,25,0
+mmlu_high_school_microeconomics,repeat,direct,blind,61,0,2,25,3
+mmlu_high_school_physics,confirm,direct,blind,19,2,8,36,5
+mmlu_high_school_physics,repeat,direct,blind,15,3,6,30,4
+mmlu_high_school_psychology,confirm,direct,blind,161,2,5,35,3
+mmlu_high_school_psychology,repeat,direct,blind,137,3,10,34,2
+mmlu_high_school_statistics,confirm,direct,blind,40,0,9,35,0
+mmlu_high_school_statistics,repeat,direct,blind,29,7,4,42,4
+mmlu_high_school_us_history,confirm,direct,blind,51,3,4,22,5
+mmlu_high_school_us_history,repeat,direct,blind,45,1,2,17,2
+mmlu_high_school_world_history,confirm,direct,blind,56,3,0,18,1
+mmlu_high_school_world_history,repeat,direct,blind,55,4,1,14,4
+mmlu_human_aging,confirm,direct,blind,50,4,5,23,2
+mmlu_human_aging,repeat,direct,blind,41,3,2,28,3
+mmlu_human_sexuality,confirm,direct,blind,28,3,1,7,0
+mmlu_human_sexuality,repeat,direct,blind,23,1,4,15,1
+mmlu_international_law,confirm,direct,blind,29,0,0,8,0
+mmlu_international_law,repeat,direct,blind,32,0,3,9,0
+mmlu_jurisprudence,confirm,direct,blind,26,2,1,6,0
+mmlu_jurisprudence,repeat,direct,blind,30,1,3,8,1
+mmlu_logical_fallacies,confirm,direct,blind,35,3,5,12,2
+mmlu_logical_fallacies,repeat,direct,blind,40,1,1,14,1
+mmlu_machine_learning,confirm,direct,blind,16,1,3,21,2
+mmlu_machine_learning,repeat,direct,blind,19,0,2,28,0
+mmlu_management,confirm,direct,blind,27,0,1,5,0
+mmlu_management,repeat,direct,blind,35,1,0,6,1
+mmlu_marketing,confirm,direct,blind,71,2,2,12,1
+mmlu_marketing,repeat,direct,blind,71,0,7,14,1
+mmlu_miscellaneous,confirm,direct,blind,189,8,20,62,9
+mmlu_miscellaneous,repeat,direct,blind,194,5,9,79,3
+mmlu_moral_disputes,confirm,direct,blind,83,3,5,37,2
+mmlu_moral_disputes,repeat,direct,blind,75,7,3,40,4
+mmlu_moral_scenarios,confirm,direct,blind,93,0,0,268,0
+mmlu_moral_scenarios,repeat,direct,blind,71,0,1,235,0
+mmlu_nutrition,confirm,direct,blind,52,4,5,22,2
+mmlu_nutrition,repeat,direct,blind,57,1,2,17,0
+mmlu_philosophy,confirm,direct,blind,62,2,6,38,2
+mmlu_philosophy,repeat,direct,blind,79,2,4,30,3
+mmlu_prehistory,confirm,direct,blind,75,4,3,41,4
+mmlu_prehistory,repeat,direct,blind,51,2,4,42,4
+mmlu_pro_stem1000,confirm,direct,blind,44,17,10,308,88
+mmlu_pro_stem1000,repeat,direct,blind,57,12,22,273,93
+mmlu_professional_accounting,confirm,direct,blind,50,4,4,52,3
+mmlu_professional_accounting,repeat,direct,blind,39,2,6,57,6
+mmlu_professional_law,confirm,direct,blind,202,23,35,274,44
+mmlu_professional_law,repeat,direct,blind,177,36,52,254,37
+mmlu_professional_psychology,confirm,direct,blind,135,11,13,89,10
+mmlu_professional_psychology,repeat,direct,blind,107,7,7,80,6
+mmlu_public_relations,confirm,direct,blind,23,3,2,10,0
+mmlu_public_relations,repeat,direct,blind,25,2,3,12,0
+mmlu_sociology,confirm,direct,blind,52,3,2,9,1
+mmlu_sociology,repeat,direct,blind,61,2,2,20,1
+mmlu_us_foreign_policy,confirm,direct,blind,34,0,0,9,0
+mmlu_us_foreign_policy,repeat,direct,blind,22,1,1,5,0
+mmlu_world_religions,confirm,direct,blind,46,1,2,11,0
+mmlu_world_religions,repeat,direct,blind,51,2,1,13,1
+openbookqa,confirm,direct,blind,115,3,16,52,6
+openbookqa,repeat,direct,blind,106,5,11,50,10
+sciq_1000,confirm,direct,blind,283,6,13,32,5
+sciq_1000,repeat,direct,blind,295,2,12,28,1
+arc_challenge,confirm,direct,rotated,278,27,29,70,19
+arc_challenge,repeat,direct,rotated,278,30,39,79,14
+bbh_boolean,confirm,direct,rotated,54,9,12,29,0
+bbh_boolean,repeat,direct,rotated,65,5,7,15,0
+bbh_deduct5,confirm,direct,rotated,1,15,17,51,43
+bbh_deduct5,repeat,direct,rotated,3,19,13,60,39
+bbh_track5,confirm,direct,rotated,0,25,21,57,57
+bbh_track5,repeat,direct,rotated,0,14,15,54,54
+boolq_1000,confirm,direct,rotated,202,24,36,80,0
+boolq_1000,repeat,direct,rotated,217,31,26,94,0
+mmlu_abstract_algebra,confirm,direct,rotated,4,6,11,15,10
+mmlu_abstract_algebra,repeat,direct,rotated,5,11,5,11,9
+mmlu_anatomy,confirm,direct,rotated,18,3,6,20,10
+mmlu_anatomy,repeat,direct,rotated,18,4,7,21,6
+mmlu_astronomy,confirm,direct,rotated,27,6,7,13,3
+mmlu_astronomy,repeat,direct,rotated,37,4,6,17,4
+mmlu_business_ethics,confirm,direct,rotated,12,6,5,12,6
+mmlu_business_ethics,repeat,direct,rotated,19,7,4,9,5
+mmlu_college_computer_science,confirm,direct,rotated,12,1,0,16,7
+mmlu_college_computer_science,repeat,direct,rotated,11,6,4,20,5
+mmlu_college_mathematics,confirm,direct,rotated,3,10,12,16,9
+mmlu_college_mathematics,repeat,direct,rotated,5,6,8,15,8
+mmlu_college_physics,confirm,direct,rotated,8,5,3,15,12
+mmlu_college_physics,repeat,direct,rotated,8,10,6,13,7
+mmlu_conceptual_physics,confirm,direct,rotated,43,9,15,28,7
+mmlu_conceptual_physics,repeat,direct,rotated,35,10,12,28,5
+mmlu_econometrics,confirm,direct,rotated,11,5,6,15,8
+mmlu_econometrics,repeat,direct,rotated,11,7,3,24,7
+mmlu_electrical_engineering,confirm,direct,rotated,33,5,6,14,1
+mmlu_electrical_engineering,repeat,direct,rotated,17,9,4,17,5
+mmlu_elementary_mathematics,confirm,direct,rotated,29,25,34,48,34
+mmlu_elementary_mathematics,repeat,direct,rotated,29,35,33,52,34
+mmlu_formal_logic,confirm,direct,rotated,15,9,4,20,7
+mmlu_formal_logic,repeat,direct,rotated,12,9,5,17,6
+mmlu_global_facts,confirm,direct,rotated,3,11,5,18,13
+mmlu_global_facts,repeat,direct,rotated,5,6,10,14,5
+mmlu_high_school_computer_science,confirm,direct,rotated,15,4,5,8,2
+mmlu_high_school_computer_science,repeat,direct,rotated,21,4,2,11,4
+mmlu_high_school_european_history,confirm,direct,rotated,32,0,1,14,2
+mmlu_high_school_european_history,repeat,direct,rotated,38,3,2,4,0
+mmlu_high_school_geography,confirm,direct,rotated,50,4,1,9,0
+mmlu_high_school_geography,repeat,direct,rotated,57,6,4,18,3
+mmlu_high_school_government_and_politics,confirm,direct,rotated,59,7,5,9,2
+mmlu_high_school_government_and_politics,repeat,direct,rotated,48,4,6,8,2
+mmlu_high_school_macroeconomics,confirm,direct,rotated,77,12,22,35,13
+mmlu_high_school_macroeconomics,repeat,direct,rotated,71,9,22,36,11
+mmlu_high_school_mathematics,confirm,direct,rotated,6,18,34,40,28
+mmlu_high_school_mathematics,repeat,direct,rotated,10,19,28,40,27
+mmlu_high_school_microeconomics,confirm,direct,rotated,51,7,8,22,5
+mmlu_high_school_microeconomics,repeat,direct,rotated,54,5,9,20,5
+mmlu_high_school_physics,confirm,direct,rotated,16,7,11,31,15
+mmlu_high_school_physics,repeat,direct,rotated,12,7,9,26,12
+mmlu_high_school_psychology,confirm,direct,rotated,151,11,15,26,3
+mmlu_high_school_psychology,repeat,direct,rotated,134,11,13,26,7
+mmlu_high_school_statistics,confirm,direct,rotated,31,8,18,27,11
+mmlu_high_school_statistics,repeat,direct,rotated,26,13,7,36,11
+mmlu_high_school_us_history,confirm,direct,rotated,52,6,3,19,3
+mmlu_high_school_us_history,repeat,direct,rotated,45,2,2,16,1
+mmlu_high_school_world_history,confirm,direct,rotated,53,4,3,17,1
+mmlu_high_school_world_history,repeat,direct,rotated,54,6,2,12,1
+mmlu_human_aging,confirm,direct,rotated,45,3,10,24,6
+mmlu_human_aging,repeat,direct,rotated,37,11,6,20,4
+mmlu_human_sexuality,confirm,direct,rotated,26,4,3,6,0
+mmlu_human_sexuality,repeat,direct,rotated,20,4,7,12,2
+mmlu_international_law,confirm,direct,rotated,26,3,3,5,0
+mmlu_international_law,repeat,direct,rotated,29,0,6,9,2
+mmlu_jurisprudence,confirm,direct,rotated,24,1,3,7,1
+mmlu_jurisprudence,repeat,direct,rotated,28,3,5,6,0
+mmlu_logical_fallacies,confirm,direct,rotated,36,2,4,13,2
+mmlu_logical_fallacies,repeat,direct,rotated,38,3,3,12,5
+mmlu_machine_learning,confirm,direct,rotated,10,4,9,18,8
+mmlu_machine_learning,repeat,direct,rotated,14,14,7,14,6
+mmlu_management,confirm,direct,rotated,25,3,3,2,1
+mmlu_management,repeat,direct,rotated,31,2,4,5,0
+mmlu_marketing,confirm,direct,rotated,69,6,4,8,0
+mmlu_marketing,repeat,direct,rotated,73,7,5,7,1
+mmlu_miscellaneous,confirm,direct,rotated,190,20,19,50,20
+mmlu_miscellaneous,repeat,direct,rotated,175,24,28,60,18
+mmlu_moral_disputes,confirm,direct,rotated,79,6,9,34,5
+mmlu_moral_disputes,repeat,direct,rotated,68,9,10,38,8
+mmlu_moral_scenarios,confirm,direct,rotated,1,90,92,178,176
+mmlu_moral_scenarios,repeat,direct,rotated,1,68,71,167,164
+mmlu_nutrition,confirm,direct,rotated,49,4,8,22,4
+mmlu_nutrition,repeat,direct,rotated,53,3,6,15,3
+mmlu_philosophy,confirm,direct,rotated,58,6,10,34,4
+mmlu_philosophy,repeat,direct,rotated,70,3,13,29,4
+mmlu_prehistory,confirm,direct,rotated,70,12,8,33,6
+mmlu_prehistory,repeat,direct,rotated,47,12,8,32,8
+mmlu_pro_stem1000,confirm,direct,rotated,24,25,30,300,201
+mmlu_pro_stem1000,repeat,direct,rotated,28,38,51,247,190
+mmlu_professional_accounting,confirm,direct,rotated,37,13,17,43,21
+mmlu_professional_accounting,repeat,direct,rotated,30,17,15,42,17
+mmlu_professional_law,confirm,direct,rotated,173,56,64,241,72
+mmlu_professional_law,repeat,direct,rotated,150,68,79,222,73
+mmlu_professional_psychology,confirm,direct,rotated,119,20,29,80,14
+mmlu_professional_psychology,repeat,direct,rotated,98,17,16,70,14
+mmlu_public_relations,confirm,direct,rotated,21,2,4,11,4
+mmlu_public_relations,repeat,direct,rotated,25,4,3,10,4
+mmlu_sociology,confirm,direct,rotated,51,3,3,9,2
+mmlu_sociology,repeat,direct,rotated,57,5,6,17,1
+mmlu_us_foreign_policy,confirm,direct,rotated,33,2,1,7,0
+mmlu_us_foreign_policy,repeat,direct,rotated,20,1,3,5,0
+mmlu_world_religions,confirm,direct,rotated,46,4,2,8,1
+mmlu_world_religions,repeat,direct,rotated,43,6,9,9,2
+openbookqa,confirm,direct,rotated,118,20,13,35,13
+openbookqa,repeat,direct,rotated,99,20,18,35,11
+sciq_1000,confirm,direct,rotated,277,17,19,21,4
+sciq_1000,repeat,direct,rotated,293,12,14,18,1
+arc_challenge,confirm,direct,selected,300,13,7,84,9
+arc_challenge,repeat,direct,selected,304,13,13,96,9
+bbh_boolean,confirm,direct,selected,60,24,6,14,0
+bbh_boolean,repeat,direct,selected,69,13,3,7,0
+bbh_deduct5,confirm,direct,selected,2,14,16,52,44
+bbh_deduct5,repeat,direct,selected,4,29,12,50,29
+bbh_track5,confirm,direct,selected,8,12,13,70,43
+bbh_track5,repeat,direct,selected,3,10,12,58,33
+boolq_1000,confirm,direct,selected,215,38,23,66,0
+boolq_1000,repeat,direct,selected,222,49,21,76,0
+mmlu_abstract_algebra,confirm,direct,selected,13,4,2,17,3
+mmlu_abstract_algebra,repeat,direct,selected,8,5,2,17,6
+mmlu_anatomy,confirm,direct,selected,22,2,2,21,7
+mmlu_anatomy,repeat,direct,selected,22,3,3,22,7
+mmlu_astronomy,confirm,direct,selected,31,9,3,10,1
+mmlu_astronomy,repeat,direct,selected,39,4,4,17,3
+mmlu_business_ethics,confirm,direct,selected,15,4,2,14,4
+mmlu_business_ethics,repeat,direct,selected,20,5,3,11,2
+mmlu_college_computer_science,confirm,direct,selected,10,1,2,16,7
+mmlu_college_computer_science,repeat,direct,selected,11,7,4,19,3
+mmlu_college_mathematics,confirm,direct,selected,11,4,4,22,5
+mmlu_college_mathematics,repeat,direct,selected,8,4,5,17,5
+mmlu_college_physics,confirm,direct,selected,8,3,3,17,9
+mmlu_college_physics,repeat,direct,selected,10,7,4,16,5
+mmlu_conceptual_physics,confirm,direct,selected,49,8,9,29,7
+mmlu_conceptual_physics,repeat,direct,selected,44,8,3,30,5
+mmlu_econometrics,confirm,direct,selected,15,4,2,16,5
+mmlu_econometrics,repeat,direct,selected,13,4,1,27,6
+mmlu_electrical_engineering,confirm,direct,selected,35,4,4,15,1
+mmlu_electrical_engineering,repeat,direct,selected,19,6,2,20,5
+mmlu_elementary_mathematics,confirm,direct,selected,40,25,23,48,27
+mmlu_elementary_mathematics,repeat,direct,selected,45,27,17,60,27
+mmlu_formal_logic,confirm,direct,selected,15,3,4,26,7
+mmlu_formal_logic,repeat,direct,selected,14,6,3,20,6
+mmlu_global_facts,confirm,direct,selected,5,6,3,23,8
+mmlu_global_facts,repeat,direct,selected,9,2,6,18,5
+mmlu_high_school_computer_science,confirm,direct,selected,15,2,5,10,1
+mmlu_high_school_computer_science,repeat,direct,selected,22,2,1,13,3
+mmlu_high_school_european_history,confirm,direct,selected,30,1,3,13,3
+mmlu_high_school_european_history,repeat,direct,selected,39,1,1,6,0
+mmlu_high_school_geography,confirm,direct,selected,51,3,0,10,1
+mmlu_high_school_geography,repeat,direct,selected,59,3,2,21,1
+mmlu_high_school_government_and_politics,confirm,direct,selected,64,5,0,11,1
+mmlu_high_school_government_and_politics,repeat,direct,selected,52,6,2,6,1
+mmlu_high_school_macroeconomics,confirm,direct,selected,80,9,19,38,13
+mmlu_high_school_macroeconomics,repeat,direct,selected,78,7,15,38,7
+mmlu_high_school_mathematics,confirm,direct,selected,22,16,18,42,16
+mmlu_high_school_mathematics,repeat,direct,selected,26,19,12,40,18
+mmlu_high_school_microeconomics,confirm,direct,selected,55,7,4,22,6
+mmlu_high_school_microeconomics,repeat,direct,selected,57,4,6,21,5
+mmlu_high_school_physics,confirm,direct,selected,19,5,8,33,7
+mmlu_high_school_physics,repeat,direct,selected,13,7,8,26,8
+mmlu_high_school_psychology,confirm,direct,selected,153,9,13,28,2
+mmlu_high_school_psychology,repeat,direct,selected,136,8,11,29,6
+mmlu_high_school_statistics,confirm,direct,selected,44,9,5,26,6
+mmlu_high_school_statistics,repeat,direct,selected,28,16,5,33,6
+mmlu_high_school_us_history,confirm,direct,selected,53,4,2,21,4
+mmlu_high_school_us_history,repeat,direct,selected,45,1,2,17,2
+mmlu_high_school_world_history,confirm,direct,selected,53,3,3,18,0
+mmlu_high_school_world_history,repeat,direct,selected,54,7,2,11,3
+mmlu_human_aging,confirm,direct,selected,47,6,8,21,3
+mmlu_human_aging,repeat,direct,selected,38,7,5,24,5
+mmlu_human_sexuality,confirm,direct,selected,28,3,1,7,0
+mmlu_human_sexuality,repeat,direct,selected,22,1,5,15,2
+mmlu_international_law,confirm,direct,selected,23,1,6,7,0
+mmlu_international_law,repeat,direct,selected,29,0,6,9,3
+mmlu_jurisprudence,confirm,direct,selected,22,2,5,6,3
+mmlu_jurisprudence,repeat,direct,selected,26,3,7,6,0
+mmlu_logical_fallacies,confirm,direct,selected,36,3,4,12,2
+mmlu_logical_fallacies,repeat,direct,selected,40,3,1,12,4
+mmlu_machine_learning,confirm,direct,selected,8,4,11,18,6
+mmlu_machine_learning,repeat,direct,selected,16,14,5,14,8
+mmlu_management,confirm,direct,selected,24,2,4,3,1
+mmlu_management,repeat,direct,selected,32,1,3,6,1
+mmlu_marketing,confirm,direct,selected,68,3,5,11,3
+mmlu_marketing,repeat,direct,selected,73,2,5,12,0
+mmlu_miscellaneous,confirm,direct,selected,197,10,12,60,13
+mmlu_miscellaneous,repeat,direct,selected,191,14,12,70,6
+mmlu_moral_disputes,confirm,direct,selected,86,2,2,38,3
+mmlu_moral_disputes,repeat,direct,selected,64,9,14,38,4
+mmlu_moral_scenarios,confirm,direct,selected,13,107,80,161,137
+mmlu_moral_scenarios,repeat,direct,selected,10,86,62,149,120
+mmlu_nutrition,confirm,direct,selected,50,6,7,20,4
+mmlu_nutrition,repeat,direct,selected,55,4,4,14,2
+mmlu_philosophy,confirm,direct,selected,64,3,4,37,3
+mmlu_philosophy,repeat,direct,selected,76,3,7,29,3
+mmlu_prehistory,confirm,direct,selected,73,11,5,34,7
+mmlu_prehistory,repeat,direct,selected,49,7,6,37,5
+mmlu_pro_stem1000,confirm,direct,selected,29,35,25,290,180
+mmlu_pro_stem1000,repeat,direct,selected,36,44,43,241,168
+mmlu_professional_accounting,confirm,direct,selected,49,5,5,51,10
+mmlu_professional_accounting,repeat,direct,selected,41,8,4,51,7
+mmlu_professional_law,confirm,direct,selected,205,27,32,270,44
+mmlu_professional_law,repeat,direct,selected,193,47,36,243,39
+mmlu_professional_psychology,confirm,direct,selected,130,10,18,90,9
+mmlu_professional_psychology,repeat,direct,selected,107,13,7,74,7
+mmlu_public_relations,confirm,direct,selected,23,4,2,9,3
+mmlu_public_relations,repeat,direct,selected,27,3,1,11,3
+mmlu_sociology,confirm,direct,selected,52,2,2,10,1
+mmlu_sociology,repeat,direct,selected,61,4,2,18,1
+mmlu_us_foreign_policy,confirm,direct,selected,34,1,0,8,0
+mmlu_us_foreign_policy,repeat,direct,selected,22,2,1,4,0
+mmlu_world_religions,confirm,direct,selected,47,3,1,9,2
+mmlu_world_religions,repeat,direct,selected,49,4,3,11,1
+openbookqa,confirm,direct,selected,130,20,1,35,5
+openbookqa,repeat,direct,selected,108,20,9,35,5
+sciq_1000,confirm,direct,selected,290,15,6,23,2
+sciq_1000,repeat,direct,selected,301,8,6,22,0
+</script>
+<script>
+const el = id => document.getElementById(id);
+const number = n => n.toLocaleString("en-US");
+const signed = n => (n > 0 ? "+" : n < 0 ? "−" : "") + number(Math.abs(n));
+const labels = {
+  arc_challenge: "ARC Challenge", bbh_boolean: "BBH / Boolean expressions",
+  bbh_deduct5: "BBH / Logical deduction (5 objects)", bbh_track5: "BBH / Tracking shuffled objects (5 objects)",
+  boolq_1000: "BoolQ", mmlu_pro_stem1000: "MMLU-Pro / STEM", openbookqa: "OpenBookQA", sciq_1000: "SciQ"
+};
+function nameOf(id) {
+  if (labels[id]) return labels[id];
+  const name = id.slice(5).replaceAll("_", " ").replace(/\bus\b/g, "US").replace(/\beuropean\b/g, "European");
+  return "MMLU / " + name[0].toUpperCase() + name.slice(1);
+}
+const raw = el("counts").textContent.trim();
+const data = raw.split("\n").slice(1).map(line => {
+  const [track, part, a, b, ...counts] = line.split(",");
+  const [kept, gained, lost, missed, wrong] = counts.map(Number);
+  return {track, part, pair:a + ":" + b, kept, gained, lost, missed, wrong};
+});
+const changeText = n => signed(n) + (Math.abs(n) === 1 ? " correct answer" : " correct answers");
+const keys = ["kept", "gained", "lost", "missed", "wrong"];
+function sum(list) {
+  const out = {};
+  for (const k of keys) out[k] = list.reduce((s, item) => s + item[k], 0);
+  out.n = out.kept + out.gained + out.lost + out.missed;
+  out.before = out.kept + out.lost;
+  out.after = out.kept + out.gained;
+  out.net = out.gained - out.lost;
+  return out;
+}
+const byLabel = (a, b) => nameOf(a).localeCompare(nameOf(b), "en");
+const subjects = Array.from(new Set(data.map(row => row.track))).sort(byLabel);
+for (const id of subjects) el("subject").add(new Option(nameOf(id), id));
+let part = "all";
+let series = [];
+function viewLink(track) {
+  return "#" + new URLSearchParams({pair:el("pair").value, split:part, track});
+}
+function showChanges(row) {
+  const changed = row.gained + row.wrong + row.lost;
+  el("changed").textContent = changed === 0 ? "No answers changed" :
+    number(changed) + (changed === 1 ? " answer changed" : " answers changed");
+  const view = el("pair").selectedOptions[0].textContent;
+  const split = part === "all" ? "both splits" : part === "confirm" ? "Confirm" : "Repeat";
+  el("method").textContent = view + " (" + split + "). " +
+    (changed ? "One mark per changed answer." : "Every choice stayed the same.");
+  el("outcomes").hidden = !changed;
+  for (const [id, count] of [["fixed", row.gained], ["switched", row.wrong], ["broken", row.lost]]) {
+    const marks = document.createElement("span");
+    marks.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < count; i++) marks.append(document.createElement("i"));
+    el(id).replaceChildren(number(count), marks);
+  }
+}
+function select(track, {announce = true, remember = true} = {}) {
+  const row = series.find(item => item.track === track);
+  el("subject").value = track;
+  for (const button of el("plot").children) {
+    const active = button.dataset.track === track;
+    button.setAttribute("aria-pressed", String(active));
+    button.tabIndex = active ? 0 : -1;
+  }
+  const groups = data.filter(r => r.track === track && r.pair === el("pair").value);
+  const confirm = sum(groups.filter(r => r.part === "confirm"));
+  const repeat = sum(groups.filter(r => r.part === "repeat"));
+  el("track-title").textContent = nameOf(track);
+  showChanges(row);
+  const reversed = confirm.net * repeat.net < 0;
+  el("splits").replaceChildren();
+  for (const [id, label, scores] of [["confirm", "Confirm", confirm], ["repeat", "Repeat", repeat], ["all", "Both", sum(groups)]]) {
+    const tr = el("splits").insertRow();
+    if (part === id) tr.setAttribute("aria-current", "true");
+    const th = document.createElement("th");
+    th.scope = "row";
+    th.textContent = label;
+    tr.append(th);
+    for (const value of [scores.n, scores.before, scores.after]) tr.insertCell().textContent = number(value);
+    const change = tr.insertCell();
+    change.textContent = signed(scores.net);
+    change.className = scores.net > 0 ? "up" : scores.net < 0 ? "down" : "";
+  }
+  const link = viewLink(track);
+  el("permalink").href = link;
+  // Keep a shared URL current without adding a history entry for each arrow key.
+  if (remember && location.hash.includes("track=") && location.hash !== link) {
+    history.replaceState(history.state, "", link);
+  }
+  el("focus").setAttribute("aria-live", announce ? "polite" : "off");
+  el("spoken").textContent = nameOf(track) + ". ";
+  const score = row.net === 0 ? "Both methods got " + number(row.before) + " of " + number(row.n) + " right." :
+    "The score " + (row.net > 0 ? "rose" : "fell") + " from " + number(row.before) + " to " +
+    number(row.after) + " out of " + number(row.n) + ".";
+  el("difference").textContent = score + (reversed ?
+    " The direction reversed between Confirm and Repeat." : "");
+}
+function draw(remember = true) {
+  const active = data.filter(r => r.pair === el("pair").value && (part === "all" || part === r.part));
+  series = subjects.map(track => ({track, ...sum(active.filter(r => r.track === track))}))
+    .sort((a, b) => b.net - a.net || byLabel(a.track, b.track));
+  const s = sum(series);
+  el("total").textContent = changeText(s.net);
+  el("tally").textContent = number(s.gained) + " gained, " + number(s.lost) + " lost";
+  el("detail").textContent = "From " + number(s.before) + " to " + number(s.after) + " correct out of " +
+    number(s.n) + ". " + number(s.wrong) + " answers switched from one wrong option to another.";
+  el("up").textContent = series.filter(r => r.net > 0).length + " improved";
+  el("same").textContent = series.filter(r => !r.net).length + " tied";
+  el("down").textContent = series.filter(r => r.net < 0).length + " declined";
+  const high = Math.max(1, series[0].net);
+  const low = Math.max(1, -series.at(-1).net);
+  const scale = 92 / (high + low);
+  const zero = 4 + high * scale;
+  el("plot").style.setProperty("--zero", zero + "%");
+  el("plot").replaceChildren();
+  el("rows").replaceChildren();
+  for (const row of series) {
+    const {track, net} = row;
+    const button = document.createElement("button");
+    button.className = "bar";
+    button.dataset.track = track;
+    button.style.setProperty("--unit", net ? (100 / Math.abs(net)) + "%" : "6px");
+    button.style.setProperty("--color", net > 0 ? "var(--blue)" : net < 0 ? "var(--red)" : "var(--muted)");
+    button.style.setProperty("--top", net === 0 ? "calc(" + zero + "% - 2px)" : (zero - Math.max(0, net) * scale) + "%");
+    button.style.setProperty("--size", net === 0 ? "4px" : Math.abs(net) * scale + "%");
+    button.type = "button";
+    button.setAttribute("aria-label", nameOf(track) + ", " + changeText(net) +
+      " (" + row.gained + " gained, " + row.lost + " lost)");
+    button.onclick = () => select(track);
+    el("plot").append(button);
+    const tr = el("rows").insertRow();
+    const th = document.createElement("th");
+    th.scope = "row";
+    const link = document.createElement("a");
+    link.href = viewLink(track);
+    link.textContent = nameOf(track);
+    link.onclick = event => {
+      if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      select(track);
+      el("subject").focus({preventScroll:true});
+      el("inspector").scrollIntoView({block:"center"});
+    };
+    th.append(link);
+    tr.append(th);
+    for (const value of [row.n, row.before, row.after, row.gained, row.lost, signed(net)]) {
+      tr.insertCell().textContent = value;
+    }
+  }
+  select(el("subject").value, {announce:false, remember});
+}
+el("plot").onkeydown = event => {
+  const index = series.findIndex(r => r.track === event.target.dataset.track);
+  const jumps = {ArrowLeft:index-1, ArrowRight:index+1, Home:0, End:series.length-1};
+  if (!Object.hasOwn(jumps, event.key)) return;
+  event.preventDefault();
+  const target = el("plot").children[jumps[event.key]];
+  if (target) { select(target.dataset.track); target.focus(); }
+};
+el("subject").onchange = event => select(event.target.value);
+el("pair").onchange = () => draw();
+for (const btn of document.querySelectorAll("[data-part]")) {
+  btn.onclick = () => {
+    part = btn.dataset.part;
+    for (const other of btn.parentElement.children) other.setAttribute("aria-pressed", String(btn === other));
+    draw();
+  };
+}
+function restore() {
+  const view = new URLSearchParams(location.hash.slice(1));
+  el("pair").value = view.get("pair");
+  if (!el("pair").value) el("pair").selectedIndex = 0;
+  const track = view.get("track");
+  el("subject").value = subjects.includes(track) ? track : "boolq_1000";
+  part = ["confirm", "repeat"].includes(view.get("split")) ? view.get("split") : "all";
+  for (const btn of document.querySelectorAll("[data-part]")) {
+    btn.setAttribute("aria-pressed", String(btn.dataset.part === part));
+  }
+  draw(false);
+  if (subjects.includes(track)) {
+    el("inspector").scrollIntoView({block:"center", behavior:"instant"});
+  }
+}
+window.addEventListener("hashchange", restore);
+el("save").href = URL.createObjectURL(new Blob([raw + "\n"], {type:"text/csv"}));
+el("save").hidden = false;
+el("interactive").hidden = false;
+restore();
+</script>
+</body>
+</html>
