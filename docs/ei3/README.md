@@ -1,10 +1,10 @@
 # Would you switch for 19 more correct answers?
 
-I kept the previous scoring rule for EI3, my 1.5B-parameter Lean prover. I tried 1,891 ways to combine EI3’s answers on 2,067 development questions. The winner fixed 840 mistakes on the evaluation set and broke 821 previously correct answers. It needed extra inference and lost ground on half the tracks on which the score changed.
+I kept the previous scoring rule for EI3, my 1.5B-parameter Lean prover. I tried 1,891 ways to combine EI3’s answers on 2,067 development questions. On 12,428 evaluation questions, the winner corrected 840 mistakes and introduced 821. It took more model calls and improved 25 tracks, tied on four and fell behind on 25.
 
 [Try the interactive plot](https://mateocaff.com/notes/ei3.html) · [Browse every track on GitHub](TRACKS.md) · [Inspect the paired counts](choices.csv) · [Check the arithmetic](../../scripts/check_ei3.py)
 
-To use the report offline, save [the HTML file](index.html) with GitHub’s **Download raw file** control and open it locally. It includes all six comparisons, both splits, a keyboard-accessible plot and a CSV download. It makes no network requests when opened. On the website, choose **Link to this view** to share a comparison, split and track.
+To use the report offline, save [the HTML file](index.html) with GitHub’s **Download raw file** control and open it locally. It includes all six comparisons, both splits, a keyboard-accessible plot and a CSV download. It makes no network requests when opened. Choose **Link to this view** to save a comparison, split and track. When you open a saved link, the address follows your selection so you can reload or share it.
 
 [![Across 54 tracks, 25 improved, four tied and 25 declined. Each tile shows one net answer. Open the split comparison.](../figures/ei3.svg)](TRACKS.md#scoring-rules)
 

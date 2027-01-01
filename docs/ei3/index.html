@@ -24,7 +24,7 @@ p{max-width:69ch;margin:10px 0}
 .controls{margin:24px 0 18px;align-items:end}
 label,legend{font-weight:600;font-size:14px;display:block}
 select,button{font:inherit;font-size:15px;font-weight:500;color:var(--ink);background:var(--paper);border:1px solid var(--muted);border-radius:6px;padding:9px 12px;cursor:pointer;min-height:44px}
-select{display:block;width:100%;margin-top:6px;max-width:100%}
+select{display:block;width:100%;margin-top:6px;max-width:100%;text-overflow:ellipsis}
 button:hover,select:hover{background:var(--tint)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .field{flex:1 1 300px;max-width:410px;min-width:0}
@@ -106,7 +106,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px}
 <a id="save" download="ei3-choices.csv" hidden>Download all counts (CSV)</a></header>
 <main>
 <h1>Would you switch for 19 more correct answers?</h1>
-<p class="lead">I kept the old scoring rule for EI3, my 1.5B-parameter model. On 12,428 questions, the new rule corrected 840 mistakes and introduced 821. It fell behind on the first split and pulled ahead on the second.</p>
+<p class="lead">I kept the old scoring rule for EI3, my 1.5B-parameter model. On 12,428 questions, the new rule corrected 840 mistakes and introduced 821. It took more model calls and improved the score on only one of two splits.</p>
 <div id="interactive" hidden>
 <div class="controls">
 <label class="field">Comparison
@@ -135,7 +135,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px}
 </div>
 <div>
 <table>
-<caption>Scores by split<span class="sr"> for <span id="track-title"></span></span></caption>
+<caption><span class="sr">Scores by split for </span><span id="track-title"></span></caption>
 <thead><tr><th scope="col">Split</th><th scope="col">Cases</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Net</th></tr></thead>
 <tbody id="splits"></tbody>
 </table>
@@ -159,7 +159,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px}
 <noscript><p>Turn on JavaScript to compare individual tracks. The new rule scored 7,486 against 7,467. It gained on 25 tracks, lost on 25 and tied on four.</p></noscript>
 <section>
 <h2>What changed between splits?</h2>
-<p>The old rule uses one verified example and adjusts for how often EI3 favors each answer label. I tested 1,891 scoring rules. The winner weights three of five views of the question. It uses one checked example, a different option order and a review that shows EI3 its first answer. I chose its weights on 2,067 development questions before scoring the two evaluation splits.</p>
+<p>The old rule uses one verified example and adjusts for how often EI3 favors each answer label. I tested 1,891 scoring rules. I chose the weights on 2,067 development questions before scoring either evaluation split. The winning rule combined three of five views of each question. It used one checked example, reordered choices and a review that showed EI3 its first answer.</p>
 <table aria-label="Previous rule versus the new rule">
 <thead><tr><th scope="col">Split</th><th scope="col">Cases</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Net</th></tr></thead>
 <tbody><tr><th scope="row">Confirm</th><td>6,273</td><td>3,773</td><td>3,757</td><td>−16</td></tr>
@@ -881,7 +881,7 @@ function showChanges(row) {
     el(id).replaceChildren(number(count), marks);
   }
 }
-function select(track, announce = true) {
+function select(track, {announce = true, remember = true} = {}) {
   const row = series.find(item => item.track === track);
   el("subject").value = track;
   for (const button of el("plot").children) {
@@ -908,15 +908,21 @@ function select(track, announce = true) {
     change.textContent = signed(scores.net);
     change.className = scores.net > 0 ? "up" : scores.net < 0 ? "down" : "";
   }
-  el("permalink").href = viewLink(track);
+  const link = viewLink(track);
+  el("permalink").href = link;
+  // Keep a shared URL current without adding a history entry for each arrow key.
+  if (remember && location.hash.includes("track=") && location.hash !== link) {
+    history.replaceState(history.state, "", link);
+  }
   el("focus").setAttribute("aria-live", announce ? "polite" : "off");
   el("spoken").textContent = nameOf(track) + ". ";
   const score = row.net === 0 ? "Both methods got " + number(row.before) + " of " + number(row.n) + " right." :
     "The score " + (row.net > 0 ? "rose" : "fell") + " from " + number(row.before) + " to " +
     number(row.after) + " out of " + number(row.n) + ".";
-  el("difference").textContent = score + (reversed ? " The direction reversed between splits." : "");
+  el("difference").textContent = score + (reversed ?
+    " The direction reversed between Confirm and Repeat." : "");
 }
-function draw() {
+function draw(remember = true) {
   const active = data.filter(r => r.pair === el("pair").value && (part === "all" || part === r.part));
   series = subjects.map(track => ({track, ...sum(active.filter(r => r.track === track))}))
     .sort((a, b) => b.net - a.net || byLabel(a.track, b.track));
@@ -968,7 +974,7 @@ function draw() {
       tr.insertCell().textContent = value;
     }
   }
-  select(el("subject").value, false);
+  select(el("subject").value, {announce:false, remember});
 }
 el("plot").onkeydown = event => {
   const index = series.findIndex(r => r.track === event.target.dataset.track);
@@ -979,7 +985,7 @@ el("plot").onkeydown = event => {
   if (target) { select(target.dataset.track); target.focus(); }
 };
 el("subject").onchange = event => select(event.target.value);
-el("pair").onchange = draw;
+el("pair").onchange = () => draw();
 for (const btn of document.querySelectorAll("[data-part]")) {
   btn.onclick = () => {
     part = btn.dataset.part;
@@ -997,7 +1003,7 @@ function restore() {
   for (const btn of document.querySelectorAll("[data-part]")) {
     btn.setAttribute("aria-pressed", String(btn.dataset.part === part));
   }
-  draw();
+  draw(false);
   if (subjects.includes(track)) {
     el("inspector").scrollIntoView({block:"center", behavior:"instant"});
   }

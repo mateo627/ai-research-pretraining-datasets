@@ -1,16 +1,16 @@
 # Lean 4 proof search and pretraining datasets
 
-I trained a 1.5B-parameter Lean prover on one NVIDIA B200. I use this repository to separate the effects of training, retries and scoring. The same score can hide very different answers.
+I used one NVIDIA B200 to train a 1.5B-parameter model to write Lean 4 proofs. When its score changes, how much comes from training, how much from retries, and how much from the scoring rule?
 
 [Explore the experiments](#explore-the-experiments) · [Run the checks](#run-locally) · [Read the technical report](EXPERIMENTS_REPORT.md) · [Browse the datasets](DATASET_REGISTRY.json)
 
 ## Why I kept the old scoring rule
 
-A new rule got **19 more answers right** on 12,428 questions with the same frozen EI3 model. It fixed 840 mistakes and introduced 821. Its net change was −16 on the first split and +35 on the second. The previous rule also needs fewer model calls.
+With EI3’s weights frozen, a new scoring rule corrected 840 mistakes and introduced 821. That left **19 more correct answers out of 12,428**. I kept the previous rule because it needed fewer model calls and the improvement held on only one split (−16 on Confirm, +35 on Repeat).
 
 [![The new rule improved 25 tracks, tied on four and declined on 25. Each column is one track. Each tile is one net answer. Open the track tables.](docs/figures/ei3.svg)](docs/ei3/TRACKS.md)
 
-**What does a tie hide?** On [college physics](https://mateocaff.com/notes/ei3.html#pair=prior%3Aselected&split=all&track=mmlu_college_physics), both rules got 28 of 68 questions right. Five answers became correct, five became wrong and ten switched from one wrong option to another. The score stayed flat while 20 answers changed.
+**What does a tie hide?** In [college physics](https://mateocaff.com/notes/ei3.html#pair=prior%3Aselected&split=all&track=mmlu_college_physics), both rules scored 28 out of 68, yet 20 answers changed. Five became correct, five became wrong and ten switched between wrong options.
 
 [Try the interactive plot](https://mateocaff.com/notes/ei3.html) · [Compare 54 tracks on GitHub](docs/ei3/TRACKS.md) · [Read the study](docs/ei3/README.md)
 
@@ -34,7 +34,7 @@ python scripts/compare_loop_depths.py --example mathd_algebra_35
 python scripts/compare_sampler_runs.py
 ```
 
-The first command checks six comparisons, including [whether seeing the first answer helps](docs/ei3/README.md#does-it-help-to-show-ei3-its-first-answer). It also checks the separate [scoring rule search](docs/ei3/README.md#can-ei3-choose-its-own-scoring-rule). The next three check 287 winning records, replay a change in proof search and compare two runs of a frozen prover. They require neither model weights nor a Lean installation.
+The first command checks six comparisons, including [first-answer feedback](docs/ei3/README.md#does-it-help-to-show-ei3-its-first-answer), and the separate [scoring rule search](docs/ei3/README.md#can-ei3-choose-its-own-scoring-rule). The others check 287 winning records, replay a change in proof search and compare two runs of a frozen prover. You can run all four without model weights or Lean.
 
 [Download the nine-run evaluation](https://github.com/mateo627/ai-research-pretraining-datasets/releases/tag/lean-eval-v1.0.0) · [Inspect the checks](docs/LEAN_EVALUATION.md) · [Cite the evaluations](CITATION.cff)
 
