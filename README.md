@@ -1,8 +1,8 @@
 # Lean 4 proof search and pretraining datasets
 
-I trained a 1.5B-parameter Lean prover on one NVIDIA B200. This lab tracks what changed when I trained the model, gave it another attempt or changed the way I scored an answer.
+I trained a 1.5B-parameter Lean prover on one NVIDIA B200. I use this repository to separate the effects of training, retries and scoring. The same score can hide very different answers.
 
-[Browse the EI3 results](docs/ei3/TRACKS.md) · [Compare nine Lean runs](docs/LEAN_EVALUATION.md) · [Read the technical report](EXPERIMENTS_REPORT.md) · [Browse the datasets](DATASET_REGISTRY.json)
+[Explore the experiments](#explore-the-experiments) · [Run the checks](#run-locally) · [Read the technical report](EXPERIMENTS_REPORT.md) · [Browse the datasets](DATASET_REGISTRY.json)
 
 ## Why I kept the old scoring rule
 
@@ -10,11 +10,18 @@ A new rule got **19 more answers right** on 12,428 questions with the same froze
 
 [![The new rule improved 25 tracks, tied on four and declined on 25. Each column is one track. Each tile is one net answer. Open the track tables.](docs/figures/ei3.svg)](docs/ei3/TRACKS.md)
 
-[Try the interactive plot](https://mateocaff.com/notes/ei3.html) · [Compare 54 tracks on GitHub](docs/ei3/TRACKS.md) · [Read the study and its limits](docs/ei3/README.md) · [Inspect the counts](docs/ei3/choices.csv)
+**What does a tie hide?** On [college physics](https://mateocaff.com/notes/ei3.html#pair=prior%3Aselected&split=all&track=mmlu_college_physics), both rules got 28 of 68 questions right. Five answers became correct, five became wrong and ten switched from one wrong option to another. The score stayed flat while 20 answers changed.
 
-On 18 tracks, the two splits moved in opposite directions. [See which ones](docs/ei3/TRACKS.md#scoring-rules) or check [whether showing EI3 its first answer helped](docs/ei3/TRACKS.md#showing-the-first-answer).
+[Try the interactive plot](https://mateocaff.com/notes/ei3.html) · [Compare 54 tracks on GitHub](docs/ei3/TRACKS.md) · [Read the study](docs/ei3/README.md)
 
-For the interactive plot, open the [offline explorer file](docs/ei3/index.html), select **Download raw file** and open the saved file in your browser.
+<details>
+<summary>Inspect the data or use the plot offline</summary>
+
+The [paired counts](docs/ei3/choices.csv) show which changes offset each other. On [18 tracks](docs/ei3/TRACKS.md#scoring-rules), the two splits moved in opposite directions. You can also check [whether showing EI3 its first answer helped](docs/ei3/TRACKS.md#showing-the-first-answer).
+
+Open the [offline explorer file](docs/ei3/index.html), select **Download raw file** and open the saved file in your browser.
+
+</details>
 
 ## Run locally
 
@@ -55,6 +62,9 @@ Each report runs in a browser and includes its data. Download the [proof compari
 
 | Question | What you can change |
 |---|---|
+| [What changed when I scored the same answers differently?](https://mateocaff.com/notes/ei3.html) | Select a track and see the corrections, regressions and switches between wrong answers. |
+| [Why did the same model score higher?](https://mateocaff.com/notes/sampler.html) | Inspect the nine Lean problems that either run solved. |
+| [Can another attempt reverse the result?](https://mateocaff.com/notes/four-loops.html) | Compare the first attempt with the best of four for two loop counts. |
 | [Do more loops solve more problems?](https://mateocaff.com/notes/results.html) | Compare nine runs on the same 244 problems, then inspect the winning Lean tactics and their axioms. |
 | [Which signal makes the ball move?](https://mateocaff.com/notes/gate.html) | Swap the gate or lamp signal and compare 15 frozen models. |
 | [Does the predictor use names or logic?](https://mateocaff.com/notes/predictor.html) | Hold the variables fixed, change the expression and compare readouts. |

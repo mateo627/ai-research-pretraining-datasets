@@ -1,6 +1,7 @@
 """Render the public EI3 comparison tables from paired counts."""
 
 from collections import defaultdict
+from urllib.parse import urlencode
 
 # Stable GitHub anchors and explicit direction for each contrast.
 TITLES = {
@@ -48,24 +49,27 @@ def panels(rows):
     if len(net) != 54 or any(set(x) != {"confirm", "repeat"} for x in net.values()):
         raise ValueError("Expected both splits for every track")
     for track, v in net.items():
-        yield label(track), v["confirm"], v["repeat"]
+        yield track, v["confirm"], v["repeat"]
+
+
+def view_url(comparison, track):
+    params = {"pair": comparison.replace("_vs_", ":"), "split": "all", "track": track}
+    return "https://mateocaff.com/notes/ei3.html#" + urlencode(params)
 
 
 def render(contrasts, results):
     lines = [
         "# EI3 results by track", "",
-        "The new rule scored 19 more correct answers overall. The net change was −16 on Confirm and "
-        "+35 on Repeat. I kept the previous rule. The two splits come from earlier runs, and "
-        "each comparison reuses the same 12,428 questions.", "",
+        "The new scoring rule got 19 more answers right out of 12,428. The score fell on "
+        "Confirm and rose on Repeat. I kept the simpler rule.", "",
         "[Study and methods](README.md) · [Paired counts](choices.csv) · "
         "[Offline HTML file](index.html) · [Python checker](../../scripts/check_ei3.py)", "",
         "## Six comparisons", "",
-        "Select a comparison to see all 54 tracks. Each number shows how many more or fewer "
-        "answers EI3 got right after the change. Confirm has 6,273 questions and Repeat has 6,155.", "",
-        "In blind review, EI3 sees the question again with its first answer hidden. "
-        "In the other review, EI3 can see its first choice. Neither prompt reveals the correct answer.", "",
-        "BBH stands for BIG-Bench Hard. The [CSV guide](README.md#recount-the-published-results) "
-        "explains the method names and how to count questions per track.", "",
+        "Choose a comparison, then a track to open the plot. Try "
+        f"[college physics]({view_url('prior_vs_selected', 'mmlu_college_physics')}). "
+        "Both rules scored 28 of 68, yet 20 answers changed.", "",
+        "Each column shows the change in correct answers. Confirm covers 6,273 questions "
+        "and Repeat covers 6,155. All six comparisons use the same two splits from earlier runs.", "",
         "| Change | Confirm | Repeat | Net |", "|---|---:|---:|---:|",
     ]
     sections = []
@@ -75,7 +79,7 @@ def render(contrasts, results):
         anchor = title.lower().replace(" ", "-")
         lines.append(f"| [{first} to {second.lower()}](#{anchor}) | {signed(scores['confirm']['net'])} "
                      f"| {signed(scores['repeat']['net'])} | **{signed(total['net'])}** |")
-        tracks = sorted(panels(contrasts[key]), key=lambda r: (r[0].casefold(), r[0]))
+        tracks = sorted(panels(contrasts[key]), key=lambda r: label(r[0]).casefold())
         flips = sum(a * b < 0 for _, a, b in tracks)
         sections.extend([
             "", f"## {title}", "",
@@ -88,11 +92,17 @@ def render(contrasts, results):
         if key != "prior_vs_selected":
             sections.extend(["<details>", f"<summary>Show all 54 tracks for {title.lower()}</summary>", ""])
         sections.extend(["| Track | Confirm | Repeat | Net |", "|---|---:|---:|---:|"])
-        for name, a, b in tracks:
+        for track, a, b in tracks:
+            name = f"[{label(track)}]({view_url(key, track)})"
             if a * b < 0:
                 name = f"**{name}**"
             sections.append(f"| {name} | {signed(a)} | {signed(b)} | {signed(a+b)} |")
         if key != "prior_vs_selected":
             sections.extend(["", "</details>"])
         sections.extend(["", "[Back to the six comparisons](#six-comparisons)"])
+    lines.extend([
+        "", "Blind review hides EI3’s first answer. The other review shows it. Neither reveals "
+        "the correct answer. BBH stands for BIG-Bench Hard. The "
+        "[CSV guide](README.md#recount-the-published-results) explains the methods and counts.",
+    ])
     return "\n".join(lines + sections) + "\n"

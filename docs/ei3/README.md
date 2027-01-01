@@ -18,6 +18,8 @@ To use the report offline, save [the HTML file](index.html) with GitHub’s **Do
 
 Another 1,004 decisions changed from one wrong option to another. In total, 2,665 choices changed. [Eighteen tracks](TRACKS.md#scoring-rules) went in opposite directions on the two splits. The largest decline was on BoolQ, where the new rule corrected 19 mistakes and introduced 35, a net loss of 16.
 
+Select a track in the [GitHub tables](TRACKS.md) to open that exact comparison. The plot groups changed answers by outcome. Each mark counts one changed answer. Their positions do not identify individual questions. For instance, [college physics](https://mateocaff.com/notes/ei3.html#pair=prior%3Aselected&split=all&track=mmlu_college_physics) tied at 28 of 68 despite 20 changed answers.
+
 The net difference was **+0.15 percentage points**. A paired 95% bootstrap interval ran from −0.49 to +0.83 points. The two-sided sign test on the 50 tracks with a change gave *p* = 1. I wanted improvement on both splits, a positive lower confidence bound, *p* below 0.05 and no track regressions. The rule met none of those criteria.
 
 ### What I held fixed

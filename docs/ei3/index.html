@@ -52,6 +52,23 @@ h2{font-size:22px;line-height:1.2;letter-spacing:-.03em;margin:0}
 .down{color:var(--red)}
 .counts{justify-content:flex-start;font-weight:600;font-size:14px;gap:10px 22px;margin:8px 0 18px}
 .inspector{background:var(--tint);padding:16px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px 28px;border-radius:8px}
+.changes{grid-column:1/-1;border-top:1px solid var(--muted);padding-top:13px;margin-top:8px}
+.changes h3{font-size:16px;margin:0 0 2px}
+.changes p{margin:0;color:var(--muted)}
+.outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,3vw,32px);margin:12px 0 2px}
+.outcomes dt{font-size:14px;font-weight:600}
+.outcomes dd{margin:0;font-weight:650;font-size:22px}
+.outcomes dd span{display:grid;grid-template-columns:repeat(auto-fill,7px);gap:4px;margin-top:6px}
+.outcomes i{width:7px;height:7px;background:currentColor}
+#fixed i{border-radius:50%}
+#switched{color:var(--muted)}
+#broken i{transform:rotate(45deg) scale(.8)}
+@media(max-width:600px){
+ .outcomes dt{font-size:13px}
+ .outcomes dd span{grid-template-columns:repeat(auto-fill,4px);gap:2px}
+ .outcomes i{height:4px;width:4px}
+}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 .view{display:inline-block;font-size:14px;font-weight:600;margin-top:8px}
 .inspector p{margin:8px 0 0;font-size:14px}
 .inspector caption{text-align:left;overflow-wrap:anywhere;font-weight:650;margin-bottom:4px}
@@ -94,12 +111,12 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px}
 <div class="controls">
 <label class="field">Comparison
 <select id="pair">
-<option value="prior:selected">New rule vs. previous rule</option>
-<option value="blind:revision">Review with vs. without first answer</option>
-<option value="direct:revision">Review with first answer vs. one pass</option>
-<option value="direct:blind">Blind review vs. answering once</option>
-<option value="direct:rotated">Reordered vs. original options</option>
-<option value="direct:selected">New rule vs. answering once</option>
+<option value="prior:selected">Previous rule to new rule</option>
+<option value="blind:revision">Blind review to review with first answer</option>
+<option value="direct:revision">One pass to review with first answer</option>
+<option value="direct:blind">One pass to blind review</option>
+<option value="direct:rotated">Original options to reordered options</option>
+<option value="direct:selected">One pass to new rule</option>
 </select></label>
 <fieldset><legend>Evaluation split</legend>
 <div class="switch"><button type="button" data-part="all" aria-pressed="true">Both</button><button type="button" data-part="confirm" aria-pressed="false">Confirm</button><button type="button" data-part="repeat" aria-pressed="false">Repeat</button></div></fieldset>
@@ -110,18 +127,27 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px}
 </div>
 <div id="plot" role="group" aria-label="Net change by track, sorted from largest gain to largest loss. Use the left and right arrows to select a track."></div>
 <div class="counts"><span id="up" class="up"></span><span id="same"></span><span id="down" class="down"></span></div>
-<div class="inspector">
+<div class="inspector" id="inspector">
 <div>
 <label>Inspect a track<select id="subject"></select></label>
-<p id="focus" aria-live="polite"></p>
+<p id="focus" aria-live="polite" aria-atomic="true"><span class="sr" id="spoken"></span><span id="difference"></span></p>
 <a class="view" id="permalink">Link to this view</a>
 </div>
 <div>
 <table>
-<caption id="track-title"></caption>
+<caption>Scores by split<span class="sr"> for <span id="track-title"></span></span></caption>
 <thead><tr><th scope="col">Split</th><th scope="col">Cases</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Net</th></tr></thead>
 <tbody id="splits"></tbody>
 </table>
+</div>
+<div class="changes">
+<h3 id="changed"></h3>
+<p id="method"></p>
+<dl class="outcomes" id="outcomes">
+<div class="up"><dt>Corrected</dt><dd id="fixed"></dd></div>
+<div><dt>Still wrong</dt><dd id="switched"></dd></div>
+<div class="down"><dt>Lost</dt><dd id="broken"></dd></div>
+</dl>
 </div>
 </div>
 <p class="note">Each column represents one track. Each colored tile is one net answer gained or lost. Select a column or use the track menu. A tie can still include gains and losses. BBH stands for BIG-Bench Hard.</p>
@@ -836,6 +862,25 @@ const subjects = Array.from(new Set(data.map(row => row.track))).sort(byLabel);
 for (const id of subjects) el("subject").add(new Option(nameOf(id), id));
 let part = "all";
 let series = [];
+function viewLink(track) {
+  return "#" + new URLSearchParams({pair:el("pair").value, split:part, track});
+}
+function showChanges(row) {
+  const changed = row.gained + row.wrong + row.lost;
+  el("changed").textContent = changed === 0 ? "No answers changed" :
+    number(changed) + (changed === 1 ? " answer changed" : " answers changed");
+  const view = el("pair").selectedOptions[0].textContent;
+  const split = part === "all" ? "both splits" : part === "confirm" ? "Confirm" : "Repeat";
+  el("method").textContent = view + " (" + split + "). " +
+    (changed ? "One mark per changed answer." : "Every choice stayed the same.");
+  el("outcomes").hidden = !changed;
+  for (const [id, count] of [["fixed", row.gained], ["switched", row.wrong], ["broken", row.lost]]) {
+    const marks = document.createElement("span");
+    marks.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < count; i++) marks.append(document.createElement("i"));
+    el(id).replaceChildren(number(count), marks);
+  }
+}
 function select(track, announce = true) {
   const row = series.find(item => item.track === track);
   el("subject").value = track;
@@ -848,6 +893,7 @@ function select(track, announce = true) {
   const confirm = sum(groups.filter(r => r.part === "confirm"));
   const repeat = sum(groups.filter(r => r.part === "repeat"));
   el("track-title").textContent = nameOf(track);
+  showChanges(row);
   const reversed = confirm.net * repeat.net < 0;
   el("splits").replaceChildren();
   for (const [id, label, scores] of [["confirm", "Confirm", confirm], ["repeat", "Repeat", repeat], ["all", "Both", sum(groups)]]) {
@@ -862,12 +908,13 @@ function select(track, announce = true) {
     change.textContent = signed(scores.net);
     change.className = scores.net > 0 ? "up" : scores.net < 0 ? "down" : "";
   }
-  el("permalink").href = "#" + new URLSearchParams({pair:el("pair").value, split:part, track});
+  el("permalink").href = viewLink(track);
   el("focus").setAttribute("aria-live", announce ? "polite" : "off");
-  el("focus").textContent = nameOf(track) + ". " + number(row.before) + " to " + number(row.after) + " correct out of " +
-    number(row.n) + " (" + signed(row.net) + "). " + row.gained + " gained, " + row.lost +
-    " lost. " + row.wrong + " changed between wrong options." +
-    (reversed ? " The direction reversed between splits." : "");
+  el("spoken").textContent = nameOf(track) + ". ";
+  const score = row.net === 0 ? "Both methods got " + number(row.before) + " of " + number(row.n) + " right." :
+    "The score " + (row.net > 0 ? "rose" : "fell") + " from " + number(row.before) + " to " +
+    number(row.after) + " out of " + number(row.n) + ".";
+  el("difference").textContent = score + (reversed ? " The direction reversed between splits." : "");
 }
 function draw() {
   const active = data.filter(r => r.pair === el("pair").value && (part === "all" || part === r.part));
@@ -905,7 +952,17 @@ function draw() {
     const tr = el("rows").insertRow();
     const th = document.createElement("th");
     th.scope = "row";
-    th.textContent = nameOf(track);
+    const link = document.createElement("a");
+    link.href = viewLink(track);
+    link.textContent = nameOf(track);
+    link.onclick = event => {
+      if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      select(track);
+      el("subject").focus({preventScroll:true});
+      el("inspector").scrollIntoView({block:"center"});
+    };
+    th.append(link);
     tr.append(th);
     for (const value of [row.n, row.before, row.after, row.gained, row.lost, signed(net)]) {
       tr.insertCell().textContent = value;
@@ -941,12 +998,15 @@ function restore() {
     btn.setAttribute("aria-pressed", String(btn.dataset.part === part));
   }
   draw();
+  if (subjects.includes(track)) {
+    el("inspector").scrollIntoView({block:"center", behavior:"instant"});
+  }
 }
 window.addEventListener("hashchange", restore);
-restore();
 el("save").href = URL.createObjectURL(new Blob([raw + "\n"], {type:"text/csv"}));
 el("save").hidden = false;
 el("interactive").hidden = false;
+restore();
 </script>
 </body>
 </html>
