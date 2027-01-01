@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/**'
+      - 'docs/ei3/**'
       - 'tests/**'
       - 'configs/**'
       - 'corpora/quarantine/**'
@@ -50,5 +51,7 @@ jobs:
         run: python -m compileall -q scripts tests f01_heavy_train_scripts f02_recurrent
       - name: Validate repository and copied sources
         run: python scripts/validate_repository.py
+      - name: Recount EI3 answer changes and check the offline report
+        run: python scripts/check_ei3.py
       - name: Execute offline regression suite
         run: python -m unittest discover -s tests -v

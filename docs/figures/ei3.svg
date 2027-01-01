@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 402" width="1140" height="402" role="img" aria-labelledby="title desc">
+  <title id="title">The new EI3 scoring rule gained on 25 tracks, tied on four and lost on 25</title>
+  <desc id="desc">Each column is one track. Each tile represents one net answer. Changes range from ten more correct answers to sixteen fewer. The overall gain of 19 came from 840 corrections and 821 losses.</desc>
+  <rect width="1140" height="402" rx="18" fill="#172f50"/>
+  <g font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="34" font-weight="600">
+    <text x="58" y="65" fill="#9bc9ff">25 improved</text>
+    <text x="570" y="65" text-anchor="middle" fill="#e2edff">4 tied</text>
+    <text x="1082" y="65" text-anchor="end" fill="#ffab99">25 declined</text>
+  </g>
+  <path d="M57 201H1083" stroke="#839ab8" stroke-width="2"/>
+  <path fill="#82bcff" d="M59.5 189h14v8h-14zM59.5 179h14v8h-14zM59.5 169h14v8h-14zM59.5 159h14v8h-14zM59.5 149h14v8h-14zM59.5 139h14v8h-14zM59.5 129h14v8h-14zM59.5 119h14v8h-14zM59.5 109h14v8h-14zM59.5 99h14v8h-14z"><title>bbh_boolean +10</title></path>
+  <path fill="#82bcff" d="M78.5 189h14v8h-14zM78.5 179h14v8h-14zM78.5 169h14v8h-14zM78.5 159h14v8h-14zM78.5 149h14v8h-14zM78.5 139h14v8h-14zM78.5 129h14v8h-14zM78.5 119h14v8h-14zM78.5 109h14v8h-14zM78.5 99h14v8h-14z"><title>mmlu_miscellaneous +10</title></path>
+  <path fill="#82bcff" d="M97.5 189h14v8h-14zM97.5 179h14v8h-14zM97.5 169h14v8h-14zM97.5 159h14v8h-14zM97.5 149h14v8h-14zM97.5 139h14v8h-14zM97.5 129h14v8h-14zM97.5 119h14v8h-14zM97.5 109h14v8h-14z"><title>arc_challenge +9</title></path>
+  <path fill="#82bcff" d="M116.5 189h14v8h-14zM116.5 179h14v8h-14zM116.5 169h14v8h-14zM116.5 159h14v8h-14zM116.5 149h14v8h-14zM116.5 139h14v8h-14zM116.5 129h14v8h-14zM116.5 119h14v8h-14zM116.5 109h14v8h-14z"><title>mmlu_high_school_government_and_politics +9</title></path>
+  <path fill="#82bcff" d="M135.5 189h14v8h-14zM135.5 179h14v8h-14zM135.5 169h14v8h-14zM135.5 159h14v8h-14zM135.5 149h14v8h-14zM135.5 139h14v8h-14zM135.5 129h14v8h-14zM135.5 119h14v8h-14zM135.5 109h14v8h-14z"><title>mmlu_machine_learning +9</title></path>
+  <path fill="#82bcff" d="M154.5 189h14v8h-14zM154.5 179h14v8h-14zM154.5 169h14v8h-14zM154.5 159h14v8h-14zM154.5 149h14v8h-14zM154.5 139h14v8h-14zM154.5 129h14v8h-14zM154.5 119h14v8h-14zM154.5 109h14v8h-14z"><title>openbookqa +9</title></path>
+  <path fill="#82bcff" d="M173.5 189h14v8h-14zM173.5 179h14v8h-14zM173.5 169h14v8h-14zM173.5 159h14v8h-14zM173.5 149h14v8h-14zM173.5 139h14v8h-14zM173.5 129h14v8h-14zM173.5 119h14v8h-14z"><title>sciq_1000 +8</title></path>
+  <path fill="#82bcff" d="M192.5 189h14v8h-14zM192.5 179h14v8h-14zM192.5 169h14v8h-14zM192.5 159h14v8h-14zM192.5 149h14v8h-14zM192.5 139h14v8h-14zM192.5 129h14v8h-14z"><title>mmlu_high_school_mathematics +7</title></path>
+  <path fill="#82bcff" d="M211.5 189h14v8h-14zM211.5 179h14v8h-14zM211.5 169h14v8h-14zM211.5 159h14v8h-14zM211.5 149h14v8h-14zM211.5 139h14v8h-14zM211.5 129h14v8h-14z"><title>mmlu_high_school_statistics +7</title></path>
+  <path fill="#82bcff" d="M230.5 189h14v8h-14zM230.5 179h14v8h-14zM230.5 169h14v8h-14zM230.5 159h14v8h-14zM230.5 149h14v8h-14zM230.5 139h14v8h-14zM230.5 129h14v8h-14z"><title>mmlu_moral_scenarios +7</title></path>
+  <path fill="#82bcff" d="M249.5 189h14v8h-14zM249.5 179h14v8h-14zM249.5 169h14v8h-14zM249.5 159h14v8h-14zM249.5 149h14v8h-14zM249.5 139h14v8h-14zM249.5 129h14v8h-14z"><title>mmlu_professional_accounting +7</title></path>
+  <path fill="#82bcff" d="M268.5 189h14v8h-14zM268.5 179h14v8h-14zM268.5 169h14v8h-14zM268.5 159h14v8h-14zM268.5 149h14v8h-14zM268.5 139h14v8h-14z"><title>mmlu_abstract_algebra +6</title></path>
+  <path fill="#82bcff" d="M287.5 189h14v8h-14zM287.5 179h14v8h-14zM287.5 169h14v8h-14zM287.5 159h14v8h-14zM287.5 149h14v8h-14z"><title>mmlu_nutrition +5</title></path>
+  <path fill="#82bcff" d="M306.5 189h14v8h-14zM306.5 179h14v8h-14zM306.5 169h14v8h-14zM306.5 159h14v8h-14z"><title>mmlu_prehistory +4</title></path>
+  <path fill="#82bcff" d="M325.5 189h14v8h-14zM325.5 179h14v8h-14zM325.5 169h14v8h-14zM325.5 159h14v8h-14z"><title>mmlu_public_relations +4</title></path>
+  <path fill="#82bcff" d="M344.5 189h14v8h-14zM344.5 179h14v8h-14zM344.5 169h14v8h-14z"><title>mmlu_econometrics +3</title></path>
+  <path fill="#82bcff" d="M363.5 189h14v8h-14zM363.5 179h14v8h-14z"><title>mmlu_business_ethics +2</title></path>
+  <path fill="#82bcff" d="M382.5 189h14v8h-14zM382.5 179h14v8h-14z"><title>mmlu_conceptual_physics +2</title></path>
+  <path fill="#82bcff" d="M401.5 189h14v8h-14zM401.5 179h14v8h-14z"><title>mmlu_high_school_geography +2</title></path>
+  <path fill="#82bcff" d="M420.5 189h14v8h-14zM420.5 179h14v8h-14z"><title>mmlu_high_school_us_history +2</title></path>
+  <path fill="#82bcff" d="M439.5 189h14v8h-14zM439.5 179h14v8h-14z"><title>mmlu_human_aging +2</title></path>
+  <path fill="#82bcff" d="M458.5 189h14v8h-14zM458.5 179h14v8h-14z"><title>mmlu_logical_fallacies +2</title></path>
+  <path fill="#82bcff" d="M477.5 189h14v8h-14z"><title>mmlu_global_facts +1</title></path>
+  <path fill="#82bcff" d="M496.5 189h14v8h-14z"><title>mmlu_philosophy +1</title></path>
+  <path fill="#82bcff" d="M515.5 189h14v8h-14z"><title>mmlu_us_foreign_policy +1</title></path>
+  <circle cx="541.5" cy="201" r="5" fill="#e2edff"><title>mmlu_college_physics tied</title></circle>
+  <circle cx="560.5" cy="201" r="5" fill="#e2edff"><title>mmlu_high_school_computer_science tied</title></circle>
+  <circle cx="579.5" cy="201" r="5" fill="#e2edff"><title>mmlu_high_school_world_history tied</title></circle>
+  <circle cx="598.5" cy="201" r="5" fill="#e2edff"><title>mmlu_world_religions tied</title></circle>
+  <path fill="#ffab99" d="M610.5 205h14v8h-14z"><title>mmlu_anatomy -1</title></path>
+  <path fill="#ffab99" d="M629.5 205h14v8h-14z"><title>mmlu_electrical_engineering -1</title></path>
+  <path fill="#ffab99" d="M648.5 205h14v8h-14z"><title>mmlu_high_school_psychology -1</title></path>
+  <path fill="#ffab99" d="M667.5 205h14v8h-14z"><title>mmlu_sociology -1</title></path>
+  <path fill="#ffab99" d="M686.5 205h14v8h-14zM686.5 215h14v8h-14z"><title>bbh_track5 -2</title></path>
+  <path fill="#ffab99" d="M705.5 205h14v8h-14zM705.5 215h14v8h-14z"><title>mmlu_astronomy -2</title></path>
+  <path fill="#ffab99" d="M724.5 205h14v8h-14zM724.5 215h14v8h-14z"><title>mmlu_elementary_mathematics -2</title></path>
+  <path fill="#ffab99" d="M743.5 205h14v8h-14zM743.5 215h14v8h-14z"><title>mmlu_high_school_european_history -2</title></path>
+  <path fill="#ffab99" d="M762.5 205h14v8h-14zM762.5 215h14v8h-14z"><title>mmlu_high_school_physics -2</title></path>
+  <path fill="#ffab99" d="M781.5 205h14v8h-14zM781.5 215h14v8h-14z"><title>mmlu_marketing -2</title></path>
+  <path fill="#ffab99" d="M800.5 205h14v8h-14zM800.5 215h14v8h-14zM800.5 225h14v8h-14z"><title>mmlu_college_mathematics -3</title></path>
+  <path fill="#ffab99" d="M819.5 205h14v8h-14zM819.5 215h14v8h-14zM819.5 225h14v8h-14z"><title>mmlu_formal_logic -3</title></path>
+  <path fill="#ffab99" d="M838.5 205h14v8h-14zM838.5 215h14v8h-14zM838.5 225h14v8h-14zM838.5 235h14v8h-14z"><title>mmlu_college_computer_science -4</title></path>
+  <path fill="#ffab99" d="M857.5 205h14v8h-14zM857.5 215h14v8h-14zM857.5 225h14v8h-14zM857.5 235h14v8h-14z"><title>mmlu_high_school_microeconomics -4</title></path>
+  <path fill="#ffab99" d="M876.5 205h14v8h-14zM876.5 215h14v8h-14zM876.5 225h14v8h-14zM876.5 235h14v8h-14z"><title>mmlu_jurisprudence -4</title></path>
+  <path fill="#ffab99" d="M895.5 205h14v8h-14zM895.5 215h14v8h-14zM895.5 225h14v8h-14zM895.5 235h14v8h-14z"><title>mmlu_management -4</title></path>
+  <path fill="#ffab99" d="M914.5 205h14v8h-14zM914.5 215h14v8h-14zM914.5 225h14v8h-14zM914.5 235h14v8h-14z"><title>mmlu_professional_psychology -4</title></path>
+  <path fill="#ffab99" d="M933.5 205h14v8h-14zM933.5 215h14v8h-14zM933.5 225h14v8h-14zM933.5 235h14v8h-14zM933.5 245h14v8h-14z"><title>bbh_deduct5 -5</title></path>
+  <path fill="#ffab99" d="M952.5 205h14v8h-14zM952.5 215h14v8h-14zM952.5 225h14v8h-14zM952.5 235h14v8h-14zM952.5 245h14v8h-14z"><title>mmlu_professional_law -5</title></path>
+  <path fill="#ffab99" d="M971.5 205h14v8h-14zM971.5 215h14v8h-14zM971.5 225h14v8h-14zM971.5 235h14v8h-14zM971.5 245h14v8h-14zM971.5 255h14v8h-14z"><title>mmlu_human_sexuality -6</title></path>
+  <path fill="#ffab99" d="M990.5 205h14v8h-14zM990.5 215h14v8h-14zM990.5 225h14v8h-14zM990.5 235h14v8h-14zM990.5 245h14v8h-14zM990.5 255h14v8h-14zM990.5 265h14v8h-14z"><title>mmlu_international_law -7</title></path>
+  <path fill="#ffab99" d="M1009.5 205h14v8h-14zM1009.5 215h14v8h-14zM1009.5 225h14v8h-14zM1009.5 235h14v8h-14zM1009.5 245h14v8h-14zM1009.5 255h14v8h-14zM1009.5 265h14v8h-14zM1009.5 275h14v8h-14z"><title>mmlu_moral_disputes -8</title></path>
+  <path fill="#ffab99" d="M1028.5 205h14v8h-14zM1028.5 215h14v8h-14zM1028.5 225h14v8h-14zM1028.5 235h14v8h-14zM1028.5 245h14v8h-14zM1028.5 255h14v8h-14zM1028.5 265h14v8h-14zM1028.5 275h14v8h-14z"><title>mmlu_pro_stem1000 -8</title></path>
+  <path fill="#ffab99" d="M1047.5 205h14v8h-14zM1047.5 215h14v8h-14zM1047.5 225h14v8h-14zM1047.5 235h14v8h-14zM1047.5 245h14v8h-14zM1047.5 255h14v8h-14zM1047.5 265h14v8h-14zM1047.5 275h14v8h-14zM1047.5 285h14v8h-14zM1047.5 295h14v8h-14zM1047.5 305h14v8h-14zM1047.5 315h14v8h-14zM1047.5 325h14v8h-14z"><title>mmlu_high_school_macroeconomics -13</title></path>
+  <path fill="#ffab99" d="M1066.5 205h14v8h-14zM1066.5 215h14v8h-14zM1066.5 225h14v8h-14zM1066.5 235h14v8h-14zM1066.5 245h14v8h-14zM1066.5 255h14v8h-14zM1066.5 265h14v8h-14zM1066.5 275h14v8h-14zM1066.5 285h14v8h-14zM1066.5 295h14v8h-14zM1066.5 305h14v8h-14zM1066.5 315h14v8h-14zM1066.5 325h14v8h-14zM1066.5 335h14v8h-14zM1066.5 345h14v8h-14zM1066.5 355h14v8h-14z"><title>boolq_1000 -16</title></path>
+  <g font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="27" fill="#f4f7ff">
+    <text x="60" y="284">Each column is one track.</text>
+    <text x="60" y="323">One tile per net answer gained or lost.</text>
+  </g>
+</svg>
